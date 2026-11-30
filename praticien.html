@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<!-- Praticien, version 2 (2.5, lot H, RET-632) : un second billet, la réévaluation rapide (m « r ») : les lignes de la réévaluation ouverte au Mac et leurs valeurs
+<!-- Praticien, version 3 (2.7, lot B) : toute la réévaluation se remplit ici (la force en kg à gauche et à droite et sa symétrie, les tests fonctionnels dans
+     leur unité, l’épanchement en échelle à toucher, l’inspection en mots), « + Ajouter un test ou une mesure » ; à l’examen, un test noté se replie en
+     une ligne ; le bloc « Chronomètre » ; la dictée de la page en un toucher (la reconnaissance vocale du navigateur : exception décidée par Antoine le
+     28/11, la voix peut passer par le service de dictée du navigateur ; garde-fou : dicter sans nom, initiales seulement ; sinon la dictée du clavier).
+     Praticien, version 2 (2.5, lot H, RET-632) : un second billet, la réévaluation rapide (m « r ») : les lignes de la réévaluation ouverte au Mac et leurs valeurs
      d’avant, sous initiales, la douleur d’abord ; un appui par ligne, la décision, la note ; le retour par le même code KINE1 chiffré.
      Praticien, version 1 (2.3.3, lot F, RET-557, piste B « l’examen d’abord »). La page du téléphone du praticien, à côté de celle du patient (index.html),
      dans le même dépôt. Elle est vide : ni patient, ni test. Tout arrive par le lien, après le « # », que le navigateur n’envoie jamais à un serveur :
@@ -310,6 +314,64 @@ html.l25j-tab .hp{font-size:17px;margin:0 -28px 8px;padding-left:28px;padding-ri
 .feuille{animation-duration:var(--t-deplace)}
 .rc.vient{animation-duration:var(--t-remplit)}
 /* ===== fin du lot E1 de la 2.6 ===== */
+/* ===== 2.7, lot B (l27b) : ERG-235, ERG-236, DES-320, ERG-237 ===== */
+/* ERG-236 : un test noté, replié en une ligne */
+.l27b-plie{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--filet2);border-radius:0;background:none;padding:7px 0;text-align:left;font-size:15px;transition:background-color var(--t-retour)}
+.l27b-plie:last-child{border-bottom:0}
+.l27b-plie:active{background-color:var(--wash)}
+.l27b-plie b{flex:1;min-width:0;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.l27b-plie em{font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* ERG-235 : la mesure et sa symétrie, l'échelle, les mots, « À faire au Mac » */
+.l27b-sym{margin:10px 0 0;font-size:14px;color:var(--gris);text-align:center;font-variant-numeric:tabular-nums}
+.l27b-sym b{color:var(--encre)}
+.rnb::placeholder{color:var(--l3);font-weight:600}
+.rnb.l27b-manque{border-bottom-color:var(--alerte)}
+.rpm.l27b-ech button{min-height:56px;font-size:20px}
+.l27b-mac{margin-top:12px;padding-top:10px;border-top:1px solid var(--filet2)}
+.l27b-txt{margin-top:0}
+.l27b-garde{font-size:13px;margin:6px 0 0}
+.mic .l27b-garde{margin:0 0 8px}
+/* ERG-237 : le micro qui écoute */
+.micb{transition:background-color var(--t-retour)}
+.micb.l27b-ecoute{background:var(--alerte);color:var(--onplein);animation:l27b-pouls var(--t-signal) ease-in-out infinite}
+@keyframes l27b-pouls{0%,100%{box-shadow:0 0 0 0 var(--alertbg)}50%{box-shadow:0 0 0 8px var(--alertbg)}}
+/* ERG-235 point 6 : « + Ajouter un test ou une mesure » */
+.l27b-plus{margin:14px 0 4px}
+.l27b-aj h2{margin-bottom:8px}
+.l27b-q{display:block;width:100%;min-height:48px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);padding:8px 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+.l27b-q:focus{outline:2px solid var(--prep);outline-offset:1px}
+.l27b-c{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-top:1px solid var(--filet2);border-radius:0;background:none;padding:6px 2px;text-align:left;transition:background-color var(--t-retour)}
+.l27b-c:active{background-color:var(--wash)}
+.l27b-c span{flex:1;min-width:0}
+.l27b-c b{display:block;font-size:15.5px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.l27b-c small{display:block;font-size:13px;color:var(--gris)}
+.l27b-c i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:600;color:var(--prep);background:var(--prepbg)}
+html.l25j-tab .l27b-plie{min-height:58px;font-size:19px;padding:10px 0}
+html.l25j-tab .l27b-garde{font-size:16px}
+/* ===== fin du lot B de la 2.7 ===== */
+/* ===== 2.7, lot G4 (l27g4) : RET-834 (E-11) : les deux couleurs d'état de la palette (celles d'index.html), plus de graisse 500 (non embarquée) ;
+   RET-832 (E-10) : l'aiguille de la jauge sur --t-retour ===== */
+:root{--okbg:#E9EDEC;--alertbg:#F4E5E4}
+@media (prefers-color-scheme:dark){:root{--okbg:#353D3F;--alertbg:#483030}}
+.onglets button small,.rpm button small,.l25j-vues button small,.am .ref{font-weight:400}
+.lien,.rrel li.rln em{font-weight:600}
+@media (prefers-reduced-motion:no-preference){.jauge .aig{transition-duration:var(--t-retour)}}
+/* ===== 2.7, lot R3C (l27r3c) : le métronome du heel raise (ATH-77) ===== */
+.l27r3c-m{display:flex;align-items:center;gap:10px;margin:10px 0 6px;padding:8px 8px 8px 12px;border:1px solid var(--filet);border-radius:12px;background:var(--carte)}
+.l27r3c-m.on{border-color:var(--prep);background:var(--prepbg)}
+.l27r3c-b{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--prep);box-sizing:border-box;transition:transform .07s ease-out,background-color .07s}
+.l27r3c-b.t{background:var(--prep);transform:scale(1.35)}
+.l27r3c-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.l27r3c-t b{font-size:15px}.l27r3c-t small{font-size:13px;color:var(--gris)}
+.l27r3c-m button{font:inherit;font-size:15px;font-weight:600;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--filet);background:var(--carte);color:var(--encre);white-space:nowrap}
+.l27r3c-m .l27r3c-go{background:var(--prep);border-color:var(--prep);color:var(--onaccent);min-width:84px}
+.l27r3c-m.on .l27r3c-go{background:var(--carte);border-color:var(--filet);color:var(--encre)}
+.l27r3c-m .l27r3c-so[aria-checked=false]{color:var(--gris);font-weight:400}
+.l27r3c-pl{display:flex;gap:8px;margin:0 0 8px}
+.l27r3c-pl button{flex:1;min-height:56px;border-radius:12px;border:1.5px solid var(--prep);background:var(--prepbg);color:var(--prep);font:inherit;font-size:18px;font-weight:700;touch-action:manipulation}
+.l27r3c-pl em{font-style:normal;font-size:14px}
+@media (prefers-reduced-motion:reduce){.l27r3c-b{transition:none}.l27r3c-b.t{transform:none}}
+/* ===== fin du lot R3C de la 2.7 (style) ===== */
+/* ===== fin du lot G4 de la 2.7 ===== */
 </style>
 </head>
 <body>

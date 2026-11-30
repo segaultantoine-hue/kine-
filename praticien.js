@@ -1,4 +1,5 @@
-/* KINÉ · praticien, version 2 (2.5, lot H, RET-632 : la réévaluation rapide, plus bas) ; version 1 (2.3.3, lot F, RET-557, piste B « l'examen d'abord »). Le script de praticien.html.
+/* KINÉ · praticien, version 3 (2.7, lot B : ERG-235 toute la réévaluation se remplit ici, « + Ajouter » ; ERG-236 un test noté se replie ; DES-320 le bloc « Chronomètre » ;
+   ERG-237 la dictée de la page, en un toucher : tout en bas, « 2.7, lot B ») ; version 2 (2.5, lot H, RET-632 : la réévaluation rapide, plus bas) ; version 1 (2.3.3, lot F, RET-557, piste B « l'examen d'abord »). Le script de praticien.html.
    Le billet (après le « # », lu par Codec.lireAller de commun.js) :
      {v:1, id, k, e, z:1, mel?, t:'x', pv:1, pa:{i:'J. E.', a:25}, rg:'genou D', bl:'Bilan initial', h:'14:02',
       T:[{n, c:'GD'|'A'|'N', u:'' ou une unité, g:groupe}], A:[{n, x:1 (une seule valeur), u:'°'|'cm'|'', r:'140' (valeur attendue)}]}
@@ -9,7 +10,7 @@
    jusqu'à « Effacer de ce téléphone », qui vide tout. */
 (function () {
 'use strict';
-var VERSION_PRATICIEN = 2, CLE = 'kine-praticien', MAX_T = 80, MAX_A = 40;
+var VERSION_PRATICIEN = 3, CLE = 'kine-praticien', MAX_T = 80, MAX_A = 40;
 var app = document.getElementById('app');
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
 var txt = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n || 80) : ''; };
@@ -64,11 +65,12 @@ function onglets() { var c = comptes(), l = [[1, 'Tests', c.tc + ' / ' + c.tot],
   return '<div class="onglets" role="tablist">' + l.map(function (x) { return '<button role="tab" id="pr-on-' + x[0] + '" data-a="ecran" data-v="' + x[0] + '" aria-selected="' + (V.ecran === x[0]) + '">' + x[1] + '<small>' + esc(x[2]) + '</small></button>'; }).join('') + '</div>'; }
 function pmBtn(i, c, v, on) { var s = v === 'pos' ? '+' : '−'; return '<button class="' + (v === 'pos' ? 'p' : 'm') + '" data-a="res" data-i="' + i + '" data-c="' + c + '" data-v="' + v + '" aria-pressed="' + on + '" aria-label="' + esc(B.T[i].n + (libCote(c) ? ', ' + libCote(c) : '') + ' : ' + (v === 'pos' ? 'positif' : 'négatif')) + '">' + s + '</button>'; }
 function ligneTest(x, i) { var r = S.r[i] || {}, v = S.v[i] || {}, cs = cotesT(x), sec = x.u === 's';
+  if (l27bNote(i) && V.l27bT !== i) return l27bPlie(x, i);   /* 2.7, lot B, ERG-236 */
   var h = '<div class="tr" id="pr-t-' + i + '"><div class="tl"><span class="tn">' + esc(x.n) + '</span>' + cs.map(function (c) { return '<span class="pm">' + (cs.length > 1 ? '<em>' + c + '</em>' : '') + pmBtn(i, c, 'pos', r[c] === 'pos') + pmBtn(i, c, 'neg', r[c] === 'neg') + '</span>'; }).join('') + '</div>';
   if (x.u) h += '<div class="tv">' + cs.map(function (c) { return '<label>' + (cs.length > 1 ? c : 'Valeur') + '<input class="nb" inputmode="decimal" data-s="v" data-i="' + i + '" data-c="' + c + '" value="' + esc(propre(v[c])) + '" aria-label="' + esc(x.n + ', valeur' + (libCote(c) ? ' ' + libCote(c) : '')) + '">' + (x.u === 'val' ? '' : esc(x.u)) + '</label>'; }).join('')
     + (sec ? '<button data-a="chrono-test" data-i="' + i + '">Chronométrer</button>' : '') + '</div>';
   return h + '</div>'; }
-function compteTxt(c) { return c.tc + ' sur ' + c.tot + ' notés · touchez + ou −' + (B.T.some(function (x) { return x.c === 'GD'; }) ? ', à gauche et à droite' : '') + ' ; un second appui efface.'; }
+function compteTxt(c) { return c.tc + ' sur ' + c.tot + ' notés · touchez + ou −' + (B.T.some(function (x) { return x.c === 'GD'; }) ? ', à gauche et à droite' : '') + ' ; un test noté se replie, un toucher le rouvre.'; }
 function recHtml(c) { return '<div><b>' + c.t + '</b>' + (c.t > 1 ? 'tests' : 'test') + '</div><div><b>' + c.a + '</b>' + (c.a > 1 ? 'amplitudes' : 'amplitude') + '</div><div><b>' + c.c + '</b>' + (c.c > 1 ? 'chronos' : 'chrono') + '</div><div><b>' + c.n + '</b>note</div>' + (c.z ? '<div id="l25j-rec-z"><b>' + c.z + '</b>' + (c.z > 1 ? 'zones' : 'zone') + '</div>' : ''); }
 /* une valeur tapée : les comptes suivent sans redessiner l'écran (le clavier reste ouvert, la touche visée ensuite reste sous le doigt) */
 function majComptes() { if (B.m === 'r') { majPiedR(); return; } var c = comptes(), o = app.querySelector('.onglets'), p = document.getElementById('pr-compte'), r = document.getElementById('pr-rec'), b = document.getElementById('pr-renvoyer');
@@ -86,13 +88,13 @@ function cibles() { var l = [['libre', 'Libre']]; B.T.forEach(function (x, i) { 
 function ecranAmpl() { var ch = V.chr, va = !!ch.t0, l = cibles(); if (!l.some(function (x) { return x[0] === ch.cible; })) ch.cible = 'libre';
   var s = va ? (Date.now() - ch.t0) / 1000 : 0;
   return '<h1>Amplitudes</h1>' + (B.A.length ? '<div class="carte">' + B.A.map(ligneAmpl).join('') + '</div>' : '<p class="petit" id="pr-sans-ampl">Aucune amplitude dans cet examen.</p>')
-    + '<h2>Chrono</h2><div class="carte chr"><button class="anneau' + (va ? ' va' : '') + '" id="pr-chrono" data-a="chrono" aria-label="' + (va ? 'Arrêter le chrono' : 'Lancer le chrono') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fd"/><circle cx="60" cy="60" r="52" class="pl" id="pr-chrono-arc" style="stroke-dashoffset:' + (326.7 * (1 - (s % 60) / 60)).toFixed(1) + '"/></svg><span><b id="pr-chrono-t">' + mmss(s) + '</b><small>' + (va ? '■ Arrêter' : '▶ Lancer') + '</small></span></button>'
-    + '<div class="chd"><b>' + (va ? 'Le temps s’écrit à l’arrêt.' : 'Où écrire le temps ?') + '</b>' + (l.length > 1 ? '<div class="cibles" id="pr-cibles">' + l.map(function (x) { return '<button data-a="cible" data-v="' + esc(x[0]) + '" aria-pressed="' + (ch.cible === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : '<p class="petit">Chaque temps part au Mac avec la note.</p>')
+    + '<h2 id="l27b-chr">Chronomètre</h2><div class="carte chr"><button class="anneau' + (va ? ' va' : '') + '" id="pr-chrono" data-a="chrono" aria-label="' + (va ? 'Arrêter le chrono' : 'Lancer le chrono') + '"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="fd"/><circle cx="60" cy="60" r="52" class="pl" id="pr-chrono-arc" style="stroke-dashoffset:' + (326.7 * (1 - (s % 60) / 60)).toFixed(1) + '"/></svg><span><b id="pr-chrono-t">' + mmss(s) + '</b><small>' + (va ? '■ Arrêter' : '▶ Lancer') + '</small></span></button>'
+    + '<div class="chd"><b id="l27b-chr-s">' + (l.length < 2 ? 'Temps libre' : va ? 'Le temps s’écrit à l’arrêt.' : 'Où écrire le temps ?') + '</b>' + (l.length > 1 ? '<div class="cibles" id="pr-cibles">' + l.map(function (x) { return '<button data-a="cible" data-v="' + esc(x[0]) + '" aria-pressed="' + (ch.cible === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : '<p class="petit" id="l27b-chr-l">Le temps mesuré part au Mac avec la note.</p>')
     + (S.c.length ? '<ul class="tps" id="pr-temps">' + S.c.map(function (t, i) { return '<li><span>Chrono ' + (i + 1) + ' · <b>' + mmss(t) + '</b></span><button data-a="chrono-oter" data-i="' + i + '" aria-label="Retirer le chrono ' + (i + 1) + '">Retirer</button></li>'; }).join('') + '</ul>' : '') + '</div></div>'
     + '<button class="btn sec" data-a="ecran" data-v="3">Note et envoi ›</button>'; }
 function ecranNote() { var c = comptes(), rien = !c.t && !c.a && !c.c && !c.n && !c.z;
-  return '<h1>Note</h1><div class="carte mic"><button class="micb" data-a="dicter" aria-label="Écrire ou dicter la note">' + MICRO + '</button><p class="mt">Touchez, puis le micro du clavier pour dicter</p>'
-    + '<textarea id="pr-note" data-s="n" rows="4" maxlength="4000" placeholder="La note s’écrit ici." aria-label="Note de l’examen">' + esc(S.n) + '</textarea><p class="petit">La dictée est celle ' + (l25jIci() === 'ce téléphone' ? 'du téléphone' : 'de l’iPad') + ' : le texte s’écrit ici, rien d’autre ne part.</p></div>'
+  return '<h1>Note</h1><div class="carte mic">' + l27bMicro('pr-note', 'Dicter la note') + '<p class="mt" id="l27b-mt">' + l27bMicTxt('pr-note') + '</p>' + l27bGarde()
+    + '<textarea id="pr-note" data-s="n" rows="4" maxlength="4000" placeholder="La note s’écrit ici." aria-label="Note de l’examen">' + esc(S.n) + '</textarea><p class="petit" id="l27b-dic-l">' + (l27bSR() ? 'La dictée est celle du navigateur : la voix peut passer par son service de reconnaissance. Le texte s’écrit ici, à corriger au besoin.' : 'La dictée est celle ' + (l25jIci() === 'ce téléphone' ? 'du téléphone' : 'de l’iPad') + ' : le texte s’écrit ici, rien d’autre ne part.') + '</p></div>'
     + '<h2>Ce qui part au Mac</h2><div class="carte rec' + (c.z ? ' l25j-5' : '') + '" id="pr-rec">' + recHtml(c) + '</div>'
     + '<p class="rien">Le Mac range tout dans l’examen de ' + esc(B.ini || 'ce dossier') + ', à relire avant de valider.</p>'
     + '<button class="btn rouge" id="pr-effacer" data-a="effacer">' + (V.efface ? 'Toucher encore pour tout effacer' : 'Effacer de ' + l25jIci()) + '</button>'; }
@@ -167,7 +169,7 @@ function renvoyer() { V.feuille = 'retour'; V.msg = ''; if (V.code && !V.code.er
   catch (z) { V.code = {err: 'Le code n’a pas pu être préparé sur ce téléphone.'}; rendre(true); } }
 function copier() { var r = V.code; if (!r || !r.code) return; var fait = function () { V.msg = 'copie'; rendre(true); }, main = function () { var t = document.getElementById('pr-code'); if (t) { t.focus(); t.select(); try { if (document.execCommand('copy')) fait(); } catch (z) { /* le code reste sélectionné */ } } };
   try { navigator.clipboard.writeText(r.code).then(fait, main); } catch (z) { main(); } }
-function effacer() { if (!V.efface) { V.efface = 1; rendre(true); setTimeout(function () { if (V.efface === 1) { V.efface = 0; if (B) rendre(true); } }, 4000); return; }
+function effacer() { if (V.efface && V.dic) { try { V.dic.rec.abort(); } catch (z0) { /* déjà arrêtée */ } V.dic = null; } if (!V.efface) { V.efface = 1; rendre(true); setTimeout(function () { if (V.efface === 1) { V.efface = 0; if (B) rendre(true); } }, 4000); return; }
   var quoi = B && B.m === 'r' ? 'de cette réévaluation : ni les initiales, ni les valeurs, ni la note' : 'de cet examen : ni les initiales, ni les tests, ni la note';
   V.efface = 2; clearInterval(V.chr.minuteur); window.removeEventListener('deviceorientation', surOrientation);
   try { localStorage.removeItem(CLE); } catch (z) { /* rien à retirer */ }
@@ -179,29 +181,34 @@ function effacer() { if (!V.efface) { V.efface = 1; rendre(true); setTimeout(fun
    ses valeurs d'avant (b : au bilan, d : dernière fois, j : sa date, a : le chiffre d'avant), sa sorte (y) et ses côtés (c). La douleur d'abord (l'ordre
    vient du Mac). Un appui par ligne : la carte se range dès le choix, l'écart s'écrit (vert mieux, rouge pire, gris pareil) ; un appui sur une ligne rangée
    la rouvre. Ce qui n'est pas touché reste comme avant. Le retour : {e, t:'x', pv:2, m:'r', d, h, R:[[i, valeur]], dec, n}. --- */
-var SORTES_R = ['eva', 'num', 'pm', 'hyp', 'obj', 'mac', 'pat'], MAX_R = 60;
+var SORTES_R = ['eva', 'num', 'pm', 'hyp', 'obj', 'mac', 'pat', 'mes', 'ech', 'txt'], MAX_R = 60;   /* 2.7, lot B, ERG-235 : mes (une mesure, kg, cm, s… à gauche et à droite), ech (une échelle à toucher), txt (des mots) */
 var DEC_R = [['continue', 'On continue la phase'], ['suivante', 'On passe à la phase suivante'], ['reprendre', 'À reprendre au Mac, bilan complet']];
 var HYP_R = [['inchangee', 'Elle tient', 'rien ne la contredit'], ['revue', 'À revoir', 'au Mac, bilan complet']];
 var OBJ_R = [['atteint', 'Atteint'], ['partiel', 'En partie'], ['non', 'Non']];
 function lireLignesR(o, b) { b.m = 'r'; b.bl = txt(o.bl, 80); b.ph = txt(o.ph, 60); b.ti = txt(o.ti, 40); b.sd = o.sd ? 1 : 0; b.R = [];   /* ti, sd : les points de « À faire » (titre, sans décision) */
-  (Array.isArray(o.R) ? o.R : []).slice(0, MAX_R).forEach(function (x, i) { if (!x || typeof x !== 'object' || !txt(x.n) || SORTES_R.indexOf(x.y) < 0) return;
-    var c = ['G', 'D', 'A', 'N', 'GD', 'g', 'd', 'v', 'gd'].indexOf(x.c) >= 0 ? x.c : '', a = Number(x.a);
-    b.R.push({i: i, y: x.y, n: txt(x.n), f: txt(x.f, 60), b: txt(String(x.b == null ? '' : x.b), 40), d: txt(String(x.d == null ? '' : x.d), 40), j: /^\d\d\/\d\d$/.test(String(x.j || '')) ? x.j : '',
-      a: x.a != null && Number.isFinite(a) ? a : null, av: avR(x.av), c: c, u: txt(x.u, 12), s: x.s === 1 ? 1 : x.s === -1 ? -1 : 0, f2: txt(x.f2, 80)}); });
+  (Array.isArray(o.R) ? o.R : []).slice(0, MAX_R).forEach(function (x, i) { var l = l27bLigne(x, i); if (l) b.R.push(l); });
+  l27bLireX(o, b);   /* 2.7, lot B, ERG-235 point 6 : ce qui peut s'ajouter */
   return b; }
+function l27bLigne(x, i) { if (!x || typeof x !== 'object' || !txt(x.n) || SORTES_R.indexOf(x.y) < 0) return null;
+    var c = ['G', 'D', 'A', 'N', 'GD', 'g', 'd', 'v', 'gd'].indexOf(x.c) >= 0 ? x.c : '', a = Number(x.a);
+    return {i: i, y: x.y, n: txt(x.n), f: txt(x.f, 60), b: txt(String(x.b == null ? '' : x.b), 40), d: txt(String(x.d == null ? '' : x.d), 40), j: /^\d\d\/\d\d$/.test(String(x.j || '')) ? x.j : '',
+      a: x.a != null && Number.isFinite(a) ? a : null, av: avR(x.av), c: c, u: txt(x.u, 12), s: x.s === 1 ? 1 : x.s === -1 ? -1 : 0, f2: txt(x.f2, 80),
+      op: x.op === 'G' || x.op === 'D' ? x.op : '', inv: x.inv ? 1 : 0, ns: x.ns ? 1 : 0, o: l27bOptions(x.o)}; }
 function avR(o) { var r = {}; if (o && typeof o === 'object') ['g', 'd', 'v'].forEach(function (k) { var v = Number(o[k]); if (o[k] != null && Number.isFinite(v)) r[k] = v; }); return r; }
 var uniteR = function (x) { return x.u === '°' ? '°' : x.u ? ' ' + x.u : ''; };
 var cotesR = function (x) { return x.y === 'pm' ? (x.c === 'GD' ? ['G', 'D'] : [x.c || 'A']) : x.c === 'gd' ? ['g', 'd'] : [x.c || 'v']; };
 var aillR = function (x) { return x.y === 'mac' || x.y === 'pat'; };
-function saisieVideR() { return {r: {}, dec: '', n: ''}; }
-function relireR() { try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === B.id && o.s && typeof o.s === 'object') { var s = saisieVideR(); if (o.s.r && typeof o.s.r === 'object') s.r = o.s.r; s.dec = typeof o.s.dec === 'string' ? o.s.dec : ''; s.n = typeof o.s.n === 'string' ? o.s.n : ''; return s; } } catch (z) { /* rien de gardé */ } return saisieVideR(); }
+function saisieVideR() { return {r: {}, dec: '', n: '', x: []}; }   /* x : les lignes ajoutées (2.7, lot B) */
+function relireR() { try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === B.id && o.s && typeof o.s === 'object') { var s = saisieVideR(); if (o.s.r && typeof o.s.r === 'object') s.r = o.s.r; s.dec = typeof o.s.dec === 'string' ? o.s.dec : ''; s.n = typeof o.s.n === 'string' ? o.s.n : ''; s.x = Array.isArray(o.s.x) ? o.s.x.filter(function (j) { return Number.isInteger(j); }).slice(0, 40) : []; return s; } } catch (z) { /* rien de gardé */ } return saisieVideR(); }
 /* une ligne est faite quand chacun de ses côtés a sa valeur */
 function faiteR(k) { var x = B.R[k], v = S.r[k]; if (v == null || v === '') return false;
-  if (x.y === 'pm' || x.y === 'num') return typeof v === 'object' && cotesR(x).every(function (c) { return v[c] != null && v[c] !== ''; });
+  if (v === 'mac') return true;   /* 2.7, lot B : la ligne laissée au Mac */
+  if (x.y === 'pm' || x.y === 'num' || x.y === 'mes') return typeof v === 'object' && cotesR(x).every(function (c) { return v[c] != null && v[c] !== ''; });
   return true; }
-function comptesR() { var m = 0, a = 0; B.R.forEach(function (x, k) { if (faiteR(k)) { if (aillR(x)) a++; else m++; } }); return {m: m, a: a, n: m + a, tot: B.R.length}; }
+function comptesR() { var m = 0, a = 0; B.R.forEach(function (x, k) { if (faiteR(k)) { if (l27bLoin(x, S.r[k])) a++; else m++; } }); return {m: m, a: a, n: m + a, tot: B.R.length}; }
 var nf1 = function (v) { return String(Math.round(v * 10) / 10).replace('.', ','); };
 function valTxtR(x, v) { var cs = cotesR(x);
+  if (v === 'mac') return 'à faire au Mac'; if (x.y === 'mes' || x.y === 'ech' || x.y === 'txt') return l27bValTxt(x, v);   /* 2.7, lot B */
   if (x.y === 'eva') return v + ' sur 10';
   if (x.y === 'num') return cs.map(function (c) { return (cs.length > 1 ? c.toUpperCase() + ' ' : '') + nf1(v[c]) + uniteR(x); }).join(' · ');
   if (x.y === 'pm') return cs.map(function (c) { return (cs.length > 1 ? c + ' ' : '') + (v[c] === 'pos' ? '+' : '−'); }).join(' · ');
@@ -210,6 +217,7 @@ function valTxtR(x, v) { var cs = cotesR(x);
   return x.y === 'mac' ? 'à faire au Mac' : 'à envoyer au patient'; }
 /* l'écart, tout de suite : [classe, texte] ; rien quand il n'y a pas d'avant comparable */
 function ecartR(x, v) { var av = String(x.d || x.b || '').trim().charAt(0);
+  if (v === 'mac' || x.y === 'ech' || x.y === 'txt') return null; if (x.y === 'mes') return l27bEcart(x, v);   /* 2.7, lot B */
   if (x.y === 'pm') { var cs = cotesR(x), w = cs.length === 1 ? v[cs[0]] : null; if (!w || (av !== '+' && av !== '−')) return null;
     return av === '+' ? (w === 'neg' ? ['mieux', 'était +'] : ['pareil', 'toujours +']) : (w === 'pos' ? ['pire', 'était −'] : ['pareil', 'toujours −']); }
   if (x.a == null) return null; var n = x.y === 'eva' ? v : x.y === 'num' && cotesR(x).length === 1 ? v[cotesR(x)[0]] : null; if (n == null || !Number.isFinite(n)) return null;
@@ -221,6 +229,7 @@ function avantR(x) { var l = [];
   l.push(x.d ? '<span>dernière fois <b>' + esc(x.d) + '</b>' + (x.j ? ' · ' + esc(x.j) : '') + '</span>' : '<span>jamais remesuré</span>');
   return '<div class="rav">' + l.join('') + '</div>'; }
 function corpsR(x, k) { var v = S.r[k], cs = cotesR(x), h = '';
+  if (x.y === 'mes' || x.y === 'ech' || x.y === 'txt') return l27bCorps(x, k);   /* 2.7, lot B, ERG-235 */
   if (x.y === 'eva') { for (var n = 0; n <= 10; n++) h += '<button class="' + (n === x.a ? 'avant' : '') + '" data-a="r-eva" data-k="' + k + '" data-v="' + n + '" aria-pressed="' + (v === n) + '" aria-label="' + esc(x.n + ' : ' + n + ' sur 10') + '">' + n + '</button>';
     return '<div class="reva">' + h + '</div><div class="rleg"><span>' + (x.s > 0 ? 'impossible' : 'aucune') + '</span>' + (x.a != null ? '<span><i></i>la dernière fois</span>' : '') + '<span>' + (x.s > 0 ? 'comme avant' : 'pire imaginable') + '</span></div>'; }
   if (x.y === 'num') { var t = V.tmp[k] || (V.tmp[k] = (function () { var o = {}; cs.forEach(function (c) { o[c] = v && typeof v === 'object' && v[c] != null ? v[c] : x.av[c] != null ? x.av[c] : x.a != null ? x.a : 0; }); return o; })());
@@ -230,7 +239,7 @@ function corpsR(x, k) { var v = S.r[k], cs = cotesR(x), h = '';
   if (x.y === 'hyp') return '<div class="rpm">' + HYP_R.map(function (o) { return '<button data-a="r-choix" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + '<small>' + o[2] + '</small></button>'; }).join('') + '</div>';
   if (x.y === 'obj') return '<div class="rpm r3">' + OBJ_R.map(function (o) { return '<button data-a="r-choix" data-k="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (v === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
   return '<div class="rmac"><span>' + esc(x.y === 'pat' ? 'Un questionnaire : le patient le remplit sur son téléphone.' : x.f2 || 'Se mesure au Mac.') + '</span><button data-a="r-choix" data-k="' + k + '" data-v="1" aria-pressed="' + (v === 1) + '">' + (x.y === 'pat' ? 'À envoyer au patient' : 'À faire au Mac') + '</button></div>'; }
-function resR(x, k) { var v = S.r[k], e = ecartR(x, v), loin = aillR(x);
+function resR(x, k) { var v = S.r[k], e = ecartR(x, v), loin = l27bLoin(x, v);
   return '<button class="rres" data-a="r-rouvrir" data-k="' + k + '" aria-label="' + esc(x.n + ' : ' + valTxtR(x, v) + '. Toucher pour changer') + '"><span class="' + (loin ? 'rail' : 'rok') + '" aria-hidden="true">' + (loin ? '↗' : '✓') + '</span><b>' + esc(x.n) + '</b><em>' + esc(valTxtR(x, v)) + '</em>' + (e ? '<i class="' + e[0] + '">' + esc(e[1]) + '</i>' : '') + '</button>'; }
 function carteR(x, k) { var rangee = faiteR(k) && V.ouvre !== k;
   return '<section class="rc' + (rangee ? ' range' : '') + (V.vient === k ? ' vient' : '') + '" id="pr-r-' + k + '" data-y="' + x.y + '">' + (rangee ? resR(x, k) : '<h2>' + esc(x.n) + '</h2>' + avantR(x) + corpsR(x, k)) + '</section>'; }
@@ -239,9 +248,10 @@ function piedR() { var c = comptesR(), reste = c.tot - c.n, rien = !c.n && !S.de
     + '<button class="btn" id="pr-renvoyer" data-a="renvoyer"' + (rien ? ' disabled' : '') + '>Renvoyer au Mac</button></footer>'; }
 function rendreR(garde) { var y = window.scrollY, c = comptesR(), f0 = null, h = '';
   B.R.forEach(function (x, k) { if (x.f !== f0) { f0 = x.f; h += '<div class="gt rf">' + esc(x.f) + '</div>'; } h += carteR(x, k); });
+  h += l27bPlusHtml();   /* 2.7, lot B, ERG-235 point 6 */
   if (!B.sd) h += '<div class="gt rf">Et maintenant</div><section class="rc rdec" id="pr-dec"><h2>On fait quoi ?</h2>' + (B.ph ? '<div class="rav"><span>' + esc(B.ph) + '</span></div>' : '')
     + '<div class="rchoix">' + DEC_R.map(function (o) { return '<button data-a="r-dec" data-v="' + o[0] + '" aria-pressed="' + (S.dec === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>'
-    + '<div class="rnote"><textarea id="pr-note" data-s="n" rows="2" maxlength="4000" placeholder="Une note, dictée ou tapée" aria-label="Note de la réévaluation">' + esc(S.n) + '</textarea><button class="micb" data-a="dicter" aria-label="Dicter la note">' + MICRO + '</button></div></section>';
+    + '<div class="rnote"><textarea id="pr-note" data-s="n" rows="2" maxlength="4000" placeholder="Une note, dictée ou tapée" aria-label="Note de la réévaluation">' + esc(S.n) + '</textarea>' + l27bMicro('pr-note', 'Dicter la note') + '</div>' + l27bGarde() + '</section>';
   h += '<p class="rien">Rien ne part d’ici avant « Renvoyer au Mac ».</p><button class="btn rouge" id="pr-effacer" data-a="effacer">' + (V.efface ? 'Toucher encore pour tout effacer' : 'Effacer de ce téléphone') + '</button>';
   var f = V.feuille === 'inc' ? feuilleIncR() : V.feuille === 'retour' ? feuilleRetour() : '';
   app.className = 'rmode';
@@ -249,7 +259,8 @@ function rendreR(garde) { var y = window.scrollY, c = comptesR(), f0 = null, h =
     + '<h1>' + esc(B.ti || 'Réévaluation rapide') + '</h1><p class="petit" id="pr-sous">' + esc(B.bl || B.rg) + ' · <b id="pr-n">' + c.n + '</b> sur ' + c.tot + '</p><div class="rbarre"><i style="width:' + (c.tot ? Math.round(100 * c.n / c.tot) : 0) + '%"></i></div></header>'
     + '<section id="pr-ecran" data-ecran="r">' + h + '</section>' + piedR()
     + (f ? '<div class="voile" data-a="' + (V.feuille === 'inc' ? 'inc-fermer' : 'fermer') + '"></div><div class="feuille" id="pr-feuille" role="dialog" aria-modal="true">' + f + '</div>' : '');
-  V.vient = null; if (garde) window.scrollTo(0, y); else window.scrollTo(0, 0); }
+  V.vient = null; if (garde) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  if (V.l27bVers != null) { var l27bEl = document.getElementById('pr-r-' + V.l27bVers); V.l27bVers = null; if (l27bEl && l27bEl.scrollIntoView) l27bEl.scrollIntoView({block: 'center'}); } }
 /* la note tapée : le pied suit sans redessiner (le clavier reste ouvert) */
 function majPiedR() { var p = document.getElementById('pr-pied'); if (p) p.outerHTML = piedR(); }
 /* un choix : la carte se range ; la suivante remonte sous le pouce */
@@ -258,9 +269,11 @@ function clicR(a, el) { var k = Number(el.dataset.k), x = B.R[k], c = el.dataset
   if (a === 'r-eva') { if (x) choisirR(k, Number(v)); }
   else if (a === 'r-pm') { if (!x || cotesR(x).indexOf(c) < 0) return true; var o = Object.assign({}, S.r[k] && typeof S.r[k] === 'object' ? S.r[k] : {}); o[c] = o[c] === v ? '' : v; S.r[k] = o;
     if (faiteR(k)) choisirR(k, o); else { garder(); rendreR(true); } }
-  else if (a === 'r-pas') { var t = V.tmp[k]; if (!x || !t || cotesR(x).indexOf(c) < 0) return true; t[c] = Math.round((t[c] + Number(v) * (x.u === 'cm' || x.u === 'kg' ? 0.5 : 1)) * 10) / 10; var out = document.getElementById('pr-r-' + k + '-' + c); if (out) out.value = nf1(t[c]); }
-  else if (a === 'r-ok') { if (x && V.tmp[k]) choisirR(k, Object.assign({}, V.tmp[k])); }
-  else if (a === 'r-choix') { if (!x) return true; var w = x.y === 'mac' || x.y === 'pat' ? 1 : v; if (S.r[k] === w && V.ouvre === k) { delete S.r[k]; V.ouvre = null; garder(); rendreR(true); } else choisirR(k, w); }
+  else if (a === 'r-pas') { var t = V.tmp[k]; if (!x || !t || cotesR(x).indexOf(c) < 0) return true; if (x.y === 'mes') { l27bPas(x, k, c, Number(v)); return true; } t[c] = Math.round((t[c] + Number(v) * (x.u === 'cm' || x.u === 'kg' ? 0.5 : 1)) * 10) / 10; var out = document.getElementById('pr-r-' + k + '-' + c); if (out) out.value = nf1(t[c]); }
+  else if (a === 'r-ok') { if (x && (x.y === 'mes' || x.y === 'txt')) l27bOk(x, k); else if (x && V.tmp[k]) choisirR(k, Object.assign({}, V.tmp[k])); }
+  else if (a === 'l27b-plus') { V.l27bAj = V.l27bAj ? 0 : 1; V.l27bQ = ''; rendreR(true); if (V.l27bAj) { var l27bS = document.getElementById('l27b-aj'); if (l27bS && l27bS.scrollIntoView) l27bS.scrollIntoView({block: 'start'}); } }
+  else if (a === 'l27b-ajouter') l27bAjouter(Number(el.dataset.j));
+  else if (a === 'r-choix') { if (!x) return true; var w = x.y === 'mac' || x.y === 'pat' ? 1 : v; if (x.y === 'ech' && v !== 'mac' && !x.o.some(function (q) { return q[0] === v; })) return true; if (S.r[k] === w && V.ouvre === k) { delete S.r[k]; V.ouvre = null; garder(); rendreR(true); } else choisirR(k, w); }
   else if (a === 'r-rouvrir') { V.ouvre = k; rendreR(true); }
   else if (a === 'r-dec') { S.dec = S.dec === v ? '' : v; garder(); rendreR(true); }
   else if (a === 'r-inc') incOuvrirR(k);
@@ -286,7 +299,7 @@ function feuilleIncR() { var d = V.inc, x = B.R[d.i], cs = cotesR(x), ang = d.an
     + '<div class="duo"><button class="btn sec" data-a="inc-zero"' + (ang == null ? ' disabled' : '') + ' id="pr-inc-zero">Zéro</button><button class="btn sec" data-a="inc-fermer">Annuler</button></div>'; }
 function garderIncR() { var d = V.inc, x = d && B.R[d.i]; if (!x || d.ang == null) return; var t = V.tmp[d.i] = V.tmp[d.i] || {}; cotesR(x).forEach(function (c) { if (t[c] == null) t[c] = x.a != null ? x.a : 0; }); t[d.c] = Math.round(d.ang); incFermer(); }
 function objetRetourR() { var o = {e: B.e, t: 'x', pv: VERSION_PRATICIEN, m: 'r', d: auj(), h: Date.now(), R: []};
-  B.R.forEach(function (x, k) { if (faiteR(k)) o.R.push([x.i, S.r[k]]); });
+  B.R.forEach(function (x, k) { if (!faiteR(k)) return; if (x.plus) (o.X = o.X || []).push([x.j, S.r[k]]); else o.R.push([x.i, S.r[k]]); });   /* 2.7, lot B : X, les lignes ajoutées */
   if (S.dec) o.dec = S.dec; if (S.n.trim()) o.n = S.n.trim().slice(0, 4000);
   return o; }
 function relectureR() { var l = [];
@@ -333,12 +346,106 @@ function l25jDouleurs() { var C = l25jC();
 function l25jZonesRetour() { var z = S && S.z || {}; return Object.keys(z).slice(0, 94).map(function (k) { return [k, typeof z[k] === 'string' ? z[k] : '']; }); }
 window.addEventListener('resize', function () { if (!B || L25J_FORME === null || l25jForme() === L25J_FORME) return; var a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; rendre(true); });
 
+/* ===== 2.7, lot B (l27b) : le téléphone du praticien =====
+   ERG-236 (RET-751) : à l'examen, un test dont chaque côté a sa réponse se replie en une ligne (« ✓ Lachman · G + · D − ») ; un toucher le rouvre.
+   ERG-235 (RET-742, RET-754) : toute la réévaluation se remplit ici. Trois sortes de lignes neuves dans le billet (pv 3) : « mes », une mesure dans son
+   unité (kg, cm, s…) à gauche et à droite, la symétrie calculée dessous (op : le côté opéré ; inv : le plus court est le meilleur ; ns : sans symétrie),
+   « ech », une échelle à toucher (o : [[valeur, libellé]]), « txt », des mots. « À faire au Mac » reste un bouton sous chacune : la ligne rend alors « mac ».
+   Le billet porte X, ce qui peut s'ajouter (of : d'office, de la région et du bilan ; le reste par la recherche) ; S.x garde les lignes ajoutées, le
+   retour les rend dans X : [[j, valeur]].
+   ERG-237 (RET-753, choix B, décidé par Antoine le 28/11) : le micro lance la reconnaissance vocale du navigateur, un toucher l'arrête ; sans elle (ou
+   refusée), le curseur va dans le champ, pour la dictée du clavier. C'est la seule exception à « rien ne part » : la voix peut passer par le service
+   de dictée du navigateur ; la page elle-même n'appelle aucun serveur. */
+var l27bNf = function (v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
+var l27bPlat = function (s) { s = String(s || ''); try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (z) { /* sans normalisation */ } return s.toLowerCase(); };
+/* --- ERG-236 : le test replié --- */
+function l27bNote(i) { var x = B.T[i], r = S.r[i] || {}, v = S.v[i] || {}; return !!x && cotesT(x).every(function (c) { return r[c] === 'pos' || r[c] === 'neg' || !!propre(v[c]); }); }
+function l27bPlie(x, i) { var r = S.r[i] || {}, v = S.v[i] || {}, cs = cotesT(x), u = x.u && x.u !== 'val' ? ' ' + x.u : '';
+  var t = cs.map(function (c) { var w = propre(v[c]); return [cs.length > 1 ? c : '', r[c] === 'pos' ? '+' : r[c] === 'neg' ? '−' : '', w ? w + u : ''].filter(Boolean).join(' '); }).join(' · ');
+  return '<button class="tr l27b-plie" id="pr-t-' + i + '" data-a="l27b-rouvrir" data-i="' + i + '" aria-label="' + esc(x.n + ' : ' + t + '. Toucher pour corriger') + '"><span class="rok" aria-hidden="true">✓</span><b>' + esc(x.n) + '</b><em>' + esc(t) + '</em></button>'; }
+/* --- ERG-235 : le billet --- */
+function l27bOptions(o) { var l = []; (Array.isArray(o) ? o : []).slice(0, 6).forEach(function (q) { if (Array.isArray(q) && txt(String(q[0] == null ? '' : q[0]), 8) && txt(String(q[1] == null ? '' : q[1]), 8)) l.push([txt(String(q[0]), 8), txt(String(q[1]), 8)]); }); return l; }
+function l27bLireX(o, b) { b.X = []; (Array.isArray(o.X) ? o.X : []).slice(0, 90).forEach(function (x, j) { var l = l27bLigne(x, j); if (!l || l.y === 'mac' || (l.y === 'ech' && !l.o.length)) return; l.j = j; l.of = x.of ? 1 : 0; l.tt = ['t', 'a', 'f', 'h', 's', 'i'].indexOf(x.tt) >= 0 ? x.tt : ''; b.X.push(l); }); b.nR = b.R.length; }
+/* les lignes ajoutées reviennent après un rechargement : S.x, dans l'ordre */
+function l27bPoser() { if (!B || B.m !== 'r') return; B.R = B.R.slice(0, B.nR); (S.x || []).forEach(function (j) { var c = (B.X || []).filter(function (x) { return x.j === j; })[0]; if (c && !B.R.some(function (x) { return x.plus && x.j === j; })) B.R.push(Object.assign({}, c, {f: 'Ajoutés', plus: 1})); }); }
+function l27bAjouter(j) { var c = (B.X || []).filter(function (x) { return x.j === j; })[0]; S.x = Array.isArray(S.x) ? S.x : []; if (!c || S.x.indexOf(j) >= 0 || S.x.length >= 40) return;
+  S.x.push(j); l27bPoser(); V.l27bAj = 0; V.l27bQ = ''; V.ouvre = null; V.l27bVers = B.R.length - 1; garder(); rendreR(true); }
+var L27B_TYPE = {t: 'Test', a: 'Amplitude', f: 'Force', h: 'Test fonctionnel', s: 'Score', i: 'Inspection'};
+function l27bFacon(x) { return x.y === 'pm' ? '+ / −' + (x.c === 'GD' ? ', G et D' : '') : x.y === 'num' ? (x.u === 'cm' ? 'en cm' : x.u === '°' ? 'en degrés' : 'un chiffre') + (x.c === 'gd' ? ', G et D' : '') : x.y === 'mes' ? 'en ' + (x.u || 'chiffres') + (x.c === 'gd' ? ', G et D' : '') : x.y === 'ech' ? x.o.map(function (q) { return q[1]; }).join(' · ') : x.y === 'txt' ? 'en mots' : x.y === 'pat' ? 'à envoyer au patient' : x.y === 'eva' ? 'de 0 à 10' : ''; }
+function l27bListe() { var q = l27bPlat(V.l27bQ).trim(), pris = S.x || [], l = (B.X || []).filter(function (x) { return pris.indexOf(x.j) < 0 && (q ? l27bPlat(x.n).indexOf(q) >= 0 : x.of); }), n = l.length; l = l.slice(0, q ? 12 : 24);
+  if (!l.length) return '<p class="petit" id="l27b-rien">' + (q ? 'Rien à ce nom dans ce que le Mac a envoyé : ajoutez-le au Mac.' : 'Tout ce que la région et le bilan proposent est déjà dans la liste : cherchez un autre test.') + '</p>';
+  return l.map(function (x) { return '<button class="l27b-c" data-a="l27b-ajouter" data-j="' + x.j + '"><span><b>' + esc(x.n) + '</b><small>' + esc([L27B_TYPE[x.tt] || '', l27bFacon(x)].filter(Boolean).join(' · ')) + '</small></span><i aria-hidden="true">+</i></button>'; }).join('')
+    + (n > l.length ? '<p class="petit" id="l27b-suite">' + (n - l.length) + ' de plus : ' + (q ? 'précisez le nom.' : 'cherchez par le nom.') + '</p>' : ''); }
+function l27bPlusHtml() { if (B.sd || !B.X || !B.X.length) return '';
+  if (!V.l27bAj) return '<button class="btn sec l27b-plus" id="l27b-plus" data-a="l27b-plus">+ Ajouter un test ou une mesure</button>';
+  return '<section class="rc l27b-aj" id="l27b-aj"><h2>Ajouter un test ou une mesure</h2><input class="l27b-q" id="l27b-q" data-s="l27b-q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Chercher un test, une mesure, un score" aria-label="Chercher un test, une mesure ou un score" value="' + esc(V.l27bQ || '') + '">'
+    + '<p class="petit">' + (l27bPlat(V.l27bQ).trim() ? '' : 'De la région et du bilan, pas encore dans cette réévaluation :') + '</p><div class="l27b-liste" id="l27b-liste">' + l27bListe() + '</div><button class="lien" data-a="l27b-plus">Fermer</button></section>'; }
+/* --- ERG-235 : les trois sortes neuves --- */
+var l27bLoin = function (x, v) { return aillR(x) || v === 'mac'; };
+function l27bSym(x, v) { if (x.y !== 'mes' || x.ns || x.c !== 'gd' || !v || typeof v !== 'object') return null; var g = Number(v.g), d = Number(v.d); if (v.g == null || v.d == null || !(g > 0) || !(d > 0)) return null; if (x.inv) { var t = g; g = d; d = t; }
+  return Math.round((x.op === 'G' ? g / d : x.op === 'D' ? d / g : Math.min(g, d) / Math.max(g, d)) * 1000) / 10; }
+function l27bSymHtml(x, v) { var s = l27bSym(x, v); return 'Symétrie' + (x.op ? ' (' + x.op + ' sur ' + (x.op === 'G' ? 'D' : 'G') + ')' : '') + ' : <b>' + (s == null ? '—' : nf1(s) + ' %') + '</b>' + (x.a != null ? ' · dernière fois ' + nf1(x.a) + ' %' : ''); }
+function l27bSymMaj(k) { var p = document.getElementById('l27b-sym-' + k); if (p && B.R[k] && V.tmp[k]) p.innerHTML = l27bSymHtml(B.R[k], V.tmp[k]); }
+function l27bValTxt(x, v) { var cs = cotesR(x);
+  if (x.y === 'mes') { if (!v || typeof v !== 'object') return ''; var s = l27bSym(x, v); return cs.map(function (c) { return (cs.length > 1 ? c.toUpperCase() + ' ' : '') + l27bNf(Number(v[c])); }).join(' · ') + uniteR(x) + (s != null ? ' · ' + nf1(s) + ' %' : ''); }
+  if (x.y === 'ech') { var o = x.o.filter(function (q) { return q[0] === v; })[0]; return o ? o[1] : ''; }
+  return typeof v === 'string' ? v : ''; }
+function l27bEcart(x, v) { var s = l27bSym(x, v); if (s == null || x.a == null) return null; var d = Math.round((s - x.a) * 10) / 10; if (!d) return ['pareil', '= pareil']; return [d > 0 ? 'mieux' : 'pire', (d > 0 ? '▲ ' : '▼ ') + nf1(Math.abs(d)) + ' pts']; }
+function l27bMac(x, k) { return '<div class="rmac l27b-mac"><span>Ou plus tard, au Mac.</span><button data-a="r-choix" data-k="' + k + '" data-v="mac" aria-pressed="' + (S.r[k] === 'mac') + '">À faire au Mac</button></div>'; }
+function l27bCorps(x, k) { var v = S.r[k], cs = cotesR(x), h = '';
+  if (x.y === 'mes') { var t = V.tmp[k] || (V.tmp[k] = (function () { var o = {}; cs.forEach(function (c) { o[c] = v && typeof v === 'object' && v[c] != null ? Number(v[c]) : null; }); return o; })());
+    h = cs.map(function (c) { var lab = x.n + (cs.length > 1 ? ' ' + c.toUpperCase() : '');
+      return '<div class="rnum' + (cs.length > 1 ? ' cote' : '') + '">' + (cs.length > 1 ? '<em>' + c.toUpperCase() + '</em>' : '') + '<button data-a="r-pas" data-k="' + k + '" data-c="' + c + '" data-v="-1" aria-label="' + esc(lab + ' : moins') + '">−</button><label class="rval"><input class="rnb" id="pr-r-' + k + '-' + c + '" inputmode="decimal" data-s="r" data-k="' + k + '" data-c="' + c + '" value="' + (t[c] == null ? '' : l27bNf(t[c])) + '" placeholder="' + (x.av[c] != null ? l27bNf(x.av[c]) : '—') + '" aria-label="' + esc(lab + ', la valeur') + '"><small>' + esc(uniteR(x)) + '</small></label><button data-a="r-pas" data-k="' + k + '" data-c="' + c + '" data-v="1" aria-label="' + esc(lab + ' : plus') + '">+</button></div>'; }).join('');
+    return h + (x.c === 'gd' && !x.ns ? '<p class="l27b-sym" id="l27b-sym-' + k + '">' + l27bSymHtml(x, t) + '</p>' : '') + '<div class="rinc"><button class="prim" data-a="r-ok" data-k="' + k + '">C’est noté</button></div>' + l27bMac(x, k); }
+  if (x.y === 'ech') return '<div class="rpm l27b-ech" style="grid-template-columns:repeat(' + Math.max(2, x.o.length) + ',1fr)">' + x.o.map(function (o) { return '<button data-a="r-choix" data-k="' + k + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (v === o[0]) + '" aria-label="' + esc(x.n + ' : ' + o[1]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' + l27bMac(x, k);
+  var m = V.tmp[k] || (V.tmp[k] = {t: typeof v === 'string' && v !== 'mac' ? v : ''}), id = 'l27b-t-' + k;
+  return '<div class="rnote l27b-txt"><textarea id="' + id + '" data-s="rt" data-k="' + k + '" rows="2" maxlength="200" placeholder="Ce que vous voyez, en quelques mots" aria-label="' + esc(x.n) + '">' + esc(m.t || '') + '</textarea>' + l27bMicro(id, 'Dicter : ' + x.n) + '</div>' + l27bGarde()
+    + '<div class="rinc"><button class="prim" data-a="r-ok" data-k="' + k + '">C’est noté</button></div>' + l27bMac(x, k); }
+/* − et + d'une mesure : 0,5 kg, 0,1 s, 1 sinon ; la première touche part de la valeur de la dernière fois */
+function l27bPas(x, k, c, sens) { var t = V.tmp[k], p = x.u === 'kg' ? 0.5 : x.u === 's' ? 0.1 : 1; t[c] = t[c] == null ? (x.av[c] != null ? x.av[c] : sens > 0 ? p : 0) : Math.max(0, Math.round((t[c] + sens * p) * 100) / 100);
+  var out = document.getElementById('pr-r-' + k + '-' + c); if (out) out.value = l27bNf(t[c]); l27bSymMaj(k); }
+/* « C'est noté » : une mesure veut un chiffre par côté, des mots veulent un mot ; sinon le curseur va au champ qui manque */
+function l27bOk(x, k) { var t = V.tmp[k]; if (!t) return;
+  if (x.y === 'mes') { var cs = cotesR(x), manque = cs.filter(function (c) { return t[c] == null || !(Number(t[c]) > 0) || !(Number(t[c]) < 10000); })[0];
+    if (manque) { var z = document.getElementById('pr-r-' + k + '-' + manque); if (z) { z.focus(); z.classList.add('l27b-manque'); } return; }
+    var o = {}; cs.forEach(function (c) { o[c] = Math.round(Number(t[c]) * 100) / 100; }); choisirR(k, o); return; }
+  var s = txt(String(t.t || ''), 200); if (!s) { var a = document.getElementById('l27b-t-' + k); if (a) a.focus(); return; }
+  l27bDicStop(); choisirR(k, s); }
+/* --- ERG-237 : la dictée de la page --- */
+function l27bSR() { if (V.l27bSans) return null; try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (z) { return null; } }
+function l27bMicro(id, lab) { var on = !!(V.dic && V.dic.id === id); return '<button class="micb' + (on ? ' l27b-ecoute' : '') + '" data-a="dicter" data-c="' + id + '" data-l="' + esc(lab) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? 'Arrêter la dictée' : lab) + '">' + MICRO + '</button>'; }
+function l27bMicTxt(id) { return V.dic && V.dic.id === id ? 'J’écoute… touchez pour arrêter' : l27bSR() ? 'Touchez pour dicter, touchez pour arrêter' : 'Touchez, puis le micro du clavier pour dicter'; }
+function l27bGarde() { return l27bSR() ? '<p class="petit l27b-garde">Dictez sans nom : les initiales seulement.</p>' : ''; }
+function l27bEcrire(id, t) { var el = document.getElementById(id); if (!el) return; t = String(t).slice(0, Number(el.getAttribute('maxlength')) || 4000); el.value = t;
+  if (el.dataset.s === 'n') S.n = t; else if (el.dataset.s === 'rt') { var k = Number(el.dataset.k); (V.tmp[k] = V.tmp[k] || {}).t = t; } }
+function l27bMicMaj() { Array.prototype.forEach.call(app.querySelectorAll('[data-a=dicter]'), function (b) { var on = !!(V.dic && V.dic.id === (b.dataset.c || 'pr-note')); b.classList.toggle('l27b-ecoute', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Arrêter la dictée' : b.dataset.l || 'Dicter'); });
+  var m = document.getElementById('l27b-mt'); if (m) m.textContent = l27bMicTxt('pr-note'); }
+function l27bClavier(id) { var t = document.getElementById(id); if (t) { t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (z) { /* sans curseur */ } } }
+function l27bDicStop() { var d = V.dic; if (d) { try { d.rec.stop(); } catch (z) { /* déjà arrêtée */ } } }
+function l27bDicter(el) { var id = el.dataset.c || 'pr-note', t = document.getElementById(id), SR = l27bSR(); if (!t) return;
+  if (V.dic) { l27bDicStop(); return; }   /* le second toucher arrête l'écoute */
+  if (!SR) { l27bClavier(id); return; }
+  var rec; try { rec = new SR(); } catch (z) { V.l27bSans = 1; rendre(true); l27bClavier(id); return; }
+  var d = V.dic = {rec: rec, id: id, base: String(t.value || '').replace(/\s+$/, ''), fin: '', err: ''};
+  rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = function (ev) { if (V.dic !== d || !ev || !ev.results) return; var prov = '';
+    for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var r = ev.results[i], s = r && r[0] ? String(r[0].transcript || '') : ''; if (r && r.isFinal) d.fin += s; else prov += s; }
+    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(); l27bEcrire(id, d.base && neuf ? d.base + ' ' + neuf : d.base || neuf); };
+  rec.onerror = function (ev) { if (V.dic === d) d.err = String((ev && ev.error) || 'erreur'); };
+  rec.onend = function () { if (V.dic !== d) return; V.dic = null; garder(); majComptes();
+    if (d.err && d.err !== 'no-speech' && d.err !== 'aborted') { V.l27bSans = 1; rendre(true); l27bClavier(id); }   /* refusée ou sans service : la dictée du clavier */
+    else l27bMicMaj(); };
+  try { rec.start(); } catch (z) { V.dic = null; V.l27bSans = 1; rendre(true); l27bClavier(id); return; }
+  l27bMicMaj(); }
+/* ===== fin du lot B de la 2.7 ===== */
+
 /* --- les touches --- */
 app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!el || !B) return; var a = el.dataset.a, i = Number(el.dataset.i), c = el.dataset.c, v = el.dataset.v;
   if (a !== 'effacer' && V.efface === 1) V.efface = 0;
   if (B.m === 'r' && clicR(a, el)) return;   /* 2.5, lot H : la réévaluation rapide */
   if (a === 'ecran') { V.ecran = Number(v) || 1; V.feuille = null; rendre(); }
-  else if (a === 'res') { if (!B.T[i] || cotesT(B.T[i]).indexOf(c) < 0) return; var r = S.r[i] = S.r[i] || {}; r[c] = r[c] === v ? '' : v; garder(); rendre(true); var b = document.querySelector('#pr-t-' + i + ' button[data-c="' + c + '"][aria-pressed=true]'); if (b) b.classList.add('pop'); }
+  else if (a === 'res') { if (!B.T[i] || cotesT(B.T[i]).indexOf(c) < 0) return; var r = S.r[i] = S.r[i] || {}; r[c] = r[c] === v ? '' : v; V.l27bT = B.T[i].u || !l27bNote(i) ? i : null; garder(); rendre(true); var b = document.querySelector('#pr-t-' + i + ' button[data-c="' + c + '"][aria-pressed=true]'); if (b) b.classList.add('pop'); }
+  else if (a === 'l27b-rouvrir') { if (B.T[i]) { V.l27bT = i; rendre(true); } }
   else if (a === 'chrono-test') { var cs = B.T[i] ? cotesT(B.T[i]) : [], libre = cs.find(function (k) { return !propre((S.v[i] || {})[k]); }) || cs[0]; if (!libre) return; V.chr.cible = 't' + i + ':' + libre; V.ecran = 2; rendre(); var z = document.getElementById('pr-chrono'); if (z && z.scrollIntoView) z.scrollIntoView({block: 'center'}); }
   else if (a === 'inc') incOuvrir(i);
   else if (a === 'inc-cote') { if (V.inc && cotesA(B.A[V.inc.i]).indexOf(v) >= 0) { V.inc.c = v; rendre(true); } }
@@ -348,7 +455,7 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
   else if (a === 'chrono') chrono();
   else if (a === 'cible') { V.chr.cible = v; rendre(true); }
   else if (a === 'chrono-oter') { S.c = S.c.filter(function (x, k) { return k !== i; }); garder(); rendre(true); }
-  else if (a === 'dicter') { var t = document.getElementById('pr-note'); if (t) { t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (z2) { /* sans curseur */ } } }
+  else if (a === 'dicter') l27bDicter(el);   /* 2.7, lot B, ERG-237 */
   else if (a === 'renvoyer') renvoyer();
   else if (a === 'copier') copier();
   else if (a === 'partager') { if (V.code && V.code.code && navigator.share) navigator.share({text: V.code.code}).catch(function () {}); }
@@ -361,9 +468,11 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
 });
 /* une valeur tapée : gardée sans redessiner (le clavier reste ouvert) */
 app.addEventListener('input', function (ev) { var t = ev.target; if (!B || !t || !t.dataset || !t.dataset.s) return; var k = t.dataset.s, i = Number(t.dataset.i), c = t.dataset.c;
-  if (k === 'r' && B.m === 'r') { var kr = Number(t.dataset.k), xr = B.R[kr], z = Number(String(t.value).replace(/[−–]/g, '-').replace(',', '.')); if (xr && V.tmp[kr] && cotesR(xr).indexOf(c) >= 0 && String(t.value).trim() !== '' && Number.isFinite(z)) V.tmp[kr][c] = z; return; }   /* 2.5, lot H : la valeur tapée d'une carte */
+  if (k === 'r' && B.m === 'r') { var kr = Number(t.dataset.k), xr = B.R[kr], z = Number(String(t.value).replace(/[−–]/g, '-').replace(',', '.')); if (xr && V.tmp[kr] && cotesR(xr).indexOf(c) >= 0 && String(t.value).trim() !== '' && Number.isFinite(z)) V.tmp[kr][c] = z; else if (xr && xr.y === 'mes' && V.tmp[kr] && cotesR(xr).indexOf(c) >= 0) V.tmp[kr][c] = null; if (xr && xr.y === 'mes') l27bSymMaj(kr); return; }
+  if (k === 'rt' && B.m === 'r') { var kt = Number(t.dataset.k); if (B.R[kt] && B.R[kt].y === 'txt') (V.tmp[kt] = V.tmp[kt] || {}).t = String(t.value).slice(0, 200); return; }   /* 2.7, lot B : les mots d'une carte */
+  if (k === 'l27b-q') { V.l27bQ = String(t.value).slice(0, 40); var l27bL = document.getElementById('l27b-liste'); if (l27bL) l27bL.innerHTML = l27bListe(); return; }   /* 2.5, lot H : la valeur tapée d'une carte */
   if (k === 'n') S.n = String(t.value).slice(0, 4000);
-  else if (k === 'v' && B.T[i] && cotesT(B.T[i]).indexOf(c) >= 0) (S.v[i] = S.v[i] || {})[c] = propre(t.value);
+  else if (k === 'v' && B.T[i] && cotesT(B.T[i]).indexOf(c) >= 0) { (S.v[i] = S.v[i] || {})[c] = propre(t.value); V.l27bT = i; }
   else if (k === 'a' && B.A[i] && cotesA(B.A[i]).indexOf(c) >= 0) { var o = S.a[i] = S.a[i] || {}; o[c] = propre(t.value); if (o['m' + c]) { delete o['m' + c]; var m = t.parentElement && t.parentElement.querySelector('small'); if (m) m.remove(); } }
   else return;
   garder(); majComptes(); });
@@ -376,8 +485,41 @@ function ouvrir() { var h = location.hash;
   Codec.lireAller(h).then(function (o) { var b = lireBillet(o);
     if (!b) { dire('Ce lien n’est pas un examen', 'Reprenez le QR code au Mac : dossier, « ⋯ », « Sur mon téléphone ».'); return; }
     if (Number(o.pv) > VERSION_PRATICIEN) { dire('Cette page doit être mise à jour', 'Le Mac envoie un examen plus récent que cette page : rechargez-la, ou redéposez le dossier telephone/ de KINÉ.'); return; }
-    B = b; V.tmp = {}; V.ouvre = null; S = relire(); V.ecran = 1; V.l25jVue = 'ex'; rendre(); },
+    B = b; V.tmp = {}; V.ouvre = null; V.l27bT = null; V.l27bAj = 0; V.l27bQ = ''; S = relire(); l27bPoser(); V.ecran = 1; V.l25jVue = 'ex'; rendre(); },
   function (z) { dire(z && z.message === 'ancien' ? 'Téléphone trop ancien' : 'Lien illisible', z && z.message === 'ancien' ? 'Ce navigateur ne sait pas ouvrir ce lien : mettez le téléphone à jour.' : 'Le lien est abîmé ou incomplet : reprenez le QR code au Mac.'); }); }
+/* ===== 2.7, lot G5 (RET-839) : « Renvoyer au Mac » copie le code d'office, pendant le toucher (iOS ne laisse écrire le presse-papiers que là) : le code se
+   prépare en arrière-plan et le presse-papiers le reçoit dès qu'il est prêt (ClipboardItem avec une promesse) ; sinon, « Copier le code » reste, comme avant.
+   Le bouton dit alors « Code copié » : au Mac, ⌘V (presse-papiers partagé). ===== */
+function l27g5Copie() { V.msg = 'copie'; V.l27g5 = 1; if (V.feuille === 'retour') rendre(true); }
+function l27g5Copier() { var r = V.code; if (!navigator.clipboard) return;
+  if (r && r.code) { try { navigator.clipboard.writeText(r.code).then(l27g5Copie, function () {}); } catch (z) { /* « Copier le code » reste */ } return; }
+  if (typeof ClipboardItem !== 'function' || !navigator.clipboard.write) return;
+  var p = new Promise(function (ok, non) { var n = 0, t = setInterval(function () { var c = V.code; if (c && c.code) { clearInterval(t); ok(new Blob([c.code], {type: 'text/plain'})); } else if ((c && c.err) || ++n > 300 || V.feuille !== 'retour') { clearInterval(t); non(new Error('sans code')); } }, 40); });
+  try { navigator.clipboard.write([new ClipboardItem({'text/plain': p})]).then(l27g5Copie, function () {}); } catch (z) { /* « Copier le code » reste */ } }
+(function () { var o0 = renvoyer; renvoyer = function () { var r = o0.apply(this, arguments); l27g5Copier(); return r; }; })();
+/* ===== fin du lot G5 de la 2.7 ===== */
+/* ===== 2.7, lot R3C (l27r3c) : ATH-77 (AME-211), le heel raise de la réévaluation (une ligne « mes ») au métronome à 60 : « Lancer », « Son », le rond
+   qui bat même son coupé ; « + 1 » par côté compte une montée dans la case (le kiné peut aussi taper le total). Le protocole de NOR-82 ne change pas ; le
+   billet et le retour non plus. Le moteur est L27R2Metro (commun.js) ; sans lui, rien n'est montré. ===== */
+function l27r3cHr(x) { return !!(x && x.y === 'mes' && /heel raise/i.test(String(x.n || '')) && window.L27R2Metro && L27R2Metro.lancer); }
+(function () { var f0 = l27bCorps; l27bCorps = function (x, k) { var h = f0.apply(this, arguments); if (!l27r3cHr(x) || typeof h !== 'string') return h;
+  try { var m = L27R2Metro.etat(), cle = 'l27r3c-r' + k, on = m.on && m.cle === cle, so = L27R2Metro.son(), cs = cotesR(x);
+    var met = '<div class="l27r3c-m' + (on ? ' on' : '') + '" data-l27r3c-k="' + cle + '" role="group" aria-label="Métronome, 60 par minute"><span class="l27r3c-b" aria-hidden="true"></span><span class="l27r3c-t"><b>Métronome</b><small>60 par minute · une montée, une descente</small></span>'
+      + '<button type="button" class="l27r3c-go" data-l27r3c="go" data-k="' + k + '" aria-pressed="' + on + '">' + (on ? 'Arrêter' : 'Lancer') + '</button><button type="button" class="l27r3c-so" data-l27r3c="son" role="switch" aria-checked="' + so + '" aria-label="Son du métronome">' + (so ? 'Son' : 'Son coupé') + '</button></div>'
+      + '<div class="l27r3c-pl">' + cs.map(function (c) { return '<button type="button" data-l27r3c="plus" data-k="' + k + '" data-c="' + c + '" aria-label="' + esc(x.n + (cs.length > 1 ? ' ' + c.toUpperCase() : '') + ' : une montée de plus') + '">+ 1' + (cs.length > 1 ? ' <em>' + c.toUpperCase() + '</em>' : '') + '</button>'; }).join('') + '</div>';
+    var i = h.indexOf('<div class="rinc">'); return i < 0 ? met + h : h.slice(0, i) + met + h.slice(i); } catch (z) { return h; } }; })();
+function l27r3cMaj() { var m = L27R2Metro.etat(), so = L27R2Metro.son();
+  [].forEach.call(document.querySelectorAll('.l27r3c-m'), function (r) { var on = m.on && m.cle === r.dataset.l27r3cK, g = r.querySelector('.l27r3c-go'), s = r.querySelector('.l27r3c-so');
+    r.classList.toggle('on', on); if (g) { g.textContent = on ? 'Arrêter' : 'Lancer'; g.setAttribute('aria-pressed', String(on)); } if (s) { s.textContent = so ? 'Son' : 'Son coupé'; s.setAttribute('aria-checked', String(so)); }
+    if (!on) { var b = r.querySelector('.l27r3c-b'); if (b) b.classList.remove('t'); } }); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l27r3c]') : null; if (!el || !B || !window.L27R2Metro) return; var a = el.dataset.l27r3c, k = Number(el.dataset.k);
+  if (a === 'go') { var cle = 'l27r3c-r' + k, m = L27R2Metro.etat(); if (m.on && m.cle === cle) L27R2Metro.arreter(); else { L27R2Metro.lancer(cle, 60, {son: L27R2Metro.son()}); if (typeof eveil === 'function') eveil(); } l27r3cMaj(); }
+  else if (a === 'son') { L27R2Metro.son(!L27R2Metro.son()); l27r3cMaj(); }
+  else if (a === 'plus') { var t = V.tmp[k], c = el.dataset.c; if (!t || !B.R || !B.R[k]) return; t[c] = (t[c] == null || !isFinite(t[c]) ? 0 : Math.round(Number(t[c]))) + 1; var o = document.getElementById('pr-r-' + k + '-' + c); if (o) { o.value = l27bNf(t[c]); o.classList.remove('l27b-manque'); } l27bSymMaj(k); } });
+if (window.L27R2Metro) L27R2Metro.ecouter(function (n) { var m = L27R2Metro.etat(), r = n >= 0 && m.on ? document.querySelector('.l27r3c-m[data-l27r3c-k="' + m.cle + '"]') : null, b = r && r.querySelector('.l27r3c-b'); if (n < 0) { l27r3cMaj(); return; } if (!b) return; b.classList.add('t'); setTimeout(function () { b.classList.remove('t'); }, 140); });
+/* le métronome s'arrête quand sa ligne n'est plus à l'écran (notée, repliée, autre écran) */
+(function () { var r0 = rendreR; rendreR = function () { var r = r0.apply(this, arguments); try { var m = L27R2Metro.etat(); if (m.on && /^l27r3c-r/.test(m.cle) && !document.querySelector('.l27r3c-m[data-l27r3c-k="' + m.cle + '"]')) L27R2Metro.arreter(); } catch (z) {} return r; }; })();
+/* ===== fin du lot R3C de la 2.7 ===== */
 window.addEventListener('hashchange', function () { if (V.efface !== 2 || location.hash.length > 1) { V.efface = 0; ouvrir(); } });
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (z) { /* sans copie hors connexion */ }
 ouvrir();

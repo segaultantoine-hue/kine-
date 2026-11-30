@@ -9,6 +9,8 @@ const CourseRegle = (() => {
   const ROUGE_PP = ['lou', 'sai'], ORANGE_PP = ['fui', 'dos', 'nuit'];
   const ent = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
   const jours = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+  /* 2.7, lot R3A : e.ep, les étapes [de, à, nom] d'un programme où un rouge recule d'une étape (le retour au lancer) : le début de l'étape d'avant */
+  const etapeAvant = (ep, n) => { const i = ep.findIndex(x => Array.isArray(x) && n >= x[0] && n <= x[1]); return i > 0 && ent(ep[i - 1][0], 1, 40) ? ep[i - 1][0] : i === 0 && ent(ep[0][0], 1, 40) ? ep[0][0] : Math.max(1, n - 1); };
   /* le feu d'une sortie (CG4, CG6, §9.3) ; s = {f, p, l, pq, pp}, r = {vert, rouge, z} ; null : pas aujourd'hui, ou en attente du lendemain */
   function feu(s, r){ s = s || {}; r = r || {}; if (s.f === 'n') return null;
     const v = r.z ? 0 : ent(r.vert, 0, 10) ? r.vert : 2, ro = r.z ? 0 : ent(r.rouge, 0, 10) ? r.rouge : 5, p = ent(s.p, 0, 10) ? s.p : null, pp = Array.isArray(s.pp) ? s.pp : [];
@@ -17,12 +19,13 @@ const CourseRegle = (() => {
     if ((p != null && p > v) || s.f === 'p' || pp.some(x => ORANGE_PP.includes(x))) return 'o';
     return 'v'; }
   /* la suite (CG5, R6, R8, CG15) ; e = {n, plafond, nb, verts, rr}, h = les sorties d'avant (les plus anciennes d'abord, avec leur feu), s = la sortie
-     avec son feu ; rend {n, raison, pause?, repos?, saut?, k?} */
+     avec son feu ; rend {n, raison, pause?, repos?, saut?, k?} ; e.rg (2.7) : au rouge, 0 rester, 1 redescendre d'une séance (d'office), 2 de deux ;
+     e.ep (2.7, lot R3A) : au rouge, le début de l'étape d'avant */
   function suite(e, h, s){ e = e || {}; s = s || {}; const nb = ent(e.nb, 1, 40) ? e.nb : 40, pl = Math.min(ent(e.plafond, 1, 40) ? e.plafond : nb, nb), n = ent(s.n, 1, 40) ? s.n : ent(e.n, 1, 40) ? e.n : 1;
     const notees = (h || []).filter(x => x && x.f !== 'n' && x.feu), pp = Array.isArray(s.pp) ? s.pp : [];
     if (!s.feu) return {n, raison:s.f === 'n' ? 'pas' : 'attente'};
     if (s.feu === 'r') { const avis = pp.some(x => ROUGE_PP.includes(x)), deux = notees.length > 0 && notees[notees.length - 1].feu === 'r';
-      return Object.assign({n:Math.max(1, n - 1), raison:avis ? 'avis' : deux ? 'deux' : 'rouge'}, avis || deux ? {pause:1} : {}, ent(e.rr, 1, 7) ? {repos:e.rr} : {}); }
+      return Object.assign({n:Array.isArray(e.ep) ? etapeAvant(e.ep, n) : Math.max(1, n - (ent(e.rg, 0, 2) ? e.rg : 1)), raison:avis ? 'avis' : deux ? 'deux' : 'rouge'}, avis || deux ? {pause:1} : {}, ent(e.rr, 1, 7) ? {repos:e.rr} : {}); }
     if (s.feu === 'o') return {n, raison:'orange'};
     let k = 1; for (let i = notees.length - 1; i >= 0 && notees[i].feu === 'v' && notees[i].n === n; i--) k++;
     const vt = ent(e.verts, 1, 3) ? e.verts : 1; if (k < vt) return {n, raison:'verts', k};
@@ -186,3 +189,33 @@ var Codec = (function () {
   return {b64u: b64u, unb64u: unb64u, aller: aller, lireAller: lireAller, retour: retour, trouverRetour: trouverRetour, trouverTous: trouverTous, lireRetour: lireRetour,
     alea: alea, peutCompresser: peutCompresser, peutChiffrer: peutChiffrer};
 })();
+/* ===== 2.7, lot R2 (l27r2) : AME-207, le métronome et ses bips. Un moteur seul, sans écran : la page du patient (index.html) le montre ; la page du
+   praticien pourra le reprendre pour AME-211 (le heel raise au métronome dans la réévaluation). Le son se fait par Web Audio, sans fichier ni réseau ;
+   rien ne joue sans un toucher : lancer() est appelé par une touche. L'horloge est celle de la page (performance.now) : le repère visuel bat même son
+   coupé ; avec le son, chaque bip est posé un peu à l'avance sur l'horloge audio (pas de dérive quand la page est occupée). Écran verrouillé : non traité
+   (Safari coupe le son ; la partie « dans la poche » attend un essai sur un vrai iPhone) ; la page cachée arrête le métronome.
+   L27R2Metro.lancer(cle, bpm, {son, accent}) · arreter() · son(v) · etat() → {on, cle, bpm, son, n} · ecouter(fn(n)) : fn est appelé à chaque battement. ===== */
+var L27R2Metro = (function () {
+  var ac = null, on = false, cle = '', bpm = 60, avecSon = true, accent = 0, t0 = 0, n = 0, iv = null, fns = [], AVANCE = 0.15;
+  function maint() { return (window.performance && performance.now ? performance.now() : Date.now()) / 1000; }
+  function audio() { try { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; if (!ac || ac.state === 'closed') ac = new C();
+      if (ac.state === 'suspended' && ac.resume) { var r = ac.resume(); if (r && r.catch) r.catch(function () {}); } return ac; } catch (e) { return null; } }
+  function bip(dans, fort) { var a = ac; if (!a) return; try { var t = a.currentTime + Math.max(0, dans), o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.value = fort ? 1480 : 1040; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(fort ? 0.4 : 0.3, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.07); } catch (e) {} }
+  function battre(k) { if (!on && k !== -1) return;   /* -1 : arrêté (la page cachée) */ for (var i = 0; i < fns.length; i++) { try { fns[i](k); } catch (e) {} } }
+  function tour() { if (!on) return; var m = maint(), p = 60 / bpm, tb = t0 + n * p;
+    if (m - tb > 0.25) { n = Math.ceil((m - t0) / p); tb = t0 + n * p; }   /* la page a été retenue : on reprend au battement suivant, sans rafale */
+    while (tb < m + AVANCE) { var k = n, fort = accent > 1 && k % accent === 0; if (avecSon) bip(tb - m, fort);
+      setTimeout(function (k2) { return function () { battre(k2); }; }(k), Math.max(0, (tb - m) * 1000)); n++; tb = t0 + n * p; } }
+  function borne(v) { v = Math.round(+v); return isFinite(v) ? Math.max(20, Math.min(240, v)) : 60; }
+  function lancer(c, b, o) { o = o || {}; arreter(); cle = String(c || ''); bpm = borne(b); avecSon = o.son !== false; accent = Math.max(0, Math.round(+o.accent || 0));
+    if (avecSon) audio(); on = true; t0 = maint() + 0.08; n = 0; tour(); iv = setInterval(tour, 25); }
+  function arreter() { on = false; if (iv) clearInterval(iv); iv = null; cle = ''; n = 0; }
+  function son(v) { if (v == null) return avecSon; avecSon = !!v; if (avecSon) audio(); return avecSon; }
+  function etat() { return {on: on, cle: cle, bpm: bpm, son: avecSon, n: n}; }
+  function ecouter(f) { if (typeof f === 'function' && fns.indexOf(f) < 0) fns.push(f); }
+  try { document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && on) { arreter(); battre(-1); } }); } catch (e) {}
+  return {lancer: lancer, arreter: arreter, son: son, etat: etat, ecouter: ecouter, borne: borne};
+})();
+/* ===== fin du lot R2 de la 2.7 (commun.js) ===== */
