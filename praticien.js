@@ -182,8 +182,8 @@ function effacer() { if (V.efface && V.dic) { try { V.dic.rec.abort(); } catch (
    vient du Mac). Un appui par ligne : la carte se range dès le choix, l'écart s'écrit (vert mieux, rouge pire, gris pareil) ; un appui sur une ligne rangée
    la rouvre. Ce qui n'est pas touché reste comme avant. Le retour : {e, t:'x', pv:2, m:'r', d, h, R:[[i, valeur]], dec, n}. --- */
 var SORTES_R = ['eva', 'num', 'pm', 'hyp', 'obj', 'mac', 'pat', 'mes', 'ech', 'txt'], MAX_R = 60;   /* 2.7, lot B, ERG-235 : mes (une mesure, kg, cm, s… à gauche et à droite), ech (une échelle à toucher), txt (des mots) */
-var DEC_R = [['continue', 'On continue la phase'], ['suivante', 'On passe à la phase suivante'], ['reprendre', 'À reprendre au Mac, bilan complet']];
-var HYP_R = [['inchangee', 'Elle tient', 'rien ne la contredit'], ['revue', 'À revoir', 'au Mac, bilan complet']];
+var DEC_R = [['continue', 'On continue la phase'], ['suivante', 'On passe à la phase suivante'], ['reprendre', 'À reprendre au Mac, réévaluation complète']];
+var HYP_R = [['inchangee', 'Elle tient', 'rien ne la contredit'], ['revue', 'À revoir', 'au Mac, réévaluation complète']];
 var OBJ_R = [['atteint', 'Atteint'], ['partiel', 'En partie'], ['non', 'Non']];
 function lireLignesR(o, b) { b.m = 'r'; b.bl = txt(o.bl, 80); b.ph = txt(o.ph, 60); b.ti = txt(o.ti, 40); b.sd = o.sd ? 1 : 0; b.R = [];   /* ti, sd : les points de « À faire » (titre, sans décision) */
   (Array.isArray(o.R) ? o.R : []).slice(0, MAX_R).forEach(function (x, i) { var l = l27bLigne(x, i); if (l) b.R.push(l); });
@@ -520,6 +520,96 @@ if (window.L27R2Metro) L27R2Metro.ecouter(function (n) { var m = L27R2Metro.etat
 /* le métronome s'arrête quand sa ligne n'est plus à l'écran (notée, repliée, autre écran) */
 (function () { var r0 = rendreR; rendreR = function () { var r = r0.apply(this, arguments); try { var m = L27R2Metro.etat(); if (m.on && /^l27r3c-r/.test(m.cle) && !document.querySelector('.l27r3c-m[data-l27r3c-k="' + m.cle + '"]')) L27R2Metro.arreter(); } catch (z) {} return r; }; })();
 /* ===== fin du lot R3C de la 2.7 ===== */
+/* ===== 2.8, lot T (l28t), praticien version 4 : RET-847, la séance du jour créée ici, au gymnase. Le billet (m « s », pv 4) porte, sous initiales :
+   C, les exercices du patient (chacun tel que la page du patient le lira : n, d, s, r, kg, u, p, f, c, co, cq, inc, incr), X0 (ceux de la séance préparée
+   du jour, cochés d'office) et g (ce que le lien du patient emporte : e, lv, cab, mel, go, at). Le praticien choisit les exercices et leur dose ; « Envoyer
+   au patient » fait le lien de la page du patient (index.html, à côté de celle-ci), avec un envoi et une clé tirés ici (g.id, g.k), à envoyer par Mail ou
+   à montrer en QR code ; « Renvoyer au Mac » rend {m:'s', X:[[c, s, r, kg]], g:{id, k}} : rangée, elle devient la séance préparée du jour, et l'envoi du
+   patient est créé au Mac, pour que son retour s'y range. Rien ne passe par un serveur. ===== */
+VERSION_PRATICIEN = 4;
+var L28T_ABC = 'abcdefghjkmnpqrstuvwxyz23456789', L28T_MAX = 40;
+function l28tLireS(o, b) { b.m = 's'; b.C = []; b.X0 = []; b.g = null;
+  (Array.isArray(o.C) ? o.C : []).slice(0, L28T_MAX).forEach(function (x) { if (!x || typeof x !== 'object' || !txt(x.n, 300)) { b.C.push(null); return; } var y = {n: txt(x.n, 300), s: Math.max(1, Math.min(12, Math.round(Number(x.s)) || 3))};
+    var r = Number(x.r), kg = Number(x.kg); if (Number.isFinite(r) && r >= 0 && r <= 9999) y.r = r; if (Number.isFinite(kg) && kg > 0 && kg <= 999) y.kg = kg; if (x.u === 's') y.u = 's';
+    ['p', 'f'].forEach(function (k) { if (typeof x[k] === 'string' && /^[a-z0-9-]{1,80}$/.test(x[k])) y[k] = x[k]; }); if (txt(x.c, 300)) y.c = txt(x.c, 300);
+    if (x.co === 1 || x.co === 'G' || x.co === 'D') y.co = x.co; else if (x.cq === 1) y.cq = 1;
+    if (x.incr === 1) y.incr = 1; if (Number.isInteger(x.inc) && Math.abs(x.inc) <= 90) y.inc = x.inc; b.C.push(y); });
+  (Array.isArray(o.X0) ? o.X0 : []).forEach(function (i) { if (Number.isInteger(i) && b.C[i] && b.X0.indexOf(i) < 0) b.X0.push(i); });
+  var g = o.g && typeof o.g === 'object' ? o.g : {}; b.g = {e: /^[A-Za-z0-9-]{0,40}$/.test(String(g.e || '')) ? String(g.e || '') : '', lv: Number.isInteger(g.lv) && g.lv >= 1 && g.lv <= 99 ? g.lv : 6, cab: txt(g.cab, 200), mel: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(g.mel || '')) ? String(g.mel) : '',
+    go: (Array.isArray(g.go) ? g.go : []).slice(0, 8).map(function (z) { return txt(z, 80); }).filter(Boolean), at: g.at === 1 ? 1 : 0};
+  return b.C.some(Boolean) ? b : null; }
+lireBillet = (function (f) { return function (o) { var b = f.apply(this, arguments); if (!b || !o || o.m !== 's') return b; return l28tLireS(o, b); }; })(lireBillet);
+/* la saisie : x (les exercices choisis, dans l'ordre : {c, s, r, kg}), g (l'envoi du patient, tiré une fois) */
+function l28tId() { var s = '', u = Codec.alea(8); for (var i = 0; i < 8; i++) s += L28T_ABC[u[i] % L28T_ABC.length]; return s; }
+function l28tVide() { return {x: B.X0.map(function (c) { var y = B.C[c]; return {c: c, s: y.s, r: y.r != null ? y.r : null, kg: y.kg != null ? y.kg : null}; }), g: {id: l28tId(), k: Codec.b64u(Codec.alea(16))}}; }
+relire = (function (f) { return function () { if (!B || B.m !== 's') return f.apply(this, arguments);
+  try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === B.id && o.s && Array.isArray(o.s.x) && o.s.g && /^[a-z0-9]{8}$/.test(o.s.g.id) && /^[A-Za-z0-9_-]{16,64}$/.test(o.s.g.k)) {
+    var x = o.s.x.filter(function (y) { return y && Number.isInteger(y.c) && B.C[y.c]; }).slice(0, L28T_MAX).map(function (y) { var n = function (v, a, b2) { if (v == null) return null; v = Number(v); return !Number.isFinite(v) || v < a || v > b2 ? null : v; };
+      return {c: y.c, s: Math.max(1, Math.min(12, Math.round(Number(y.s)) || 1)), r: n(y.r, 0, 9999), kg: n(y.kg, 0, 999)}; }); return {x: x, g: o.s.g}; } } catch (z) { /* rien de gardé */ }
+  return l28tVide(); }; })(relire);
+var l28tNf = function (v) { return String(Math.round(v * 100) / 100).replace('.', ','); };
+function l28tDose(y, c) { return y.s + ' × ' + (y.r != null ? l28tNf(y.r) : '…') + (c.u === 's' ? ' s' : '') + (y.kg ? ' · ' + l28tNf(y.kg) + ' kg' : ''); }
+/* l'écran : la séance (chaque exercice, ses séries, ses répétitions ou secondes, sa charge, « Retirer »), « + Ajouter un exercice », la barre du bas */
+function l28tCase(k, cle, lab, v, unite) { return '<label class="l28t-c"><span>' + lab + '</span><span class="l28t-stp"><button data-l28t="pas" data-k="' + k + '" data-c="' + cle + '" data-v="-1" aria-label="' + lab + ' : moins">−</button><input type="text" inputmode="decimal" data-l28t-in="' + cle + '" data-k="' + k + '" value="' + esc(v == null ? '' : l28tNf(v)) + '" aria-label="' + lab + (unite ? ' (' + unite + ')' : '') + '"><button data-l28t="pas" data-k="' + k + '" data-c="' + cle + '" data-v="1" aria-label="' + lab + ' : plus">+</button></span></label>'; }
+function l28tListe() { var q = l27bPlat(V.l28tQ || '').trim(), pris = S.x.map(function (y) { return y.c; }), l = [];
+  B.C.forEach(function (c, i) { if (c && pris.indexOf(i) < 0 && (!q || l27bPlat(c.n).indexOf(q) >= 0)) l.push(i); });
+  if (!l.length) return '<p class="petit" id="l28t-rien">' + (q ? 'Rien à ce nom parmi les exercices du patient : ajoute-le au Mac.' : 'Tous les exercices du patient sont déjà dans la séance.') + '</p>';
+  return l.map(function (i) { var c = B.C[i]; return '<button class="l27b-c" data-l28t="ajouter" data-c="' + i + '"><span><b>' + esc(c.n) + '</b><small>' + esc(l28tDose({s: c.s, r: c.r, kg: c.kg}, c)) + '</small></span><i aria-hidden="true">+</i></button>'; }).join(''); }
+function l28tEcran() { var h = '<h1 id="l28t-titre">La séance du jour</h1>';
+  if (!S.x.length) h += '<p class="petit" id="l28t-vide">Aucun exercice : ajoute-les ci-dessous.</p>';
+  h += '<div id="l28t-liste">' + S.x.map(function (y, k) { var c = B.C[y.c];
+    return '<div class="carte l28t-ex" id="l28t-ex-' + k + '"><div class="l28t-exh"><b>' + (k + 1) + '. ' + esc(c.n) + '</b><button class="l28t-oter" data-l28t="oter" data-k="' + k + '" aria-label="Retirer ' + esc(c.n) + '">Retirer</button></div>'
+      + (c.c ? '<p class="petit l28t-cs">' + esc(c.c) + '</p>' : '') + '<div class="l28t-dz">' + l28tCase(k, 's', 'Séries', y.s, '') + l28tCase(k, 'r', c.u === 's' ? 'Secondes' : 'Répétitions', y.r, c.u === 's' ? 's' : '') + l28tCase(k, 'kg', 'Charge', y.kg, 'kg') + '</div>'
+      + '<p class="petit l28t-d" id="l28t-d-' + k + '">' + esc(l28tDose(y, c)) + '</p></div>'; }).join('') + '</div>';
+  h += '<button class="btn sec" id="l28t-plus" data-l28t="plus" aria-expanded="' + !!V.l28tAj + '">+ Ajouter un exercice</button>';
+  if (V.l28tAj) h += '<div class="carte l28t-aj" id="l28t-aj"><input type="search" id="l28t-q" data-l28t-q="1" value="' + esc(V.l28tQ || '') + '" placeholder="Chercher un exercice du patient" aria-label="Chercher un exercice du patient"><div id="l28t-choix">' + l28tListe() + '</div></div>';
+  return h; }
+function l28tPied() { var n = S.x.length;
+  return '<footer class="rpied l28t-pied" id="l28t-pied"><p><b id="l28t-n">' + pl(n, 'exercice') + '</b><span>Au patient, puis au Mac</span></p><button class="btn sec" id="l28t-patient" data-l28t="patient"' + (n ? '' : ' disabled') + '>Au patient</button><button class="btn" id="pr-renvoyer" data-a="renvoyer"' + (n ? '' : ' disabled') + '>Renvoyer au Mac</button></footer>'; }
+/* « Au patient » : le lien de la page du patient, par Mail (l'adresse se choisit dans Mail : le lien n'en porte aucune) ou en QR code à lui montrer */
+function l28tCorps() { return {nom: 'Votre séance d’aujourd’hui', lv: B.g.lv, d: auj(), ex: S.x.map(function (y) { var c = B.C[y.c], o = {n: c.n, d: l28tDose(y, c), s: y.s};
+    if (y.r != null) o.r = y.r; if (y.kg) o.kg = y.kg; ['u', 'p', 'f', 'c', 'co', 'cq', 'inc', 'incr'].forEach(function (k) { if (c[k] != null) o[k] = c[k]; }); o.rp = 30; return o; })}; }
+function l28tAdresse() { return location.href.split('#')[0].replace(/praticien\.html(\?.*)?$/, 'index.html'); }
+function l28tLien() { var g = B.g, o = {v: 1, id: S.g.id, k: S.g.k, e: g.e, z: 1}; if (g.cab) o.cab = g.cab; if (g.mel) o.mel = g.mel; o.t = 'g'; var c = l28tCorps(); Object.keys(c).forEach(function (k) { o[k] = c[k]; });
+  if (g.go.length) o.go = g.go; if (g.at) o.at = 1; return Codec.aller(o).then(function (f) { return l28tAdresse() + '#' + f; }); }
+function l28tFeuille() { var p = V.l28tP; if (!p) return '<p class="gros">Préparation du lien…</p>'; if (p.err) return '<p class="err" id="l28t-err">' + esc(p.err) + '</p>';
+  var sujet = 'Votre séance d’aujourd’hui', corps = 'Bonjour,\r\n\r\nVoici votre séance d’aujourd’hui : ouvrez ce lien sur votre téléphone, cochez chaque série, puis renvoyez-la.\r\n\r\n' + p.url + '\r\n';
+  return '<div class="l26e1-ft"><button class="l26e1-ret" data-a="fermer" aria-label="Retour">' + L26E1_CHEV + '</button><h1>Au patient</h1></div>'
+    + '<a class="btn" id="l28t-mail" href="mailto:?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps) + '">Par Mail</a>'
+    + '<p class="petit">Mail s’ouvre sans adresse : choisis celle du patient. Le lien ne porte ni son nom ni ses initiales.</p>'
+    + (p.qr ? '<h2 id="l28t-qr-t">Ou à lui montrer</h2><div class="qr" id="l28t-qr">' + p.qr + '</div>' : '<p class="petit" id="l28t-qr-long">Trop long pour un QR code : envoie-le par Mail.</p>')
+    + '<button class="btn sec" id="l28t-copier" data-l28t="copier">' + (V.l28tCopie ? COCHE + 'Lien copié' : 'Copier le lien') + '</button>'
+    + '<p class="petit" id="l28t-ensuite"><b>Ensuite</b> : « Renvoyer au Mac ». Tant que le Mac n’a pas rangé cette séance, le retour du patient ne s’y range pas.</p>'; }
+function l28tPatient() { V.feuille = 'l28t'; V.l28tP = null; V.l28tCopie = 0; l28tRendre(true);
+  try { l28tLien().then(function (u) { var qr = null; try { qr = QR.svg(u, u.length > 500 ? 'L' : 'M', 'role="img" aria-label="QR code à montrer au patient"').svg; } catch (z) { qr = null; } V.l28tP = {url: u, qr: qr}; if (V.feuille === 'l28t') l28tRendre(true); },
+    function () { V.l28tP = {err: 'Le lien n’a pas pu être préparé sur ce téléphone.'}; if (V.feuille === 'l28t') l28tRendre(true); }); }
+  catch (z) { V.l28tP = {err: 'Le lien n’a pas pu être préparé sur ce téléphone.'}; l28tRendre(true); } }
+function l28tRendre(garde) { var y = window.scrollY, f = V.feuille === 'retour' ? feuilleRetour() : V.feuille === 'l28t' ? l28tFeuille() : '';
+  if (V.feuille === 'retour') f = f.replace(encodeURIComponent('Retour KINÉ · examen'), encodeURIComponent('Retour KINÉ · séance'));
+  app.className = 'rmode l28t-m'; app.innerHTML = tete() + '<p class="petit" id="pr-sous">' + esc([B.bl, B.rg, B.h ? 'reçu du Mac à ' + B.h.replace(':', ' h ') : ''].filter(Boolean).join(' · ')) + '</p>'
+    + '<section id="pr-ecran" data-ecran="s">' + l28tEcran() + '</section>' + l28tPied()
+    + (f ? '<div class="voile" data-a="fermer"></div><div class="feuille" id="pr-feuille" role="dialog" aria-modal="true">' + f + '</div>' : '');
+  if (garde) window.scrollTo(0, y); else window.scrollTo(0, 0); }
+rendre = (function (f) { return function (garde) { if (B && B.m === 's') { l28tRendre(garde); return; } return f.apply(this, arguments); }; })(rendre);
+objetRetour = (function (f) { return function () { if (!B || B.m !== 's') return f.apply(this, arguments);
+  return {e: B.e, t: 'x', pv: VERSION_PRATICIEN, m: 's', d: auj(), h: Date.now(), X: S.x.map(function (y) { return [y.c, y.s, y.r == null ? null : y.r, y.kg == null ? null : y.kg]; }), g: {id: S.g.id, k: S.g.k}}; }; })(objetRetour);
+var L28T_PAS = {s: [1, 1, 12], r: [1, 0, 9999], kg: [2.5, 0, 999]};
+function l28tPas(y, c, cle, v) { var p = L28T_PAS[cle], pas = cle === 'r' && c.u === 's' ? 5 : p[0], a = y[cle] == null ? (cle === 'kg' ? 0 : cle === 's' ? 1 : 0) : y[cle];
+  var n = Math.round((a + v * pas) * 100) / 100; n = Math.max(p[1], Math.min(p[2], n)); y[cle] = cle === 'kg' && n === 0 ? null : n; }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l28t]') : null; if (!el || !B || B.m !== 's') return; var a = el.dataset.l28t, k = Number(el.dataset.k), y = S.x[k];
+  if (a === 'pas') { if (!y) return; l28tPas(y, B.C[y.c], el.dataset.c, Number(el.dataset.v)); garder(); l28tRendre(true); }
+  else if (a === 'oter') { if (!y) return; S.x.splice(k, 1); garder(); l28tRendre(true); }
+  else if (a === 'plus') { V.l28tAj = V.l28tAj ? 0 : 1; V.l28tQ = ''; l28tRendre(true); if (V.l28tAj) { var q = document.getElementById('l28t-aj'); if (q && q.scrollIntoView) q.scrollIntoView({block: 'start'}); } }
+  else if (a === 'ajouter') { var c = Number(el.dataset.c), C = B.C[c]; if (!C || S.x.some(function (z) { return z.c === c; }) || S.x.length >= L28T_MAX) return; S.x.push({c: c, s: C.s, r: C.r != null ? C.r : null, kg: C.kg != null ? C.kg : null}); V.l28tAj = 0; V.l28tQ = ''; garder(); l28tRendre(true); }
+  else if (a === 'patient') { if (S.x.length) l28tPatient(); }
+  else if (a === 'copier') { var p = V.l28tP; if (!p || !p.url) return; var fait = function () { V.l28tCopie = 1; l28tRendre(true); }; try { navigator.clipboard.writeText(p.url).then(fait, function () {}); } catch (z) { /* le lien reste dans le Mail */ } } });
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !B || B.m !== 's' || !t.dataset) return;
+  if (t.dataset.l28tQ) { V.l28tQ = String(t.value).slice(0, 40); var l = document.getElementById('l28t-choix'); if (l) l.innerHTML = l28tListe(); return; }
+  var cle = t.dataset.l28tIn, y = S.x[Number(t.dataset.k)]; if (!cle || !y || !L28T_PAS[cle]) return; var s = String(t.value).trim().replace(',', '.'), n = Number(s), p = L28T_PAS[cle];
+  if (s === '') y[cle] = cle === 's' ? y.s : null; else if (Number.isFinite(n) && n >= p[1] && n <= p[2]) y[cle] = cle === 's' ? Math.max(1, Math.round(n)) : Math.round(n * 100) / 100; else return;
+  if (cle === 'kg' && y.kg === 0) y.kg = null; garder(); var d = document.getElementById('l28t-d-' + t.dataset.k); if (d) d.textContent = l28tDose(y, B.C[y.c]);
+  var b = document.getElementById('l28t-n'); if (b) b.textContent = pl(S.x.length, 'exercice'); });
+/* ===== fin du lot T de la 2.8 (praticien) ===== */
 window.addEventListener('hashchange', function () { if (V.efface !== 2 || location.hash.length > 1) { V.efface = 0; ouvrir(); } });
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (z) { /* sans copie hors connexion */ }
 ouvrir();

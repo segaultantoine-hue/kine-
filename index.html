@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 14 (2.7, lot A : une seule page d’envoi, « Valider les séries qui restent », « Ailleurs », « Valider sans chrono », la Difficulté, G et D, l’angle). Version 13 (2.6, lot E1). Version 12 (2.3.3, RET-548/549). Version 11 (2.3.2, RET-538/539). Version 10 (2.3.1 : sans lien vers le manifeste, l’icône garde le lien entier). Version 9 (2.3, T14 : d’un lien à l’autre, les séances faites et le journal gardés, rangés d’après l’étiquette de chaque séance, jamais d’après sa place). Version 8 (2.2-test8, lot 4 : deux semaines dans un lien, « La semaine suivante »). Version 7 (2.2-test6, lot 3 B de la 2.2 : la course guidée du billet ac.g et son retour co, l’effort de 0 à 10). Version 6 (2.1, lot 1 de la commande v11 : le moteur de séance unique, la maison en ronds et en coches, la fin de séance en visages, « Ma progression », les séances de l'athlète, « Finir sur son téléphone », le retour forme 3 ; format : FORMAT-TELEPHONE-V6.md). Version 5 (1.30-test23, lot C5 : la charte de l’appli et un mode sombre, celui du téléphone, DES-254). Version 4 (1.30-test12, lot 11 : la fiche conseil et les exercices à garder, à lire). Version 3 (12 novembre 2026, avec le lot 4 b : échauffement, supersets, circuits ; et le lot 5 : le pré-bilan de l'athlète ; la version 2 du 11 novembre).
+<!-- Version 15 (2.8, lot T : ✎ sur l’exercice, une note et « Fait autrement », la charge d’un iso ; l’angle du banc ; « + Mesure » ; « Où ? » et la Difficulté au programme maison). Version 14 (2.7, lot A : une seule page d’envoi, « Valider les séries qui restent », « Ailleurs », « Valider sans chrono », la Difficulté, G et D, l’angle). Version 13 (2.6, lot E1). Version 12 (2.3.3, RET-548/549). Version 11 (2.3.2, RET-538/539). Version 10 (2.3.1 : sans lien vers le manifeste, l’icône garde le lien entier). Version 9 (2.3, T14 : d’un lien à l’autre, les séances faites et le journal gardés, rangés d’après l’étiquette de chaque séance, jamais d’après sa place). Version 8 (2.2-test8, lot 4 : deux semaines dans un lien, « La semaine suivante »). Version 7 (2.2-test6, lot 3 B de la 2.2 : la course guidée du billet ac.g et son retour co, l’effort de 0 à 10). Version 6 (2.1, lot 1 de la commande v11 : le moteur de séance unique, la maison en ronds et en coches, la fin de séance en visages, « Ma progression », les séances de l'athlète, « Finir sur son téléphone », le retour forme 3 ; format : FORMAT-TELEPHONE-V6.md). Version 5 (1.30-test23, lot C5 : la charte de l’appli et un mode sombre, celui du téléphone, DES-254). Version 4 (1.30-test12, lot 11 : la fiche conseil et les exercices à garder, à lire). Version 3 (12 novembre 2026, avec le lot 4 b : échauffement, supersets, circuits ; et le lot 5 : le pré-bilan de l'athlète ; la version 2 du 11 novembre).
      Revue avec la 1.30-test1 (lot 1 de la 1.30, 13 novembre) : le billet contrôlé champ par champ (AME-157), l'heure de chaque séance à la maison (AME-160),
      « Effacer mes données de ce téléphone » (AME-166), « − Une série » (AME-138), Repos · Chrono (ERG-184), la gêne sur la carte de la série (ERG-190),
      les kilos changés par le patient (AME-168), le bilan des séries avant l'envoi et l'ordre d'un circuit. Puis avec la 1.30-test3 (lot 3, l'audit du téléphone) :
@@ -12,7 +12,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JEGmJS7PSRboKOrSPNudX4wM5HCwpFuLyalt9Nn3BP0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nKe0uS/JJn5ZQTv+klZhihnqqgP+3ZVg9Ns2wHTytAI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -866,6 +866,33 @@ input.l27a-ail{width:100%;margin:6px 0 2px;min-height:44px;border:1.5px solid va
   .v6-anneau .pl{transition:stroke-dashoffset var(--t-remplit) linear}
 }
 /* ===== fin du lot G4 de la 2.7 ===== */
+/* ===== 2.8, lot T (l28t), page version 15 : ✎ sur l'exercice (RET-842), l'angle du banc (RET-843), « + Mesure » (RET-848), « Où ? » au programme maison (RET-859) ===== */
+.v6-hd .l28t-nb{align-self:flex-start;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--filet);background:var(--carte);color:var(--encre);font:inherit;font-size:14px;font-weight:600;white-space:nowrap}
+.v6-hd .l28t-nb span{font-size:16px;line-height:1}
+.v6-hd .l28t-nb.fait{border-color:var(--prep);color:var(--prep);background:var(--prepbg)}
+.l28t-voile{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--encre) 45%,transparent)}
+.l28t-fen{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88vh;overflow:auto;background:var(--carte);color:var(--encre);border-radius:16px 16px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px color-mix(in srgb,var(--encre) 18%,transparent)}
+.l28t-fen h2{margin:0 0 10px;font-size:19px}
+.l28t-l{display:block;margin:12px 0 4px;font-weight:600;font-size:15px}
+.l28t-fen textarea,.l28t-fen input{width:100%;box-sizing:border-box;min-height:44px;border:1.5px solid var(--filet);border-radius:10px;padding:8px 12px;font:inherit;background:var(--carte);color:var(--encre)}
+.l28t-fen textarea:focus,.l28t-fen input:focus{border-color:var(--accent);outline:none}
+.l28t-puces{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.l28t-puces button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--filet);background:var(--wash);color:var(--encre);font:inherit;font-size:14px}
+.l28t-kg{display:flex;align-items:center;gap:8px;margin:0}.l28t-kg input{max-width:120px}
+.l28t-act{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.l28t-inc{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:600;font-size:15px}
+.l28t-inc>span:first-child{flex:1}
+.l28t-inc-lu{color:var(--gris);font-weight:400}
+.l28t-mx{margin-top:12px;border-top:1px solid var(--filet);padding-top:8px}
+.l28t-mxl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
+.l28t-mxl b{flex:1 1 100%;font-size:15px}
+.l28t-mxl label{display:inline-flex;align-items:center;gap:4px}
+.l28t-mxl label span{font-size:13px;color:var(--gris);font-weight:600}
+.l28t-mxl input{width:84px;min-height:44px;border:1.5px solid var(--filet);border-radius:10px;padding:6px 10px;font:inherit;background:var(--carte);color:var(--encre)}
+.l28t-mxl em{font-style:normal;color:var(--gris);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.l28t-fen{animation:l28t-monte var(--t-deplace,.22s) ease-out}}
+@keyframes l28t-monte{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+/* ===== fin du lot T de la 2.8 (style) ===== */
 </style>
 </head>
 <body>
@@ -1011,6 +1038,7 @@ var Billet = (function () {
     if (v.s != null) { o.s = txt(v.s, 60); if (!/^[-dmta]*$/.test(o.s)) non('journal'); }
     if (v.vi != null) o.vi = nb(v.vi, 1, 5, true); if (v.ph != null) o.ph = textes(v.ph, 5, 60);
     if (v.rp != null) { if (v.rp !== 'r' && v.rp !== 'd') non('journal'); o.rp = v.rp; }
+    if (v.o != null) o.o = textes(v.o, 60, 60); if (v.rpe != null) o.rpe = nb(v.rpe, 0, 10, true);   /* 2.8, lot T (RET-859, RET-860) : l'endroit de la gêne, la Difficulté */
     return o; }
   function ligneJr(l) { if (!Array.isArray(l) || l.length < 2 || l.length > 7) non('journal'); var f = txt(l[1], 60); if (!/^[01]{1,60}$/.test(f)) non('journal');
     var o = [jour(l[0]), f, nb(l[2], 0, 10, true), nb(l[3], 0, 3, true) || 0, txt(l[4], 140), nb(l[5], 0, 9e15, true) || 0]; if (l[6] != null) o.push(plusLigne(l[6])); return o; }
@@ -3549,6 +3577,115 @@ A['l27r2-go'] = function (el) { if (!l27r2Ok()) return true; var k = el.dataset.
   l27r2Maj(); return true; };
 A['l27r2-son'] = function () { var v = !l27r2Son(); regler('l27r2Son', v ? 1 : 0); if (l27r2Ok()) L27R2Metro.son(v); l27r2Maj(); return true; };
 /* ===== fin du lot R2 de la 2.7 ===== */
+/* ===== 2.8, lot T (l28t), page version 15 : RET-842 (✎ sur l'écran d'un exercice : une note, « Fait autrement », la charge d'un iso), RET-843 (l'angle du
+   banc sur la série, G et D venus du billet), RET-848 (« + Mesure » d'un exercice), RET-859 et RET-860 (« Où ? » d'une gêne et la Difficulté de 0 à 10
+   au programme maison). Le billet, facultatif, contrôlé comme le reste (AME-157 : type, bornes, longueur) : inc (l'angle prévu, entier signé, −90 à 90),
+   incr (1 : le patient le change), mx ([{i, n, u, c}] : la mesure, son libellé, son unité, G et D). Le retour d'une séance : xe, une case par exercice
+   (null, ou {inc, mx:{i : [v] ou [g, d]}, nt, au, kg}) ; le journal maison, case 6 : o (l'endroit de la gêne de chaque exercice) et rpe (la Difficulté).
+   Une page d'avant ignore ces champs ; l'appli d'avant aussi. Aucun appel réseau. */
+/* --- le billet --- */
+function l28tExo(x, o) { if (!x || typeof x !== 'object' || !o) return; var non = function (m) { var e = new Error('refus'); e.refus = m; throw e; };
+  if (x.inc != null && x.inc !== '') { var a = typeof x.inc === 'number' ? x.inc : /^\s*-?\d{1,2}\s*$/.test(String(x.inc)) ? +String(x.inc).trim() : NaN; if (!isFinite(a) || Math.abs(a) > 90) non('inclinaison'); o.inc = Math.round(a); }
+  if (x.incr != null) { if (x.incr !== 1) non('inclinaison'); o.incr = 1; }
+  if (x.mx != null) { if (!Array.isArray(x.mx) || x.mx.length > 4) non('mesure');
+    o.mx = x.mx.map(function (m) { if (!m || typeof m !== 'object' || Array.isArray(m)) non('mesure'); var i = String(m.i == null ? '' : m.i), n = typeof m.n === 'string' ? m.n : '', u = typeof m.u === 'string' ? m.u : m.u == null ? '' : null;
+      if (!/^[A-Za-z0-9_-]{1,24}$/.test(i) || !n.trim() || n.length > 40 || u == null || u.length > 6 || (m.c != null && m.c !== 1 && m.c !== 0)) non('mesure'); var z = {i: i, n: n, u: u}; if (m.c === 1) z.c = 1; return z; });
+    if (!o.mx.length) delete o.mx; } }
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0(o), ex = function (l, m) { if (Array.isArray(l) && Array.isArray(m)) m.forEach(function (y, i) { l28tExo(l[i], y); }); };
+  if (o && b) { ex(o.ex, b.ex); if (Array.isArray(o.se) && Array.isArray(b.se)) b.se.forEach(function (s, k) { ex((o.se[k] || {}).ex, s && s.ex); }); } return b; }; })();
+/* --- l'état, dans la séance jouée : l28tN (les notes, par exercice), l28tInc (l'angle fait), l28tMx (les mesures) --- */
+function l28tObj(b, k) { if (!b) return {}; if (!b[k] || typeof b[k] !== 'object' || Array.isArray(b[k])) b[k] = {}; return b[k]; }
+function l28tIso(x) { return !!x && (x.iso === 1 || x.u === 's' || /isom[eé]tri/i.test(String(x.n || ''))); }
+function l28tNombre(s) { var t = String(s == null ? '' : s).trim().replace(',', '.').replace(/[−–]/g, '-'); return /^-?\d{1,5}(\.\d{1,2})?$/.test(t) ? +t : null; }
+function l28tAngle(b, i) { var x = E.ex[i], v = l28tObj(b, 'l28tInc')[i]; return typeof v === 'number' ? v : x && typeof x.inc === 'number' ? x.inc : null; }
+/* RET-842 : le bouton ✎ (dans l'en-tête de l'exercice), la petite fenêtre */
+function l28tTouche(b, i) { var n = l28tObj(b, 'l28tN')[i], fait = !!(n && (n.nt || n.au || n.kg != null));
+  return '<button class="l28t-nb' + (fait ? ' fait' : '') + '" id="l28t-nb" data-act="l28t-note" aria-haspopup="dialog" aria-label="' + (fait ? 'Ma note sur cet exercice : la relire' : 'Noter sur cet exercice') + '"><span aria-hidden="true">✎</span>' + (fait ? 'Noté' : 'Note') + '</button>'; }
+function l28tFenetre(b, i) { var x = E.ex[i], n = l28tObj(b, 'l28tN')[i] || {}, cotes = x.co === 1 || x.co === 'G' || x.co === 'D' || x.cq === 1, iso = l28tIso(x);
+  var puces = cotes ? ['En bilatéral', 'Un seul côté'] : ['Un seul côté', 'Sans charge'];
+  return '<div class="l28t-voile" data-act="l28t-fermer"></div><div class="l28t-fen" id="l28t-fen" role="dialog" aria-modal="true" aria-labelledby="l28t-fen-t"><h2 id="l28t-fen-t">' + esc(x.n) + '</h2>'
+    + '<label class="l28t-l" for="l28t-n">Une note pour votre kiné</label><textarea id="l28t-n" rows="3" maxlength="200" placeholder="Ce que vous avez senti, ce qui a changé…">' + esc(n.nt || '') + '</textarea>'
+    + '<label class="l28t-l" for="l28t-a">Fait autrement <span class="petit">(facultatif)</span></label><div class="l28t-puces" role="group" aria-label="Exemples">' + puces.map(function (p) { return '<button data-act="l28t-puce" data-v="' + esc(p) + '">' + esc(p) + '</button>'; }).join('') + '</div>'
+    + '<input id="l28t-a" type="text" maxlength="60" value="' + esc(n.au || '') + '" placeholder="Par exemple : en bilatéral au lieu d’unilatéral">'
+    + (iso ? '<label class="l28t-l" for="l28t-k">Charge faite <span class="petit">(même si rien n’était prévu)</span></label><p class="l28t-kg"><input id="l28t-k" type="text" inputmode="decimal" maxlength="6" value="' + esc(n.kg != null ? kgT(n.kg) : '') + '" aria-label="Charge faite, en kilos"><span>kg</span></p>' : '')
+    + (V.l28tErr ? '<p class="err" role="alert" id="l28t-err">' + esc(V.l28tErr) + '</p>' : '')
+    + '<div class="l28t-act"><button class="btn" id="l28t-ok" data-act="l28t-ok">Enregistrer</button><button class="btn lien" data-act="l28t-fermer">Annuler</button></div></div>'; }
+A['l28t-note'] = function () { prendre3(); V.l28tFen = s3().i; V.l28tErr = ''; V.garde = true; };
+A['l28t-fermer'] = function () { V.l28tFen = null; V.l28tErr = ''; V.garde = true; };
+A['l28t-puce'] = function (el) { var a = document.getElementById('l28t-a'); if (a) { a.value = el.dataset.v; try { a.focus(); } catch (e) {} } return true; };
+A['l28t-ok'] = function () { var b = s3(), i = V.l28tFen, x = E.ex[i]; if (i == null || !x) { V.l28tFen = null; return; }
+  var v = function (id) { var el = document.getElementById(id); return el ? el.value.replace(/\s+/g, ' ').trim() : ''; }, nt = v('l28t-n').slice(0, 200), au = v('l28t-a').slice(0, 60), k = v('l28t-k'), kg = k ? l28tNombre(k) : null;
+  if (k && (kg == null || kg < 0 || kg > 999)) { V.l28tErr = 'La charge : un nombre de kilos, de 0 à 999.'; V.garde = true; return; }
+  var N = l28tObj(b, 'l28tN'), z = {}; if (nt) z.nt = nt; if (au) z.au = au; if (kg != null && l28tIso(x)) z.kg = kg; if (Object.keys(z).length) N[i] = z; else delete N[i];
+  V.l28tFen = null; V.l28tErr = ''; sauver(); V.garde = true; };
+/* RET-843 : « Angle du banc » sur la série, prérempli avec l'angle prévu, que le patient corrige (incr) */
+function l28tAngleHtml(b, i) { var x = E.ex[i]; if (!x || (x.incr !== 1 && typeof x.inc !== 'number')) return ''; var a = l28tAngle(b, i), t = a == null ? '' : String(a);
+  if (x.incr !== 1) return '<p class="l28t-inc l28t-inc-lu" id="l28t-inc">Banc à ' + esc(t) + '°</p>';
+  return '<div class="l28t-inc" id="l28t-inc"><span>Angle du banc</span><span class="v6-stp"><button data-act="l28t-inc" data-v="-5" aria-label="Moins 5 degrés">−</button><input class="v6-nb" type="text" inputmode="numeric" id="l28t-inc-v" value="' + esc(t) + '" aria-label="Angle du banc, en degrés"><button data-act="l28t-inc" data-v="5" aria-label="Plus 5 degrés">+</button></span><span>°</span></div>'; }
+A['l28t-inc'] = function (el) { prendre3(); var b = s3(), i = b.i, a = l28tAngle(b, i); l28tObj(b, 'l28tInc')[i] = Math.max(-90, Math.min(90, (a == null ? 0 : a) + (+el.dataset.v || 0))); sauver(); V.garde = true; };
+/* RET-848 : « + Mesure » : la valeur du jour de chaque mesure de l'exercice (G et D si elle les a) */
+function l28tMesuresHtml(b, i) { var x = E.ex[i]; if (!x || !Array.isArray(x.mx) || !x.mx.length) return ''; var M = l28tObj(b, 'l28tMx')[i] || {};
+  return '<div class="l28t-mx" id="l28t-mx"><p class="s3-q">+ Mesure <span class="petit">: facultatif</span></p>' + x.mx.map(function (m) { var v = M[m.i] || {}, u = esc(m.u || ''), cs = m.c === 1 ? [['g', 'Gauche'], ['d', 'Droite']] : [['v', '']];
+    return '<div class="l28t-mxl"><b>' + esc(m.n) + '</b>' + cs.map(function (c) { return '<label>' + (c[1] ? '<span>' + c[1].charAt(0) + '</span>' : '') + '<input type="text" inputmode="decimal" maxlength="7" data-l28t-mx="' + esc(m.i) + '" data-c="' + c[0] + '" value="' + esc(v[c[0]] || '') + '" aria-label="' + esc(m.n + (c[1] ? ', ' + c[1].toLowerCase() : '') + (m.u ? ', en ' + m.u : '')) + '">' + (u ? '<em>' + u + '</em>' : '') + '</label>'; }).join('') + '</div>'; }).join('') + '</div>'; }
+(function () { var p0 = prendre3; prendre3 = function () { p0.apply(this, arguments); var b = s3la(); if (!b || !E || !E.ex[b.i]) return;
+  var a = document.getElementById('l28t-inc-v'); if (a) { var n = l28tNombre(a.value); if (n != null && Math.abs(n) <= 90) l28tObj(b, 'l28tInc')[b.i] = Math.round(n); }
+  var l = document.querySelectorAll('[data-l28t-mx]'); if (l.length) { var M = l28tObj(b, 'l28tMx'), m = M[b.i] = M[b.i] || {};
+    [].forEach.call(l, function (el) { var id = el.dataset.l28tMx, c = el.dataset.c, t = el.value.trim().slice(0, 7); m[id] = m[id] || {}; if (t) m[id][c] = t; else delete m[id][c]; if (!Object.keys(m[id]).length) delete m[id]; });
+    if (!Object.keys(m).length) delete M[b.i]; } }; })();
+/* l'écran de l'exercice : ✎ dans l'en-tête, l'angle en tête de la série, « + Mesure » au bas de la carte, la fenêtre par-dessus */
+(function () { var t0 = tel3Seance; tel3Seance = function () { var h = t0.apply(this, arguments), b = s3(), i = b.i, x = E.ex[i]; if (!x) return h;
+  var t = document.createElement('template'); t.innerHTML = h; var R = t.content, hd = R.querySelector('.carte.s3 .v6-hd'), se = R.querySelector('#s3-serie'), ca = R.querySelector('.carte.s3');
+  if (hd) hd.insertAdjacentHTML('beforeend', l28tTouche(b, i));
+  var an = l28tAngleHtml(b, i); if (an && se) { var cq = se.querySelector(':scope > .l27a-cq'); if (cq) cq.insertAdjacentHTML('afterend', an); else se.insertAdjacentHTML('afterbegin', an); }
+  var mx = l28tMesuresHtml(b, i); if (mx && ca) ca.insertAdjacentHTML('beforeend', mx);
+  var d = document.createElement('div'); d.appendChild(R); h = d.innerHTML;
+  return V.l28tFen === i ? h + l28tFenetre(b, i) : h; }; })();
+(function () { var s0 = rendreSalle; rendreSalle = function () { var b = s3(); if (V.l28tFen != null && (!b.ech || V.liste || V.l28tFen !== b.i)) V.l28tFen = null; return s0.apply(this, arguments); }; })();
+/* le retour : xe, une case par exercice */
+function l28tXe(b) { var N = l28tObj(b, 'l28tN'), I = l28tObj(b, 'l28tInc'), M = l28tObj(b, 'l28tMx');
+  return E.ex.map(function (x, i) { var z = {}, n = N[i], m = M[i];
+    if (typeof I[i] === 'number' && (x.incr === 1 || typeof x.inc === 'number')) z.inc = I[i];
+    if (n) { if (n.nt) z.nt = String(n.nt).slice(0, 200); if (n.au) z.au = String(n.au).slice(0, 60); if (typeof n.kg === 'number') z.kg = n.kg; }
+    if (m && Array.isArray(x.mx)) { var o = {}; x.mx.forEach(function (d) { var v = m[d.i]; if (!v) return; var g = l28tNombre(v.g), dd = l28tNombre(v.d), w = l28tNombre(v.v);
+      if (d.c === 1) { if (g != null || dd != null) o[d.i] = [g, dd]; } else if (w != null) o[d.i] = [w]; });   /* G et D : un côté seul garde null pour l'autre */
+      if (Object.keys(o).length) z.mx = o; }
+    return Object.keys(z).length ? z : null; }); }
+(function () { var o0 = objetSeance; objetSeance = function (b) { var o = o0.apply(this, arguments); if (!o || o.f !== 3 || !b || !E || E.t !== 'g') return o;
+  var xe = l28tXe(b); if (xe.some(Boolean)) o.xe = xe; return o; }; })();
+/* --- RET-859 : « Où ? » d'une gêne au programme maison (les endroits du bilan, trois au plus, et « Ailleurs », comme en salle) --- */
+function l28tOu(b, i) { var zs = (Array.isArray(E.go) ? E.go : []).slice(0, 3), o = String(l28tObj(b, 'l28tO')[i] || ''), ail = o === L27A_AIL || o.indexOf(L27A_AIL + ' : ') === 0, t = ail ? o.slice(L27A_AIL.length + 3) : '';
+  return '<div class="v6-gene l4-ou l26e1-ou l28t-ou" id="l28t-ou-' + i + '"><em>Où ?</em>' + zs.map(function (z) { return '<button data-act="l28t-mou" data-i="' + i + '" data-v="' + esc(z) + '" aria-pressed="' + (o === z) + '">' + esc(z) + '</button>'; }).join('')
+    + '<button data-act="l28t-mail" data-i="' + i + '" aria-pressed="' + ail + '">Ailleurs</button></div>'
+    + (ail ? '<input class="l27a-ail l28t-ail" id="l28t-ail-' + i + '" data-i="' + i + '" type="text" maxlength="49" value="' + esc(t) + '" placeholder="Où ? (facultatif) : genou droit…" aria-label="Où est la gêne ? (facultatif)">' : ''); }
+(function () { var s0 = ecranSeance; ecranSeance = function () { var h = s0.apply(this, arguments), b = brouillon();
+  E.ex.forEach(function (x, i) { if (b.f[i] !== 1 || !b.g[i]) return; var a = '<div class="v6-gene" id="v6-gene-' + i + '">', k = h.indexOf(a); if (k < 0) return; var f = h.indexOf('</div>', k); if (f < 0) return; f += 6; h = h.slice(0, f) + l28tOu(b, i) + h.slice(f); });
+  return h; }; })();
+A['l28t-mou'] = function (el) { var b = brouillon(), i = +el.dataset.i, O = l28tObj(b, 'l28tO'); O[i] = O[i] === el.dataset.v ? '' : String(el.dataset.v).slice(0, 60); sauver(); V.garde = true; };
+A['l28t-mail'] = function (el) { var b = brouillon(), i = +el.dataset.i, O = l28tObj(b, 'l28tO'), o = String(O[i] || ''); O[i] = o === L27A_AIL || o.indexOf(L27A_AIL + ' : ') === 0 ? '' : L27A_AIL; sauver(); V.garde = true;
+  setTimeout(function () { var c = document.getElementById('l28t-ail-' + i); if (c && O[i]) try { c.focus(); } catch (e) {} }, 0); };
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.classList || !t.classList.contains('l28t-ail') || !E || E.t !== 's' || !ETAT) return; var b = brouillon(), i = +t.dataset.i, s = t.value.replace(/\s+/g, ' ').trim().slice(0, 49);
+  l28tObj(b, 'l28tO')[i] = s ? L27A_AIL + ' : ' + s : L27A_AIL; sauver(); });
+(function () { var g0 = A.gene; A.gene = function (el) { var r = g0.apply(this, arguments); if (!el.dataset.v) delete l28tObj(brouillon(), 'l28tO')[+el.dataset.i]; return r; }; })();
+/* --- RET-860 : la Difficulté de 0 à 10 à la fin de la séance maison, la même colonne qu'en salle (DES-319) --- */
+function l28tColDif(v) { return l27aColDif(v).replace(/data-act="l27a-dif"/g, 'data-act="l28t-dif"').replace('id="l27a-col"', 'id="l28t-col"').replace('id="l27a-dl"', 'id="l28t-dl"').replace('id="l27a-dlm"', 'id="l28t-dlm"').replace('<div class="l27a-dif">', '<div class="l27a-dif l28t-dif" id="l28t-dif">'); }
+(function () { var f0 = ecranSeanceFin; ecranSeanceFin = function () { var h = f0.apply(this, arguments), b = brouillon(), k = h.indexOf('<div><h2>Plutôt…</h2>');
+  if (k < 0 || h.indexOf('<div class="v6-duo">') < 0) return h; h = h.slice(0, k) + l28tColDif(b.rpe) + h.slice(k); return h.replace('<div class="v6-duo">', '<div class="v6-duo l27a-duo">'); }; })();
+A['l28t-dif'] = function (el) { var n = +el.dataset.v, b = brouillon(); garderMot(); if (n >= 0 && n <= 10) b.rpe = n; sauver(); V.garde = true; };
+function l28tBrancherDif() { var col = document.getElementById('l28t-col'); if (!col) return; var vu = null, glisse = false;
+  var valeur = function (ev) { var el = document.elementFromPoint(ev.clientX, ev.clientY), b = el && el.closest ? el.closest('#l28t-col button') : null; if (b) return +b.dataset.v; var r = col.getBoundingClientRect(); return ev.clientY < r.top ? 10 : ev.clientY > r.bottom ? 0 : null; };
+  var montrer = function (v) { if (v == null || v === vu) return; vu = v; [].forEach.call(col.querySelectorAll('button'), function (x) { var k = +x.dataset.v; x.classList.toggle('on', v >= 1 && k <= v); x.setAttribute('aria-pressed', k === v); });
+    document.getElementById('l28t-dl').textContent = v; document.getElementById('l28t-dlm').textContent = L27A_DIF[v]; };
+  var fin = function () { if (!glisse) return; glisse = false; if (vu == null || !E || !ETAT) return; garderMot(); brouillon().rpe = vu; sauver(); };
+  col.addEventListener('pointerdown', function (ev) { glisse = true; montrer(valeur(ev)); });
+  col.addEventListener('pointermove', function (ev) { if (glisse) montrer(valeur(ev)); });
+  col.addEventListener('pointerup', fin); col.addEventListener('pointercancel', fin); }
+(function () { var a0 = apresRendu; apresRendu = function () { var r = a0.apply(this, arguments); try { l28tBrancherDif(); } catch (e) {} return r; }; })();
+/* la ligne du journal : o (l'endroit de la gêne des exercices faits) et rpe (la Difficulté), dans la case 6 */
+(function () { var n0 = A.noter; A.noter = function () { var b = brouillon(), r = n0.apply(this, arguments), l = V.ecran === 'resume' ? ligneDu(b.d) : null; if (!l) return r;
+  var O = l28tObj(b, 'l28tO'), o = E.ex.map(function (x, i) { return b.f[i] === 1 && b.g[i] && O[i] ? String(O[i]).slice(0, 60) : ''; }), plus = l[6] && typeof l[6] === 'object' ? l[6] : {}, n = 0;
+  if (o.some(Boolean)) { plus.o = o; n++; } if (typeof b.rpe === 'number' && b.rpe >= 0 && b.rpe <= 10) { plus.rpe = b.rpe; n++; }
+  if (n) { while (l.length < 6) l.push(''); l[6] = plus; sauver(); } return r; }; })();
+/* ===== fin du lot T de la 2.8 (téléphone du patient) ===== */
 })();
 </script>
 </body>
