@@ -70,7 +70,7 @@ function ligneTest(x, i) { var r = S.r[i] || {}, v = S.v[i] || {}, cs = cotesT(x
   if (x.u) h += '<div class="tv">' + cs.map(function (c) { return '<label>' + (cs.length > 1 ? c : 'Valeur') + '<input class="nb" inputmode="decimal" data-s="v" data-i="' + i + '" data-c="' + c + '" value="' + esc(propre(v[c])) + '" aria-label="' + esc(x.n + ', valeur' + (libCote(c) ? ' ' + libCote(c) : '')) + '">' + (x.u === 'val' ? '' : esc(x.u)) + '</label>'; }).join('')
     + (sec ? '<button data-a="chrono-test" data-i="' + i + '">Chronométrer</button>' : '') + '</div>';
   return h + '</div>'; }
-function compteTxt(c) { return c.tc + ' sur ' + c.tot + ' notés · touchez + ou −' + (B.T.some(function (x) { return x.c === 'GD'; }) ? ', à gauche et à droite' : '') + ' ; un test noté se replie, un toucher le rouvre.'; }
+function compteTxt(c) { return c.tc + ' sur ' + c.tot + ' notés · touche + ou −' + (B.T.some(function (x) { return x.c === 'GD'; }) ? ', à gauche et à droite' : '') + ' ; un test noté se replie, un toucher le rouvre.'; }
 function recHtml(c) { return '<div><b>' + c.t + '</b>' + (c.t > 1 ? 'tests' : 'test') + '</div><div><b>' + c.a + '</b>' + (c.a > 1 ? 'amplitudes' : 'amplitude') + '</div><div><b>' + c.c + '</b>' + (c.c > 1 ? 'chronos' : 'chrono') + '</div><div><b>' + c.n + '</b>note</div>' + (c.z ? '<div id="l25j-rec-z"><b>' + c.z + '</b>' + (c.z > 1 ? 'zones' : 'zone') + '</div>' : ''); }
 /* une valeur tapée : les comptes suivent sans redessiner l'écran (le clavier reste ouvert, la touche visée ensuite reste sous le doigt) */
 function majComptes() { if (B.m === 'r') { majPiedR(); return; } var c = comptes(), o = app.querySelector('.onglets'), p = document.getElementById('pr-compte'), r = document.getElementById('pr-rec'), b = document.getElementById('pr-renvoyer');
@@ -113,13 +113,13 @@ function feuilleInc() { var d = V.inc, x = B.A[d.i], cs = cotesA(x), ang = d.ang
 function feuilleRetour() { var r = V.code, h = '<div class="l26e1-ft"><button class="l26e1-ret" data-a="fermer" aria-label="Retour">' + L26E1_CHEV + '</button>' + (B.m === 'r' ? '<h1>Prêt à renvoyer</h1></div>' + relectureR() : '<h1>Renvoyer au Mac</h1></div>');
   if (!r) return h + '<p class="gros" id="pr-prep">Préparation du code…</p>';
   if (r.err) return h + '<p class="err" id="pr-code-err">' + esc(r.err) + '</p>';
-  h += '<p class="gros">Au Mac, dans KINÉ : <b>Copier le code</b> ici puis ⌘V là-bas (presse-papiers partagé), ou montrez ce QR code à la caméra du Mac (« Retours du téléphone »).</p>';
+  h += '<p class="gros">Au Mac, dans KINÉ : <b>Copier le code</b> ici puis ⌘V là-bas (presse-papiers partagé), ou montre ce QR code à la caméra du Mac (« Retours du téléphone »).</p>';
   h += r.qr ? '<div class="qr" id="pr-qr">' + r.qr + '</div>' : '<p class="petit" id="pr-qr-long">Trop long pour un QR code : copiez le code.</p>';
   h += '<button class="btn" id="pr-copier" data-a="copier">' + (V.msg === 'copie' ? COCHE + 'Code copié' : 'Copier le code') + '</button>';
   var plus = []; if (navigator.share) plus.push('<button class="btn sec" data-a="partager">Partager (AirDrop…)</button>'); if (B.mel) plus.push('<a class="btn sec" id="pr-mail" href="mailto:' + encodeURIComponent(B.mel) + '?subject=' + encodeURIComponent('Retour KINÉ · ' + (B.m === 'r' ? 'réévaluation' : 'examen')) + '&body=' + encodeURIComponent(r.code) + '">Mail à moi-même</a>');
   if (plus.length) h += '<div class="' + (plus.length > 1 ? 'duo' : '') + '">' + plus.join('') + '</div>';
   h += '<textarea class="code" id="pr-code" readonly aria-label="Le code à coller dans KINÉ">' + esc(r.code) + '</textarea>';
-  h += '<p class="petit">' + (r.chiffre ? 'Code chiffré, sans nom : seul votre Mac sait le lire.' : 'Ce téléphone ne chiffre pas : le code part en clair, sans nom.') + ' Une fois rangé au Mac, effacez ce téléphone.</p>';
+  h += '<p class="petit">' + (r.chiffre ? 'Code chiffré, sans nom : seul ton Mac sait le lire.' : 'Ce téléphone ne chiffre pas : le code part en clair, sans nom.') + ' Une fois rangé au Mac, effacez ce téléphone.</p>';
   h += '<button class="btn rouge" data-a="effacer">' + (V.efface ? 'Toucher encore pour tout effacer' : 'Effacer de ' + l25jIci()) + '</button>';
   return h; }
 
@@ -244,7 +244,7 @@ function resR(x, k) { var v = S.r[k], e = ecartR(x, v), loin = l27bLoin(x, v);
 function carteR(x, k) { var rangee = faiteR(k) && V.ouvre !== k;
   return '<section class="rc' + (rangee ? ' range' : '') + (V.vient === k ? ' vient' : '') + '" id="pr-r-' + k + '" data-y="' + x.y + '">' + (rangee ? resR(x, k) : '<h2>' + esc(x.n) + '</h2>' + avantR(x) + corpsR(x, k)) + '</section>'; }
 function piedR() { var c = comptesR(), reste = c.tot - c.n, rien = !c.n && !S.dec && !S.n.trim();
-  return '<footer class="rpied" id="pr-pied"><p><b id="pr-p1">' + (c.n ? pl(c.m, 'mesurée') + (c.a ? ' · ' + c.a + ' pour plus tard' : '') : 'Rien de noté') + '</b><span id="pr-p2">' + (!c.n ? 'Ce que vous ne touchez pas reste comme avant.' : reste ? reste + ' pas touchée' + (reste > 1 ? 's' : '') + ' : comme avant.' : 'Tout est passé en revue.') + '</span></p>'
+  return '<footer class="rpied" id="pr-pied"><p><b id="pr-p1">' + (c.n ? pl(c.m, 'mesurée') + (c.a ? ' · ' + c.a + ' pour plus tard' : '') : 'Rien de noté') + '</b><span id="pr-p2">' + (!c.n ? 'Ce que tu ne touches pas reste comme avant.' : reste ? reste + ' pas touchée' + (reste > 1 ? 's' : '') + ' : comme avant.' : 'Tout est passé en revue.') + '</span></p>'
     + '<button class="btn" id="pr-renvoyer" data-a="renvoyer"' + (rien ? ' disabled' : '') + '>Renvoyer au Mac</button></footer>'; }
 function rendreR(garde) { var y = window.scrollY, c = comptesR(), f0 = null, h = '';
   B.R.forEach(function (x, k) { if (x.f !== f0) { f0 = x.f; h += '<div class="gt rf">' + esc(x.f) + '</div>'; } h += carteR(x, k); });
@@ -336,11 +336,11 @@ function l25jSvg() { var C = l25jC(), z = S.z || {};
   h += '</g><path class="l25j-bord" d="' + C.masque + '"/><g class="l25j-lims">' + C.limites.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>';
   return h + '<g class="l25j-lab" aria-hidden="true"><text x="390" y="1196" text-anchor="middle">Face</text><text x="250" y="1196" text-anchor="middle">D</text><text x="530" y="1196" text-anchor="middle">G</text><text x="902" y="1196" text-anchor="middle">Dos</text><text x="762" y="1196" text-anchor="middle">G</text><text x="1042" y="1196" text-anchor="middle">D</text></g></svg>'; }
 function l25jDouleurs() { var C = l25jC();
-  if (!C) { l25jCharger(); return '<section id="pr-ecran" data-ecran="dl"><h1>Douleurs</h1><p class="' + (L25J_CHARGE === 3 ? 'err' : 'petit') + '" id="l25j-attente">' + (L25J_CHARGE === 3 ? 'Le schéma n’a pas pu s’ouvrir : rechargez la page.' : 'Ouverture du schéma…') + '</p></section>'; }
+  if (!C) { l25jCharger(); return '<section id="pr-ecran" data-ecran="dl"><h1>Douleurs</h1><p class="' + (L25J_CHARGE === 3 ? 'err' : 'petit') + '" id="l25j-attente">' + (L25J_CHARGE === 3 ? 'Le schéma n’a pas pu s’ouvrir : recharge la page.' : 'Ouverture du schéma…') + '</p></section>'; }
   var ty = V.l25jType || C.types[0][0], z = S.z || {}, l = Object.keys(z);
   var pal = C.types.map(function (x, i) { return '<button data-a="l25j-type" data-v="' + esc(x[0]) + '" aria-pressed="' + (ty === x[0]) + '"><i style="background:var(--t' + (i + 1) + ')"></i>' + esc(x[1]) + '</button>'; }).join('');
   var li = l.length ? '<ul class="l25j-liste" id="l25j-liste">' + l.map(function (k) { var t = C.types.filter(function (x) { return x[0] === z[k]; })[0]; return '<li><i style="background:' + l25jCouleur(z[k]) + '"></i><span>' + esc(l25jNom(k)) + '<small>' + esc(t ? t[1] : 'sans type') + '</small></span><button data-a="l25j-oter" data-v="' + esc(k) + '" aria-label="' + esc('Retirer ' + l25jNom(k)) + '">Retirer</button></li>'; }).join('') + '</ul>' : '<p class="petit" id="l25j-aucune">Aucune zone touchée.</p>';
-  return '<section id="pr-ecran" data-ecran="dl" class="l25j-dl"><div class="l25j-sch">' + l25jSvg() + '</div><div class="l25j-pan"><h1>Douleurs</h1><p class="petit">Choisissez le type, puis touchez les zones ; toucher encore une zone la retire.</p>'
+  return '<section id="pr-ecran" data-ecran="dl" class="l25j-dl"><div class="l25j-sch">' + l25jSvg() + '</div><div class="l25j-pan"><h1>Douleurs</h1><p class="petit">Choisis le type, puis touche les zones ; toucher encore une zone la retire.</p>'
     + '<div class="l25j-types" id="l25j-types" role="group" aria-label="Type de douleur">' + pal + '</div><h2>' + (l.length ? pl(l.length, 'zone') + ' notée' + (l.length > 1 ? 's' : '') : 'Les zones') + '</h2>' + li
     + '<button class="btn sec" data-a="l25j-vue" data-v="ex">Retour à l’examen</button><p class="rien">Les zones partent au Mac avec « Renvoyer au Mac » ; il les range dans le schéma du bilan.</p></div></section>'; }
 function l25jZonesRetour() { var z = S && S.z || {}; return Object.keys(z).slice(0, 94).map(function (k) { return [k, typeof z[k] === 'string' ? z[k] : '']; }); }
@@ -399,7 +399,7 @@ function l27bCorps(x, k) { var v = S.r[k], cs = cotesR(x), h = '';
     return h + (x.c === 'gd' && !x.ns ? '<p class="l27b-sym" id="l27b-sym-' + k + '">' + l27bSymHtml(x, t) + '</p>' : '') + '<div class="rinc"><button class="prim" data-a="r-ok" data-k="' + k + '">C’est noté</button></div>' + l27bMac(x, k); }
   if (x.y === 'ech') return '<div class="rpm l27b-ech" style="grid-template-columns:repeat(' + Math.max(2, x.o.length) + ',1fr)">' + x.o.map(function (o) { return '<button data-a="r-choix" data-k="' + k + '" data-v="' + esc(o[0]) + '" aria-pressed="' + (v === o[0]) + '" aria-label="' + esc(x.n + ' : ' + o[1]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' + l27bMac(x, k);
   var m = V.tmp[k] || (V.tmp[k] = {t: typeof v === 'string' && v !== 'mac' ? v : ''}), id = 'l27b-t-' + k;
-  return '<div class="rnote l27b-txt"><textarea id="' + id + '" data-s="rt" data-k="' + k + '" rows="2" maxlength="200" placeholder="Ce que vous voyez, en quelques mots" aria-label="' + esc(x.n) + '">' + esc(m.t || '') + '</textarea>' + l27bMicro(id, 'Dicter : ' + x.n) + '</div>' + l27bGarde()
+  return '<div class="rnote l27b-txt"><textarea id="' + id + '" data-s="rt" data-k="' + k + '" rows="2" maxlength="200" placeholder="Ce que tu vois, en quelques mots" aria-label="' + esc(x.n) + '">' + esc(m.t || '') + '</textarea>' + l27bMicro(id, 'Dicter : ' + x.n) + '</div>' + l27bGarde()
     + '<div class="rinc"><button class="prim" data-a="r-ok" data-k="' + k + '">C’est noté</button></div>' + l27bMac(x, k); }
 /* − et + d'une mesure : 0,5 kg, 0,1 s, 1 sinon ; la première touche part de la valeur de la dernière fois */
 function l27bPas(x, k, c, sens) { var t = V.tmp[k], p = x.u === 'kg' ? 0.5 : x.u === 's' ? 0.1 : 1; t[c] = t[c] == null ? (x.av[c] != null ? x.av[c] : sens > 0 ? p : 0) : Math.max(0, Math.round((t[c] + sens * p) * 100) / 100);
@@ -414,8 +414,8 @@ function l27bOk(x, k) { var t = V.tmp[k]; if (!t) return;
 /* --- ERG-237 : la dictée de la page --- */
 function l27bSR() { if (V.l27bSans) return null; try { return window.SpeechRecognition || window.webkitSpeechRecognition || null; } catch (z) { return null; } }
 function l27bMicro(id, lab) { var on = !!(V.dic && V.dic.id === id); return '<button class="micb' + (on ? ' l27b-ecoute' : '') + '" data-a="dicter" data-c="' + id + '" data-l="' + esc(lab) + '" aria-pressed="' + on + '" aria-label="' + esc(on ? 'Arrêter la dictée' : lab) + '">' + MICRO + '</button>'; }
-function l27bMicTxt(id) { return V.dic && V.dic.id === id ? 'J’écoute… touchez pour arrêter' : l27bSR() ? 'Touchez pour dicter, touchez pour arrêter' : 'Touchez, puis le micro du clavier pour dicter'; }
-function l27bGarde() { return l27bSR() ? '<p class="petit l27b-garde">Dictez sans nom : les initiales seulement.</p>' : ''; }
+function l27bMicTxt(id) { return V.dic && V.dic.id === id ? 'J’écoute… touche pour arrêter' : l27bSR() ? 'Touche pour dicter, touche pour arrêter' : 'Touchez, puis le micro du clavier pour dicter'; }
+function l27bGarde() { return l27bSR() ? '<p class="petit l27b-garde">Dicte sans nom : les initiales seulement.</p>' : ''; }
 function l27bEcrire(id, t) { var el = document.getElementById(id); if (!el) return; t = String(t).slice(0, Number(el.getAttribute('maxlength')) || 4000); el.value = t;
   if (el.dataset.s === 'n') S.n = t; else if (el.dataset.s === 'rt') { var k = Number(el.dataset.k); (V.tmp[k] = V.tmp[k] || {}).t = t; } }
 function l27bMicMaj() { Array.prototype.forEach.call(app.querySelectorAll('[data-a=dicter]'), function (b) { var on = !!(V.dic && V.dic.id === (b.dataset.c || 'pr-note')); b.classList.toggle('l27b-ecoute', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Arrêter la dictée' : b.dataset.l || 'Dicter'); });
@@ -480,11 +480,11 @@ app.addEventListener('input', function (ev) { var t = ev.target; if (!B || !t ||
 /* --- l'ouverture --- */
 function dire(titre, texte) { app.className = ''; app.innerHTML = '<div class="hp">' + LOGO + '<b>KINÉ</b><span class="l26e1-role">praticien</span></div><h1 id="pr-msg">' + esc(titre) + '</h1><p>' + esc(texte) + '</p>'; }
 function ouvrir() { var h = location.hash;
-  if (typeof Codec !== 'object' || typeof QR !== 'object') { dire('Page incomplète', 'Rechargez la page : un de ses fichiers n’est pas arrivé.'); return; }
+  if (typeof Codec !== 'object' || typeof QR !== 'object') { dire('Page incomplète', 'Recharge la page : un de ses fichiers n’est pas arrivé.'); return; }
   if (!h || h === '#') { dire('Le téléphone du praticien', 'Cette page s’ouvre depuis KINÉ, au Mac : dans le dossier, « ⋯ » puis « Sur mon téléphone », et visez le QR code. Elle ne garde rien.'); return; }
   Codec.lireAller(h).then(function (o) { var b = lireBillet(o);
     if (!b) { dire('Ce lien n’est pas un examen', 'Reprenez le QR code au Mac : dossier, « ⋯ », « Sur mon téléphone ».'); return; }
-    if (Number(o.pv) > VERSION_PRATICIEN) { dire('Cette page doit être mise à jour', 'Le Mac envoie un examen plus récent que cette page : rechargez-la, ou redéposez le dossier telephone/ de KINÉ.'); return; }
+    if (Number(o.pv) > VERSION_PRATICIEN) { dire('Cette page doit être mise à jour', 'Le Mac envoie un examen plus récent que cette page : recharge-la, ou redépose le dossier telephone/ de KINÉ.'); return; }
     B = b; V.tmp = {}; V.ouvre = null; V.l27bT = null; V.l27bAj = 0; V.l27bQ = ''; S = relire(); l27bPoser(); V.ecran = 1; V.l25jVue = 'ex'; rendre(); },
   function (z) { dire(z && z.message === 'ancien' ? 'Téléphone trop ancien' : 'Lien illisible', z && z.message === 'ancien' ? 'Ce navigateur ne sait pas ouvrir ce lien : mettez le téléphone à jour.' : 'Le lien est abîmé ou incomplet : reprenez le QR code au Mac.'); }); }
 /* ===== 2.7, lot G5 (RET-839) : « Renvoyer au Mac » copie le code d'office, pendant le toucher (iOS ne laisse écrire le presse-papiers que là) : le code se
@@ -612,5 +612,32 @@ app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !B ||
 /* ===== fin du lot T de la 2.8 (praticien) ===== */
 window.addEventListener('hashchange', function () { if (V.efface !== 2 || location.hash.length > 1) { V.efface = 0; ouvrir(); } });
 try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (z) { /* sans copie hors connexion */ }
+/* ===== 3.0, lot T (l30t) : le praticien au téléphone. V-16 un seul écran qui défile (Tests, puis Amplitudes et chrono, puis Note), un seul compteur
+   (celui de la barre du bas), une seule phrase d'aide ; V-17 le test au dessin de « À faire » (G et D sur deux rangées, le sens écrit sur les touches) ;
+   V-18 « Effacer de ce téléphone » dans le menu ⋯ du bandeau, et proposé après l'envoi (la feuille « Renvoyer au Mac ») ; le tutoiement (audit, page 1,
+   point 17). La tablette (colonnes, schéma) et la réévaluation rapide ne changent pas. Rien ne change dans le billet ni dans le retour. ===== */
+function l30tUnEcran() { return !!B && B.m !== 'r' && B.m !== 's' && l25jClasse() === 'tel' && V.l25jVue !== 'dl'; }
+function l30tRpm(x, i) { var r = S.r[i] || {}, cs = cotesT(x);
+  return cs.map(function (c) { var lib = function (v) { return esc(x.n + (libCote(c) ? ', ' + libCote(c) : '') + ' : ' + (v === 'pos' ? 'positif' : 'négatif')); };
+    return '<div class="rpm' + (cs.length > 1 ? ' cote' : '') + ' l30t-rpm">' + (cs.length > 1 ? '<em>' + c + '</em>' : '') + '<button class="p" data-a="res" data-i="' + i + '" data-c="' + c + '" data-v="pos" aria-pressed="' + (r[c] === 'pos') + '" aria-label="' + lib('pos') + '">+<small>positif, douleur connue</small></button><button class="m" data-a="res" data-i="' + i + '" data-c="' + c + '" data-v="neg" aria-pressed="' + (r[c] === 'neg') + '" aria-label="' + lib('neg') + '">−<small>négatif</small></button></div>'; }).join(''); }
+(function () { var l0 = ligneTest; ligneTest = function (x, i) { var h = l0.apply(this, arguments); if (!l30tUnEcran() || h.indexOf('<div class="tl">') < 0) return h;
+  return h.replace(/<div class="tl">[\s\S]*?<\/div>/, '<div class="tl l30t-tl"><span class="tn">' + esc(x.n) + '</span></div>' + l30tRpm(x, i)); }; })();
+(function () { var r0 = rendre; rendre = function (garde) { r0.apply(this, arguments); try { l30tPoser(garde); } catch (e) {} }; })();
+function l30tPoser(garde) { if (!B) return; var q = function (s) { return app.querySelector(s); }, qa = function (s) { return [].slice.call(app.querySelectorAll(s)); };
+  var hp = q('.hp'); if (hp && !q('#l30t-pts') && B.m !== 'r') { hp.insertAdjacentHTML('beforeend', '<button class="l30t-pts" id="l30t-pts" data-l30t="menu" aria-label="Plus" aria-haspopup="true" aria-expanded="' + !!V.l30tMenu + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>');
+    if (V.l30tMenu) hp.insertAdjacentHTML('afterend', '<div class="l30t-menu" id="l30t-menu" role="menu"><button class="l30t-rouge" data-a="effacer" role="menuitem">' + (V.efface ? 'Toucher encore pour tout effacer' : 'Effacer de ' + l25jIci()) + '</button></div>'); }
+  var ef = q('#pr-ecran #pr-effacer'); if (ef && B.m !== 'r') ef.classList.add('l30t-cache');   /* V-18 : plus sous la note (caché, ses repères gardés) ; la réévaluation rapide garde le sien */
+  if (!l30tUnEcran() || V.feuille === 'inc') return;
+  var sec = q('#pr-ecran'); if (!sec) return; var y = window.scrollY;
+  if (sec.dataset.ecran !== 'tout') { sec.dataset.ecran = 'tout'; sec.innerHTML = ecranTests() + ecranAmpl().replace('<h1>Amplitudes</h1>', '<h2 class="l30t-h" id="l30t-ampl">Amplitudes</h2>') + ecranNote().replace('<h1>Note</h1>', '<h2 class="l30t-h" id="l30t-note">Note</h2>'); }
+  var on = q('.onglets'); if (on) on.remove();
+  qa('#pr-ecran [data-a=ecran]').forEach(function (x) { x.remove(); });
+  ['#pr-compte', '#pr-ecran .rien', '#l27b-chr-l', '#pr-rec', '#pr-ecran #pr-effacer'].forEach(function (s) { qa(s).forEach(function (x) { if (s === '#pr-rec' && x.previousElementSibling && x.previousElementSibling.tagName === 'H2') x.previousElementSibling.classList.add('l30t-cache'); x.classList.add('l30t-cache'); }); });   /* cachés, leurs repères gardés */
+  var dl = q('#l27b-dic-l'); if (dl) dl.classList.add('l30t-cache');
+  var p2 = q('#l26e1-pied p span'); if (p2) p2.classList.add('l30t-cache');
+  if (garde) window.scrollTo(0, y); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l30t]') : null; if (el && el.dataset.l30t === 'menu') { V.l30tMenu = !V.l30tMenu; rendre(true); return; }
+  if (V.l30tMenu && !(ev.target.closest && (ev.target.closest('#l30t-menu') || ev.target.closest('#l30t-pts')))) { V.l30tMenu = false; var m = document.getElementById('l30t-menu'); if (m) m.remove(); } }, true);
+/* ===== fin du lot T de la 3.0 (praticien) ===== */
 ouvrir();
 })();
