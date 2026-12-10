@@ -639,5 +639,359 @@ function l30tPoser(garde) { if (!B) return; var q = function (s) { return app.qu
 app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l30t]') : null; if (el && el.dataset.l30t === 'menu') { V.l30tMenu = !V.l30tMenu; rendre(true); return; }
   if (V.l30tMenu && !(ev.target.closest && (ev.target.closest('#l30t-menu') || ev.target.closest('#l30t-pts')))) { V.l30tMenu = false; var m = document.getElementById('l30t-menu'); if (m) m.remove(); } }, true);
 /* ===== fin du lot T de la 3.0 (praticien) ===== */
+/* ===== 3.3, lot T (l33t), praticien version 5 : le recueil par type de test (AME-330, 331, 335, 336, 342, 343, 344, 348, 349) ; la journée sur le téléphone
+   (AME-345, J4 à J9). Le contrat des clés : KINE-code/chantier-3-3/CONTRAT-33.md, § 10 et 11.
+   Le billet : une ligne de la réévaluation rapide (R, X) peut porter rc (« lax », « app », « sd », « saut »), qg et qn (la carte commune du KOOS), gj (« Garder
+   la mesure d'avant ») ; une amplitude (clé « ampl:… » ou tt « a ») reçoit la douleur, un questionnaire (clé « score:… » ou tt « s ») ses trois boutons. À
+   l'examen du bilan, un test T[i] peut porter rc ; toute amplitude reçoit la douleur. Le retour : un élément x de plus, au bout de la ligne (R : [i, v, x],
+   X : [j, v, x], T : [i, res, val, x], A : [i, v, m, x]) ; v est null quand seul x est noté. Une page d'avant ignore ces clés ; un Mac d'avant ignore x.
+   La saisie de chaque envoi est gardée sous sa clé (« kine-praticien:<envoi> ») : un brouillon par envoi. ===== */
+VERSION_PRATICIEN = 5;
+var L33T_RC = ['lax', 'app', 'sd', 'saut'];
+var L33T_ARRET = [['dur', 'Arrêt dur'], ['mou', 'Arrêt mou']];
+var L33T_APPUI = [['stable', 'Stable'], ['compense', 'Compense'], ['tientpas', 'Ne tient pas']];
+var L33T_CONF = [['oui', 'Confiant'], ['non', 'Pas confiant']];
+var L33T_SD = [['controle', 'Contrôlé'], ['peu', 'Compense un peu'], ['non', 'Ne contrôle pas']];
+var L33T_SD_P = [['genou', 'Genou en dedans'], ['bassin', 'Bassin'], ['tronc', 'Tronc'], ['force', 'Manque de force'], ['douleur', 'Douleur']];
+var L33T_OU = [['devant', 'Devant'], ['derriere', 'Derrière'], ['dedans', 'Dedans'], ['dehors', 'Dehors']];
+var L33T_CH = {lax: 'a', app: 'eq', sd: 'q'};
+var l33tLib = function (L, v) { var q = L.filter(function (z) { return z[0] === v; })[0]; return q ? q[1] : ''; };
+var l33tNb = function (s) { var n = Number(String(s == null ? '' : s).trim().replace(',', '.')); return String(s == null ? '' : s).trim() !== '' && Number.isFinite(n) && n >= 1 && n <= 400 ? Math.round(n * 10) / 10 : null; };
+var l33tDate = function (s) { return /^\d{4}-\d\d-\d\d$/.test(String(s || '')) ? String(s) : ''; };
+var l33tJ7 = function () { var d = new Date(); d.setDate(d.getDate() + 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+var l33tDfr = function (s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s || '')); return m ? m[3] + '/' + m[2] : ''; };
+function l33tSx() { if (!S) return {}; if (!S.x33 || typeof S.x33 !== 'object') S.x33 = {}; return S.x33; }
+function l33tSa() { if (!S) return {}; if (!S.x33a || typeof S.x33a !== 'object') S.x33a = {}; return S.x33a; }
+/* les côtés d'une ligne : ceux du test (G, D, A ou N) */
+function l33tCotes(x) { return B && B.m === 'r' ? cotesR(x) : cotesT(x); }
+/* le côté atteint, lu dans la région du billet (« genou D ») : AME-331 */
+function l33tAtteint() { var m = /\s([GD])$/.exec(String(B && B.rg || '')); return m ? m[1] : ''; }
+
+/* --- lire le billet --- */
+(function () { var f0 = l27bLigne; l27bLigne = function (x, i) { var l = f0.apply(this, arguments); if (!l || !x) return l;
+  try { var k = String(x.k || ''), ty = /^ampl:/.test(k) || x.tt === 'a' ? 'ampl' : /^score:/.test(k) || x.tt === 's' ? 'quest' : '';
+    if (l.y === 'pm' && L33T_RC.indexOf(x.rc) >= 0) l.rc = x.rc; else if (ty === 'ampl' && l.y === 'num') l.rc = 'ampl'; else if (ty === 'quest' && l.y === 'pat') l.rc = 'quest';
+    if (l.rc === 'quest' && typeof x.qg === 'string' && /^[A-Za-z0-9 ._-]{1,40}$/.test(x.qg)) { l.qg = x.qg; l.qn = txt(x.qn, 40) || x.qg; }
+    if (x.gj === 1 && l.d) l.gj = 1; } catch (z) { /* la ligne d'avant */ }
+  return l; }; })();
+lireBillet = (function (f) { return function (o) { var b = f.apply(this, arguments); if (!b || !o || b.m) return b;
+  try { var l = (Array.isArray(o.T) ? o.T : []).slice(0, MAX_T).filter(function (x) { return x && typeof x === 'object' && txt(x.n); }); b.T.forEach(function (x, i) { if (l[i] && L33T_RC.indexOf(l[i].rc) >= 0) x.rc = l[i].rc; }); } catch (z) { /* le billet d'avant */ }
+  return b; }; })(lireBillet);
+(function () { var f0 = relire; relire = function () { var s = f0.apply(this, arguments); try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (s && o && B && o.id === B.id && o.s) { if (o.s.x33 && typeof o.s.x33 === 'object') s.x33 = o.s.x33; if (o.s.x33a && typeof o.s.x33a === 'object') s.x33a = o.s.x33a; } } catch (z) { /* rien de gardé */ } return s; }; })();
+
+/* --- ce qui est noté : fait, le texte, l'élément x du retour --- */
+function l33tFait(rc, cs, o) { if (!o) return false;
+  if (rc === 'saut') return o.g != null && o.d != null;
+  if (L33T_CH[rc]) return cs.every(function (c) { return !!(o[c] && o[c][L33T_CH[rc]]); });
+  return false; }
+function l33tNCotes(rc, cs, o) { if (!o) return 0; if (rc === 'saut') return (o.g != null ? 1 : 0) + (o.d != null ? 1 : 0); return cs.filter(function (c) { return !!(o[c] && o[c][L33T_CH[rc]]); }).length; }
+function l33tCoteTxt(rc, s) { if (!s) return '';
+  if (rc === 'lax') return l33tLib(L33T_ARRET, s.a).toLowerCase();
+  if (rc === 'app') return [l33tLib(L33T_APPUI, s.eq), l33tLib(L33T_CONF, s.conf).toLowerCase()].filter(Boolean).join(', ');
+  var p = (Array.isArray(s.p) ? s.p : []).map(function (v) { return l33tLib(L33T_SD_P, v).toLowerCase(); }).filter(Boolean);
+  return [l33tLib(L33T_SD, s.q), p.join(', ')].filter(Boolean).join(' · '); }
+function l33tTexte(rc, cs, o) { if (!o) return '';
+  if (rc === 'saut') return ['g', 'd'].filter(function (c) { return o[c] != null; }).map(function (c) { return c.toUpperCase() + ' ' + nf1(o[c]); }).join(' · ') + ' cm';
+  return cs.filter(function (c) { return o[c]; }).map(function (c) { return (cs.length > 1 ? c + ' ' : '') + l33tCoteTxt(rc, o[c]); }).join(' · '); }
+function l33tDlTxt(d) { if (!d || !d.dl) return ''; var ou = (Array.isArray(d.ou) ? d.ou : []).map(function (v) { return l33tLib(L33T_OU, v).toLowerCase(); }).filter(Boolean); return 'douleur' + (ou.length ? ' ' + ou.join(', ') : ''); }
+/* l'élément x d'une ligne (contrat § 10) */
+function l33tX(rc, cs, o) { if (!o || typeof o !== 'object') return null; var x = {};
+  if (L33T_CH[rc]) cs.forEach(function (c) { var s = o[c], y = {}; if (!s) return; Object.keys(s).forEach(function (f) { if (f === 'p') { if (Array.isArray(s.p) && s.p.length) y.p = s.p.slice(0, 5); } else if (s[f]) y[f] = s[f]; }); if (Object.keys(y).length) x[c] = y; });
+  else if (rc === 'saut') { if (o.g != null) x.g = o.g; if (o.d != null) x.d = o.d; }
+  else if (rc === 'ampl') { if (o.dl) { x.dl = 1; if (Array.isArray(o.ou) && o.ou.length) x.ou = o.ou.slice(0, 4); } }
+  else if (rc === 'quest') { if (o.q === 'pas') x.q = 'pas'; else if (o.q === 'date' && l33tDate(o.d)) { x.q = 'date'; x.d = o.d; } }
+  if (o.ga) x.ga = 1;
+  return Object.keys(x).length ? x : null; }
+
+/* --- les touches du recueil (communes à l'examen et à la réévaluation rapide) --- */
+function l33tLigne(f, L, k, c, cs, s, nom, em) { return '<div class="rpm l33t-r' + L.length + (cs.length > 1 ? ' l33t-c' : '') + '">' + (cs.length > 1 ? '<em>' + (em ? c : '') + '</em>' : '')
+  + L.map(function (q) { return '<button type="button" data-l33t="r" data-k="' + k + '" data-c="' + c + '" data-f="' + f + '" data-v="' + q[0] + '" aria-pressed="' + (s[f] === q[0]) + '" aria-label="' + esc(nom + (cs.length > 1 ? ', ' + libCote(c) : '') + ' : ' + q[1]) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div>'; }
+function l33tRecueilH(rc, k, cs, o, nom) { o = o || {};
+  if (rc === 'saut') return '<div class="l33t-saut">' + ['g', 'd'].map(function (c) { return '<label class="l33t-cm"><em>' + c.toUpperCase() + '</em><input class="nb" inputmode="decimal" data-l33t-in="s" data-k="' + k + '" data-c="' + c + '" value="' + (o[c] != null ? esc(nf1(o[c])) : '') + '" aria-label="' + esc(nom + ', ' + libCote(c) + ', en cm') + '"><i>cm</i></label>'; }).join('') + '</div>';
+  return cs.map(function (c) { var s = o[c] || {};
+    if (rc === 'lax') return l33tLigne('a', L33T_ARRET, k, c, cs, s, nom, 1);
+    if (rc === 'app') return '<div class="l33t-cote">' + l33tLigne('eq', L33T_APPUI, k, c, cs, s, nom, 1) + l33tLigne('conf', L33T_CONF, k, c, cs, s, nom, 0) + '</div>';
+    var p = Array.isArray(s.p) ? s.p : [];
+    return '<div class="l33t-cote">' + l33tLigne('q', L33T_SD, k, c, cs, s, nom, 1) + '<div class="cibles l33t-p">' + L33T_SD_P.map(function (q) { return '<button type="button" data-l33t="p" data-k="' + k + '" data-c="' + c + '" data-v="' + q[0] + '" aria-pressed="' + (p.indexOf(q[0]) >= 0) + '" aria-label="' + esc(nom + (cs.length > 1 ? ', ' + libCote(c) : '') + ' : ' + q[1]) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div></div>'; }).join(''); }
+function l33tDouleurH(k, d, nom) { d = d || {}; var ou = Array.isArray(d.ou) ? d.ou : [];
+  return '<div class="cibles l33t-dl" id="l33t-dl-' + k + '"><button type="button" class="l33t-dlb" data-l33t="dl" data-k="' + k + '" aria-pressed="' + !!d.dl + '" aria-label="' + esc(nom + ' : douloureuse') + '">Douleur</button>'
+    + (d.dl ? L33T_OU.map(function (q) { return '<button type="button" data-l33t="ou" data-k="' + k + '" data-v="' + q[0] + '" aria-pressed="' + (ou.indexOf(q[0]) >= 0) + '" aria-label="' + esc(nom + ' : douleur ' + q[1].toLowerCase()) + '">' + esc(q[1]) + '</button>'; }).join('') : '<span class="petit">pas touchée : indolore</span>') + '</div>'; }
+
+/* --- l'examen du bilan --- */
+(function () { var f0 = l27bNote; l27bNote = function (i) { var x = B && B.T[i]; if (x && x.rc) return l33tFait(x.rc, cotesT(x), l33tSx()[i]); return f0.apply(this, arguments); }; })();
+(function () { var f0 = l27bPlie; l27bPlie = function (x, i) { if (!x || !x.rc) return f0.apply(this, arguments); var t = l33tTexte(x.rc, cotesT(x), l33tSx()[i]);
+  return '<button class="tr l27b-plie l33t-plie" id="pr-t-' + i + '" data-a="l27b-rouvrir" data-i="' + i + '" aria-label="' + esc(x.n + ' : ' + t + '. Toucher pour corriger') + '"><span class="rok" aria-hidden="true">✓</span><b>' + esc(x.n) + '</b><em>' + esc(t) + '</em></button>'; }; })();
+(function () { var f0 = ligneTest; ligneTest = function (x, i) { if (!x || !x.rc) return f0.apply(this, arguments); if (l27bNote(i) && V.l27bT !== i) return l27bPlie(x, i);
+  return '<div class="tr l33t-tr" id="pr-t-' + i + '" data-rc="' + x.rc + '"><div class="tl l33t-tl"><span class="tn">' + esc(x.n) + '</span></div>' + l33tRecueilH(x.rc, i, cotesT(x), l33tSx()[i], x.n) + '</div>'; }; })();
+(function () { var f0 = ligneAmpl; ligneAmpl = function (x, i) { var h = f0.apply(this, arguments); if (typeof h !== 'string' || h.slice(-6) !== '</div>') return h; return h.slice(0, -6) + l33tDouleurH(i, l33tSa()[i], x.n) + '</div>'; }; })();
+(function () { var f0 = comptes; comptes = function () { var c = f0.apply(this, arguments); if (!B || B.m) return c;
+  try { var sx = l33tSx(), sa = l33tSa(); B.T.forEach(function (x, i) { if (!x.rc) return; var n = l33tNCotes(x.rc, cotesT(x), sx[i]); c.tc += n; if (n) c.t++; });
+    B.A.forEach(function (x, i) { if (sa[i] && sa[i].dl && !cotesA(x).some(function (k) { return propre((S.a[i] || {})[k]); })) c.a++; }); } catch (z) { /* les comptes d'avant */ }
+  return c; }; })();
+objetRetour = (function (f) { return function () { var o = f.apply(this, arguments); if (!B || B.m || !o || !Array.isArray(o.T)) return o;
+  try { var sx = l33tSx(), sa = l33tSa();
+    B.T.forEach(function (x, i) { var xo = x.rc ? l33tX(x.rc, cotesT(x), sx[i]) : null; if (!xo) return; var row = o.T.filter(function (r) { return r[0] === i; })[0]; if (!row) { row = [i, {}, {}]; o.T.push(row); } row[3] = xo; });
+    B.A.forEach(function (x, i) { var xo = l33tX('ampl', [], sa[i]); if (!xo) return; var row = o.A.filter(function (r) { return r[0] === i; })[0]; if (!row) { row = [i, {}, {}]; o.A.push(row); } row[3] = xo; });
+    o.T.sort(function (a, b) { return a[0] - b[0]; }); o.A.sort(function (a, b) { return a[0] - b[0]; }); } catch (z) { /* le retour d'avant */ }
+  return o; }; })(objetRetour);
+
+/* --- la réévaluation rapide --- */
+(function () { var f0 = relireR; relireR = function () { var s = f0.apply(this, arguments); try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (s && o && o.id === B.id && o.s && o.s.x33 && typeof o.s.x33 === 'object') s.x33 = o.s.x33; } catch (z) { /* rien de gardé */ } return s; }; })();
+function l33tRc(x) { return x && x.rc && x.rc !== 'ampl' && x.rc !== 'quest' ? x.rc : ''; }
+(function () { var f0 = faiteR; faiteR = function (k) { var x = B.R[k], o = l33tSx()[k]; if (x && o && (o.ga || (l33tRc(x) && l33tFait(x.rc, cotesR(x), o)) || (x.rc === 'quest' && l33tX('quest', [], o)))) return true; return f0.apply(this, arguments); }; })();
+(function () { var f0 = valTxtR; valTxtR = function (x, v) { var k = B && B.R ? B.R.indexOf(x) : -1, o = k >= 0 ? l33tSx()[k] : null;
+  if (o && o.ga) return 'gardé : ' + x.d + (x.j ? ' du ' + x.j : '');
+  if (o && l33tRc(x)) return l33tTexte(x.rc, cotesR(x), o);
+  if (o && x.rc === 'quest' && o.q === 'pas') return 'pas cette fois';
+  if (o && x.rc === 'quest' && o.q === 'date') return 'à envoyer le ' + l33tDfr(o.d);
+  var t = f0.apply(this, arguments); if (x.rc === 'quest' && v === 1) return 'à envoyer au patient';
+  return x.rc === 'ampl' && o && o.dl ? t + ' · ' + l33tDlTxt(o) : t; }; })();
+(function () { var f0 = ecartR; ecartR = function (x, v) { var k = B && B.R ? B.R.indexOf(x) : -1, o = k >= 0 ? l33tSx()[k] : null; if (l33tRc(x) || (o && (o.ga || o.q))) return null; return f0.apply(this, arguments); }; })();
+function l33tGarde(x, k) { if (!x.gj) return ''; var o = l33tSx()[k] || {};
+  return '<div class="l33t-ga"><button type="button" data-l33t="ga" data-k="' + k + '" aria-pressed="' + !!o.ga + '">Garder ' + esc(x.d) + (x.j ? ' du ' + esc(x.j) : '') + '</button><span class="petit">mesure de moins de 14 jours</span></div>'; }
+function l33tQuest(x, k) { var o = l33tSx()[k] || {}, v = S.r[k], b = function (q, lib, sous, on) { return '<button type="button" data-l33t="q" data-k="' + k + '" data-v="' + q + '" aria-pressed="' + on + '">' + esc(lib) + (sous ? '<small>' + esc(sous) + '</small>' : '') + '</button>'; };
+  return '<div class="rpm r3 l33t-q">' + b('envoi', 'Envoyer maintenant', 'depuis le Mac, au retour', v === 1 && !o.q) + b('pas', 'Pas cette fois', 'retiré de cette réévaluation', o.q === 'pas') + b('date', 'À une date', o.q === 'date' ? 'le ' + l33tDfr(o.d) : '', o.q === 'date') + '</div>'
+    + (o.q === 'date' ? '<label class="l33t-date">Le <input type="date" data-l33t-in="qd" data-k="' + k + '" value="' + esc(l33tDate(o.d)) + '" aria-label="' + esc((x.qn || x.n) + ' : la date') + '"></label><div class="rinc"><button class="prim" type="button" data-l33t="ok" data-k="' + k + '">C’est noté</button></div>' : ''); }
+/* AME-331 : une amplitude des deux côtés, le côté atteint connu et le côté sain déjà mesuré : le côté sain reprend sa dernière mesure, « Mesurer aussi le côté sain » le rouvre */
+function l33tSain(x, k) { var a = l33tAtteint(); if (x.rc !== 'ampl' || x.c !== 'gd' || !a) return ''; var s = a === 'G' ? 'd' : 'g'; return x.av && x.av[s] != null && !(V.l33tSain || {})[k] ? s : ''; }
+(function () { var f0 = corpsR; corpsR = function (x, k) { var rc = l33tRc(x);
+  if (rc) return l33tGarde(x, k) + l33tRecueilH(rc, k, cotesR(x), l33tSx()[k], x.n) + (rc !== 'lax' ? '<div class="rinc"><button class="prim" type="button" data-l33t="ok" data-k="' + k + '">C’est noté</button></div>' : '');
+  if (x.rc === 'quest') return l33tGarde(x, k) + l33tQuest(x, k);
+  var h = f0.apply(this, arguments);
+  if (x.rc === 'ampl' && typeof h === 'string') { var s = l33tSain(x, k);
+    if (s) { var t = V.tmp[k] || {}, parts = h.split('<div class="rnum cote">'), j = -1; parts.forEach(function (p, n) { if (n && p.indexOf('<em>' + s.toUpperCase() + '</em>') === 0) j = n; });
+      if (j > 0) { var fin = parts[j].indexOf('+</button></div>'); if (fin > 0) { parts[j] = parts[j].slice(fin + '+</button></div>'.length); h = parts.slice(0, j).join('<div class="rnum cote">') + '<p class="l33t-sain" id="l33t-sain-' + k + '"><span>Côté sain (' + s.toUpperCase() + ') : <b>' + esc(nf1(t[s] != null ? t[s] : x.av[s]) + uniteR(x)) + '</b>, repris de la dernière mesure</span><button type="button" data-l33t="sain" data-k="' + k + '">Mesurer aussi le côté sain</button></p>' + parts[j] + (j + 1 < parts.length ? '<div class="rnum cote">' + parts.slice(j + 1).join('<div class="rnum cote">') : ''); } } }
+    var i = h.indexOf('<div class="rinc">'), dl = l33tDouleurH(k, l33tSx()[k], x.n); h = i < 0 ? h + dl : h.slice(0, i) + dl + h.slice(i); }
+  return l33tGarde(x, k) + h; }; })();
+/* le KOOS : une carte pour ses cinq lignes (qg), au nom de la carte (qn) */
+(function () { var f0 = carteR; carteR = function (x, k) { if (x && x.qg) { for (var n = 0; n < k; n++) if (B.R[n] && B.R[n].qg === x.qg) return ''; }
+  var h = f0.apply(this, arguments); if (x && x.qg && x.qn && typeof h === 'string') h = h.replace('<h2>' + esc(x.n) + '</h2>', '<h2>' + esc(x.qn) + '</h2>').replace('<b>' + esc(x.n) + '</b>', '<b>' + esc(x.qn) + '</b>'); return h; }; })();
+objetRetourR = (function (f) { return function () { var o = f.apply(this, arguments); if (!o || !Array.isArray(o.R)) return o;
+  try { var sx = l33tSx(); B.R.forEach(function (x, k) { var xo = l33tX(x.rc || '', cotesR(x), sx[k]); if (!xo) return; var id = x.plus ? x.j : x.i, l = x.plus ? (o.X = o.X || []) : o.R, row = l.filter(function (r) { return r[0] === id; })[0];
+      if (!row) { row = [id, null]; l.push(row); } if (row[1] === undefined) row[1] = null; row[2] = xo; });
+    o.R.forEach(function (r) { if (r[1] === undefined) r[1] = null; }); } catch (z) { /* le retour d'avant */ }
+  return o; }; })(objetRetourR);
+/* les lignes d'un même questionnaire (le KOOS) prennent le même choix */
+function l33tGroupe(k) { var x = B.R[k]; if (!x || !x.qg) return [k]; var l = []; B.R.forEach(function (y, n) { if (y.qg === x.qg) l.push(n); }); return l; }
+
+/* --- les touches --- */
+function l33tClic(el) { var a = el.dataset.l33t, k = Number(el.dataset.k), c = el.dataset.c, f = el.dataset.f, v = el.dataset.v, r = B.m === 'r', sx = l33tSx();
+  var x = r ? B.R[k] : a === 'dl' || a === 'ou' ? B.A[k] : B.T[k]; if (!x) return;
+  if (a === 'r' || a === 'p') { var rc = r ? l33tRc(x) : x.rc; if (!rc || l33tCotes(x).indexOf(c) < 0) return; var o = sx[k] = sx[k] || {}, s = o[c] = o[c] || {};
+    if (a === 'r') { var LS = (({lax: {a: L33T_ARRET}, app: {eq: L33T_APPUI, conf: L33T_CONF}, sd: {q: L33T_SD}})[rc] || {})[f]; if (!LS || !LS.some(function (q) { return q[0] === v; })) return; s[f] = s[f] === v ? '' : v; if (!s[f]) delete s[f]; }
+    else if (rc !== 'sd' || !L33T_SD_P.some(function (q) { return q[0] === v; })) return;
+    if (a === 'p') { var l = Array.isArray(s.p) ? s.p : []; s.p = l.indexOf(v) >= 0 ? l.filter(function (q) { return q !== v; }) : l.concat([v]); if (!s.p.length) delete s.p; }
+    if (!Object.keys(s).length) delete o[c]; delete o.ga; if (!Object.keys(o).length) delete sx[k];
+    var fini = rc === 'lax' && l33tFait(rc, l33tCotes(x), sx[k]);
+    if (r) { if (fini) { V.ouvre = null; V.vient = k; } else V.ouvre = k; garder(); rendreR(true); }
+    else { V.l27bT = fini ? null : k; garder(); rendre(true); }
+    return; }
+  if (a === 'dl' || a === 'ou') { var d = r ? (sx[k] = sx[k] || {}) : (l33tSa()[k] = l33tSa()[k] || {});
+    if (a === 'dl') { d.dl = d.dl ? 0 : 1; if (!d.dl) { delete d.dl; delete d.ou; } }
+    else if (L33T_OU.some(function (q) { return q[0] === v; })) { var ou = Array.isArray(d.ou) ? d.ou : []; d.ou = ou.indexOf(v) >= 0 ? ou.filter(function (q) { return q !== v; }) : ou.concat([v]); d.dl = 1; if (!d.ou.length) delete d.ou; }
+    if (!Object.keys(d).length) { if (r) delete sx[k]; else delete l33tSa()[k]; }
+    if (r) { if (faiteR(k)) V.ouvre = k; garder(); rendreR(true); } else { garder(); rendre(true); } return; }
+  if (!r) return;
+  if (a === 'ok') { if (faiteR(k)) { V.ouvre = null; V.vient = k; rendreR(true); } return; }
+  if (a === 'sain') { V.l33tSain = V.l33tSain || {}; V.l33tSain[k] = 1; rendreR(true); return; }
+  if (a === 'ga') { var o2 = sx[k] = sx[k] || {}; if (o2.ga) { delete o2.ga; if (!Object.keys(o2).length) delete sx[k]; garder(); rendreR(true); return; } o2.ga = 1; delete S.r[k]; delete V.tmp[k]; V.ouvre = null; V.vient = k; garder(); rendreR(true); return; }
+  if (a === 'q') { var g = l33tGroupe(k), deja = v === 'envoi' ? S.r[k] === 1 && !(sx[k] || {}).q : (sx[k] || {}).q === v;
+    g.forEach(function (n) { var o3 = sx[n] = sx[n] || {}; delete o3.q; delete o3.d; delete S.r[n];
+      if (!deja) { if (v === 'envoi') S.r[n] = 1; else if (v === 'pas') o3.q = 'pas'; else if (v === 'date') { o3.q = 'date'; o3.d = l33tDate(o3.d) || l33tJ7(); } }
+      if (!Object.keys(o3).length) delete sx[n]; });
+    if (!deja && v === 'date') V.ouvre = k; else { V.ouvre = null; V.vient = k; } garder(); rendreR(true); } }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33t]') : null; if (!el || !B || (B.m && B.m !== 'r')) return; if (V.efface === 1) V.efface = 0; l33tClic(el); });
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.dataset || !t.dataset.l33tIn || !B) return; var k = Number(t.dataset.k), c = t.dataset.c, sx = l33tSx(), r = B.m === 'r', x = r ? B.R[k] : B.T[k];
+  if (!x) return;
+  if (t.dataset.l33tIn === 's' && (c === 'g' || c === 'd') && (r ? l33tRc(x) : x.rc) === 'saut') { var o = sx[k] = sx[k] || {}, n = l33tNb(t.value); if (n == null) delete o[c]; else o[c] = n; if (!Object.keys(o).length) delete sx[k]; if (!r) V.l27bT = k; }
+  else if (t.dataset.l33tIn === 'qd' && r) { var d = l33tDate(t.value); if (!d) return; l33tGroupe(k).forEach(function (n) { var o2 = sx[n] = sx[n] || {}; o2.q = 'date'; o2.d = d; }); }
+  else return;
+  garder(); majComptes(); });
+/* --- AME-345, J4 à J9 : la journée sur le téléphone. La liste « Ma journée » est gardée sous « kine-praticien-jour » : {L:[{id, o (le billet), j (son jour),
+   r (l'heure du renvoi, 0 s'il n'est pas renvoyé)}]}. Un brouillon par envoi : celui du patient ouvert reste sous « kine-praticien » (comme avant), les
+   autres attendent sous « kine-praticien:<envoi> » et reviennent à l'ouverture de leur patient. Le lien de la journée (format 2, du Mac) :
+   {v:2, pv:5, j, X:{région:[lignes à ajouter]}, P:[billets]} ; un billet de réévaluation qui porte xr reçoit les lignes X de sa région à la suite des
+   siennes (les indices du retour suivent cet ordre). Rien ne passe par un serveur ; pas de mail (tranché le 08/12). --- */
+var L33T_JOUR = 'kine-praticien-jour', L33T_MAXJ = 40;
+function l33tLire() { try { var o = JSON.parse(localStorage.getItem(L33T_JOUR) || 'null'); if (o && Array.isArray(o.L)) return {L: o.L.filter(function (e) { return e && typeof e.id === 'string' && /^[A-Za-z0-9]{4,12}$/.test(e.id) && e.o && typeof e.o === 'object'; })}; } catch (z) { /* rien de gardé */ } return {L: []}; }
+function l33tEcrire(J) { try { if (J.L.length) localStorage.setItem(L33T_JOUR, JSON.stringify({L: J.L.slice(0, L33T_MAXJ)})); else localStorage.removeItem(L33T_JOUR); } catch (z) { /* stockage refusé */ } }
+function l33tListe() { return l33tLire().L; }
+var l33tCle = function (id) { return CLE + ':' + id; };
+/* le brouillon d'un envoi : sous « kine-praticien » si c'est le patient ouvert, sinon sous sa propre clé */
+function l33tBrouillon(id) { try { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === id) return CLE; } catch (z) { /* rien */ } return l33tCle(id); }
+function l33tEchanger(id) { try { var cur = JSON.parse(localStorage.getItem(CLE) || 'null');
+    if (cur && cur.id && cur.id !== id) { localStorage.setItem(l33tCle(cur.id), JSON.stringify(cur)); localStorage.removeItem(CLE); }
+    var g = localStorage.getItem(l33tCle(id)); if (g != null) { if (!cur || cur.id !== id) localStorage.setItem(CLE, g); localStorage.removeItem(l33tCle(id)); } } catch (z) { /* stockage refusé */ } }
+function l33tOter(id) { var J = l33tLire(); J.L = J.L.filter(function (e) { return e.id !== id; }); l33tEcrire(J); try { localStorage.removeItem(l33tCle(id)); var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === id) localStorage.removeItem(CLE); } catch (z) { /* rien */ } }
+function l33tAjouter(o, j) { if (!o || typeof o.id !== 'string') return; var J = l33tLire(), e = J.L.filter(function (x) { return x.id === o.id; })[0];
+  if (e) { e.o = o; if (j && j > (e.j || '')) e.j = j; } else J.L.push({id: o.id, o: o, j: j || auj(), r: 0}); l33tEcrire(J); }
+/* J3, J6 : le lien de la journée ; recoller fusionne par envoi, ce qui est noté reste */
+function l33tFusion(o) { var j = l33tDate(o.j) || auj(), X = o.X && typeof o.X === 'object' ? o.X : {}, n = 0;
+  o.P.slice(0, L33T_MAXJ).forEach(function (b) { if (!b || typeof b !== 'object' || b.t !== 'x' || typeof b.id !== 'string') return; var c = JSON.parse(JSON.stringify(b));
+    if (typeof c.xr === 'string' && Array.isArray(X[c.xr])) c.X = (Array.isArray(c.X) ? c.X : []).concat(X[c.xr]); delete c.xr; l33tAjouter(c, j); n++; });
+  return n; }
+/* l'état d'un patient de la liste, lu dans son brouillon sans l'ouvrir */
+function l33tEtat(e) { var sv = {B: B, S: S, V: V.l33tO, cle: CLE, sans: V.l33tSans}, r = {n: 0, N: 0, note: 0, quoi: '', etat: 'afaire'};
+  try { V.l33tSans = 1; var b = lireBillet(e.o); if (!b) return r; CLE = l33tBrouillon(e.id); B = b; S = relire(); l27bPoser();
+    if (b.m === 'r') { var c = comptesR(); r.n = c.n; r.N = c.tot; r.note = c.n || (S.dec ? 1 : 0) || (S.n.trim() ? 1 : 0); r.quoi = b.ti || 'Réévaluation'; }
+    else if (b.m === 's') { r.n = S.x.length; r.N = S.x.length; r.note = localStorage.getItem(CLE) != null && S.x.length ? 1 : 0; r.quoi = 'Séance du jour'; }
+    else { var d = comptes(); r.n = d.tc + d.a; r.N = d.tot + b.A.length; r.note = d.t || d.a || d.c || d.n || d.z ? 1 : 0; r.quoi = b.bl || 'Examen du bilan'; }
+  } catch (z) { /* l'état d'avant */ } finally { B = sv.B; S = sv.S; V.l33tO = sv.V; CLE = sv.cle; V.l33tSans = sv.sans; }
+  r.etat = e.r && r.note ? 'renvoye' : !r.note ? 'afaire' : r.N && r.n >= r.N ? 'pret' : 'encours';
+  return r; }
+var l33tEtatTxt = function (s) { return s.etat === 'renvoye' ? 'Renvoyé' : s.etat === 'afaire' ? 'À faire' : s.etat === 'pret' ? 'Prêt' : s.n + ' sur ' + s.N; };
+/* J8 : à l'ouverture, une journée d'un jour passé s'efface seule, sauf les patients notés et pas renvoyés */
+function l33tLendemain() { var t = auj(); l33tListe().forEach(function (e) { if ((e.j || '') >= t) return; var s = l33tEtat(e); if (!s.note || s.etat === 'renvoye') l33tOter(e.id); }); }
+/* J5 : la liste « Ma journée » */
+function l33tRendreListe(msg) { B = null; S = null; V.feuille = null; V.code = null; V.inc = null; try { clearInterval(V.chr.minuteur); V.chr.t0 = 0; } catch (z) { /* rien */ }
+  var L = l33tListe(), t = auj(), et = L.map(l33tEtat), vieux = L.filter(function (e) { return (e.j || '') < t; }).length, n = et.filter(function (s) { return s.note; }).length, j = L.map(function (e) { return e.j || ''; }).sort().pop() || t;
+  var h = '<div class="hp">' + LOGO + '<b>KINÉ</b><span class="l26e1-role">praticien</span></div><h1 id="l33t-titre">Ma journée</h1>'
+    + '<p class="petit" id="l33t-sous">' + (L.length ? esc((j === t ? 'Aujourd’hui' : 'Le ' + l33tDfr(j)) + ' · ' + pl(L.length, 'patient')) : 'Rien sur ' + l25jIci() + '.') + '</p>'
+    + (msg ? '<p class="l33t-msg" id="l33t-msg" role="status">' + esc(msg) + '</p>' : '')
+    + (vieux ? '<p class="l33t-vieux" id="l33t-vieux" role="note">' + esc((vieux > 1 ? vieux + ' patients notés' : 'Un patient noté') + ' un jour passé, pas encore renvoyé' + (vieux > 1 ? 's' : '') + ' : renvoie au Mac, ou efface.') + '</p>' : '')
+    + (L.length ? '<ul class="l33t-l" id="l33t-liste">' + L.map(function (e, i) { var o = e.o, pa = o.pa && typeof o.pa === 'object' ? o.pa : {}, s = et[i], age = Number(pa.a);
+      return '<li><button type="button" class="l33t-pt" data-l33t-j="ouvrir" data-id="' + esc(e.id) + '"><span class="l33t-qui"><b>' + esc(txt(pa.i, 12) || 'Patient') + (Number.isInteger(age) ? ', ' + age + ' ans' : '') + '</b><small>' + esc([txt(o.rg, 40), s.quoi].filter(Boolean).join(' · ')) + ((e.j || '') < t ? ' · ' + esc(l33tDfr(e.j)) : '') + '</small></span>'
+        + '<em class="l33t-e l33t-' + s.etat + '">' + esc(l33tEtatTxt(s)) + '</em></button></li>'; }).join('') + '</ul>'
+      : '<p class="gros" id="l33t-rien">Au Mac, dans « La journée » : « Sur mon téléphone », puis « Copier la journée ». Ici : « Coller la journée ». Le lien collé dans la barre d’adresse marche aussi.</p>')
+    + '<div class="l33t-bas">' + (L.length ? '<button class="btn" id="l33t-tout" data-l33t-j="tout"' + (n ? '' : ' disabled') + '>Tout renvoyer au Mac (' + n + ')</button>' : '')
+    + '<button class="btn' + (L.length ? ' sec' : '') + '" id="l33t-coller" data-l33t-j="coller">Coller la journée</button>'
+    + (V.l33tColle ? '<div class="carte l33t-colle"><textarea id="l33t-colle" rows="3" placeholder="Colle ici le lien de la journée" aria-label="Le lien de la journée"></textarea><button class="btn sec" data-l33t-j="lire">Ouvrir ce lien</button></div>' : '')
+    + (L.length ? '<button class="btn rouge" id="l33t-effacer" data-l33t-j="effacer">' + (V.l33tEff ? 'Toucher encore pour tout effacer' : 'Tout effacer de ' + l25jIci()) + '</button>' : '') + '</div>';
+  var f = V.l33tTout ? l33tFeuilleTout() : '';
+  app.className = 'l33t-jm'; app.innerHTML = h + (f ? '<div class="voile" data-l33t-j="fermer"></div><div class="feuille" id="pr-feuille" role="dialog" aria-modal="true">' + f + '</div>' : ''); }
+function l33tFeuilleTout() { var d = V.l33tTout;
+  var h = '<div class="l26e1-ft"><button class="l26e1-ret" data-l33t-j="fermer" aria-label="Retour">' + L26E1_CHEV + '</button><h1>Tout renvoyer au Mac</h1></div>';
+  if (!d.codes) return h + '<p class="gros" id="l33t-prep">Préparation des codes…</p>';
+  if (d.err) return h + '<p class="err" id="l33t-err">' + esc(d.err) + '</p>';
+  return h + '<p class="gros">Au Mac, dans KINÉ : ⌘V sur n’importe quel écran. Chaque code va dans son dossier.</p>'
+    + '<button class="btn" id="l33t-copier" data-l33t-j="copier">' + (d.copie ? COCHE + pl(d.n, 'code') + ' copié' + (d.n > 1 ? 's' : '') : 'Copier les ' + pl(d.n, 'code')) + '</button>'
+    + '<textarea class="code" id="l33t-codes" readonly aria-label="Les codes à coller dans KINÉ">' + esc(d.codes) + '</textarea>'
+    + '<p class="petit">Codes chiffrés, sans nom. Le renvoi patient par patient reste dans chaque dossier.</p>'; }
+/* J7 : « Tout renvoyer au Mac (n) » : les codes KINE1 des patients notés, d'un coup, copiés pendant le toucher (iOS) */
+function l33tTout() { var sv = {B: B, S: S, V: V.l33tO, cle: CLE, sans: V.l33tSans}, l = [], J = l33tLire();
+  J.L.forEach(function (e) { if (!l33tEtat(e).note) return;
+    try { V.l33tSans = 1; var b = lireBillet(e.o); if (!b) return; CLE = l33tBrouillon(e.id); B = b; S = relire(); l27bPoser(); l.push(Codec.retour(b.id, b.k, objetRetour(), b.z).then(function (r) { return r.code; })); }
+    catch (z) { /* ce patient reste à renvoyer seul */ } finally { B = sv.B; S = sv.S; V.l33tO = sv.V; CLE = sv.cle; V.l33tSans = sv.sans; } });
+  var d = V.l33tTout = {n: l.length, codes: ''}, p = Promise.all(l).then(function (c) { d.codes = c.join('\n'); return d.codes; });
+  var fini = function () { var J2 = l33tLire(), t = Date.now(); J2.L.forEach(function (e) { if (l33tEtat(e).note && !e.r) e.r = t; }); l33tEcrire(J2); };
+  p.then(function () { fini(); if (V.l33tTout === d) l33tRendreListe(); }, function () { d.err = 'Les codes n’ont pas pu être préparés sur ce téléphone.'; if (V.l33tTout === d) l33tRendreListe(); });
+  try { if (typeof ClipboardItem === 'function' && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({'text/plain': p.then(function (t) { return new Blob([t], {type: 'text/plain'}); })})]).then(function () { d.copie = 1; if (V.l33tTout === d) l33tRendreListe(); }, function () {});
+    else if (navigator.clipboard) p.then(function (t) { return navigator.clipboard.writeText(t); }).then(function () { d.copie = 1; if (V.l33tTout === d) l33tRendreListe(); }, function () {}); } catch (z) { /* « Copier les codes » reste */ }
+  l33tRendreListe(); }
+/* J4 : « Coller la journée » : le presse-papiers lu d'un toucher ; refusé, une case où coller */
+function l33tColler(t) { var m = /#([zj][A-Za-z0-9_-]{8,})/.exec(String(t || '')); if (!m) { V.l33tColle = 1; l33tRendreListe('Le presse-papiers ne contient pas de lien de KINÉ : copie la journée au Mac, ou colle le lien ci-dessous.'); return; }
+  Codec.lireAller('#' + m[1]).then(function (o) { if (o && o.v === 2 && Array.isArray(o.P)) { var n = l33tFusion(o); V.l33tColle = 0; l33tRendreListe(n ? pl(n, 'patient') + ' sur ' + l25jIci() : 'Rien à ajouter dans ce lien.'); return; }
+      if (o && o.t === 'x' && lireBillet(o)) { l33tAjouter(o, auj()); V.l33tColle = 0; l33tOuvrirId(o.id); return; }
+      l33tRendreListe('Ce lien n’est pas une journée de KINÉ.'); },
+    function () { l33tRendreListe('Le lien est abîmé ou incomplet : recopie la journée au Mac.'); }); }
+function l33tOuvrirId(id) { var e = l33tListe().filter(function (x) { return x.id === id; })[0]; if (!e) return; var b = lireBillet(e.o);
+  if (!b) { l33tRendreListe('Ce patient ne s’ouvre pas : recopie la journée au Mac.'); return; }
+  if (Number(e.o.pv) > VERSION_PRATICIEN) { dire('Cette page doit être mise à jour', 'Le Mac envoie un examen plus récent que cette page : recharge-la, ou redépose le dossier telephone/ de KINÉ.'); return; }
+  V.l33tDeListe = 1; V.l33tTout = null; V.l33tEff = 0; B = b; V.tmp = {}; V.ouvre = null; V.l27bT = null; V.l27bAj = 0; V.l27bQ = ''; V.feuille = null; V.code = null; V.msg = ''; V.efface = 0;
+  S = relire(); l27bPoser(); V.ecran = 1; V.l25jVue = 'ex'; rendre(); window.scrollTo(0, 0); }
+function l33tVersListe() { try { history.replaceState(null, '', location.pathname + location.search); } catch (z) { /* le lien reste */ } if (V.dic) { try { V.dic.rec.abort(); } catch (z) { /* déjà arrêtée */ } V.dic = null; }
+  window.removeEventListener('deviceorientation', surOrientation); V.l33tO = null; l33tRendreListe(); }
+/* le billet lu : le brouillon de cet envoi passe sous « kine-praticien » (l'ancien patient ouvert garde le sien sous sa clé) */
+lireBillet = (function (f) { return function (o) { var b = f.apply(this, arguments); if (b && !V.l33tSans) { V.l33tO = o; l33tEchanger(b.id); } return b; }; })(lireBillet);
+garder = (function (f) { return function () { var r = f.apply(this, arguments); try { if (B) { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === B.id; })[0]; if (e && e.r) { e.r = 0; l33tEcrire(J); } } } catch (z) { /* rien */ } return r; }; })(garder);
+/* après chaque dessin d'un patient : il entre dans la liste (J6) ; « ‹ Ma journée » en tête ; « Code copié » le marque renvoyé */
+function l33tApres() { if (!B || V.l33tSans) return; try { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === B.id; })[0];
+    if (!e && V.l33tO && V.l33tO.id === B.id) { l33tAjouter(V.l33tO, auj()); J = l33tLire(); e = J.L.filter(function (x) { return x.id === B.id; })[0]; }
+    if (e && V.feuille === 'retour' && V.msg === 'copie' && !e.r) { e.r = Date.now(); l33tEcrire(J); }
+    var hp = app.querySelector('.hp'); if (hp && !hp.querySelector('.l33t-ret') && (J.L.length > 1 || V.l33tDeListe)) hp.insertAdjacentHTML('afterbegin', '<button class="l26e1-ret l33t-ret" id="l33t-ret" data-l33t-j="liste" aria-label="Ma journée">' + L26E1_CHEV + '</button>'); } catch (z) { /* rien */ } }
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); l33tApres(); return r; }; })(rendre);
+rendreR = (function (f) { return function () { var r = f.apply(this, arguments); l33tApres(); return r; }; })(rendreR);
+l28tRendre = (function (f) { return function () { var r = f.apply(this, arguments); l33tApres(); return r; }; })(l28tRendre);
+/* « Effacer de ce téléphone » d'un patient : il quitte aussi la liste ; les autres restent */
+effacer = (function (f) { return function () { var id = V.efface && B ? B.id : ''; var r = f.apply(this, arguments);
+  if (id && !B) { l33tOter(id); var n = l33tListe().length; if (n) app.insertAdjacentHTML('beforeend', '<button class="btn sec" id="l33t-vers" data-l33t-j="liste">‹ Ma journée (' + pl(n, 'patient') + ')</button>'); } return r; }; })(effacer);
+/* J4, J8 : l'ouverture : la journée collée dans la barre d'adresse, la liste sans lien, l'effacement du lendemain */
+ouvrir = (function (f) { return function () { var h = location.hash; try { l33tLendemain(); } catch (z) { /* rien */ }
+  if (typeof Codec !== 'object' || typeof QR !== 'object') return f.apply(this, arguments);
+  if (!h || h === '#') { if (l33tListe().length) { l33tRendreListe(); return; } var r = f.apply(this, arguments);
+    var p = app.querySelector('#pr-msg + p'); if (p) p.textContent = 'Au Mac, dans « La journée » : « Sur mon téléphone », puis « Copier la journée » ; ici, « Coller la journée ». Pour un seul patient : dans son dossier, « ⋯ » puis « Sur mon téléphone », et vise le QR code.';
+    app.insertAdjacentHTML('beforeend', '<button class="btn" id="l33t-coller" data-l33t-j="coller">Coller la journée</button>' + (V.l33tColle ? '<div class="carte l33t-colle"><textarea id="l33t-colle" rows="3" placeholder="Colle ici le lien de la journée" aria-label="Le lien de la journée"></textarea><button class="btn sec" data-l33t-j="lire">Ouvrir ce lien</button></div>' : ''));
+    return r; }
+  var a = arguments, moi = this; Codec.lireAller(h).then(function (o) { if (o && o.v === 2 && Array.isArray(o.P)) { var n = l33tFusion(o); try { history.replaceState(null, '', location.pathname + location.search); } catch (z) { /* rien */ } l33tRendreListe(n ? pl(n, 'patient') + ' sur ' + l25jIci() : ''); } else f.apply(moi, a); }, function () { f.apply(moi, a); }); }; })(ouvrir);
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33t-j]') : null; if (!el) return; var a = el.dataset.l33tJ;
+  if (a !== 'effacer' && V.l33tEff) V.l33tEff = 0;
+  if (a === 'liste') { l33tVersListe(); }
+  else if (a === 'ouvrir') l33tOuvrirId(el.dataset.id);
+  else if (a === 'tout') l33tTout();
+  else if (a === 'fermer') { V.l33tTout = null; l33tRendreListe(); }
+  else if (a === 'copier') { var d = V.l33tTout; if (!d || !d.codes) return; var ok = function () { d.copie = 1; l33tRendreListe(); }; try { navigator.clipboard.writeText(d.codes).then(ok, function () { var t = document.getElementById('l33t-codes'); if (t) { t.focus(); t.select(); } }); } catch (z) { /* le texte reste à sélectionner */ } }
+  else if (a === 'coller') { var lu = function (t) { l33tColler(t); }, non = function () { V.l33tColle = 1; if (B) return; l33tRendreListe('Le presse-papiers n’est pas lisible ici : colle le lien ci-dessous.'); }; try { if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(lu, non); else non(); } catch (z) { non(); } }
+  else if (a === 'lire') { var t = document.getElementById('l33t-colle'); l33tColler(t ? t.value : ''); }
+  else if (a === 'effacer') { if (!V.l33tEff) { V.l33tEff = 1; l33tRendreListe(); setTimeout(function () { if (V.l33tEff === 1 && !B) { V.l33tEff = 0; l33tRendreListe(); } }, 4000); return; }
+    V.l33tEff = 0; l33tListe().forEach(function (e) { l33tOter(e.id); }); try { localStorage.removeItem(CLE); } catch (z) { /* rien */ } l33tRendreListe('Tout est effacé de ' + l25jIci() + '.'); } });
+/* ===== fin du lot T de la 3.3 (praticien) ===== */
+/* ===== 3.3-test2, lot N (l33n), praticien version 6 : RET-1040, « Non testé » et « Non pertinent ». Ses mots (09/12) : « Sur téléphone pouvoir noter non
+   tester ou non pertinent pour un bilan ou réévaluer ou choses à faire […] je veut pas que ça reste tous le temps ». Chaque test ou mesure d'un examen, d'une
+   réévaluation rapide ou d'une liste « À faire » porte deux touches discrètes, « Non testé » et « Non pertinent » (les mots de l'Examen du Mac : NP, « Non
+   pertinent pour ce patient ») ; marqué, le point se replie en une ligne qui dit son statut, ne compte plus dans « pas touchée », et un toucher l'annule.
+   La saisie : S.n33 = {'r<k>' | 't<i>' | 'a<i>' : 'nt' ou 'np'}, gardée avec le brouillon. Le billet : une ligne R peut porter st:'nt' (déjà marquée « Non
+   testé » dans cette réévaluation, au Mac) : elle arrive repliée. Le retour : N = [['r', i, s], ['t', i, s], ['a', i, s]] (i : l'indice du billet, s : 'nt'
+   ou 'np') ; la ligne marquée ne part plus dans R, T ni A. Un Mac d'avant ignore N ; un billet d'avant n'a pas st. VERSION_PRATICIEN reste 5 (les billets
+   n'ont rien de plus qu'une page d'avant ne sache ignorer). Les lignes ajoutées au téléphone (« + Ajouter ») n'ont pas les deux touches. ===== */
+var L33N_ST = {nt: 'Non testé', np: 'Non pertinent'};
+var L33N_Y = ['pm', 'num', 'mes', 'ech', 'txt', 'mac'];
+function l33nS() { if (!S) return {}; if (!S.n33 || typeof S.n33 !== 'object' || Array.isArray(S.n33)) S.n33 = {}; return S.n33; }
+var l33nSt = function (c) { var s = l33nS()[c]; return L33N_ST[s] ? s : ''; };
+function l33nPropre(o) { var r = {}; if (o && typeof o === 'object') Object.keys(o).forEach(function (c) { if (/^[rta]\d{1,3}$/.test(c) && L33N_ST[o[c]]) r[c] = o[c]; }); return r; }
+/* le billet : st sur une ligne de la réévaluation */
+(function () { var f0 = l27bLigne; l27bLigne = function (x, i) { var l = f0.apply(this, arguments); if (l && x && (x.st === 'nt' || x.st === 'np')) l.st = x.st; return l; }; })();
+/* la saisie gardée ; sans brouillon, ce que le billet marque déjà */
+function l33nRelire(s) { if (!s || !B || B.m === 's') return s; var o = null; try { o = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (z) { o = null; }
+  if (o && o.id === B.id && o.s && o.s.n33 && typeof o.s.n33 === 'object') s.n33 = l33nPropre(o.s.n33);
+  else { s.n33 = {}; if (B.m === 'r') (B.R || []).forEach(function (x, k) { if (x.st && !x.plus) s.n33['r' + k] = x.st; }); }
+  return s; }
+(function () { var f0 = relireR; relireR = function () { return l33nRelire(f0.apply(this, arguments)); }; })();
+(function () { var f0 = relire; relire = function () { var s = f0.apply(this, arguments); return B && B.m === 'r' ? s : l33nRelire(s); }; })();
+/* les deux touches, la ligne repliée */
+function l33nTouches(w, k, nom) { return '<div class="l33n-st" role="group" aria-label="' + esc(nom + ' : pas fait aujourd’hui') + '">' + ['nt', 'np'].map(function (s) {
+  return '<button type="button" data-l33n="st" data-w="' + w + '" data-k="' + k + '" data-v="' + s + '" aria-label="' + esc(nom + ' : ' + L33N_ST[s].toLowerCase()) + '">' + L33N_ST[s] + '</button>'; }).join('') + '</div>'; }
+function l33nPlie(cls, id, w, k, nom, s) { return '<button type="button" class="' + cls + ' l33n-plie" id="' + id + '" data-l33n="annuler" data-w="' + w + '" data-k="' + k + '" data-st="' + s + '" aria-label="' + esc(nom + ' : ' + L33N_ST[s].toLowerCase() + '. Toucher pour annuler') + '"><span class="l33n-m" aria-hidden="true">' + (s === 'np' ? 'NP' : 'NT') + '</span><b>' + esc(nom) + '</b><em>' + L33N_ST[s] + '</em></button>'; }
+var l33nPeutR = function (x) { return !!x && !x.plus && !x.qg && L33N_Y.indexOf(x.y) >= 0; };
+/* la réévaluation rapide et « À faire » */
+(function () { var f0 = carteR; carteR = function (x, k) { var s = l33nSt('r' + k);
+  if (s && l33nPeutR(x) && V.ouvre !== k) return '<section class="rc range l33n-rc" id="pr-r-' + k + '" data-y="' + x.y + '">' + l33nPlie('rres', 'l33n-r-' + k, 'r', k, x.n, s) + '</section>';
+  var h = f0.apply(this, arguments); if (!l33nPeutR(x) || typeof h !== 'string' || h.indexOf('<section class="rc range') === 0 || h.slice(-10) !== '</section>') return h;
+  return h.slice(0, -10) + l33nTouches('r', k, x.n) + '</section>'; }; })();
+(function () { var f0 = comptesR; comptesR = function () { var c = f0.apply(this, arguments); try { var st = 0; (B.R || []).forEach(function (x, k) { if (l33nPeutR(x) && l33nSt('r' + k) && !faiteR(k)) st++; }); c.st = st; c.n += st; } catch (z) { /* les comptes d'avant */ } return c; }; })();
+function l33nCompteTxt(pre) { var nt = 0, np = 0, m = l33nS(); Object.keys(m).forEach(function (c) { if (c.charAt(0) !== pre) return; if (m[c] === 'nt') nt++; else if (m[c] === 'np') np++; });
+  return [nt ? pl(nt, 'non testé') : '', np ? np + ' non pertinent' + (np > 1 ? 's' : '') : ''].filter(Boolean).join(' · '); }
+(function () { var f0 = piedR; piedR = function () { var h = f0.apply(this, arguments); try { var c = comptesR(); if (!c.st) return h;
+  var t = [c.m ? pl(c.m, 'mesurée') : '', c.a ? c.a + ' pour plus tard' : '', l33nCompteTxt('r')].filter(Boolean).join(' · ');
+  return h.replace(/<b id="pr-p1">[^<]*<\/b>/, '<b id="pr-p1">' + esc(t) + '</b>'); } catch (z) { return h; } }; })();
+objetRetourR = (function (f) { return function () { var o = f.apply(this, arguments); try { if (!o || !B || B.m !== 'r') return o; var N = [];
+  (B.R || []).forEach(function (x, k) { var s = l33nSt('r' + k); if (!s || !l33nPeutR(x)) return; N.push(['r', x.i, s]); if (Array.isArray(o.R)) o.R = o.R.filter(function (r) { return r[0] !== x.i; }); });
+  if (N.length) o.N = N; } catch (z) { /* le retour d'avant */ } return o; }; })(objetRetourR);
+(function () { var f0 = relectureR; relectureR = function () { var h = f0.apply(this, arguments); try { var l = '';
+  (B.R || []).forEach(function (x, k) { var s = l33nSt('r' + k); if (s && l33nPeutR(x)) l += '<li class="l33n-li"><span>' + esc(x.n) + '</span><em>' + L33N_ST[s].toLowerCase() + '</em></li>'; });
+  return l ? h.replace('</ul>', l + '</ul>') : h; } catch (z) { return h; } }; })();
+/* l'examen du bilan : un test, une amplitude */
+(function () { var f0 = ligneTest; ligneTest = function (x, i) { var s = l33nSt('t' + i); if (s && V.l27bT !== i) return l33nPlie('tr l27b-plie', 'pr-t-' + i, 't', i, x.n, s);
+  var h = f0.apply(this, arguments); if (typeof h !== 'string' || h.indexOf('<div class="tr') !== 0 || h.slice(-6) !== '</div>') return h; return h.slice(0, -6) + l33nTouches('t', i, x.n) + '</div>'; }; })();
+(function () { var f0 = ligneAmpl; ligneAmpl = function (x, i) { var s = l33nSt('a' + i); if (s) return '<div class="am l33n-am">' + l33nPlie('l27b-plie', 'pr-a-' + i, 'a', i, x.n, s) + '</div>';
+  var h = f0.apply(this, arguments); if (typeof h !== 'string' || h.slice(-6) !== '</div>') return h; return h.slice(0, -6) + l33nTouches('a', i, x.n) + '</div>'; }; })();
+(function () { var f0 = comptes; comptes = function () { var c = f0.apply(this, arguments); if (!B || B.m) return c;
+  try { B.T.forEach(function (x, i) { if (l33nSt('t' + i)) { c.tc += cotesT(x).length; c.t++; } }); B.A.forEach(function (x, i) { if (l33nSt('a' + i)) c.a++; }); } catch (z) { /* les comptes d'avant */ }
+  return c; }; })();
+objetRetour = (function (f) { return function () { var o = f.apply(this, arguments); try { if (!o || !B || B.m) return o; var N = [];
+  B.T.forEach(function (x, i) { var s = l33nSt('t' + i); if (!s) return; N.push(['t', i, s]); if (Array.isArray(o.T)) o.T = o.T.filter(function (r) { return r[0] !== i; }); });
+  B.A.forEach(function (x, i) { var s = l33nSt('a' + i); if (!s) return; N.push(['a', i, s]); if (Array.isArray(o.A)) o.A = o.A.filter(function (r) { return r[0] !== i; }); });
+  if (N.length) o.N = N; } catch (z) { /* le retour d'avant */ } return o; }; })(objetRetour);
+/* les touches : marquer vide ce qui était noté sur la ligne ; annuler rouvre la ligne, vide */
+function l33nClic(el) { var a = el.dataset.l33n, w = el.dataset.w, k = Number(el.dataset.k), v = el.dataset.v, m = l33nS(), c = w + k; if (!B || !Number.isInteger(k) || k < 0) return;
+  if (w === 'r') { var x = B.R[k]; if (B.m !== 'r' || !l33nPeutR(x)) return;
+    if (a === 'st' && L33N_ST[v]) { m[c] = v; delete S.r[k]; delete V.tmp[k]; try { delete l33tSx()[k]; } catch (z) { /* sans recueil */ } V.ouvre = null; V.vient = k; }
+    else if (a === 'annuler') { delete m[c]; V.ouvre = k; V.l27bVers = k; } else return;
+    garder(); rendreR(true); return; }
+  if (B.m || (w !== 't' && w !== 'a')) return; var y = w === 't' ? B.T[k] : B.A[k]; if (!y) return;
+  if (a === 'st' && L33N_ST[v]) { m[c] = v; if (w === 't') { delete S.r[k]; delete S.v[k]; try { delete l33tSx()[k]; } catch (z) { /* sans recueil */ } V.l27bT = null; } else { delete S.a[k]; try { delete l33tSa()[k]; } catch (z) { /* sans douleur */ } } }
+  else if (a === 'annuler') { delete m[c]; if (w === 't') V.l27bT = k; } else return;
+  garder(); rendre(true); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33n]') : null; if (!el || !B) return; if (V.efface === 1) V.efface = 0; l33nClic(el); });
+/* ===== fin du lot N de la 3.3-test2 (praticien) ===== */
 ouvrir();
 })();
