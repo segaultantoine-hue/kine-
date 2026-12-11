@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Praticien, version 6 (3.3-test2, lot N) : « Non testé » et « Non pertinent » sur chaque test ou mesure d’un examen, d’une réévaluation ou de « À faire » (RET-1040) : le point marqué se replie, ne compte plus dans « pas touchée », revient au Mac avec son statut.
+<!-- Praticien, version 7 (3.4, lot T) : les mêmes mots que le Mac sur les tests et les amplitudes de l’examen (« Tout normal », « Le reste normal », « Non testé », « Le reste non testé », puis « Rouvrir » ; AME-361) ; dans la séance du jour, la mesure que le patient note à chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre avec son unité ; RET-1041) ; le repos ne part plus d’office (AME-368).
+     Praticien, version 6 (3.3-test2, lot N) : « Non testé » et « Non pertinent » sur chaque test ou mesure d’un examen, d’une réévaluation ou de « À faire » (RET-1040) : le point marqué se replie, ne compte plus dans « pas touchée », revient au Mac avec son statut.
      Praticien, version 5 (3.3, lot T) : chaque test garde son recueil (arrêt dur ou mou, appui unipodal, step-down, sauts en cm), la douleur d’une amplitude, une carte par questionnaire, « Garder » une mesure récente ; « Ma journée » : la journée collée du Mac, un brouillon par patient, « Tout renvoyer au Mac », l’effacement le lendemain.
      Praticien, version 3 (2.7, lot B) : toute la réévaluation se remplit ici (la force en kg à gauche et à droite et sa symétrie, les tests fonctionnels dans
      leur unité, l’épanchement en échelle à toucher, l’inspection en mots), « + Ajouter un test ou une mesure » ; à l’examen, un test noté se replie en
@@ -458,6 +459,20 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l33n-plie em{font-style:normal;font-weight:600;color:var(--gris);white-space:nowrap}
 .l33n-m{flex:none;min-width:28px;text-align:center;font-size:12px;font-weight:700;color:var(--gris);border:1px solid var(--filet);border-radius:999px;padding:1px 6px}
 .l33n-am{padding:0}
+/* 3.4, lot T (l34t), praticien version 7 : les mêmes mots que le Mac sur les tests et les amplitudes (AME-361) ; la mesure notée par le patient (RET-1041) */
+.l34t-grp{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.l34t-grp button,.l34t-plie button{min-height:44px;padding:0 14px;border:1px solid var(--filet);border-radius:999px;background:var(--carte);color:var(--encre);font-size:16px;font-weight:600}
+.l34t-plie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:10px 14px;border:1px solid var(--filet);border-radius:12px;background:var(--carte)}
+.l34t-plie span{color:var(--gris)}
+.l34t-plie b{color:var(--encre);margin-right:4px}
+.l34t-ms{margin-top:8px}
+.l34t-ms .petit span{color:var(--gris)}
+.l34t-so{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.l34t-so button{min-height:40px;padding:0 12px;border:1px solid var(--filet);border-radius:999px;background:var(--carte);color:var(--encre);font-size:14px}
+.l34t-so button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.l34t-autre{display:flex;gap:8px;margin:6px 0 0}
+.l34t-autre input{min-height:44px;border:1px solid var(--filet);border-radius:10px;padding:6px 10px;font:inherit;background:var(--carte);color:var(--encre);min-width:0}
+.l34t-autre input:first-child{flex:2}.l34t-autre input:last-child{flex:1}
 </style>
 </head>
 <body>

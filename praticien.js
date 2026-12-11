@@ -993,5 +993,148 @@ function l33nClic(el) { var a = el.dataset.l33n, w = el.dataset.w, k = Number(el
   garder(); rendre(true); }
 app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33n]') : null; if (!el || !B) return; if (V.efface === 1) V.efface = 0; l33nClic(el); });
 /* ===== fin du lot N de la 3.3-test2 (praticien) ===== */
+/* ===== 3.4, lot T (l34t), praticien version 7 : AME-361, les mêmes mots que le Mac (L34S_MOTS, recopiés) sur les tests et les amplitudes de l'examen du
+   bilan : « Tout normal » ou « Le reste normal » (les tests pas encore touchés, notés négatifs), « Non testé » ou « Le reste non testé » (marqués « Non
+   testé », la 3.3-test2), puis la partie se replie en une ligne, « Rouvrir » la rouvre ; « Non testé » (pas fait) n'est jamais « non testable ».
+   RET-1041 : dans la séance du jour, la mesure que le patient note sur chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre
+   avec son unité) part dans le lien du patient (mx, avec so et p:1). AME-368 point 13 : le repos ne part plus d'office (rp:30) : seulement s'il est réglé.
+   VERSION_PRATICIEN ne change pas (un billet d'avant se lit pareil ; un Mac d'avant ignore ce qui est neuf). ===== */
+var L34T_MOTS = {resteNormal: 'Le reste normal', resteNonTeste: 'Le reste non testé', resteAbsent: 'Le reste absent', toutNormal: 'Tout normal', nonTeste: 'Non testé', nonTestable: 'non testable', rouvrir: 'Rouvrir', negatifs: 'Négatifs', annuler: 'Annuler'};
+var L34T_SORTES = [['amp', 'Amplitude', '°'], ['force', 'Force', 'kg'], ['temps', 'Temps', 's'], ['saut', 'Hauteur de saut', 'cm'], ['rsi', 'RSI', ''], ['reps', 'Répétitions', 'rép.'], ['autre', 'Autre', null]];
+/* --- AME-361 : la ligne de groupe, sous les tests et sous les amplitudes --- */
+function l34tTouche(x, i) { var r = S.r[i] || {}, v = S.v[i] || {}; return cotesT(x).some(function (c) { return r[c] === 'pos' || r[c] === 'neg' || !!propre(v[c]); }); }
+function l34tAmplTouche(x, i) { var a = S.a[i] || {}; return cotesA(x).some(function (c) { return !!propre(a[c]); }); }
+function l34tPlie(w) { V.l34tPlie = V.l34tPlie || {}; return !!V.l34tPlie[w]; }
+function l34tGroupe(w) { var T = w === 't', L = T ? B.T : B.A; if (!L || !L.length) return ''; var touche = L.some(function (x, i) { return l33nSt(w + i) || (T ? l34tTouche(x, i) : l34tAmplTouche(x, i)); });
+  var b = function (a, mot) { return '<button type="button" data-l34t="' + a + '" data-w="' + w + '">' + mot + '</button>'; };
+  return '<div class="l34t-grp" id="l34t-grp-' + w + '" role="group" aria-label="' + (T ? 'Les tests' : 'Les amplitudes') + ' : d’un coup">' + (T ? b('normal', touche ? L34T_MOTS.resteNormal : L34T_MOTS.toutNormal) : '') + b('nt', touche ? L34T_MOTS.resteNonTeste : L34T_MOTS.nonTeste) + '</div>'; }
+function l34tResume(w) { var T = w === 't', L = T ? B.T : B.A, n = 0, neg = 0, nt = 0; L.forEach(function (x, i) { var s = l33nSt(w + i); if (s === 'nt') { nt++; return; } if (s) return;
+    if (T && cotesT(x).every(function (c) { return (S.r[i] || {})[c] === 'neg'; }) && !cotesT(x).some(function (c) { return propre((S.v[i] || {})[c]); })) neg++; else if (T ? l34tTouche(x, i) : l34tAmplTouche(x, i)) n++; });
+  var t = [neg ? neg + ' ' + L34T_MOTS.negatifs.toLowerCase() : '', n ? pl(n, T ? 'noté' : 'notée') : '', nt ? pl(nt, L34T_MOTS.nonTeste.toLowerCase()) : ''].filter(Boolean).join(' · ');
+  return '<div class="l34t-plie" id="l34t-plie-' + w + '"><span><b>' + (T ? 'Tests' : 'Amplitudes') + '</b> ' + esc(t || 'rien de noté') + '</span><button type="button" data-l34t="rouvrir" data-w="' + w + '">' + L34T_MOTS.rouvrir + '</button></div>'; }
+(function () { var f0 = ecranTests; ecranTests = function () { var h = f0.apply(this, arguments); try { if (!B || B.m || !B.T.length) return h;
+  if (l34tPlie('t')) return h.replace(/<div class="carte tsts">[\s\S]*?<\/div><p class="petit" id="pr-compte">/, function () { return l34tResume('t') + '<p class="petit" id="pr-compte">'; });
+  return h.replace('<p class="petit" id="pr-compte">', l34tGroupe('t') + '<p class="petit" id="pr-compte">'); } catch (z) { return h; } }; })();
+(function () { var f0 = ecranAmpl; ecranAmpl = function () { var h = f0.apply(this, arguments); try { if (!B || B.m || !B.A.length) return h; var k = h.indexOf('<h2 id="l27b-chr">'); if (k < 0) return h;
+  if (l34tPlie('a')) { var a = h.indexOf('<div class="carte">'); if (a >= 0 && a < k) return h.slice(0, a) + l34tResume('a') + h.slice(k); }
+  return h.slice(0, k) + l34tGroupe('a') + h.slice(k); } catch (z) { return h; } }; })();
+function l34tClic(el) { var a = el.dataset.l34t, w = el.dataset.w; if (!B || B.m || (w !== 't' && w !== 'a')) return; var T = w === 't', L = T ? B.T : B.A, m = l33nS(); V.l34tPlie = V.l34tPlie || {};
+  if (a === 'rouvrir') { V.l34tPlie[w] = false; rendre(true); return; }
+  L.forEach(function (x, i) { if (l33nSt(w + i) || (T ? l34tTouche(x, i) : l34tAmplTouche(x, i))) return;
+    if (a === 'normal' && T) { var r = S.r[i] = S.r[i] || {}; cotesT(x).forEach(function (c) { r[c] = 'neg'; }); }
+    else if (a === 'nt') m[w + i] = 'nt'; });
+  V.l34tPlie[w] = true; if (T) V.l27bT = null; garder(); rendre(true); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l34t]') : null; if (!el || !B) return; if (el.dataset.l34t === 'so' || el.dataset.l34t === 'so-x') return; l34tClic(el); });
+/* --- RET-1041 : la mesure que le patient note, dans la séance du jour --- */
+function l34tMs() { if (!S) return {}; if (!S.l34tMs || typeof S.l34tMs !== 'object' || Array.isArray(S.l34tMs)) S.l34tMs = {}; return S.l34tMs; }
+function l34tMsHtml(y) { var m = l34tMs()[y.c] || null, so = m && m.so;
+  return '<div class="l34t-ms" id="l34t-ms-' + y.c + '"><p class="petit">Mesure notée par le patient, à chaque série <span>(facultatif)</span></p><div class="l34t-so" role="group" aria-label="La mesure">' + L34T_SORTES.map(function (s) {
+    return '<button type="button" data-l34t="so" data-c="' + y.c + '" data-v="' + s[0] + '" aria-pressed="' + (so === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>'
+    + (so === 'autre' ? '<p class="l34t-autre"><input type="text" maxlength="30" data-l34t-in="lib" data-c="' + y.c + '" value="' + esc(m.lib || '') + '" placeholder="Laquelle ?" aria-label="La mesure, son nom"><input type="text" maxlength="8" data-l34t-in="u" data-c="' + y.c + '" value="' + esc(m.u || '') + '" placeholder="Unité" aria-label="L’unité"></p>' : '') + '</div>'; }
+(function () { var f0 = l28tEcran; l28tEcran = function () { var h = f0.apply(this, arguments); try { S.x.forEach(function (y, k) { var a = '<p class="petit l28t-d" id="l28t-d-' + k + '">', i = h.indexOf(a); if (i < 0) return; var f = h.indexOf('</p>', i); if (f < 0) return; f += 4;
+  h = h.slice(0, f) + l34tMsHtml(y) + h.slice(f); }); } catch (z) { /* l'écran d'avant */ } return h; }; })();
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l34t=so]') : null; if (!el || !B || B.m !== 's') return; var c = Number(el.dataset.c), v = el.dataset.v, M = l34tMs();
+  if (!Number.isInteger(c) || !B.C[c] || !L34T_SORTES.some(function (s) { return s[0] === v; })) return; if (M[c] && M[c].so === v) delete M[c]; else M[c] = Object.assign({}, v === 'autre' && M[c] ? {lib: M[c].lib, u: M[c].u} : {}, {so: v});
+  garder(); l28tRendre(true); });
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.dataset || !t.dataset.l34tIn || !B || B.m !== 's') return; var c = Number(t.dataset.c), m = l34tMs()[c]; if (!m || m.so !== 'autre') return;
+  m[t.dataset.l34tIn === 'u' ? 'u' : 'lib'] = t.value.replace(/\s+/g, ' ').trim().slice(0, t.dataset.l34tIn === 'u' ? 8 : 30); garder(); });
+(function () { var f0 = relire; relire = function () { var s = f0.apply(this, arguments); try { if (B && B.m === 's' && s) { var o = JSON.parse(localStorage.getItem(CLE) || 'null'); if (o && o.id === B.id && o.s && o.s.l34tMs && typeof o.s.l34tMs === 'object') s.l34tMs = o.s.l34tMs; } } catch (z) { /* rien de gardé */ } return s; }; })();
+/* le lien du patient : mx (la mesure, sa sorte, p:1) ; le repos seulement s'il est réglé (point 13) */
+(function () { var f0 = l28tCorps; l28tCorps = function () { var o = f0.apply(this, arguments); try { o.ex.forEach(function (x, k) { var y = S.x[k], c = y && B.C[y.c]; if (!c) return; if (c.rp == null) delete x.rp; else x.rp = c.rp;
+  var m = l34tMs()[y.c], s = m && L34T_SORTES.filter(function (z) { return z[0] === m.so; })[0]; if (!s) return; var n = s[0] === 'autre' ? (m.lib || 'Autre') : s[1], u = s[0] === 'autre' ? (m.u || '') : s[2];
+  x.mx = [{i: 'l34t-' + s[0], n: n, u: u, so: s[0], p: 1}]; if (c.co === 1) x.mx[0].c = 1; }); } catch (z) { /* le lien d'avant */ } return o; }; })();
+/* ===== fin du lot T de la 3.4 (praticien) ===== */
+/* ===== 3.4, reste R5 (l34r5), praticien : chaque test se note avec sa façon de noter, comme au Mac (AME-371, point 11 ; PAT-305, point 14).
+   Le billet : rc peut valoir en plus « eff » (mieux / pareil / pire), « ou » (où), « li » (une réponse dans une liste), « dl » (douleur sur 10), « ch » (un chiffre),
+   « mots » (en mots), « ? » (un test que personne n'a décrit : « Comment le noter ? », la façon choisie gardée dans la saisie, x33[k].fc). Le retour : l'élément x
+   de la ligne, par côté {e}, {l:[…]}, {r, p}, {ev}, {v}, ou {t} pour les mots ; une laxité douloureuse (ard) ajoute dl:'oui' au côté. Un Mac d'avant ignore x.
+   Les réponses des tests (L34R5_NOTER) sont recopiées de L34Q_NOTER du Mac ; le contrôle vérifie qu'elles sont les mêmes. ===== */
+var L34R5_NOTER = {"adduction horizontale":{"c":"ou","r":[["au dessus acromio claviculaire","Au-dessus (acromio-claviculaire)"],["posterieure","Postérieure"],["indolore","Indolore"]]},"adduction resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"apprehension (epaule)":{"c":"li","r":[["apprehension","Appréhension"],["douleur seule","Douleur seule"],["rien","Rien"]]},"apprehension rotulienne":{"c":"li","r":[["apprehension","Appréhension"],["douleur seule","Douleur seule"],["rien","Rien"]]},"arc douloureux":{"c":"ou","r":[["arc moyen","Arc moyen"],["fin d elevation","Fin d’élévation"],["indolore","Indolore"]]},"cozen":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"depistage cervical (mouvements repetes)":{"c":"eff"},"depistage lombaire (mouvements repetes)":{"c":"eff"},"distraction cervicale":{"c":"eff"},"douleur a l interligne":{"c":"ou","r":[["medial","Médial"],["lateral","Latéral"],["indolore","Indolore"]]},"extension du genou resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"faber":{"c":"ou","r":[["aine","Aine"],["lateral","Latéral"],["fesse ou sacro iliaque","Fesse ou sacro-iliaque"],["indolore","Indolore"]]},"flexion du poignet resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"flexion forcee":{"c":"ou","r":[["medial","Médial"],["lateral","Latéral"],["posterieur","Postérieur"],["indolore","Indolore"]]},"flexion du genou resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"hyperextension forcee":{"c":"ou","r":[["anterieur","Antérieur"],["posterieur medial","Postérieur médial"],["posterieur central","Postérieur central"],["posterieur lateral","Postérieur latéral"],["indolore","Indolore"]]},"jobe":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"laxite de la mp du pouce en valgus":{"c":"ard"},"laxite de l ipp en valgus et en varus":{"c":"ard"},"maudsley":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"mcmurray":{"c":"ou","r":[["medial","Médial"],["lateral","Latéral"],["indolore","Indolore"]]},"o brien":{"c":"ou","r":[["profonde","Profonde"],["au dessus acromio claviculaire","Au-dessus (acromio-claviculaire)"],["indolore","Indolore"]]},"palpation du tendon d achille":{"c":"ou","r":[["corps","Corps"],["insertion","Insertion"],["indolore","Indolore"]]},"palpation des facettes rotuliennes":{"c":"ou","r":[["mediale","Médiale"],["laterale","Latérale"],["indolore","Indolore"]]},"palpation des scalenes et du petit pectoral":{"c":"ou","r":[["scalenes","Scalènes"],["petit pectoral","Petit pectoral"],["indolore","Indolore"]]},"pronation resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"relever du sol":{"c":"li","r":[["seul","Seul"],["avec un appui","Avec un appui"],["n y arrive pas","N’y arrive pas"]]},"relocation":{"c":"eff"},"rotation externe resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"talar tilt":{"c":"ard"},"thessaly":{"c":"ou","r":[["medial","Médial"],["lateral","Latéral"],["indolore","Indolore"]]},"tiroir anterieur de la cheville":{"c":"ard"},"valgus force du coude":{"c":"ard"},"valgus force a 0°":{"c":"ard"},"valgus force a 30°":{"c":"ard"},"varus force a 0°":{"c":"ard"},"varus force a 30°":{"c":"ard"},"jerk test":{"c":"li","r":[["ressaut douloureux","Ressaut douloureux"],["ressaut indolore","Ressaut indolore"],["rien","Rien"]]},"abdominaux resistes":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"main sur la tete (bakody)":{"c":"eff"},"inhibition du quadriceps (ami)":{"c":"li","r":[["aucune","Aucune"],["grade 1","Grade 1"],["grade 2","Grade 2"],["grade 3","Grade 3"]],"p":[["resiste aux exercices simples","Résiste aux exercices simples"]]},"toux (paroi abdominale)":{"c":"li","r":[["voussure","Voussure"],["fuite","Fuite"],["douleur","Douleur"],["rien","Rien"]],"m":1},"valsalva (paroi abdominale)":{"c":"li","r":[["voussure","Voussure"],["fuite","Fuite"],["douleur","Douleur"],["rien","Rien"]],"m":1},"extension du coude resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"palpation de l olecrane et du tendon du triceps":{"c":"ou","r":[["olecrane","Olécrâne"],["tendon du triceps","Tendon du triceps"],["indolore","Indolore"]]},"apprehension":{"c":"li","r":[["apprehension","Appréhension"],["douleur seule","Douleur seule"],["rien","Rien"]]},"extension resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"flexion resistee":{"c":"li","r":[["pareil indolore","Pareil, indolore"],["pareil douloureux","Pareil, douloureux"],["moins fort douloureux","Moins fort, douloureux"],["moins fort indolore","Moins fort, indolore"]]},"palpation (corps ou insertion)":{"c":"ou","r":[["corps","Corps"],["insertion","Insertion"],["indolore","Indolore"]]},"valgus force":{"c":"ard"},"toux : voussure, fuite ou douleur":{"c":"li","r":[["voussure","Voussure"],["fuite","Fuite"],["douleur","Douleur"],["rien","Rien"]],"m":1},"valsalva : voussure, fuite ou douleur":{"c":"li","r":[["voussure","Voussure"],["fuite","Fuite"],["douleur","Douleur"],["rien","Rien"]],"m":1}};
+var L34R5_EFF = [['mieux', 'Mieux'], ['pareil', 'Pareil'], ['pire', 'Pire']];
+var L34R5_OU = [['devant', 'Devant'], ['derriere', 'Derrière'], ['dedans', 'Dedans'], ['dehors', 'Dehors'], ['indolore', 'Indolore']];
+var L34R5_FACONS = [['pm', '+ / −'], ['ch', 'Un chiffre'], ['sd', 'Contrôle'], ['eff', 'Mieux / Pareil / Pire'], ['ou', 'Où'], ['mots', 'En mots']];
+L33T_RC.push('eff', 'ou', 'li', 'dl', 'ch', 'mots', '?');
+var l34r5Plat = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[’'\-]/g, ' ').replace(/\s+/g, ' ').trim(); };
+/* décision 5 : « Nom : la question ? », le nom en titre et la question en gris dessous */
+function l34r5Nq(n) { var s = String(n || ''), i = s.indexOf(':'); return i > 0 && s.slice(i + 1).trim() ? {n: s.slice(0, i).trim(), q: s.slice(i + 1).trim()} : {n: s, q: ''}; }
+function l34r5Def(n) { return L34R5_NOTER[l34r5Plat(n)] || L34R5_NOTER[l34r5Plat(l34r5Nq(n).n)] || null; }
+function l34r5Rep(rc, n) { var d = l34r5Def(n); if (rc === 'eff') return L34R5_EFF; if (rc === 'ou') return d && d.c === 'ou' ? d.r : L34R5_OU; if (rc === 'li') return d && d.c === 'li' ? d.r : []; return []; }
+function l34r5Lignes() { return !B ? [] : B.m === 'r' ? B.R : B.m ? [] : B.T; }
+function l34r5X(k) { return (l34r5Lignes() || [])[k] || null; }
+/* « ? » : la façon choisie au téléphone devient le rc de la ligne (« + / − » : la ligne d'avant) */
+function l34r5Appliquer() { var sx = l33tSx(); (l34r5Lignes() || []).forEach(function (x, k) { if (!x) return; if (x.rc === '?') x.rc0 = '?'; if (x.rc0 !== '?') return; var f = (sx[k] || {}).fc; x.rc = f === 'pm' ? '' : f || '?'; }); }
+(function () { var f0 = rendre; rendre = function () { try { l34r5Appliquer(); } catch (z) { /* les lignes d'avant */ } return f0.apply(this, arguments); }; })();
+(function () { var f0 = rendreR; rendreR = function () { try { l34r5Appliquer(); } catch (z) { /* les lignes d'avant */ } return f0.apply(this, arguments); }; })();
+function l34r5Pastille(f, k, c, q, nom, cs, on, cl) { return '<button type="button"' + (cl ? ' class="' + cl + '"' : '') + ' data-l34r5="' + f + '" data-k="' + k + '" data-c="' + c + '" data-v="' + esc(q[0]) + '" aria-pressed="' + !!on + '" aria-label="' + esc(nom + (cs.length > 1 ? ', ' + libCote(c) : '') + ' : ' + q[1]) + '">' + esc(q[1]) + '</button>'; }
+function l34r5QH(k, nom) { return '<div class="l34r5-fq"><p class="petit">Comment le noter ?</p><div class="cibles">' + L34R5_FACONS.map(function (q) { return '<button type="button" data-l34r5="fc" data-k="' + k + '" data-v="' + q[0] + '" aria-label="' + esc(nom + ' : ' + q[1]) + '">' + esc(q[1]) + '</button>'; }).join('') + '</div></div>'; }
+/* les touches de chaque façon */
+(function () { var f0 = l33tRecueilH; l33tRecueilH = function (rc, k, cs, o, nom) { o = o || {};
+  if (rc === 'lax') { var h = f0.apply(this, arguments), d = l34r5Def(nom); if (!d || d.c !== 'ard') return h;
+    return h + '<div class="cibles l33t-p l34r5-ard">' + cs.map(function (c) { return l34r5Pastille('dl', k, c, ['oui', cs.length > 1 ? c + ' douloureux' : 'Douloureux'], nom, cs, (o[c] || {}).dl === 'oui'); }).join('') + '</div>'; }
+  if (rc === '?') return l34r5QH(k, nom);
+  if (rc === 'mots') return '<div class="l34r5-mots"><input class="nb" type="text" maxlength="200" data-l34r5-in="t" data-k="' + k + '" value="' + esc(o.t || '') + '" placeholder="En quelques mots…" aria-label="' + esc(nom + ' : en quelques mots') + '"></div>';
+  if (rc === 'dl' || rc === 'ch') { var x = l34r5X(k), u = rc === 'dl' ? 'sur 10' : x && x.u && x.u !== 'val' ? x.u : '';
+    return '<div class="l33t-saut l34r5-n">' + cs.map(function (c) { var v = (o[c] || {})[rc === 'dl' ? 'ev' : 'v']; return '<label class="l33t-cm">' + (cs.length > 1 ? '<em>' + c + '</em>' : '') + '<input class="nb" inputmode="decimal" data-l34r5-in="n" data-k="' + k + '" data-c="' + c + '" value="' + (v != null ? esc(String(v).replace('.', ',')) : '') + '" aria-label="' + esc(nom + (cs.length > 1 ? ', ' + libCote(c) : '') + (rc === 'dl' ? ', douleur sur 10' : ', la valeur')) + '"><i>' + esc(u) + '</i></label>'; }).join('') + '</div>'; }
+  if (rc === 'eff' || rc === 'ou' || rc === 'li') { var R = l34r5Rep(rc, nom), d2 = l34r5Def(nom), F = rc === 'eff' ? 'e' : rc === 'ou' ? 'l' : 'r';
+    return cs.map(function (c) { var s = o[c] || {}, on = function (f, v) { var w = s[f]; return Array.isArray(w) ? w.indexOf(v) >= 0 : w === v; };
+      var h2 = rc === 'eff' ? '<div class="rpm l33t-r3' + (cs.length > 1 ? ' l33t-c' : '') + '">' + (cs.length > 1 ? '<em>' + c + '</em>' : '') + R.map(function (q) { return l34r5Pastille(F, k, c, q, nom, cs, on(F, q[0])); }).join('') + '</div>'
+        : (cs.length > 1 ? '<p class="petit">' + esc(libCote(c)) + '</p>' : '') + '<div class="cibles">' + R.map(function (q) { return l34r5Pastille(F, k, c, q, nom, cs, on(F, q[0])); }).join('') + '</div>';
+      if (rc === 'li' && d2 && d2.p) h2 += '<div class="cibles l33t-p">' + d2.p.map(function (q) { return l34r5Pastille('p', k, c, q, nom, cs, on('p', q[0])); }).join('') + '</div>';
+      return '<div class="l33t-cote">' + h2 + '</div>'; }).join(''); }
+  return f0.apply(this, arguments); }; })();
+/* fait, le nombre de côtés notés, le texte, l'élément x */
+var L34R5_CH = {eff: 'e', ou: 'l', li: 'r', dl: 'ev', ch: 'v'};
+(function () { var f0 = l33tFait; l33tFait = function (rc, cs, o) { if (rc === '?') return false; if (rc === 'mots') return !!(o && o.t); var f = L34R5_CH[rc];
+  if (f) return !!o && cs.every(function (c) { var s = o[c]; return !!s && s[f] != null && s[f] !== '' && !(Array.isArray(s[f]) && !s[f].length); }); return f0.apply(this, arguments); }; })();
+(function () { var f0 = l33tNCotes; l33tNCotes = function (rc, cs, o) { if (rc === '?') return 0; if (rc === 'mots') return o && o.t ? cs.length : 0; var f = L34R5_CH[rc];
+  if (f) return !o ? 0 : cs.filter(function (c) { var s = o[c]; return !!s && s[f] != null && s[f] !== '' && !(Array.isArray(s[f]) && !s[f].length); }).length; return f0.apply(this, arguments); }; })();
+function l34r5Lib(L, v) { var q = (L || []).filter(function (z) { return z[0] === v; })[0]; return q ? q[1] : v; }
+function l34r5CoteTxt(rc, s, nom) { if (!s) return ''; var d = l34r5Def(nom), l = function (w) { return Array.isArray(w) ? w : w ? [w] : []; };
+  if (rc === 'eff') return l34r5Lib(L34R5_EFF, s.e);
+  if (rc === 'ou') return l(s.l).map(function (v) { return l34r5Lib(l34r5Rep('ou', nom), v); }).join(', ');
+  if (rc === 'li') return [l(s.r).map(function (v) { return l34r5Lib(l34r5Rep('li', nom), v); }).join(', '), l(s.p).map(function (v) { return l34r5Lib((d || {}).p, v).toLowerCase(); }).join(', ')].filter(Boolean).join(' · ');
+  if (rc === 'dl') return s.ev != null ? String(s.ev).replace('.', ',') + '/10' : '';
+  if (rc === 'ch') return s.v != null ? String(s.v).replace('.', ',') : '';
+  return ''; }
+(function () { var f0 = l33tTexte, nomDe = function (cs, o) { var x = null; (l34r5Lignes() || []).forEach(function (y, k) { if (l33tSx()[k] === o) x = y; }); return x ? x.n : ''; };
+  l33tTexte = function (rc, cs, o) { if (!o) return ''; if (rc === 'mots') return o.t || ''; var nom = nomDe(cs, o);
+    if (L34R5_CH[rc]) { var u = ''; if (rc === 'ch') { var x = (l34r5Lignes() || []).filter(function (y) { return y && y.n === nom; })[0]; u = x && x.u && x.u !== 'val' ? ' ' + x.u : ''; }
+      return cs.filter(function (c) { return o[c]; }).map(function (c) { return (cs.length > 1 ? c + ' ' : '') + l34r5CoteTxt(rc, o[c], nom) + u; }).join(' · '); }
+    var t = f0.apply(this, arguments); if (rc === 'lax') { var dl = cs.filter(function (c) { return o[c] && o[c].dl === 'oui'; }); if (dl.length) t = [t, (cs.length > 1 ? dl.join(', ') + ' ' : '') + 'douloureux'].filter(Boolean).join(' · '); }
+    return t; }; })();
+(function () { var f0 = l33tX; l33tX = function (rc, cs, o) { if (!o || typeof o !== 'object') return f0.apply(this, arguments); var x = {};
+  if (rc === 'mots') { if (typeof o.t === 'string' && o.t.trim()) x.t = o.t.trim().slice(0, 200); }
+  else if (L34R5_CH[rc]) cs.forEach(function (c) { var s = o[c], y = {}; if (!s) return; Object.keys(s).forEach(function (f) { var v = s[f]; if (Array.isArray(v)) { if (v.length) y[f] = v.slice(0, 8); } else if (typeof v === 'number' ? Number.isFinite(v) : v) y[f] = v; }); if (Object.keys(y).length) x[c] = y; });
+  else return f0.apply(this, arguments);
+  if (o.ga) x.ga = 1; return Object.keys(x).length ? x : null; }; })();
+/* « ? » à la réévaluation : la question seule, sans « C'est noté » */
+(function () { var f0 = corpsR; corpsR = function (x, k) { if (x && x.rc === '?') return l34r5QH(k, x.n); return f0.apply(this, arguments); }; })();
+/* décision 5 : la question en gris sous le titre (la carte de la réévaluation, la ligne de l'examen) */
+(function () { var f0 = carteR; carteR = function (x, k) { var h = f0.apply(this, arguments), z = x ? l34r5Nq(x.n) : null; if (typeof h !== 'string' || !z || !z.q) return h;
+  return h.replace('<h2>' + esc(x.n) + '</h2>', '<h2>' + esc(z.n) + '</h2><p class="petit l34r5-q">' + esc(z.q) + '</p>'); }; })();
+(function () { var f0 = ligneTest; ligneTest = function (x, i) { var h = f0.apply(this, arguments), z = x ? l34r5Nq(x.n) : null; if (typeof h !== 'string' || !z || !z.q) return h;
+  return h.replace('<span class="tn">' + esc(x.n) + '</span>', '<span class="tn">' + esc(z.n) + '<span class="petit l34r5-q"> · ' + esc(z.q) + '</span></span>'); }; })();
+/* les touches */
+function l34r5Clic(el) { var a = el.dataset.l34r5, k = Number(el.dataset.k), c = el.dataset.c, v = el.dataset.v, r = B.m === 'r', sx = l33tSx(), x = l34r5X(k); if (!x) return;
+  var fin = function () { if (r) { V.ouvre = k; garder(); rendreR(true); } else { V.l27bT = k; garder(); rendre(true); } };
+  if (a === 'fc') { if (x.rc0 !== '?' || !L34R5_FACONS.some(function (q) { return q[0] === v; })) return; var o0 = sx[k] = sx[k] || {}; o0.fc = v; l34r5Appliquer(); fin(); return; }
+  var rc = x.rc; if (l33tCotes(x).indexOf(c) < 0) return; var o = sx[k] = sx[k] || {}, s = o[c] = o[c] || {}, d = l34r5Def(x.n), seul = function (q) { return q === 'indolore' || q === 'rien'; };
+  var bascule = function (f, liste, ex) { var l = Array.isArray(s[f]) ? s[f].slice() : []; if (l.indexOf(v) >= 0) l = l.filter(function (q) { return q !== v; }); else if (ex && seul(v)) l = [v]; else { l = l.filter(function (q) { return !ex || !seul(q); }); l.push(v); } if (l.length) s[f] = l; else delete s[f]; };
+  if (a === 'e' && rc === 'eff') { if (!L34R5_EFF.some(function (q) { return q[0] === v; })) return; if (s.e === v) delete s.e; else s.e = v; }
+  else if (a === 'l' && rc === 'ou') { if (!l34r5Rep('ou', x.n).some(function (q) { return q[0] === v; })) return; bascule('l', true, true); }
+  else if (a === 'r' && rc === 'li') { if (!l34r5Rep('li', x.n).some(function (q) { return q[0] === v; })) return; if (d && d.m) bascule('r', true, true); else if (s.r === v) delete s.r; else s.r = v; }
+  else if (a === 'p' && rc === 'li') { if (!((d || {}).p || []).some(function (q) { return q[0] === v; })) return; bascule('p', true, false); }
+  else if (a === 'dl' && rc === 'lax') { if (s.dl === 'oui') delete s.dl; else s.dl = 'oui'; }
+  else return;
+  if (!Object.keys(s).length) delete o[c]; delete o.ga; if (!Object.keys(o).length) delete sx[k]; fin(); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l34r5]') : null; if (!el || !B || (B.m && B.m !== 'r')) return; if (V.efface === 1) V.efface = 0; l34r5Clic(el); });
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.dataset || !t.dataset.l34r5In || !B || (B.m && B.m !== 'r')) return; var k = Number(t.dataset.k), c = t.dataset.c, r = B.m === 'r', x = l34r5X(k), sx = l33tSx(); if (!x) return;
+  var o = sx[k] = sx[k] || {};
+  if (t.dataset.l34r5In === 't' && x.rc === 'mots') { var s = t.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 200); if (s) o.t = s; else delete o.t; }
+  else if (t.dataset.l34r5In === 'n' && (x.rc === 'dl' || x.rc === 'ch') && l33tCotes(x).indexOf(c) >= 0) { var raw = String(t.value).trim().replace(',', '.'), n = Number(raw), f = x.rc === 'dl' ? 'ev' : 'v', s2 = o[c] = o[c] || {};
+    if (raw === '' || !Number.isFinite(n) || (x.rc === 'dl' && (n < 0 || n > 10)) || Math.abs(n) > 100000) delete s2[f]; else s2[f] = x.rc === 'dl' ? Math.round(n * 10) / 10 : Math.round(n * 1000) / 1000; if (!Object.keys(s2).length) delete o[c]; }
+  else return;
+  delete o.ga; if (!Object.keys(o).length) delete sx[k]; if (!r) V.l27bT = k; garder(); majComptes(); });
+/* ===== fin du reste R5 de la 3.4 (praticien) ===== */
 ouvrir();
 })();
