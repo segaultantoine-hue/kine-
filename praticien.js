@@ -1136,5 +1136,102 @@ app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.da
   else return;
   delete o.ga; if (!Object.keys(o).length) delete sx[k]; if (!r) V.l27bT = k; garder(); majComptes(); });
 /* ===== fin du reste R5 de la 3.4 (praticien) ===== */
+/* ===== 3.5, lot G (l35g), praticien version 8 : le matin au téléphone (audit matin-telephone.md, décisions d'Antoine du 13/12).
+   Le lien de la journée (format 2) porte en plus J : une entrée légère par patient du jour, {id, k?, e?, n:'Marc L.', rg?, ld?:'AAAA-MM-JJ', q?, c?} :
+   le prénom et l'initiale du nom (point 1, B), la région, la date de la séance dont le lendemain est à demander (point 2), une pastille (q ; c : r une
+   réévaluation, p un premier rendez-vous, b un bilan à compléter). Pas d'heure (point 12). Un billet de tests (P) peut porter de : l'entrée légère de son
+   patient ; il se range alors sous sa ligne. « Ma journée » montre tous les patients (point 8), dans l'ordre de l'agenda ; un patient fait se réduit
+   (touché au rond, ou tout noté). La fiche d'un patient (point 9, C) : le lendemain à demander, la réévaluation ; rien d'autre.
+   Gardé sur ce téléphone, dans la liste « kine-praticien-jour » : pour une entrée légère, s:{ld:'normale'|'pas', h} et f (1 : fait à la main, -1 : rouvert) ; pour tout envoi
+   renvoyé, hh (l'heure portée par le code) : renvoyé deux fois sans changement, un code garde la même heure, et le Mac ne le range pas deux fois.
+   Le retour du lendemain : {e, t:'x', pv, m:'j', d, h, ld}, chiffré à la clé de son envoi, dans « Tout renvoyer au Mac » avec les autres. ===== */
+var l35gEstJ = function (e) { return !!(e && e.o && e.o.t === 'j'); };
+function l35gEntree(b) { if (!b || typeof b !== 'object' || typeof b.id !== 'string' || !/^[A-Za-z0-9]{4,12}$/.test(b.id) || !txt(b.n, 24)) return null;
+  var o = {t: 'j', id: b.id, n: txt(b.n, 24)}; if (typeof b.k === 'string' && b.k) { o.k = b.k.slice(0, 64); o.e = txt(b.e, 24); }
+  if (txt(b.rg, 40)) o.rg = txt(b.rg, 40); if (o.k && l33tDate(b.ld)) o.ld = l33tDate(b.ld); if (txt(b.q, 40)) { o.q = txt(b.q, 40); o.c = b.c === 'r' || b.c === 'p' || b.c === 'b' ? b.c : ''; }
+  return o; }
+l33tFusion = (function (f) { return function (o) { var n = f.apply(this, arguments), m = 0, j = l33tDate(o.j) || auj();
+  (Array.isArray(o.J) ? o.J : []).slice(0, L33T_MAXJ).forEach(function (b) { var c = l35gEntree(b); if (c) { l33tAjouter(c, j); m++; } });
+  if (m) { var J = l33tLire(), ordre = {}; (o.J || []).forEach(function (b, i) { if (b && typeof b.id === 'string') ordre[b.id] = i + 1; });   /* l'ordre de l'agenda, les autres à la suite */
+    J.L = J.L.map(function (e, i) { return {e: e, k: l35gEstJ(e) && ordre[e.id] && (e.j || '') === j ? ordre[e.id] : 1000 + i}; }).sort(function (a, b) { return a.k - b.k; }).map(function (x) { return x.e; }); l33tEcrire(J); }
+  return m || n; }; })(l33tFusion);
+l33tEtat = (function (f) { return function (e) { if (!l35gEstJ(e)) return f.apply(this, arguments);
+  var N = e.o.ld ? 1 : 0, n = N && e.s && (e.s.ld === 'normale' || e.s.ld === 'pas') ? 1 : 0; return {n: n, N: N, note: n, quoi: N ? 'Lendemain' : '', etat: e.r && n ? 'renvoye' : !n ? 'afaire' : 'pret'}; }; })(l33tEtat);
+/* les billets de tests rangés sous une entrée légère */
+function l35gGrilles(L, id) { return L.filter(function (g) { return !l35gEstJ(g) && g.o && g.o.de === id; }); }
+function l35gBilan(L, e) { var G = l35gGrilles(L, e.id), sl = l33tEtat(e), sg = G.map(l33tEtat), N = sl.N + G.length, n = sl.n + sg.filter(function (s) { return s.etat === 'pret' || (s.etat === 'renvoye'); }).length,
+    notes = sl.note + sg.filter(function (s) { return s.note; }).length, renv = (sl.note && e.r ? 1 : 0) + sg.filter(function (s) { return s.etat === 'renvoye'; }).length;
+  var fait = e.f === 1 || (e.f !== -1 && N > 0 && n >= N), etat = notes && renv >= notes ? 'renvoye' : !notes ? 'afaire' : n >= N ? 'pret' : 'encours';
+  return {G: G, sg: sg, N: N, n: n, notes: notes, fait: fait, etat: etat, txt: !N ? '' : etat === 'renvoye' ? 'Renvoyé' : etat === 'afaire' ? 'À faire' : etat === 'pret' ? 'Prêt' : n + ' sur ' + N}; }
+var L35G_C = {r: ' l35g-r', p: '', b: ' l35g-b'};
+function l35gPastilles(e, G) { var o = e.o, h = ''; if (o.ld) h += '<i class="l35g-pz' + (e.s && e.s.ld ? ' l35g-ok' : '') + '">Lendemain</i>';
+  if (o.q) h += '<i class="l35g-pz' + (L35G_C[o.c] || '') + '">' + esc(o.q) + '</i>'; else G.forEach(function (g) { h += '<i class="l35g-pz l35g-r">' + esc(txt(g.o.bl, 40) || 'Tests') + '</i>'; });
+  return h; }
+/* J5 revu : « Ma journée », tous les patients du jour ; un billet sans entrée légère (le code d'un seul patient, un lien d'avant) garde sa ligne d'avant */
+l33tRendreListe = function (msg) { B = null; S = null; V.feuille = null; V.code = null; V.inc = null; V.l35gFiche = null; try { clearInterval(V.chr.minuteur); V.chr.t0 = 0; } catch (z) { /* rien */ }
+  var L = l33tListe(), t = auj(), ids = {}; L.forEach(function (e) { if (l35gEstJ(e)) ids[e.id] = 1; });
+  var R = L.filter(function (e) { return l35gEstJ(e) || !(e.o.de && ids[e.o.de]); }), et = L.map(l33tEtat), vieux = L.filter(function (e, i) { return (e.j || '') < t && et[i].note; }).length, n = L.filter(function (e, i) { return et[i].note && (!l35gEstJ(e) || e.o.k); }).length,
+    j = L.map(function (e) { return e.j || ''; }).sort().pop() || t, nRv = R.filter(function (e) { return l35gEstJ(e) ? e.o.c === 'r' : e.o.m === 'r'; }).length;
+  var ligne = function (e) { var o = e.o;
+    if (!l35gEstJ(e)) { var pa = o.pa && typeof o.pa === 'object' ? o.pa : {}, s = l33tEtat(e), age = Number(pa.a);
+      return '<li><button type="button" class="l33t-pt" data-l33t-j="ouvrir" data-id="' + esc(e.id) + '"><span class="l33t-qui"><b>' + esc(txt(pa.i, 12) || 'Patient') + (Number.isInteger(age) ? ', ' + age + ' ans' : '') + '</b><small>' + esc([txt(o.rg, 40), s.quoi].filter(Boolean).join(' · ')) + ((e.j || '') < t ? ' · ' + esc(l33tDfr(e.j)) : '') + '</small></span>'
+        + '<em class="l33t-e l33t-' + s.etat + '">' + esc(l33tEtatTxt(s)) + '</em></button></li>'; }
+    var b = l35gBilan(L, e), seul = !o.ld && b.G.length === 1 ? b.G[0].id : e.id, reste = Math.max(0, b.N - b.n);   /* une seule chose à faire, des tests : ils s'ouvrent tout de suite */
+    return '<li class="l35g-li' + (b.fait ? ' l35g-fait' : '') + '" data-l35g-id="' + esc(e.id) + '"><button type="button" class="l33t-pt" data-l33t-j="ouvrir" data-id="' + esc(seul) + '"><span class="l33t-qui"><b>' + esc(o.n) + '</b>'
+      + (b.fait ? '' : '<small>' + esc([o.rg || '', (e.j || '') < t ? l33tDfr(e.j) : ''].filter(Boolean).join(' · ')) + '</small><span class="l35g-pzs">' + l35gPastilles(e, b.G) + '</span>') + '</span>'
+      + (b.txt ? '<em class="l33t-e l33t-' + b.etat + '">' + esc(b.txt) + '</em>' : '') + '</button>'
+      + '<button type="button" class="l35g-rond" data-l35g="fait" data-id="' + esc(e.id) + '" aria-pressed="' + (b.fait ? 'true' : 'false') + '" aria-label="' + esc(o.n + (b.fait ? ' : fait, toucher pour rouvrir' : ' : marquer fait')) + '">' + (b.fait ? COCHE : reste ? String(reste) : '·') + '</button></li>'; };
+  var h = '<div class="hp">' + LOGO + '<b>KINÉ</b><span class="l26e1-role">praticien</span></div><h1 id="l33t-titre">Ma journée</h1>'
+    + '<p class="petit" id="l33t-sous">' + (R.length ? esc((j === t ? 'Aujourd’hui' : 'Le ' + l33tDfr(j)) + ' · ' + pl(R.length, 'patient') + (nRv ? ' · ' + pl(nRv, 'réévaluation') : '')) : 'Rien sur ' + l25jIci() + '.') + '</p>'
+    + (msg ? '<p class="l33t-msg" id="l33t-msg" role="status">' + esc(msg) + '</p>' : '')
+    + (vieux ? '<p class="l33t-vieux" id="l33t-vieux" role="note">' + esc((vieux > 1 ? vieux + ' patients notés' : 'Un patient noté') + ' un jour passé, pas encore renvoyé' + (vieux > 1 ? 's' : '') + ' : renvoie au Mac, ou efface.') + '</p>' : '')
+    + (R.length ? '<ul class="l33t-l" id="l33t-liste">' + R.map(ligne).join('') + '</ul>'
+      : '<p class="gros" id="l33t-rien">Au Mac, dans « La journée » : « Sur mon téléphone », puis vise le code avec l’appareil photo. Avec des tests à emporter : « Copier la journée complète » au Mac, puis ici « Coller la journée ».</p>')
+    + '<div class="l33t-bas">' + (L.length ? '<button class="btn" id="l33t-tout" data-l33t-j="tout"' + (n ? '' : ' disabled') + '>Tout renvoyer au Mac (' + n + ')</button>' : '')
+    + '<button class="btn' + (L.length ? ' sec' : '') + '" id="l33t-coller" data-l33t-j="coller">Coller la journée</button>'
+    + (V.l33tColle ? '<div class="carte l33t-colle"><textarea id="l33t-colle" rows="3" placeholder="Colle ici le lien de la journée" aria-label="Le lien de la journée"></textarea><button class="btn sec" data-l33t-j="lire">Ouvrir ce lien</button></div>' : '')
+    + (L.length ? '<button class="btn rouge" id="l33t-effacer" data-l33t-j="effacer">' + (V.l33tEff ? 'Toucher encore pour tout effacer' : 'Tout effacer de ' + l25jIci()) + '</button>' : '') + '</div>';
+  var f = V.l33tTout ? l33tFeuilleTout() : '';
+  app.className = 'l33t-jm'; app.innerHTML = h + (f ? '<div class="voile" data-l33t-j="fermer"></div><div class="feuille" id="pr-feuille" role="dialog" aria-modal="true">' + f + '</div>' : ''); };
+/* point 9, C : la fiche d'un patient : le lendemain à demander, la réévaluation */
+function l35gRendreFiche(id) { var L = l33tListe(), e = L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e) { l33tRendreListe(); return; }
+  B = null; S = null; V.l35gFiche = id; var o = e.o, b = l35gBilan(L, e), rep = e.s && e.s.ld, t = auj();
+  var h = '<div class="hp"><button class="l26e1-ret l33t-ret" id="l33t-ret" data-l33t-j="liste" aria-label="Ma journée">' + L26E1_CHEV + '</button>' + LOGO + '<b>KINÉ</b><span class="l26e1-role">praticien</span></div>'
+    + '<h1 id="l35g-nom">' + esc(o.n) + '</h1><p class="petit" id="l35g-sous">' + esc([o.rg || '', (e.j || '') < t ? l33tDfr(e.j) : ''].filter(Boolean).join(' · ')) + '</p>';
+  if (o.ld) h += '<section class="carte" id="l35g-ld"><div class="gt">À lui demander</div><p class="gros">Le lendemain du ' + esc(l33tDfr(o.ld)) + ', la douleur est…</p><div class="l35g-duo">'
+    + [['normale', 'revenue à la normale'], ['pas', 'pas revenue']].map(function (x) { return '<button type="button" data-l35g="ld" data-id="' + esc(id) + '" data-v="' + x[0] + '" aria-pressed="' + (rep === x[0] ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></section>';
+  var af = b.G.map(function (g, i) { var s = b.sg[i]; return '<button type="button" class="l35g-af" data-l33t-j="ouvrir" data-id="' + esc(g.id) + '"><span><b>' + esc(g.o.m === 'r' ? (o.c === 'r' && o.q ? o.q : 'Réévaluation') : txt(g.o.bl, 40) || 'Examen du bilan') + '</b><small>' + esc(s.N ? pl(s.N, 'ligne') + ' · ' + lc0(l33tEtatTxt(s)) : lc0(l33tEtatTxt(s))) + '</small></span><em aria-hidden="true">›</em></button>'; }).join('');
+  if (!b.G.length && o.c === 'r') af = '<p class="gros" id="l35g-sans"><b>' + esc(o.q) + '</b> : ses tests ne sont pas sur ' + l25jIci() + '. Au Mac, « Sur mon téléphone » : « Copier la journée complète », ou le code de ce patient.</p>';
+  else if (!b.G.length && o.q) af = '<p class="gros" id="l35g-info"><b>' + esc(o.q) + '</b>, au Mac.</p>';
+  if (af) h += '<section class="carte" id="l35g-af"><div class="gt">À faire aujourd’hui</div>' + af + '</section>';
+  if (!o.ld && !af) h += '<p class="gros" id="l35g-rien">Rien à demander ni à tester aujourd’hui.</p>';
+  h += '<button class="btn sec" id="l35g-fait" data-l35g="fait" data-id="' + esc(id) + '" data-de="fiche">' + (b.fait ? 'Rouvrir ce patient' : 'Fait') + '</button>'
+    + '<button class="btn" id="l35g-renvoyer" data-l35g="renvoyer" data-id="' + esc(id) + '"' + (b.notes && (o.k || b.G.length) ? '' : ' disabled') + '>Renvoyer au Mac</button>';
+  app.className = 'l33t-jm l35g-fiche'; app.innerHTML = h; window.scrollTo(0, 0); }
+var lc0 = function (s) { s = String(s || ''); return s.charAt(0).toLowerCase() + s.slice(1); };
+l33tOuvrirId = (function (f) { return function (id) { var e = l33tListe().filter(function (x) { return x.id === id; })[0]; if (e && l35gEstJ(e)) { V.l33tTout = null; V.l33tEff = 0; l35gRendreFiche(id); return; } return f.apply(this, arguments); }; })(l33tOuvrirId);
+/* J7 revu : « Tout renvoyer au Mac » : les codes des patients notés, lendemains compris ; un envoi déjà renvoyé et pas retouché garde l'heure de son code */
+l33tTout = function () { var seul = V.l35gSeul || ''; V.l35gSeul = ''; var sv = {B: B, S: S, V: V.l33tO, cle: CLE, sans: V.l33tSans}, l = [], hs = {}, J = l33tLire(), code = function (r) { return r.code; };
+  J.L.forEach(function (e) { if (seul && e.id !== seul && !(e.o && e.o.de === seul)) return; if (!l33tEtat(e).note) return;
+    if (l35gEstJ(e)) { if (!e.o.k) return; var h = Number(e.s.h) || Date.now(); hs[e.id] = h;
+      try { l.push(Codec.retour(e.id, e.o.k, {e: e.o.e || '', t: 'x', pv: VERSION_PRATICIEN, m: 'j', d: auj(), h: h, ld: e.s.ld}, 1).then(code)); } catch (z) { delete hs[e.id]; } return; }
+    try { V.l33tSans = 1; var b = lireBillet(e.o); if (!b) return; CLE = l33tBrouillon(e.id); B = b; S = relire(); l27bPoser(); var o = objetRetour(); if (e.r && e.hh) o.h = e.hh; hs[e.id] = o.h; l.push(Codec.retour(b.id, b.k, o, b.z).then(code)); }
+    catch (z) { /* ce patient reste à renvoyer seul */ } finally { B = sv.B; S = sv.S; V.l33tO = sv.V; CLE = sv.cle; V.l33tSans = sv.sans; } });
+  var d = V.l33tTout = {n: l.length, codes: ''}, p = Promise.all(l).then(function (c) { d.codes = c.join('\n'); return d.codes; });
+  var fini = function () { var J2 = l33tLire(), t = Date.now(); J2.L.forEach(function (e) { if (hs[e.id] == null) return; if (!e.r) e.r = t; e.hh = hs[e.id]; }); l33tEcrire(J2); };
+  p.then(function () { fini(); if (V.l33tTout === d) l33tRendreListe(); }, function () { d.err = 'Les codes n’ont pas pu être préparés sur ce téléphone.'; if (V.l33tTout === d) l33tRendreListe(); });
+  try { if (typeof ClipboardItem === 'function' && navigator.clipboard && navigator.clipboard.write) navigator.clipboard.write([new ClipboardItem({'text/plain': p.then(function (t) { return new Blob([t], {type: 'text/plain'}); })})]).then(function () { d.copie = 1; if (V.l33tTout === d) l33tRendreListe(); }, function () {});
+    else if (navigator.clipboard) p.then(function (t) { return navigator.clipboard.writeText(t); }).then(function () { d.copie = 1; if (V.l33tTout === d) l33tRendreListe(); }, function () {}); } catch (z) { /* « Copier les codes » reste */ }
+  l33tRendreListe(); };
+function l35gClic(el) { var a = el.dataset.l35g, id = el.dataset.id, J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e) return;
+  if (a === 'ld') { var v = el.dataset.v === 'pas' ? 'pas' : 'normale'; if (!e.o.ld) return;
+    if (e.s && e.s.ld === v) { delete e.s; e.r = 0; l33tEcrire(J); l35gRendreFiche(id); return; }
+    e.s = {ld: v, h: Date.now()}; e.r = 0; l33tEcrire(J);
+    if (!l35gGrilles(J.L, id).length) { l33tRendreListe(e.o.n + ' : lendemain noté.'); return; }   /* rien d'autre à faire : retour à la journée, la ligne réduite */
+    l35gRendreFiche(id); }
+  else if (a === 'fait') { var b = l35gBilan(J.L, e); e.f = b.fait ? -1 : 1; l33tEcrire(J); if (el.dataset.de === 'fiche' && e.f === -1) l35gRendreFiche(id); else l33tRendreListe(); }   /* f : 1 fait à la main, -1 rouvert à la main ; sans f, fait quand tout est noté */
+  else if (a === 'renvoyer') { V.l35gSeul = id; l33tTout(); } }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l35g]') : null; if (!el || B) return; if (V.l33tEff) V.l33tEff = 0; l35gClic(el); });
+/* ===== fin du lot G de la 3.5 (praticien) ===== */
 ouvrir();
 })();

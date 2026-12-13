@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Praticien, version 7 (3.4, lot T) : les mêmes mots que le Mac sur les tests et les amplitudes de l’examen (« Tout normal », « Le reste normal », « Non testé », « Le reste non testé », puis « Rouvrir » ; AME-361) ; dans la séance du jour, la mesure que le patient note à chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre avec son unité ; RET-1041) ; le repos ne part plus d’office (AME-368).
+<!-- Praticien, version 8 (3.5, lot G) : « Ma journée » montre tous les patients du jour (le prénom et l’initiale du nom, la région, ce qu’il y a à faire en pastilles), un patient fait se réduit ; la fiche d’un patient : le lendemain à demander et la réévaluation ; le lendemain revient au Mac avec « Tout renvoyer au Mac » ; un code renvoyé deux fois sans changement ne se range pas deux fois (audit « Le matin au téléphone », décisions du 13/12).
+     Praticien, version 7 (3.4, lot T) : les mêmes mots que le Mac sur les tests et les amplitudes de l’examen (« Tout normal », « Le reste normal », « Non testé », « Le reste non testé », puis « Rouvrir » ; AME-361) ; dans la séance du jour, la mesure que le patient note à chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre avec son unité ; RET-1041) ; le repos ne part plus d’office (AME-368).
      Praticien, version 6 (3.3-test2, lot N) : « Non testé » et « Non pertinent » sur chaque test ou mesure d’un examen, d’une réévaluation ou de « À faire » (RET-1040) : le point marqué se replie, ne compte plus dans « pas touchée », revient au Mac avec son statut.
      Praticien, version 5 (3.3, lot T) : chaque test garde son recueil (arrêt dur ou mou, appui unipodal, step-down, sauts en cm), la douleur d’une amplitude, une carte par questionnaire, « Garder » une mesure récente ; « Ma journée » : la journée collée du Mac, un brouillon par patient, « Tout renvoyer au Mac », l’effacement le lendemain.
      Praticien, version 3 (2.7, lot B) : toute la réévaluation se remplit ici (la force en kg à gauche et à droite et sa symétrie, les tests fonctionnels dans
@@ -473,6 +474,32 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l34t-autre{display:flex;gap:8px;margin:6px 0 0}
 .l34t-autre input{min-height:44px;border:1px solid var(--filet);border-radius:10px;padding:6px 10px;font:inherit;background:var(--carte);color:var(--encre);min-width:0}
 .l34t-autre input:first-child{flex:2}.l34t-autre input:last-child{flex:1}
+/* 3.5, lot G (l35g), praticien version 8 : « Ma journée » avec tous les patients du jour, les pastilles, le rond qui réduit un patient fait ; la fiche d'un patient */
+.l35g-li{display:flex;align-items:center}
+.l35g-li .l33t-pt{flex:1;min-width:0;align-items:flex-start;padding-right:6px}
+.l35g-li .l33t-e{margin-top:2px}
+.l35g-pzs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.l35g-pzs:empty{display:none}
+.l35g-pz{font-style:normal;font-size:14px;font-weight:600;border:1.5px solid var(--filet);border-radius:999px;padding:2px 10px;color:var(--gris);background:var(--carte);white-space:nowrap}
+.l35g-pz.l35g-r{border-color:var(--vig);color:var(--vig)}
+.l35g-pz.l35g-b{border-color:var(--prep);color:var(--prep)}
+.l35g-pz.l35g-ok{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.l35g-rond{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 10px 0 4px;border:1.5px solid var(--filet);border-radius:50%;background:var(--carte);color:var(--gris);font-size:14px;font-weight:700}
+.l35g-rond svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.l35g-rond[aria-pressed=true]{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.l35g-fait .l33t-pt{min-height:44px;align-items:center;padding-top:4px;padding-bottom:4px}
+.l35g-fait .l33t-qui b{font-size:16px;font-weight:600;color:var(--gris)}
+.l35g-fait .l35g-rond{width:32px;height:32px;margin-right:16px}
+.l35g-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.l35g-duo button{min-height:56px;border:1.5px solid var(--filet);border-radius:12px;background:var(--carte);color:var(--encre);font-size:16px;font-weight:600;padding:4px 8px}
+.l35g-duo button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.l35g-af{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;border-top:1px solid var(--filet2);background:none;padding:8px 0;text-align:left;color:var(--encre)}
+.gt + .l35g-af{border-top:0}
+.l35g-af span{flex:1;min-width:0}
+.l35g-af b{display:block;font-size:18px}
+.l35g-af small{display:block;font-size:14px;color:var(--gris)}
+.l35g-af em{font-style:normal;font-size:24px;color:var(--gris)}
+.l35g-fiche .btn[disabled]{opacity:.45}
 </style>
 </head>
 <body>
