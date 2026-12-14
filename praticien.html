@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- Praticien, version 8 (3.5, lot G) : « Ma journée » montre tous les patients du jour (le prénom et l’initiale du nom, la région, ce qu’il y a à faire en pastilles), un patient fait se réduit ; la fiche d’un patient : le lendemain à demander et la réévaluation ; le lendemain revient au Mac avec « Tout renvoyer au Mac » ; un code renvoyé deux fois sans changement ne se range pas deux fois (audit « Le matin au téléphone », décisions du 13/12).
+<!-- Praticien, version 10 (3.5, lot TS) : « Ma journée » en une ligne par patient (le nom ; la région et ce qui change la façon de le recevoir), le code couleur de la rangée (ocre la réévaluation, bleu le bilan, vert fait, rouge une alerte), l’anneau à crans du Mac (un cran par carte de la fiche ; fermé, la rangée se réduit sur place : « à renvoyer », puis « renvoyé »), une barre fixe « n à renvoyer · Renvoyer au Mac », « Coller la journée » et « Tout effacer » sous « ⋯ » ; la carte « Exercices » de la fiche ; la carte « À compléter dans le bilan ».
+     Praticien, version 9 (3.5, lot TL) : la fiche d’un patient demande ce que la note de séance du Mac attend, avec ses mots et ses boutons, dans une page qui défile : depuis la dernière séance (cinq crans, « Pourquoi »), un bloc par problème, la douleur de la semaine, les marqueurs patient et leur repère, le programme maison, « Depuis le… », le sport de la semaine passée, « En attente », « + Ses mots » dicté, la carte « En fin de séance » (l’effort, le retest) ; tout revient au Mac avec le lendemain.
+     Praticien, version 8 (3.5, lot G) : « Ma journée » montre tous les patients du jour (le prénom et l’initiale du nom, la région, ce qu’il y a à faire en pastilles), un patient fait se réduit ; la fiche d’un patient : le lendemain à demander et la réévaluation ; le lendemain revient au Mac avec « Tout renvoyer au Mac » ; un code renvoyé deux fois sans changement ne se range pas deux fois (audit « Le matin au téléphone », décisions du 13/12).
      Praticien, version 7 (3.4, lot T) : les mêmes mots que le Mac sur les tests et les amplitudes de l’examen (« Tout normal », « Le reste normal », « Non testé », « Le reste non testé », puis « Rouvrir » ; AME-361) ; dans la séance du jour, la mesure que le patient note à chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre avec son unité ; RET-1041) ; le repos ne part plus d’office (AME-368).
      Praticien, version 6 (3.3-test2, lot N) : « Non testé » et « Non pertinent » sur chaque test ou mesure d’un examen, d’une réévaluation ou de « À faire » (RET-1040) : le point marqué se replie, ne compte plus dans « pas touchée », revient au Mac avec son statut.
      Praticien, version 5 (3.3, lot T) : chaque test garde son recueil (arrêt dur ou mou, appui unipodal, step-down, sauts en cm), la douleur d’une amplitude, une carte par questionnaire, « Garder » une mesure récente ; « Ma journée » : la journée collée du Mac, un brouillon par patient, « Tout renvoyer au Mac », l’effacement le lendemain.
@@ -500,6 +502,154 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l35g-af small{display:block;font-size:14px;color:var(--gris)}
 .l35g-af em{font-style:normal;font-size:24px;color:var(--gris)}
 .l35g-fiche .btn[disabled]{opacity:.45}
+/* 3.5, lot TL (l35tl), praticien version 9 : les questions de la fiche d'un patient, lisibles au pouce (390 × 844) */
+.l35tl-c{padding:12px 14px}
+.l35tl-q{font-size:18px;font-weight:600;margin:12px 0 6px}
+.l35tl-q:first-child,.gt + .l35tl-q,.gt + .petit + .l35tl-q{margin-top:4px}
+.l35tl-q small{font-weight:400;color:var(--gris);font-size:14px}
+.l35tl-q2{font-size:14px;color:var(--gris)}
+.l35tl-q3{margin-top:16px}
+.l35tl-pbn{margin:0 0 4px;font-size:20px}
+.l35tl-cur{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.l35tl-cur button{min-height:56px;border:1.5px solid var(--filet);border-radius:12px;background:var(--carte);color:var(--encre);font-size:14px;font-weight:600;line-height:1.15;padding:4px 2px}
+.l35tl-onze,.l35tl-dix{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.l35tl-dix{grid-template-columns:repeat(5,1fr)}
+.l35tl-onze button,.l35tl-dix button{position:relative;min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font-size:18px;font-weight:600;padding:0}
+.l35tl-der::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--gris)}
+.l35tl-ch{display:flex;flex-wrap:wrap;gap:8px}
+.l35tl-ch button{min-height:48px;border:1.5px solid var(--filet);border-radius:999px;background:var(--carte);color:var(--encre);font-size:16px;font-weight:600;padding:4px 16px}
+.l35tl-c button[aria-pressed=true],.l35tl-pm .l35tl-val[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.l35tl-c .l35tl-der[aria-pressed=true]::after{background:var(--onaccent)}
+.l35tl-mq{padding:6px 0 10px;border-bottom:1px solid var(--filet2)}
+.l35tl-mq:last-child{border-bottom:0}
+.l35tl-rep{display:flex;align-items:center;gap:10px;margin-top:8px}
+.l35tl-rep > span:first-child{font-size:14px;color:var(--gris);width:52px;flex:none}
+.l35tl-pm{display:flex;align-items:center;gap:6px}
+.l35tl-pm button{min-height:48px;min-width:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font-size:20px;font-weight:700;padding:0 10px}
+.l35tl-pm .l35tl-val{font-size:18px;min-width:96px}
+.l35tl-pm .l35tl-gris{color:var(--gris);border-style:dashed}
+.l35tl-sp{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--filet2)}
+.l35tl-sp span{flex:1;font-size:18px;font-weight:600}
+.l35tl-sp input{width:96px;min-height:46px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);font-size:18px;text-align:center}
+.l35tl-sp em{font-style:normal;color:var(--gris);width:24px}
+.l35tl-at{padding:4px 0 8px}
+.l35tl-mots{margin:6px 0}
+.l35tl-plus{min-height:48px;border:1.5px dashed var(--filet);border-radius:999px;background:none;color:var(--accent);font-size:16px;font-weight:600;padding:4px 18px}
+.l35tl-plus[aria-expanded=true]{border-style:solid}
+.l35tl-mo{display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+.l35tl-mo textarea{flex:1;min-height:72px;border:1.5px solid var(--filet);border-radius:10px;padding:8px;background:var(--carte);font-size:18px}
+.l35tl-fin-t{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border:0;background:none;padding:0;text-align:left;color:var(--encre)}
+.l35tl-fin-t span{flex:1;font-size:18px;font-weight:700}
+.l35tl-fin-t small{font-size:14px;color:var(--gris)}
+.l35tl-fin-t em{font-style:normal;color:var(--gris)}
+/* 3.5, lot TS (l35ts), praticien version 10 : « Ma journée » en une ligne par patient, la barre « à renvoyer », le menu « ⋯ ». Le code couleur de la rangée
+   (troisième page, 14/12) : une couleur par chose, ici et nulle part ailleurs : l'ocre la réévaluation ou les tests, le bleu le bilan, le vert fait, le rouge
+   une alerte seulement. Écriture discrète : mots entiers, minuscules, sans gras, 14 px ; seul le nom du patient est en gras. */
+:root{--l35ts-rv:var(--vig);--l35ts-bi:var(--prep);--l35ts-fait:var(--ok);--l35ts-faitbg:var(--okbg);--l35ts-al:var(--alerte);--l35ts-ar:var(--encre);--l35ts-renv:var(--gris);--l35ts-cran:var(--l3);--l35ts-cranon:var(--encre)}
+.l35ts-hp{position:relative;min-height:40px}
+.l35ts-menu-b{margin-left:auto;min-width:48px;min-height:44px;border:0;background:none;color:var(--encre);font-size:24px;font-weight:700;line-height:1;letter-spacing:.05em;padding:0 4px}
+.l35ts-menu{position:absolute;right:16px;top:calc(52px + env(safe-area-inset-top));z-index:6;display:grid;min-width:240px;background:var(--carte);border:1px solid var(--filet);border-radius:14px;box-shadow:0 8px 24px rgba(26,29,34,.14);padding:6px 0}
+.l35ts-menu button{min-height:48px;border:0;background:none;text-align:left;padding:4px 18px;font-size:18px;font-weight:600;color:var(--encre)}
+.l35ts-menu button:active{background:var(--wash)}
+.l35ts-menu .l35ts-rouge{color:var(--l35ts-al)}
+.l35ts-jm h1{font-size:28px;margin:18px 0 4px}
+.l35ts-sous{font-size:16px;margin:0 0 12px}
+.l35ts-l{margin:0 0 14px}
+.l35ts-l .l35ts-li{display:flex;align-items:center;min-height:66px}
+.l35ts-l .l33t-pt{flex:1;min-width:0;min-height:65px;align-items:center;padding:6px 4px 6px 16px}
+.l35ts-l .l33t-qui b{font-size:18px;line-height:1.25}
+.l35ts-l .l33t-qui small{font-size:14px;font-weight:400;line-height:1.35;margin-top:3px}
+.l35ts-q{font-style:normal;font-weight:400}
+.l35ts-q-rv{color:var(--l35ts-rv);font-weight:400}
+.l35ts-q-bi{color:var(--l35ts-bi);font-weight:400}
+.l35ts-q-ok{color:var(--l35ts-fait);font-weight:400}
+.l35ts-et{flex:none;font-style:normal;font-size:14px;font-weight:400;white-space:nowrap;margin-left:8px}
+.l35ts-et-ar{color:var(--l35ts-ar)}
+.l35ts-et-rv{color:var(--l35ts-renv)}
+.l35ts-l .l35ts-rond{flex:none;display:flex;align-items:center;justify-content:flex-end;min-width:52px;height:52px;margin:0 14px 0 6px;border:0;background:none;padding:0}
+.l35ts-l .l35ts-fait{min-height:44px}
+.l35ts-l .l35ts-fait .l33t-pt{min-height:44px;padding-top:2px;padding-bottom:2px}
+.l35ts-l .l35ts-fait .l33t-qui b{font-size:16px;font-weight:600;color:var(--encre)}
+.l35ts-l .l35ts-li-parti .l33t-qui b{font-weight:400;color:var(--gris)}
+.l35ts-l .l35ts-fait .l35ts-rond{height:44px}
+/* l'anneau à crans, celui du Mac (l30fAnneau) : un cran par carte de la fiche, noir dès qu'elle a quelque chose de noté ; fermé en vert, coché, quand c'est fait */
+.l35ts-an{display:inline-flex;align-items:center;gap:7px;flex:none;position:relative;line-height:1}
+.l35ts-cnt{font-size:14px;font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
+.l35ts-an svg{width:30px;height:30px;flex:none;overflow:visible}
+.l35ts-a{fill:none;stroke:var(--l35ts-cran);stroke-width:2.6;stroke-dasharray:var(--l) 60px}
+.l35ts-a.on{stroke:var(--l35ts-cranon)}
+.l35ts-an[data-s=done] .l35ts-a{stroke:var(--l35ts-fait);stroke-dasharray:var(--L) 60px}
+.l35ts-dq{fill:var(--l35ts-fait);transform-origin:10px 10px;transform:scale(0)}
+.l35ts-an[data-s=done] .l35ts-dq{transform:scale(1)}
+.l35ts-ck{fill:none;stroke:var(--carte);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:14;stroke-dashoffset:14}
+.l35ts-an[data-s=done] .l35ts-ck{stroke-dashoffset:0}
+.l35ts-al{position:absolute;top:-6px;right:-8px;min-width:17px;height:17px;border-radius:50%;background:var(--l35ts-al);color:#fff;font-size:12px;font-weight:700;line-height:17px;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--carte)}
+.l35ts-parti[data-s=done] .l35ts-a{display:none}
+.l35ts-parti[data-s=done] .l35ts-dq{fill:var(--l35ts-faitbg);stroke:var(--l35ts-fait);stroke-width:1;stroke-opacity:.55;transform:scale(1.24)}
+.l35ts-parti[data-s=done] .l35ts-ck{stroke:var(--l35ts-fait);stroke-width:2.2}
+.l35ts-fait .l35ts-an svg{width:26px;height:26px}
+/* la fiche : une carte où quelque chose est noté porte la pastille verte */
+.l35ts-pz{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--l35ts-fait);margin-left:8px;vertical-align:middle}
+.l35ts-vide{display:grid;align-content:center;min-height:60vh}
+.l35ts-avec-barre{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.l35ts-barre{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--carte);border-top:1px solid var(--filet);padding:10px max(16px, calc((100% - 528px) / 2)) calc(10px + env(safe-area-inset-bottom))}
+.l35ts-bt{flex:1;min-width:0;line-height:1.25}
+.l35ts-bt b{display:block;font-size:16px}
+.l35ts-bt small{display:block;font-size:16px;color:var(--gris)}
+.l35ts-barre .btn{width:auto;flex:none;margin:0;min-height:52px;padding:0 22px}
+/* 3.5, lot TS : la carte « Exercices » (un toucher = fait, la charge en gris à droite, ± 2,5 kg, « + Exercice ») */
+.l35ts-ex{padding:10px 14px}
+.l35ts-ex-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.l35ts-ex-t .gt{margin:6px 0}
+.l35ts-ex-t small{order:3;flex-basis:100%;margin:-6px 0 4px;font-size:14px;color:var(--gris)}
+.l35ts-tout{margin-left:auto;min-height:44px;border:0;background:none;color:var(--accent);font-size:16px;font-weight:600;text-decoration:underline;padding:0 2px}
+.l35ts-exl{list-style:none;margin:4px 0 6px;padding:0}
+.l35ts-exi{border-top:1px solid var(--filet2)}
+.l35ts-exr{display:flex;align-items:center;gap:8px}
+.l35ts-exb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:52px;border:0;background:none;padding:4px 0;text-align:left;color:var(--encre);font-size:18px}
+.l35ts-cc{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--l3);border-radius:8px;background:var(--carte)}
+.l35ts-cc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.l35ts-on .l35ts-cc{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.l35ts-on .l35ts-exb span{color:var(--gris)}
+.l35ts-kg{flex:none;min-width:72px;min-height:44px;border:0;background:none;color:var(--gris);font-size:16px;text-align:right;padding:0 2px;white-space:nowrap}
+.l35ts-kg-ch{color:var(--encre);font-weight:700}
+.l35ts-kg-plus{color:var(--gris);font-weight:400}
+.l35ts-kg-t{display:grid;align-items:center}
+.l35ts-kged{display:flex;align-items:center;gap:8px;padding:2px 0 2px 40px}
+.l35ts-kged button{min-height:48px;min-width:72px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font-size:16px;font-weight:700}
+.l35ts-kged label{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.l35ts-kged input{width:100%;min-width:0;min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);font-size:18px;font-weight:700;text-align:center}
+.l35ts-kged span{color:var(--gris);font-size:16px}
+.l35ts-avant{margin:2px 0 8px 40px}
+.l35ts-plus{margin:4px 0 2px}
+.l35ts-cherche{display:grid;gap:6px;margin-top:6px}
+.l35ts-cherche input{min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);padding:4px 12px;font-size:18px}
+.l35ts-res{display:grid}
+.l35ts-r{display:flex;align-items:baseline;gap:8px;min-height:48px;border:0;border-top:1px solid var(--filet2);background:none;text-align:left;padding:6px 2px;color:var(--encre);font-size:16px}
+.l35ts-r span{flex:1;min-width:0}
+.l35ts-r small{font-size:14px;color:var(--gris)}
+/* 3.5, lot TS : la carte « À compléter dans le bilan » (repliée au bas de la fiche ; les blocs et les mots du panneau du Mac ; le titre en bleu, le bilan) */
+.l35ts-bi{padding:0}
+.l35ts-bi-t{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;border:0;background:none;padding:8px 16px;text-align:left;color:var(--encre)}
+.l35ts-bi-t > span{flex:1;min-width:0}
+.l35ts-bi-titre{display:block;font-size:18px;font-weight:700;color:var(--l35ts-bi)}
+.l35ts-bi-t small{display:block;font-size:14px;color:var(--gris)}
+.l35ts-bi-t em{font-style:normal;color:var(--gris);font-size:16px}
+.l35ts-bi-c{padding:0 16px 12px}
+.l35ts-bi-g{display:flex;align-items:center;gap:10px;margin-top:8px}
+.l35ts-bi-g .gt{margin:8px 0 2px}
+.l35ts-tous{margin-left:auto;min-height:44px;border:0;background:none;color:var(--accent);font-size:16px;font-weight:600;text-decoration:underline;padding:0 2px}
+.l35ts-bpt{border-top:1px solid var(--filet2);padding:10px 0}
+.l35ts-bpt-al .l35ts-bq{color:var(--l35ts-al)}
+.l35ts-bq{margin:0 0 2px;font-size:16px;font-weight:700}
+.l35ts-bs{margin:0 0 6px;font-size:14px;color:var(--gris)}
+.l35ts-bt2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.l35ts-bt2 button{min-height:48px;padding:0 16px;border:1.5px solid var(--filet);border-radius:999px;background:var(--carte);color:var(--encre);font-size:16px}
+.l35ts-bt2 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}
+.l35ts-bpt-al .l35ts-bt2 button[data-v=p][aria-pressed=true]{background:var(--l35ts-al);border-color:var(--l35ts-al);color:#fff}
+.l35ts-bin{width:100%;min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);padding:8px 12px;font-size:16px;margin:4px 0}
+.l35ts-np{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;color:var(--gris);font-size:14px}
+.l35ts-np[aria-pressed=true] .l35ts-cc{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 </style>
 </head>
 <body>
