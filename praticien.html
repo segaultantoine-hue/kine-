@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Praticien, version 10 (3.5, lot TS) : « Ma journée » en une ligne par patient (le nom ; la région et ce qui change la façon de le recevoir), le code couleur de la rangée (ocre la réévaluation, bleu le bilan, vert fait, rouge une alerte), l’anneau à crans du Mac (un cran par carte de la fiche ; fermé, la rangée se réduit sur place : « à renvoyer », puis « renvoyé »), une barre fixe « n à renvoyer · Renvoyer au Mac », « Coller la journée » et « Tout effacer » sous « ⋯ » ; la carte « Exercices » de la fiche ; la carte « À compléter dans le bilan ».
+<!-- Praticien, version 11 (3.5, lot FT) : la fiche d’un patient en trois moments, dans l’ordre de la séance (« Au début », « Pendant la séance », « À la fin », dépliée), trois onglets sous le nom, une barre fixe en bas (le patient d’avant, « Fait », le patient d’après) ; tout le texte de la fiche en noir, une seule forme de touche ; « Ses mots » avec le champ et le micro ; plusieurs problèmes : le ou les problèmes traités choisis d’abord, seuls leurs blocs s’affichent.
+     Praticien, version 10 (3.5, lot TS) : « Ma journée » en une ligne par patient (le nom ; la région et ce qui change la façon de le recevoir), le code couleur de la rangée (ocre la réévaluation, bleu le bilan, vert fait, rouge une alerte), l’anneau à crans du Mac (un cran par carte de la fiche ; fermé, la rangée se réduit sur place : « à renvoyer », puis « renvoyé »), une barre fixe « n à renvoyer · Renvoyer au Mac », « Coller la journée » et « Tout effacer » sous « ⋯ » ; la carte « Exercices » de la fiche ; la carte « À compléter dans le bilan ».
      Praticien, version 9 (3.5, lot TL) : la fiche d’un patient demande ce que la note de séance du Mac attend, avec ses mots et ses boutons, dans une page qui défile : depuis la dernière séance (cinq crans, « Pourquoi »), un bloc par problème, la douleur de la semaine, les marqueurs patient et leur repère, le programme maison, « Depuis le… », le sport de la semaine passée, « En attente », « + Ses mots » dicté, la carte « En fin de séance » (l’effort, le retest) ; tout revient au Mac avec le lendemain.
      Praticien, version 8 (3.5, lot G) : « Ma journée » montre tous les patients du jour (le prénom et l’initiale du nom, la région, ce qu’il y a à faire en pastilles), un patient fait se réduit ; la fiche d’un patient : le lendemain à demander et la réévaluation ; le lendemain revient au Mac avec « Tout renvoyer au Mac » ; un code renvoyé deux fois sans changement ne se range pas deux fois (audit « Le matin au téléphone », décisions du 13/12).
      Praticien, version 7 (3.4, lot T) : les mêmes mots que le Mac sur les tests et les amplitudes de l’examen (« Tout normal », « Le reste normal », « Non testé », « Le reste non testé », puis « Rouvrir » ; AME-361) ; dans la séance du jour, la mesure que le patient note à chaque série (Amplitude, Force, Temps, Hauteur de saut, RSI, Répétitions, Autre avec son unité ; RET-1041) ; le repos ne part plus d’office (AME-368).
@@ -585,9 +586,8 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l35ts-an[data-s=done] .l35ts-ck{stroke-dashoffset:0}
 .l35ts-al{position:absolute;top:-6px;right:-8px;min-width:17px;height:17px;border-radius:50%;background:var(--l35ts-al);color:#fff;font-size:12px;font-weight:700;line-height:17px;text-align:center;font-style:normal;box-shadow:0 0 0 2px var(--carte)}
 .l35ts-parti[data-s=done] .l35ts-a{display:none}
-.l35ts-parti[data-s=done] .l35ts-dq{fill:var(--l35ts-faitbg);stroke:var(--l35ts-fait);stroke-width:1;stroke-opacity:.55;transform:scale(1.24)}
+.l35ts-parti[data-s=done] .l35ts-dq{fill:var(--l35ts-faitbg);stroke:var(--l35ts-fait);stroke-width:1;stroke-opacity:.55;transform:scale(1.26)}
 .l35ts-parti[data-s=done] .l35ts-ck{stroke:var(--l35ts-fait);stroke-width:2.2}
-.l35ts-fait .l35ts-an svg{width:26px;height:26px}
 /* la fiche : une carte où quelque chose est noté porte la pastille verte */
 .l35ts-pz{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--l35ts-fait);margin-left:8px;vertical-align:middle}
 .l35ts-vide{display:grid;align-content:center;min-height:60vh}
@@ -650,6 +650,100 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l35ts-bin{width:100%;min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);padding:8px 12px;font-size:16px;margin:4px 0}
 .l35ts-np{display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;color:var(--gris);font-size:14px}
 .l35ts-np[aria-pressed=true] .l35ts-cc{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+/* 3.5, lot RS : le rond « i » de la rangée et l'encart du résumé, sous la rangée. « Cercle pas même taille ça rend pas homogène » (Antoine, 14/12) :
+   tous les cercles de la rangée ont la même taille visible, 28 px (l'anneau à crans, ouvert, fait ou renvoyé : son dessin de 30 px ; le rond « i » : 28 px
+   dans une cible de 44 px) et deux colonnes fixes à droite : l'anneau, puis le rond « i » (une place vide quand le patient n'a pas de résumé). */
+.l35ts-l .l35ts-li > .l35ts-rond{margin-right:0}
+.l35ts-l .l35rs-li{flex-wrap:wrap}
+.l35ts-l .l35rs-rond,.l35ts-l .l35rs-vide{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 8px 0 2px;padding:0;border:0;border-radius:50%;background:none}
+.l35ts-l .l35ts-fait .l35rs-rond{width:44px;height:44px;margin:0 8px 0 2px}
+.l35rs-o{display:grid;place-items:center;box-sizing:border-box;width:28px;height:28px;border:2.6px solid var(--l35ts-cran);border-radius:50%;background:var(--carte);color:var(--gris);font:700 16px/1 Georgia,"Times New Roman",serif}
+.l35rs-rond[aria-expanded=true] .l35rs-o{border-color:var(--encre);background:var(--encre);color:var(--carte)}
+.l35rs-enc{flex:0 0 100%;box-sizing:border-box;margin:0 14px 10px 16px;max-width:calc(100% - 30px);padding:8px 12px;border-left:3px solid var(--filet);background:var(--wash);border-radius:0 8px 8px 0}
+.l35rs-enc[hidden]{display:none}
+.l35rs-l{margin:0;font-size:16px;line-height:1.35;color:var(--encre);overflow-wrap:anywhere}
+.l35rs-l + .l35rs-l{margin-top:3px}
+.l35rs-k{color:var(--gris);font-size:14px;font-weight:600}
+/* « Taille des nom différentes », rangées moins hautes (Antoine, 14/12) : une rangée faite ou renvoyée garde la hauteur, la taille et la graisse du nom des
+   autres ; l'état se lit au cercle et à la couleur */
+.l35ts-l .l35ts-li.l35ts-fait{min-height:66px}
+.l35ts-l .l35ts-fait .l33t-pt{min-height:65px;padding:6px 4px 6px 16px}
+.l35ts-l .l35ts-fait .l33t-qui b{font-size:18px;font-weight:700}
+.l35ts-l .l35ts-li-parti .l33t-qui b{font-weight:700}
+.l35ts-l .l35ts-fait .l35ts-rond{height:52px}
+/* 3.5, lot FT (l35ft), praticien version 11 : la fiche d'un patient au téléphone (audits/fiche-telephone/DECISIONS.md v2, 14/12). Trois moments, un cadre
+   chacun ; tout le texte en noir (les écritures par la taille et la graisse : le nom 20 gras, le moment 12 gras en capitales, la question 18 semi-gras,
+   la précision 14) ; la couleur sur ce qui n'est pas du texte ; une seule forme de touche (48 px, coins de 10, bord 1,5 px) ; les onglets, la barre du bas. */
+#app.l35ft-fiche{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.l35ft-fiche .hp{margin-bottom:0;border-bottom:0}
+.l35ft-fiche .hp .l35ft-nom{flex:none;max-width:62%;font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l35ft-fiche .hp .l35ft-sous{min-width:0;margin-left:2px;font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l35ft-nav{position:sticky;top:calc(50px + env(safe-area-inset-top));z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 -16px;padding:0 8px;background:var(--fond);border-bottom:1px solid var(--filet)}
+.l35ft-nav button{min-height:46px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font-size:16px;font-weight:400;padding:0 4px;display:flex;align-items:center;justify-content:center}
+.l35ft-nav button.on{font-weight:600;border-bottom-color:var(--accent)}
+.l35ft-m{margin-top:16px;scroll-margin-top:calc(108px + env(safe-area-inset-top))}
+.l35ft-gt{display:flex;align-items:center;margin:0 2px 6px}
+.l35ft-fiche .l35ft-c.carte{padding:0 14px;margin:0;border-radius:12px}
+.l35ft-fiche .l35ft-r{padding:12px 0 14px;margin:0;border:0;border-top:1px solid var(--filet2);border-radius:0;box-shadow:none;background:none}
+.l35ft-fiche .l35ft-r:first-child{border-top:0}
+.l35ft-fiche .l35ts-pz{width:9px;height:9px;margin-left:8px;flex:none}
+/* la question, la précision */
+.l35ft-fiche .l35tl-q{font-size:18px;font-weight:600;line-height:1.3;margin:0 0 8px}
+.l35ft-fiche .l35tl-q small{font-size:14px;font-weight:400}
+.l35ft-fiche .l35tl-q2,.l35ft-fiche .l35tl-ch + .l35tl-q,.l35ft-fiche .l35tl-cur + .l35tl-q,.l35ft-fiche .l35tl-mq + .l35tl-mq,.l35ft-fiche .l35tl-at + .l35tl-at{margin-top:14px}
+.l35ft-fiche .l35tl-q2{font-size:18px}
+.l35ft-fiche .l35ft-r > * + .l35tl-q,.l35ft-fiche .l35ft-r > * + .l35tl-mq{margin-top:14px}
+.l35ft-fiche .l35tl-mq{padding:0;border:0}
+.l35ft-fiche .l35tl-pbn{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.l35ft-fiche .l35tl-at{padding:0}
+.l35ft-fiche .l35tl-rep > span:first-child{font-size:14px}
+.l35ft-fiche .l35tl-sp:first-of-type{border-top:0}
+/* une seule forme de touche de réponse */
+.l35ft-fiche .l35g-duo{margin-top:0;gap:6px}
+.l35ft-fiche .l35g-duo button,.l35ft-fiche .l35tl-cur button,.l35ft-fiche .l35tl-ch button,.l35ft-fiche .l35tl-onze button,.l35ft-fiche .l35tl-dix button,.l35ft-fiche .l35tl-pm button,.l35ft-fiche .l35ts-kged button,.l35ft-fiche .l35ts-bt2 button{min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);font-size:16px;font-weight:600;padding:4px 6px}
+.l35ft-fiche .l35tl-cur button{font-size:14px;line-height:1.15;padding:4px 2px}
+.l35ft-l{display:block}
+.l35ft-fiche .l35tl-onze button,.l35ft-fiche .l35tl-dix button{font-size:18px;padding:0}
+.l35ft-fiche .l35tl-pm button{font-size:20px;padding:0 10px}
+.l35ft-fiche .l35tl-pm .l35tl-val{font-size:18px}
+.l35ft-fiche .l35tl-ch{gap:6px}
+.l35ft-fiche .l35tl-ch.l35ft-eq{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.l35ft-fiche .l35tl-ch:not(.l35ft-eq) button{padding:4px 12px}
+.l35ft-fiche .l35g-duo button[aria-pressed=true],.l35ft-fiche .l35tl-cur button[aria-pressed=true],.l35ft-fiche .l35tl-ch button[aria-pressed=true],.l35ft-fiche .l35tl-onze button[aria-pressed=true],.l35ft-fiche .l35tl-dix button[aria-pressed=true],.l35ft-fiche .l35tl-pm .l35tl-val[aria-pressed=true],.l35ft-fiche .l35ts-bt2 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.l35ft-fiche .l35ts-bpt-al .l35ts-bt2 button[data-v=p][aria-pressed=true]{background:var(--alerte);border-color:var(--alerte)}
+/* les actions : un texte souligné, sans cadre */
+.l35ft-fiche .l35ts-tout,.l35ft-fiche .l35ts-plus,.l35ft-fiche .l35ts-tous{min-height:44px;border:0;border-radius:0;background:none;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 2px;margin:0}
+/* ses mots : le champ et le micro */
+.l35ft-fiche .l35ft-mots{display:flex;align-items:flex-start;gap:8px;margin:0}
+.l35ft-fiche .l35ft-mots textarea{flex:1;min-width:0;min-height:48px;height:48px;border:1.5px solid var(--filet);border-radius:10px;padding:11px 12px;background:var(--carte);font-size:16px;line-height:1.35;resize:none}
+.l35ft-fiche .l35ft-mots .micb{width:48px;height:48px;margin:0;flex:none}
+.l35ft-fiche .l35ft-mots .micb svg{width:22px;height:22px}
+/* pendant : les tests, les exercices, le bilan */
+.l35ft-fiche .l35g-af{min-height:48px;padding:4px 0}
+.l35ft-fiche .l35g-af:first-child{border-top:0}
+.l35ft-fiche .l35g-af b{font-size:18px;font-weight:600}
+.l35ft-fiche .l35ts-ex-t{flex-wrap:nowrap;min-height:44px}
+.l35ft-fiche .l35ts-ex-t .l35tl-q{flex:1;min-width:0;margin:0}
+.l35ft-fiche .l35ts-ex-t .l35tl-q small{order:0;flex-basis:auto;margin:0;font-size:14px}
+.l35ft-fiche .l35ts-exl{margin:6px 0 2px}
+.l35ft-fiche .l35ts-bi-t{padding:0;min-height:48px}
+.l35ft-fiche .l35ts-bi-titre{font-size:18px;font-weight:600}
+.l35ft-fiche .l35ts-bi-c{padding:6px 0 0}
+.l35ft-fiche .l35ts-bpt-al .l35ts-bq::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:50%;background:var(--alerte);color:var(--onplein);font-size:14px;font-weight:700;vertical-align:1px}
+.l35ft-fiche #l35g-renvoyer{margin:18px 0 6px}
+/* en bas, sous le pouce */
+.l35ft-bas{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:10px max(12px, calc((100% - 536px) / 2)) calc(10px + env(safe-area-inset-bottom));background:var(--fond);border-top:1px solid var(--filet)}
+.l35ft-bas .btn{margin:0;min-height:52px;font-size:18px;background:var(--accent);border-color:var(--accent)}
+.l35ft-vo{min-height:52px;min-width:0;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);font-size:16px;font-weight:400;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+.l35ft-vo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l35ft-vo em{font-style:normal;font-size:24px;line-height:1;flex:none;margin-top:-3px}
+.l35ft-vo:disabled{visibility:hidden}
+/* tout le texte de la fiche en noir (point 2, 22 h 29) ; restent : le texte blanc d'une touche pleine, une touche désactivée, le texte d'attente */
+#app.l35ft-fiche,#app.l35ft-fiche *{color:var(--encre)!important}
+#app.l35ft-fiche [aria-pressed=true]:not(.l35ts-exb):not(.l35ts-np),#app.l35ft-fiche [aria-pressed=true]:not(.l35ts-exb):not(.l35ts-np) *,#app.l35ft-fiche .btn:not(.sec),#app.l35ft-fiche .btn:not(.sec) *,#app.l35ft-fiche .micb,#app.l35ft-fiche .micb *,#app.l35ft-fiche .l35ts-on .l35ts-cc,#app.l35ft-fiche .l35ts-on .l35ts-cc *,#app.l35ft-fiche .l35ts-np[aria-pressed=true] .l35ts-cc,#app.l35ft-fiche .l35ts-np[aria-pressed=true] .l35ts-cc *{color:var(--onaccent)!important}
+#app.l35ft-fiche .l35ts-bpt-al .l35ts-bt2 button[data-v=p][aria-pressed=true]{color:var(--onplein)!important}
+#app.l35ft-fiche button:disabled:not(.btn){color:var(--gris)!important}
+#app.l35ft-fiche ::placeholder{color:var(--gris)}
 </style>
 </head>
 <body>
