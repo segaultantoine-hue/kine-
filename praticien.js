@@ -116,7 +116,7 @@ function feuilleRetour() { var r = V.code, h = '<div class="l26e1-ft"><button cl
   h += '<p class="gros">Au Mac, dans KINÉ : <b>Copier le code</b> ici puis ⌘V là-bas (presse-papiers partagé), ou montre ce QR code à la caméra du Mac (« Retours du téléphone »).</p>';
   h += r.qr ? '<div class="qr" id="pr-qr">' + r.qr + '</div>' : '<p class="petit" id="pr-qr-long">Trop long pour un QR code : copiez le code.</p>';
   h += '<button class="btn" id="pr-copier" data-a="copier">' + (V.msg === 'copie' ? COCHE + 'Code copié' : 'Copier le code') + '</button>';
-  var plus = []; if (navigator.share) plus.push('<button class="btn sec" data-a="partager">Partager (AirDrop…)</button>'); if (B.mel) plus.push('<a class="btn sec" id="pr-mail" href="mailto:' + encodeURIComponent(B.mel) + '?subject=' + encodeURIComponent('Retour KINÉ · ' + (B.m === 'r' ? 'réévaluation' : 'examen')) + '&body=' + encodeURIComponent(r.code) + '">Mail à moi-même</a>');
+  var plus = []; if (navigator.share) plus.push('<button class="btn sec" id="pr-partager" data-a="partager">Partager (AirDrop…)</button>'); if (B.mel) plus.push('<a class="btn sec" id="pr-mail" href="mailto:' + encodeURIComponent(B.mel) + '?subject=' + encodeURIComponent('Retour KINÉ · ' + (B.m === 'r' ? 'réévaluation' : 'examen')) + '&body=' + encodeURIComponent(r.code) + '">Mail à moi-même</a>');
   if (plus.length) h += '<div class="' + (plus.length > 1 ? 'duo' : '') + '">' + plus.join('') + '</div>';
   h += '<textarea class="code" id="pr-code" readonly aria-label="Le code à coller dans KINÉ">' + esc(r.code) + '</textarea>';
   h += '<p class="petit">' + (r.chiffre ? 'Code chiffré, sans nom : seul ton Mac sait le lire.' : 'Ce téléphone ne chiffre pas : le code part en clair, sans nom.') + ' Une fois rangé au Mac, effacez ce téléphone.</p>';
@@ -458,7 +458,7 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
   else if (a === 'dicter') l27bDicter(el);   /* 2.7, lot B, ERG-237 */
   else if (a === 'renvoyer') renvoyer();
   else if (a === 'copier') copier();
-  else if (a === 'partager') { if (V.code && V.code.code && navigator.share) navigator.share({text: V.code.code}).catch(function () {}); }
+  else if (a === 'partager') { if (V.code && V.code.code) l35adPartager(V.code.code); }   /* lot AD : un fichier texte */
   else if (a === 'fermer') { V.feuille = null; V.msg = ''; rendre(true); }
   else if (a === 'effacer') effacer();
   else if (a === 'l25j-vue') { V.l25jVue = v === 'dl' ? 'dl' : 'ex'; V.feuille = null; rendre(); }
@@ -865,6 +865,7 @@ function l33tFeuilleTout() { var d = V.l33tTout;
   if (d.err) return h + '<p class="err" id="l33t-err">' + esc(d.err) + '</p>';
   return h + '<p class="gros">Au Mac, dans KINÉ : ⌘V sur n’importe quel écran. Chaque code va dans son dossier.</p>'
     + '<button class="btn" id="l33t-copier" data-l33t-j="copier">' + (d.copie ? COCHE + pl(d.n, 'code') + ' copié' + (d.n > 1 ? 's' : '') : 'Copier les ' + pl(d.n, 'code')) + '</button>'
+    + (navigator.share ? '<button class="btn sec" id="l33t-partager" data-l33t-j="partager">Partager (AirDrop…)</button>' : '')   /* lot AD */
     + '<textarea class="code" id="l33t-codes" readonly aria-label="Les codes à coller dans KINÉ">' + esc(d.codes) + '</textarea>'
     + '<p class="petit">Codes chiffrés, sans nom. Le renvoi patient par patient reste dans chaque dossier.</p>'; }
 /* J7 : « Tout renvoyer au Mac (n) » : les codes KINE1 des patients notés, d'un coup, copiés pendant le toucher (iOS) */
@@ -1213,7 +1214,7 @@ l33tOuvrirId = (function (f) { return function (id) { var e = l33tListe().filter
 /* J7 revu : « Tout renvoyer au Mac » : les codes des patients notés, lendemains compris ; un envoi déjà renvoyé et pas retouché garde l'heure de son code */
 l33tTout = function () { var seul = V.l35gSeul || ''; V.l35gSeul = ''; var sv = {B: B, S: S, V: V.l33tO, cle: CLE, sans: V.l33tSans}, l = [], hs = {}, J = l33tLire(), code = function (r) { return r.code; };
   J.L.forEach(function (e) { if (seul && e.id !== seul && !(e.o && e.o.de === seul)) return; if (!l33tEtat(e).note) return;
-    if (l35gEstJ(e)) { if (!e.o.k && !e.o.hj) return; var h = Number(e.s.h) || Date.now(); hs[e.id] = h;   /* 3.5-test11 : un « + Patient » part sans clé, en clair */
+    if (l35gEstJ(e)) { if (!e.o.k && !e.o.hj) return; var h = (e.r && Number(e.hh)) || Number(e.s.h) || Date.now(); hs[e.id] = h;   /* lot AD : un patient déjà renvoyé et pas retouché garde l'heure de son premier envoi (e.hh), le Mac dit « Déjà rangé » */   /* 3.5-test11 : un « + Patient » part sans clé, en clair */
       try { l.push(Codec.retour(e.id, e.o.k || '', l35tlRetourJ(e, h), 1).then(code)); } catch (z) { delete hs[e.id]; } return; }
     try { V.l33tSans = 1; var b = lireBillet(e.o); if (!b) return; CLE = l33tBrouillon(e.id); B = b; S = relire(); l27bPoser(); var o = objetRetour(); if (e.r && e.hh) o.h = e.hh; hs[e.id] = o.h; l.push(Codec.retour(b.id, b.k, o, b.z).then(code)); }
     catch (z) { /* ce patient reste à renvoyer seul */ } finally { B = sv.B; S = sv.S; V.l33tO = sv.V; CLE = sv.cle; V.l33tSans = sv.sans; } });
@@ -1461,7 +1462,7 @@ l33tRendreListe = function (msg) { B = null; S = null; V.feuille = null; V.code 
     + (R.length ? '<ul class="l33t-l l35ts-l" id="l33t-liste">' + R.map(function (e) { return l35gEstJ(e) ? l35tsLigneJ(L, e, t) : l35tsLigneB(e, t); }).join('') + '</ul>' + colle
       : '<div class="l35ts-vide"><p class="gros" id="l33t-rien">Au Mac, dans « La journée » : « Sur mon téléphone », puis vise le code avec l’appareil photo. Avec des tests à emporter : « Copier la journée complète » au Mac, puis ici « Coller la journée ».</p>'
         + '<button class="btn" id="l33t-coller" data-l33t-j="coller">Coller la journée</button>' + colle + '</div>')
-    + (c.ar ? '<div class="l35ts-barre" id="l35ts-barre" role="region" aria-label="À renvoyer"><span class="l35ts-bt"><b id="l35ts-n">' + esc(c.ar + ' à renvoyer') + '</b><small>puis ⌘V au Mac</small></span><button class="btn" id="l33t-tout" data-l33t-j="tout">Renvoyer au Mac</button></div>' : '');
+    + (c.ar ? '<div class="l35ts-barre" id="l35ts-barre" role="region" aria-label="À renvoyer"><span class="l35ts-bt"><b id="l35ts-n">' + esc(c.ar + ' à renvoyer') + '</b><small>puis ⌘V au Mac</small></span><button class="btn" id="l33t-tout" data-l33t-j="tout">Tout renvoyer</button></div>' : '');   /* lot AD : le geste reprend tous les patients notés, renvoyés ou non */
   var f = V.l33tTout ? l33tFeuilleTout() : '';
   app.className = 'l33t-jm l35ts-jm' + (c.ar ? ' l35ts-avec-barre' : ''); app.innerHTML = h + (f ? '<div class="voile" data-l33t-j="fermer"></div><div class="feuille" id="pr-feuille" role="dialog" aria-modal="true">' + f + '</div>' : ''); };
 /* le menu « ⋯ » : il s'ouvre et se ferme d'un toucher ; un toucher ailleurs le ferme ; « Tout effacer » demande un second toucher, menu ouvert */
@@ -2005,5 +2006,95 @@ l33tRendreListe = (function (f) { return function () { var r = f.apply(this, arg
 app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l35mj=faites]') : null; if (!el || B || V.l35gFiche) return;
   V.l35mjOuv = V.l35mjOuv ? 0 : 1; var y = window.scrollY || 0; l33tRendreListe(); window.scrollTo(0, y); var b = document.getElementById('l35mj-faites'); if (b) { try { b.focus({preventScroll: true}); } catch (z) { /* rien */ } } });
 /* ===== fin de « Ma journée repliée » (praticien) ===== */
+/* ===== 3.5-test11, lot CO (l35co), praticien version 18 (Antoine, 16/12 au matin : « si j'ai pas réussi à coller si je ferme je ne peux plus
+   rouvrir »). « Renvoyer au Mac » marque les patients renvoyés dès que leurs codes sont prêts, avant tout collage au Mac : la barre « n à renvoyer »
+   disparaissait, et le code ne se retrouvait plus que dans la fiche de chaque patient (souvent repliée sous « Faites »). Désormais, quand plus rien n'est
+   à renvoyer mais que des patients du jour ont des notes déjà renvoyées, une barre discrète reste en bas : « Tout est renvoyé · Renvoyer encore »
+   (#l33t-tout, le même geste) refait les codes de tous les patients notés ; un patient renvoyé et pas retouché garde l'heure de son code, le Mac dit
+   « Déjà rangé » pour ce qui l'est déjà. Les notes restent sur le téléphone jusqu'à « Tout effacer ». Aucune donnée neuve. ===== */
+function l35coRenvoyes(L) { var n = 0;
+  try { l35tsComptes(L).R.forEach(function (e) { if (l35gEstJ(e)) { var b = l35gBilan(L, e); if (b.notes && b.etat === 'renvoye' && (e.o.k || e.o.hj || b.G.length)) n++; } else if (e.r && l33tEtat(e).note) n++; }); }
+  catch (z) { return 0; } return n; }
+l33tRendreListe = (function (f) { return function () { var r = f.apply(this, arguments);
+  try { if (B || V.l35gFiche || document.getElementById('l35ts-barre') || document.getElementById('l35co-barre')) return r; var L = l33tListe(); if (!L.length || l35tsComptes(L).ar) return r;
+    var n = l35coRenvoyes(L); if (!n) return r;
+    var b = document.createElement('div'); b.className = 'l35ts-barre l35co-barre'; b.id = 'l35co-barre'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Tout est renvoyé');
+    b.innerHTML = '<span class="l35ts-bt"><b id="l35co-n">Tout est renvoyé</b><small>' + esc(n > 1 ? n + ' patients : le code se refait, puis ⌘V' : 'le code se refait, puis ⌘V') + '</small></span><button class="btn sec" id="l33t-tout" data-l33t-j="tout">Renvoyer encore</button>';
+    app.insertBefore(b, app.querySelector('.voile')); app.classList.add('l35ts-avec-barre'); }
+  catch (z) { /* la liste, comme avant */ } return r; }; })(l33tRendreListe);
+/* ===== fin du lot CO (praticien) ===== */
+/* ===== 3.5-test12, lot AD (l35ad), praticien version 19 (Antoine, 16/12 : le presse-papiers universel iPhone → Mac ne passe pas chez lui ; oui au
+   secours par AirDrop, en fichier). « Partager (AirDrop…) » partage désormais un fichier texte « retour-kine-AAAA-MM-JJ-HHMM.txt » (les codes, une ligne
+   chacun ; aucun nom de patient dans le nom du fichier), sur la feuille d'un patient et sur la feuille « Tout renvoyer au Mac ». Si le téléphone ne sait
+   pas partager un fichier, le texte part comme avant. Au Mac, le fichier reçu (Téléchargements) se glisse dans « Coller le code du téléphone » ou sur
+   l'accueil. Aucune donnée neuve.
+   Puis (Antoine, 16/12 : « Pas pratique, trouve une solution pour quand il y a un bug ») : « Tout renvoyer » reprend en un geste tous les patients du jour
+   qui ont des notes, déjà renvoyés ou non (le Mac écarte les doublons : « Déjà rangé ») ; la barre du bas reste dès qu'un patient a des notes : « n à
+   renvoyer · Tout renvoyer » s'il en reste, sinon « Tout est renvoyé · Renvoyer encore » (lot CO). Un patient déjà renvoyé et pas retouché garde l'heure
+   de son premier envoi (e.hh, l33tTout plus haut). Le partage de la feuille porte tous les codes. ===== */
+function l35adNom() { var d = new Date(), z = function (n) { return String(n).padStart(2, '0'); };
+  return 'retour-kine-' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '-' + z(d.getHours()) + z(d.getMinutes()) + '.txt'; }
+function l35adPartager(codes) { if (!codes || !navigator.share) return; var t = String(codes), o = {text: t};
+  try { if (typeof File === 'function' && navigator.canShare) { var f = new File([t.replace(/\n?$/, '\n')], l35adNom(), {type: 'text/plain'}); if (navigator.canShare({files: [f]})) o = {files: [f]}; } }
+  catch (z) { /* le texte, comme avant */ }
+  try { var p = navigator.share(o); if (p && p.catch) p.catch(function () {}); } catch (z) { /* annulé */ } }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33t-j="partager"]') : null; if (!el) return; var d = V.l33tTout; if (d && d.codes) l35adPartager(d.codes); });
+/* ===== fin du lot AD (praticien) ===== */
+/* ===== 3.5-test14, lot PD (l35pd), praticien version 20 (décisions d'Antoine du 16/12, chantier-encart-journee/DECISIONS.md, encart A).
+   1. L'encart gris de « Ma journée », complet, dans l'ordre : « Qui » (âge, sport, métier ; l'hypothèse du bilan en gris, au périnée le motif) ; « Séance n »
+      et « Semaine n » en rectangles, sans la douleur ; « Ne pas faire » en rouge, seulement s'il y en a (la première, « + n ») ; « La dernière fois » (il y a
+      combien de jours, mieux / pareil / moins bien ; ce qui a été fait, en familles ; la note en court) ; « Prévu aujourd'hui » (la suite notée, la séance
+      préparée) ; « Son attente » en dernier. Une ligne vide ne s'affiche pas. Le Mac l'envoie (rs, clés q h s w n l f o v a ; une entrée d'avant, clés
+      a n d p b, garde l'encart d'avant). Le jour de « La dernière fois » se compte ici, au jour du téléphone.
+   2. L'encart du premier patient pas encore fait est ouvert d'office ; marqué fait, celui du suivant s'ouvre. Un rond touché à la main garde son choix
+      jusqu'au prochain « fait ».
+   3. Les champs de texte : autocomplete="off" (Safari ne propose plus adresses et contacts dans « Ses mots »), la majuscule en début de phrase, la
+      correction orthographique gardée ; les champs de nombres et de recherche gardent leur clavier.
+   4. « Ma journée » : plus le mot « renvoyé » sur une rangée renvoyée ; les deux verts (fait, renvoyé) restent. ===== */
+var L35PD_LIM = {q: 60, h: 90, s: 3, w: 3, n: 90, l: 10, f: 80, o: 100, v: 130, a: 130};
+var L35PD_NEUF = 'qhswlfov';
+l35rsLire = function (b, o) { if (!Array.isArray(b.rs)) return o; var r = [];
+  b.rs.slice(0, 16).forEach(function (y) { if (!Array.isArray(y) || typeof y[0] !== 'string') return; var k = y[0], v;
+    if (L35PD_LIM[k]) { v = txt(y[1], L35PD_LIM[k]); if (!v || (k === 'l' && !/^\d{4}-\d\d-\d\d$/.test(v)) || ((k === 's' || k === 'w') && !/^\d{1,3}$/.test(v))) return;
+      r.push(k === 'n' ? [k, v, Math.max(0, Math.min(99, Math.round(Number(y[2]) || 0)))] : k === 'l' ? [k, v, txt(y[2], 20)] : [k, v]); }
+    else if (L35RS_LIB[k]) { v = txt(y[1], 60); if (v) r.push([k, v]); } });
+  if (r.length) o.rs = r; if (typeof b.pk === 'string' && /^[a-z0-9]{1,12}$/.test(b.pk)) o.pk = b.pk; o.l35rsT = Date.now(); return o; };
+function l35pdIlYa(iso) { var a = Date.parse(iso + 'T12:00:00'), b = Date.parse(auj() + 'T12:00:00'); if (isNaN(a) || isNaN(b)) return ''; var n = Math.round((b - a) / 864e5);
+  return n <= 0 ? 'aujourd’hui' : n === 1 ? 'hier' : n <= 13 ? 'il y a ' + n + ' jours' : 'il y a ' + Math.round(n / 7) + ' semaines'; }
+var l35pdEncartAvant = l35rsEncart;
+l35rsEncart = function (e, ouv) { var rs = e.o.rs || [], R = {};
+  if (!rs.some(function (y) { return L35PD_NEUF.indexOf(y[0]) >= 0; })) return l35pdEncartAvant(e, ouv);
+  rs.forEach(function (y) { if (L35PD_LIM[y[0]] && !R[y[0]]) R[y[0]] = y; });
+  var v = function (k) { return R[k] ? R[k][1] : ''; }, h = '';
+  if (v('q') || v('h')) h += '<div class="l35pd-qui" data-k="q">' + (v('q') ? '<p class="l35pd-q">' + esc(v('q')) + '</p>' : '') + (v('h') ? '<p class="l35pd-h">' + esc(v('h')) + '</p>' : '') + '</div>';
+  if (v('s') || v('w')) h += '<p class="l35pd-chif" data-k="s">' + (v('s') ? '<span class="l35pd-c">Séance ' + esc(v('s')) + '</span>' : '') + (v('w') ? '<span class="l35pd-c">Semaine ' + esc(v('w')) + '</span>' : '') + '</p>';
+  if (v('n')) h += '<p class="l35pd-np" data-k="n"><span class="l35pd-sr">Ne pas faire : </span><span aria-hidden="true">⊘ </span>' + esc(v('n')) + (R.n[2] > 0 ? '<span class="l35pd-plus"> + ' + R.n[2] + '</span>' : '') + '</p>';
+  var bloc = function (k, titre, sous, corps) { return '<div class="l35pd-b" data-k="' + k + '"><p class="l35pd-k">' + esc(titre) + (sous ? '<span> · ' + esc(sous) + '</span>' : '') + '</p>' + corps + '</div>'; };
+  if (v('l') || v('f') || v('o')) h += bloc('l', 'La dernière fois', [v('l') ? l35pdIlYa(v('l')) : '', R.l ? R.l[2] : ''].filter(Boolean).join(' · '),
+    (v('f') ? '<p class="l35pd-v l35pd-f">' + esc(v('f')) + '</p>' : '') + (v('o') ? '<p class="l35pd-v">' + esc(v('o')) + '</p>' : ''));
+  if (v('v')) h += bloc('v', (e.j || auj()) === auj() ? 'Prévu aujourd’hui' : 'Prévu', '', '<p class="l35pd-v">' + esc(v('v')) + '</p>');
+  if (v('a')) h += bloc('a', 'Son attente', '', '<p class="l35pd-v">' + esc(v('a')) + '</p>');
+  return '<div class="l35rs-enc l35pd-enc" id="l35rs-' + esc(e.id) + '" role="region" aria-label="' + esc('Résumé de ' + e.o.n) + '"' + (ouv ? '' : ' hidden') + '>' + h + '</div>'; };
+/* 4. plus le mot « renvoyé » sur la rangée (« à renvoyer » reste) */
+l35tsLigneJ = (function (f) { return function () { var h = f.apply(this, arguments); return typeof h === 'string' ? h.replace(/<em class="l35ts-et l35ts-et-rv">renvoyé<\/em>/, '') : h; }; })(l35tsLigneJ);
+/* 2. ouvert d'office : le premier patient pas encore fait ; un rond touché à la main garde son choix jusqu'au prochain « fait » */
+function l35pdSync() { Array.prototype.forEach.call(app.querySelectorAll('[data-l35rs]'), function (b) { var on = b.dataset.l35rs === V.l35rsOuv, enc = document.getElementById('l35rs-' + b.dataset.l35rs);
+  if (b.getAttribute('aria-expanded') !== (on ? 'true' : 'false')) b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (enc && enc.hidden === on) enc.hidden = !on; }); }
+function l35pdAuto() { try { if (B || V.l35gFiche || V.l35pdMain) return; if (localStorage.getItem('kine-avant-pd')) return; var ul = document.getElementById('l33t-liste'); if (!ul) return;
+  var li = ul.querySelector('li.l35rs-li:not(.l35ts-fait)'), b = li && li.querySelector('[data-l35rs]'), id = b ? b.dataset.l35rs : '';
+  if (V.l35rsOuv === id) return; V.l35rsOuv = id; l35pdSync(); } catch (z) { /* l'encart, comme avant */ } }
+app.addEventListener('click', function (ev) { var t = ev.target.closest ? ev.target : null; if (!t) return;
+  if (t.closest('[data-l35rs]')) V.l35pdMain = 1;
+  else { var f = t.closest('[data-l35g="fait"]'); if (f && f.getAttribute('aria-pressed') !== 'true') V.l35pdMain = 0; } }, true);
+/* 3. les champs de texte */
+function l35pdChamps(r) { Array.prototype.forEach.call((r || document).querySelectorAll('textarea, input:not([type]), input[type="text"], input[type="search"]'), function (x) {
+  if (x.getAttribute('autocomplete') !== 'off') x.setAttribute('autocomplete', 'off');
+  if (x.readOnly || x.dataset.l35pd || /^(decimal|numeric)$/.test(x.getAttribute('inputmode') || '') || x.type === 'search') return; x.dataset.l35pd = '1';
+  if (x.id === 'l33t-colle') { x.setAttribute('autocapitalize', 'off'); x.setAttribute('autocorrect', 'off'); x.spellcheck = false; return; }   /* un lien collé n'est pas une phrase */
+  x.setAttribute('autocapitalize', x.id === 'l35pp-nom' ? 'words' : 'sentences'); x.setAttribute('autocorrect', 'on'); x.spellcheck = true; }); }
+var l35pdAttente = false;
+new MutationObserver(function () { if (l35pdAttente) return; l35pdAttente = true;
+  Promise.resolve().then(function () { l35pdAttente = false; l35pdChamps(document); l35pdAuto(); }); }).observe(document.body, {childList: true, subtree: true});
+/* ===== fin du lot PD (praticien) ===== */
 ouvrir();
 })();

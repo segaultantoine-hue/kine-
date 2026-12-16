@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<!-- Praticien, version 17 (3.5-test11 : téléphone sans ovale, Antoine le 15/12) : plus aucun ovale allongé (touches, bascules, touches de réponse, étiquettes) : des rectangles, coins de 8 px sous 34 px de haut, 10 px au-dessus, les ronds gardés ; 8 px entre deux touches et sous un titre, 12 px entre deux cartes ; une seule règle de style en fin de page, aucun comportement ni donnée ne change.
+<!-- Praticien, version 20 (3.5-test14, lot PD : l’encart de Ma journée, Antoine le 16/12) : l’encart gris complet (qui, séance et semaine en rectangles sans la douleur, « Ne pas faire » en rouge, la dernière fois en familles, le prévu, son attente), ouvert d’office pour le premier patient pas encore fait ; plus le mot « renvoyé » sur la rangée ; les champs de texte sans propositions d’adresses ni de contacts (autocomplete="off"), la majuscule en début de phrase et la correction gardées.
+     Praticien, version 19 (3.5-test12 : le code par AirDrop, en fichier, Antoine le 16/12) : « Partager (AirDrop…) » envoie un fichier texte retour-kine-AAAA-MM-JJ-HHMM.txt, sans nom de patient, sur la feuille d’un patient et sur « Tout renvoyer au Mac » ; au Mac, le fichier se glisse dans « Coller le code du téléphone ».
+     Praticien, version 18 (3.5-test11 : le code renvoyé se refait, Antoine le 16/12) : quand tout est renvoyé, une barre discrète « Tout est renvoyé · Renvoyer encore » refait les codes des patients notés ; les notes restent sur le téléphone.
+     Praticien, version 17 (3.5-test11 : téléphone sans ovale, Antoine le 15/12) : plus aucun ovale allongé (touches, bascules, touches de réponse, étiquettes) : des rectangles, coins de 8 px sous 34 px de haut, 10 px au-dessus, les ronds gardés ; 8 px entre deux touches et sous un titre, 12 px entre deux cartes ; une seule règle de style en fin de page, aucun comportement ni donnée ne change.
      Praticien, version 16 (3.5-test11 : Ma journée repliée, Antoine le 15/12) : seules les séances qui restent à faire sont dépliées ; les faites (notées, cochées faites, à renvoyer ou renvoyées) se replient derrière « Faites · n » en bas de la liste, qui s’ouvre et se referme d’un toucher ; la barre « à renvoyer » ne change pas.
      Praticien, version 15 (3.5-test11 : bilan de 5 minutes, Antoine le 15/12) : « + Nouveau problème » en tête de la fiche d’un patient : un seul écran qui défile (où, ce qui le module, l’examen, les drapeaux rouges, la note de fin, dictées) ; « Garder pour le Mac » le met dans le retour de la journée (clé np), « Annuler » n’écrit rien.
      Praticien, version 14 (3.5-test11, fin de séance et clé, Antoine le 15/12) : « À la fin » de la fiche d’un patient, « Effort de la séance » (ressenti par le patient, de 1 à 10) seulement pour une séance de renforcement (des exercices préparés pour aujourd’hui, ou un exercice coché fait) ; plus de « En fin de séance » (Mieux, Pareil, Pire) ; « + Patient » sans clé : le nom tapé part en clair dans le code du retour, comme le reste.
@@ -787,6 +790,9 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l35mj-chev{flex:none;display:grid;place-items:center;width:28px;height:28px}
 .l35mj-chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg)}
 .l35mj-ouv .l35mj-chev svg{transform:rotate(90deg)}
+/* 3.5-test11, lot CO (version 18) : la barre « Tout est renvoyé · Renvoyer encore », plus discrète que « n à renvoyer » */
+.l35co-barre .l35ts-bt b{color:var(--gris);font-weight:600}
+.l35co-barre .btn{min-height:44px;padding:0 18px}
 /* ===== 3.5-test11 : téléphone sans ovale (version 17, Antoine le 15/12, 14 h 57 : « A, tout ») =====
    Une seule règle pour toute la page : chaque ovale allongé (touche, bascule, touche de réponse, étiquette) devient un rectangle, coins de 8 px sous 34 px
    de haut, de 10 px au-dessus ; les ronds (échelles, anneaux, pastilles rondes) ne changent pas. Puis l'espace (« faire attenteion a garder un espace ») :
@@ -798,6 +804,22 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .rc{margin:12px 0}
 .b5-sig > span{margin-bottom:8px!important}
 /* ===== fin de « téléphone sans ovale » ===== */
+/* ===== 3.5-test14, lot PD (version 20) : l'encart A de « Ma journée » (même habit : fond gris, filet à gauche, 16 et 14 px ; rectangles, pas d'ovale) ===== */
+.l35pd-enc{padding:12px}
+.l35pd-enc > * + *{margin-top:8px}
+.l35pd-enc p{margin:0;overflow-wrap:anywhere}
+.l35pd-q{font-size:16px;font-weight:700;line-height:1.3;color:var(--encre)}
+.l35pd-h{font-size:14px;line-height:1.35;color:var(--gris)}
+.l35pd-chif{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.l35pd-c{display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:2px 10px;border:1px solid var(--filet);border-radius:8px;background:var(--carte);color:var(--encre);font-size:14px;font-weight:600}
+.l35pd-np{padding:8px 12px;border-radius:8px;background:var(--alertbg);color:var(--alerte);font-size:16px;font-weight:600;line-height:1.35}
+.l35pd-plus{white-space:nowrap}
+.l35pd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l35pd-k{font-size:14px;font-weight:600;line-height:1.35;color:var(--gris)}
+.l35pd-k span{font-weight:400}
+.l35pd-v{font-size:16px;line-height:1.35;color:var(--encre)}
+.l35pd-v + .l35pd-v{margin-top:2px}
+/* ===== fin du lot PD (style) ===== */
 </style>
 </head>
 <body>
