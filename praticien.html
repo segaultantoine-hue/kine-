@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<!-- Praticien, version 11 (3.5, lot FT) : la fiche d’un patient en trois moments, dans l’ordre de la séance (« Au début », « Pendant la séance », « À la fin », dépliée), trois onglets sous le nom, une barre fixe en bas (le patient d’avant, « Fait », le patient d’après) ; tout le texte de la fiche en noir, une seule forme de touche ; « Ses mots » avec le champ et le micro ; plusieurs problèmes : le ou les problèmes traités choisis d’abord, seuls leurs blocs s’affichent.
+<!-- Praticien, version 17 (3.5-test11 : téléphone sans ovale, Antoine le 15/12) : plus aucun ovale allongé (touches, bascules, touches de réponse, étiquettes) : des rectangles, coins de 8 px sous 34 px de haut, 10 px au-dessus, les ronds gardés ; 8 px entre deux touches et sous un titre, 12 px entre deux cartes ; une seule règle de style en fin de page, aucun comportement ni donnée ne change.
+     Praticien, version 16 (3.5-test11 : Ma journée repliée, Antoine le 15/12) : seules les séances qui restent à faire sont dépliées ; les faites (notées, cochées faites, à renvoyer ou renvoyées) se replient derrière « Faites · n » en bas de la liste, qui s’ouvre et se referme d’un toucher ; la barre « à renvoyer » ne change pas.
+     Praticien, version 15 (3.5-test11 : bilan de 5 minutes, Antoine le 15/12) : « + Nouveau problème » en tête de la fiche d’un patient : un seul écran qui défile (où, ce qui le module, l’examen, les drapeaux rouges, la note de fin, dictées) ; « Garder pour le Mac » le met dans le retour de la journée (clé np), « Annuler » n’écrit rien.
+     Praticien, version 14 (3.5-test11, fin de séance et clé, Antoine le 15/12) : « À la fin » de la fiche d’un patient, « Effort de la séance » (ressenti par le patient, de 1 à 10) seulement pour une séance de renforcement (des exercices préparés pour aujourd’hui, ou un exercice coché fait) ; plus de « En fin de séance » (Mieux, Pareil, Pire) ; « + Patient » sans clé : le nom tapé part en clair dans le code du retour, comme le reste.
+     Praticien, version 13 (3.5, lot P3) : les pictos 3D : la miniature de l'exercice dans la carte « Exercices » de la fiche d'un patient, lue dans pictos3d.js (les miniatures 440) ; sans ce fichier, la ligne reste comme avant.
+     Praticien, version 12 (3.5, lot PP) : « + Patient » sous « Ma journée » : un patient hors de la journée, son nom tapé, noté comme les autres ; son retour, chiffré à la clé « hors de la journée » venue du Mac avec la journée, se rattache à un dossier au Mac ; le nom tapé ne part jamais ailleurs.
+     Praticien, version 11 (3.5, lot FT) : la fiche d’un patient en trois moments, dans l’ordre de la séance (« Au début », « Pendant la séance », « À la fin », dépliée), trois onglets sous le nom, une barre fixe en bas (le patient d’avant, « Fait », le patient d’après) ; tout le texte de la fiche en noir, une seule forme de touche ; « Ses mots » avec le champ et le micro ; plusieurs problèmes : le ou les problèmes traités choisis d’abord, seuls leurs blocs s’affichent.
      Praticien, version 10 (3.5, lot TS) : « Ma journée » en une ligne par patient (le nom ; la région et ce qui change la façon de le recevoir), le code couleur de la rangée (ocre la réévaluation, bleu le bilan, vert fait, rouge une alerte), l’anneau à crans du Mac (un cran par carte de la fiche ; fermé, la rangée se réduit sur place : « à renvoyer », puis « renvoyé »), une barre fixe « n à renvoyer · Renvoyer au Mac », « Coller la journée » et « Tout effacer » sous « ⋯ » ; la carte « Exercices » de la fiche ; la carte « À compléter dans le bilan ».
      Praticien, version 9 (3.5, lot TL) : la fiche d’un patient demande ce que la note de séance du Mac attend, avec ses mots et ses boutons, dans une page qui défile : depuis la dernière séance (cinq crans, « Pourquoi »), un bloc par problème, la douleur de la semaine, les marqueurs patient et leur repère, le programme maison, « Depuis le… », le sport de la semaine passée, « En attente », « + Ses mots » dicté, la carte « En fin de séance » (l’effort, le retest) ; tout revient au Mac avec le lendemain.
      Praticien, version 8 (3.5, lot G) : « Ma journée » montre tous les patients du jour (le prénom et l’initiale du nom, la région, ce qu’il y a à faire en pastilles), un patient fait se réduit ; la fiche d’un patient : le lendemain à demander et la réévaluation ; le lendemain revient au Mac avec « Tout renvoyer au Mac » ; un code renvoyé deux fois sans changement ne se range pas deux fois (audit « Le matin au téléphone », décisions du 13/12).
@@ -744,11 +750,60 @@ html.l25j-tab .l27b-garde{font-size:16px}
 #app.l35ft-fiche .l35ts-bpt-al .l35ts-bt2 button[data-v=p][aria-pressed=true]{color:var(--onplein)!important}
 #app.l35ft-fiche button:disabled:not(.btn){color:var(--gris)!important}
 #app.l35ft-fiche ::placeholder{color:var(--gris)}
+/* 3.5, lot PP (l35pp) : « + Patient » sous la liste, son champ */
+.l35pp-plus{margin-top:12px}
+.l35pp-form{display:grid;gap:10px;padding:12px;margin-top:12px}
+.l35pp-form label{font-weight:600}
+.l35pp-form input{width:100%;min-height:48px;font:inherit;font-size:16px;border:1px solid var(--filet);border-radius:10px;padding:8px 12px;background:var(--carte);color:var(--encre)}
+.l35pp-form .petit{margin:0}
+.l35pp-fb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.l35pp-fb .btn{margin:0}
+.l35pp-oter{margin-top:16px}
+.l35ts-avec-barre .l35pp-plus,.l35ts-avec-barre .l35pp-form{margin-bottom:8px}
+/* 3.5, lot P3 (l35p3) : la miniature 3D de l'exercice dans la carte « Exercices » */
+.l35p3-v{flex:0 0 44px;width:44px;height:44px;display:block}
+.l35p3-v svg{display:block;width:44px;height:44px}
+/* 3.5-test11, lot B52 : le bilan de 5 minutes d'un nouveau problème */
+.b5-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.b5-grille button{min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:16px;font-weight:600;padding:4px 4px}
+.b5-grille button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.b5-mq + .b5-mq{margin-top:12px}
+.b5-in{width:100%;min-height:44px;box-sizing:border-box;border:1.5px solid var(--filet);border-radius:10px;padding:6px 12px;font:inherit;font-size:16px;margin-bottom:6px;background:var(--carte);color:var(--encre)}
+.b5-sig{margin-bottom:10px}
+.b5-sig > span{display:block;font-size:16px;font-weight:600;margin:2px 0 6px}
+#b5-mq .l35tl-plus,#b5-sg .l35tl-plus{margin-top:10px}
+#b5-np{display:block;width:100%;margin:12px 0 4px}
+.b5-np-c{margin:12px 0 4px;padding:4px 14px}
+.l35ft-bas.b5-bas{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#b5-no-t,#b5-mo-t{min-height:48px}
+.b5-np-l{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.b5-np-l b{font-size:18px}
+.b5-np-l small{color:var(--gris);font-size:14px}
+.l35ft-fiche .l35tl-ch button[aria-pressed=true]{color:var(--onaccent)}
+/* 3.5-test11, Ma journée repliée (version 16) : la ligne « Faites · n » en bas de la liste, et les faites dessous quand elle est ouverte */
+.l35ts-l .l35mj-li{display:block}
+.l35mj-b{display:flex;align-items:center;width:100%;min-height:48px;border:0;background:var(--wash);color:var(--encre);font-size:16px;font-weight:600;text-align:left;padding:4px 18px 4px 16px}
+.l35mj-b span{flex:1;min-width:0}
+.l35mj-chev{flex:none;display:grid;place-items:center;width:28px;height:28px}
+.l35mj-chev svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg)}
+.l35mj-ouv .l35mj-chev svg{transform:rotate(90deg)}
+/* ===== 3.5-test11 : téléphone sans ovale (version 17, Antoine le 15/12, 14 h 57 : « A, tout ») =====
+   Une seule règle pour toute la page : chaque ovale allongé (touche, bascule, touche de réponse, étiquette) devient un rectangle, coins de 8 px sous 34 px
+   de haut, de 10 px au-dessus ; les ronds (échelles, anneaux, pastilles rondes) ne changent pas. Puis l'espace (« faire attenteion a garder un espace ») :
+   8 px entre deux touches et entre un titre et la rangée dessous, 12 px entre deux cartes. Rien d'autre ne bouge. */
+.hp .pt,.cg small,.rav span,.rres i,.rrel i,.l33t-e,.l33n-m,.l35g-pz{border-radius:8px!important}
+.cibles button,.rinc button,.rmac button,.rpied .btn,.l27r3c-m button,.l33t-sain button,.l33n-st button,.l34t-grp button,.l34t-plie button,.l34t-so button,.l35tl-ch button,.l35tl-plus,.l35ts-bt2 button{border-radius:10px!important}
+.cibles,.rav,.rchoix,.l34t-so,.l35g-pzs,.l35g-duo,.l35tl-cur,.l35tl-ch,.l35tl-onze,.l35tl-dix,.l35tl-pm,.l35ts-bt2,.b5-grille{gap:8px!important}
+.cibles,.l34t-so,.l35g-pzs,.tv{margin-top:8px!important}
+.rc{margin:12px 0}
+.b5-sig > span{margin-bottom:8px!important}
+/* ===== fin de « téléphone sans ovale » ===== */
 </style>
 </head>
 <body>
 <main id="app"><p>Ouverture…</p><noscript><p>Cette page a besoin de JavaScript.</p></noscript></main>
 <script src="commun.js"></script>
+<script src="pictos3d.js"></script>
 <script src="praticien.js"></script>
 </body>
 </html>

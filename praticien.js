@@ -1206,15 +1206,15 @@ function l35gRendreFiche(id) { var L = l33tListe(), e = L.filter(function (x) { 
   if (af) h += '<section class="carte" id="l35g-af"><div class="gt">À faire aujourd’hui</div>' + af + '</section>';
   if (!o.ld && !af) h += '<p class="gros" id="l35g-rien">Rien à demander ni à tester aujourd’hui.</p>';
   h += '<button class="btn sec" id="l35g-fait" data-l35g="fait" data-id="' + esc(id) + '" data-de="fiche">' + (b.fait ? 'Rouvrir ce patient' : 'Fait') + '</button>'
-    + '<button class="btn" id="l35g-renvoyer" data-l35g="renvoyer" data-id="' + esc(id) + '"' + (b.notes && (o.k || b.G.length) ? '' : ' disabled') + '>Renvoyer au Mac</button>';
+    + '<button class="btn" id="l35g-renvoyer" data-l35g="renvoyer" data-id="' + esc(id) + '"' + (b.notes && (o.k || o.hj || b.G.length) ? '' : ' disabled') + '>Renvoyer au Mac</button>';
   app.className = 'l33t-jm l35g-fiche'; app.innerHTML = h; window.scrollTo(0, 0); }
 var lc0 = function (s) { s = String(s || ''); return s.charAt(0).toLowerCase() + s.slice(1); };
 l33tOuvrirId = (function (f) { return function (id) { var e = l33tListe().filter(function (x) { return x.id === id; })[0]; if (e && l35gEstJ(e)) { V.l33tTout = null; V.l33tEff = 0; l35gRendreFiche(id); return; } return f.apply(this, arguments); }; })(l33tOuvrirId);
 /* J7 revu : « Tout renvoyer au Mac » : les codes des patients notés, lendemains compris ; un envoi déjà renvoyé et pas retouché garde l'heure de son code */
 l33tTout = function () { var seul = V.l35gSeul || ''; V.l35gSeul = ''; var sv = {B: B, S: S, V: V.l33tO, cle: CLE, sans: V.l33tSans}, l = [], hs = {}, J = l33tLire(), code = function (r) { return r.code; };
   J.L.forEach(function (e) { if (seul && e.id !== seul && !(e.o && e.o.de === seul)) return; if (!l33tEtat(e).note) return;
-    if (l35gEstJ(e)) { if (!e.o.k) return; var h = Number(e.s.h) || Date.now(); hs[e.id] = h;
-      try { l.push(Codec.retour(e.id, e.o.k, l35tlRetourJ(e, h), 1).then(code)); } catch (z) { delete hs[e.id]; } return; }
+    if (l35gEstJ(e)) { if (!e.o.k && !e.o.hj) return; var h = Number(e.s.h) || Date.now(); hs[e.id] = h;   /* 3.5-test11 : un « + Patient » part sans clé, en clair */
+      try { l.push(Codec.retour(e.id, e.o.k || '', l35tlRetourJ(e, h), 1).then(code)); } catch (z) { delete hs[e.id]; } return; }
     try { V.l33tSans = 1; var b = lireBillet(e.o); if (!b) return; CLE = l33tBrouillon(e.id); B = b; S = relire(); l27bPoser(); var o = objetRetour(); if (e.r && e.hh) o.h = e.hh; hs[e.id] = o.h; l.push(Codec.retour(b.id, b.k, o, b.z).then(code)); }
     catch (z) { /* ce patient reste à renvoyer seul */ } finally { B = sv.B; S = sv.S; V.l33tO = sv.V; CLE = sv.cle; V.l33tSans = sv.sans; } });
   var d = V.l33tTout = {n: l.length, codes: ''}, p = Promise.all(l).then(function (c) { d.codes = c.join('\n'); return d.codes; });
@@ -1235,7 +1235,7 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
 /* ===== fin du lot G de la 3.5 (praticien) ===== */
 /* ===== 3.5, lot TL (l35tl), praticien version 9 : demander plus au téléphone (audits/telephone-14-12/DECISIONS.md, décisions d'Antoine du 14/12).
    La fiche d'un patient devient une page qui défile, dans l'ordre de la note du Mac, avec ses mots et ses boutons : le lendemain (inchangé) ; « Depuis la
-   dernière séance » en cinq crans, de Pire à Mieux, « Pourquoi » sous un pire ; deux problèmes : un bloc par problème (son nom, son curseur, son « Depuis
+   dernière séance » en cinq crans, de Mieux à Pire (3.5-test11), « Pourquoi » sous un pire ; deux problèmes : un bloc par problème (son nom, son curseur, son « Depuis
    le… », ses marqueurs) ; la douleur de la semaine de 0 à 10 (un point : la dernière fois) ; les marqueurs patient, la gêne de 0 à 10 et le repère chiffré
    dessous ; le programme maison (Faits, En partie, Pas faits) ; « Depuis le… » (Mieux, Pareil, Pire) ; le sport de la semaine passée ; « En attente »
    (Reçu, Pas encore) ; « + Ses mots », dicté ou tapé ; la carte « En fin de séance », repliée : l'effort de 1 à 10, le retest de chaque marqueur séance en
@@ -1243,7 +1243,7 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
    L'entrée légère (l35gEntree) lit en plus p, w, m, h, s, a, t, x (voir le lot TL de l'appli) ; une entrée d'avant (sans x) garde la fiche de la version 8.
    Gardé sur ce téléphone dans e.s, à côté du lendemain : pb {rang: {ev, pq, dp}}, dw, mq {id: {g, r}}, mh, sp {rang: valeur}, at {id: 'r'|'p'}, mo, rpe,
    rt {id: cran}, ap. Le retour du lendemain porte en plus pb, dw, mq, mh, sp, at, mo, rpe, rt, ap (l35tlRetourJ). VERSION_PRATICIEN reste 5. ===== */
-var L35TL_CUR = [['moins', 'Pire'], ['plutot-pire', 'Plutôt pire'], ['pareil', 'Pareil'], ['plutot-mieux', 'Plutôt mieux'], ['mieux', 'Mieux']];
+var L35TL_CUR = [['mieux', 'Mieux'], ['plutot-mieux', 'Plutôt mieux'], ['pareil', 'Pareil'], ['plutot-pire', 'Plutôt pire'], ['moins', 'Pire']];   /* 3.5-test11 : Mieux d'abord partout (Antoine, 15/12) ; les valeurs ne changent pas */
 var L35TL_RT = [['mieux', 'Mieux'], ['plutot-mieux', 'Plutôt mieux'], ['pareil', 'Pareil'], ['plutot-pire', 'Plutôt pire'], ['pire', 'Pire']];
 var L35TL_EVOL = [['mieux', 'Mieux'], ['pareil', 'Pareil'], ['moins', 'Pire']];
 var L35TL_PQ = [['seance', 'Séance'], ['activite', 'Excès d’activité'], ['malade', 'Malade'], ['nuit', 'Nuit, stress'], ['reprise', 'Reprise du sport'], ['choc', 'Choc'], ['sans', 'Sans raison'], ['autre', 'Autre']];
@@ -1265,12 +1265,17 @@ l35gEntree = (function (f) { return function (b) { var o = f.apply(this, argumen
 /* 3.5, lot MX : le rang, dans o.p, du problème d'un marqueur ; par son id (m[6]) d'abord, -1 s'il n'y est pas ; un lien d'avant, sans id : son rang (m[5]) */
 function l35mxPb(P, m) { if (m[6]) { for (var i = 0; i < (P || []).length; i++) if (P[i][0] === m[6]) return i; return -1; } return m[5] || 0; }
 /* ce qui est demandé, ce qui est noté */
-var l35tlFinDem = function (o) { var x = o.x || ''; return !(x.indexOf('r') >= 0 && ((o.tt || []).length || x.indexOf('f') >= 0)); };
-function l35tlFinNote(o, s) { return !!(s.rpe || (s.rt && Object.keys(s.rt).length) || s.ap); }
+/* 3.5-test11 : fin de séance et clé (Antoine, 15/12) : « Effort de la séance » seulement pour une séance de renforcement, c'est-à-dire des exercices
+   préparés pour aujourd'hui (la carte « Exercices » le dit, xe[0] = 0), ou au moins un exercice coché fait ici (ce qui range la séance en Renfo au Mac) ;
+   plus de « En fin de séance » (Mieux, Pareil, Pire) : la clé ap ne part plus (le Mac la lit encore d'un téléphone d'avant). */
+function l35ft2Renfo(o, s) { var xe = o.xe || [], ex = (s && s.ex) || {}; return (xe[0] === 0 && xe.length > 1) || Object.keys(ex).some(function (k) { return ex[k] && ex[k].f; }); }
+var l35ft2Effort = function (o, s) { return (o.x || '').indexOf('r') < 0 && l35ft2Renfo(o, s); };
+var l35tlFinDem = function (o, s) { return !!((o.tt || []).length || l35ft2Effort(o, s)); };
+function l35tlFinNote(o, s) { return !!((s.rpe && l35ft2Effort(o, s)) || (s.rt && Object.keys(s.rt).length)); }
 function l35tlCompte(e) { var o = e.o, s = e.s || {}, N = 0, n = 0, q = function (on, ok) { if (!on) return; N++; if (ok) n++; };
   q(o.ld, s.ld); (o.p || []).forEach(function (y, i) { var r = (s.pb || {})[i] || {}; q(y[2], r.ev); q(y[3], r.dp); });
   q(o.w != null, s.dw != null); (o.m || []).forEach(function (y) { var r = (s.mq || {})[y[0]]; q(1, r && r.g != null); });
-  q(o.h, s.mh); q((o.s || []).length, s.sp && Object.keys(s.sp).length); (o.a || []).forEach(function (y) { q(1, (s.at || {})[y[0]]); }); q(l35tlFinDem(o), l35tlFinNote(o, s));
+  q(o.h, s.mh); q((o.s || []).length, s.sp && Object.keys(s.sp).length); (o.a || []).forEach(function (y) { q(1, (s.at || {})[y[0]]); }); q(l35tlFinDem(o, s), l35tlFinNote(o, s));
   return {N: N, n: n, note: n > 0 || !!(s.mo && String(s.mo).trim()) || !!(s.mq && Object.keys(s.mq).length) || !!(s.pb && Object.keys(s.pb).length)}; }
 l33tEtat = (function (f) { return function (e) { if (!l35gEstJ(e) || !e.o.tl) return f.apply(this, arguments); var c = l35tlCompte(e);
   return {n: c.n, N: c.N, note: c.note ? 1 : 0, quoi: '', etat: e.r && c.note ? 'renvoye' : !c.note ? 'afaire' : c.n >= c.N ? 'pret' : 'encours'}; }; })(l33tEtat);
@@ -1284,9 +1289,8 @@ function l35tlRetourJ(e, h) { var o = e.o, s = e.s || {}, r = {e: o.e || '', t: 
   var sp = l(o.s, function (y, i) { var v = (s.sp || {})[i]; return typeof v === 'number' ? [y[0], v, y[1]] : null; }); if (sp.length) r.sp = sp;
   var at = l(o.a, function (y) { var v = (s.at || {})[y[0]]; return v ? [y[0], v] : null; }); if (at.length) r.at = at;
   if (s.mo && String(s.mo).trim() && (o.x || '').indexOf('o') < 0) r.mo = String(s.mo).trim().slice(0, 500);
-  if (s.rpe) r.rpe = Number(s.rpe);
+  if (s.rpe && l35ft2Effort(o, s)) r.rpe = Number(s.rpe);
   var rt = l(o.tt, function (y) { var v = (s.rt || {})[y[0]]; return v ? [y[0], v] : null; }); if (rt.length) r.rt = rt;
-  if (!(o.tt || []).length && s.ap) r.ap = s.ap;
   return r; }
 /* la fiche : les questions sous le lendemain */
 function l35tlB(id, k, c, v, on, lab, cls) { return '<button type="button"' + (cls ? ' class="' + cls + '"' : '') + ' data-l35tl="' + k + '" data-id="' + esc(id) + '" data-c="' + esc(c) + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + lab + '</button>'; }
@@ -1324,10 +1328,9 @@ function l35tlHtml(e) { var o = e.o, s = e.s || {}, id = e.id, P = o.p || [], M 
   if (x.indexOf('o') < 0) h += '<section class="l35tl-mots" id="l35tl-mots"><div class="l35tl-q">Ses mots<small> · dictés ou tapés, sans nom</small></div>'   /* lot FT (point 6) : le champ et le micro déjà là, plus de « + Ses mots » */
     + '<div class="rnote l35tl-mo l35ft-mots"><textarea id="l35tl-mo" data-l35tl-in="mo" data-id="' + esc(id) + '" rows="1" maxlength="500" placeholder="Ce qu’il raconte" aria-label="Ses mots">' + esc(s.mo || '') + '</textarea>'
     + '<button class="micb" data-l35tl="dicter" data-id="' + esc(id) + '" data-c="" data-v="" aria-pressed="' + !!V.l35tlDic + '" aria-label="' + (V.l35tlDic ? 'Arrêter la dictée' : 'Dicter ses mots') + '">' + MICRO + '</button></div></section>';
-  if (l35tlFinDem(o)) { var fo = true, T = o.tt || [], corps = '';   /* lot FT (point 10) : « À la fin » dépliée d'office au téléphone */
-    if (fo) { if (x.indexOf('r') < 0) corps += '<div class="l35tl-q">Effort</div>' + l35tlOnze(id, 'rpe', '', 1, 10, s.rpe ? Number(s.rpe) : null, null, 'Effort, de 1 à 10');
-      if (T.length) corps += T.map(function (y) { return '<div class="l35tl-q">Retest · ' + esc(y[1]) + '</div>' + l35tlCurseur(id, 'rt', y[0], L35TL_RT, (s.rt || {})[y[0]] || '', 'Retest : ' + y[1]); }).join('');
-      else if (x.indexOf('f') < 0) corps += '<div class="l35tl-q">En fin de séance</div>' + l35tlPuces(id, 'ap', '', L35TL_EVOL, s.ap || '', 'En fin de séance'); }
+  if (l35tlFinDem(o, s)) { var fo = true, T = o.tt || [], corps = '';   /* lot FT (point 10) : « À la fin » dépliée d'office au téléphone */
+    if (fo) { if (l35ft2Effort(o, s)) corps += '<div class="l35tl-q l35ft2-rpe">Effort de la séance</div><p class="petit">ressenti par le patient, de 1 à 10</p>' + l35tlOnze(id, 'rpe', '', 1, 10, s.rpe ? Number(s.rpe) : null, null, 'Effort de la séance, ressenti par le patient, de 1 à 10');
+      if (T.length) corps += T.map(function (y) { return '<div class="l35tl-q">Retest · ' + esc(y[1]) + '</div>' + l35tlCurseur(id, 'rt', y[0], L35TL_RT, (s.rt || {})[y[0]] || '', 'Retest : ' + y[1]); }).join(''); }
     h += '<section class="carte l35tl-c l35tl-fin" id="l35tl-fin">' + corps + '</section>'; }
   return h; }
 l35gRendreFiche = (function (f) { return function (id) { var y = V.l35tlY; V.l35tlY = null; f.apply(this, arguments); try { var e = l33tListe().filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || !e.o.tl || V.l35gFiche !== id) return;
@@ -1348,7 +1351,7 @@ function l35tlClic(el) { var k = el.dataset.l35tl, id = el.dataset.id, c = el.da
     if (m[3] === 'o') { var b = v === 'oui' ? 1 : 0; if (w2.r === b) delete w2.r; else w2.r = b; }
     else { var base = w2.r != null ? w2.r : typeof m[4] === 'number' ? m[4] : 0; if (v === '0') { if (w2.r != null) delete w2.r; else w2.r = base; } else w2.r = Math.max(0, Math.round((base + Number(v)) * 10) / 10); }
     if (!Object.keys(w2).length) delete M2[c]; }
-  else if (k === 'mh' || k === 'ap') bas(s, k);
+  else if (k === 'mh') bas(s, k);
   else if (k === 'rpe') { if (s.rpe === v) delete s.rpe; else s.rpe = v; }
   else if (k === 'at' || k === 'rt') { var A = sub(k); if (A[c] === v) delete A[c]; else A[c] = v; }
   else return;
@@ -1411,7 +1414,7 @@ function l35tsCrans(L, e) { var o = e.o, s = e.s || {}, c = [], G = l35gGrilles(
   if (o.tl) { var P = o.p || [], dem = !!(o.ld || P.some(function (y) { return y[2] || y[3]; }) || o.w != null || (o.m || []).length || o.h || (o.s || []).length || (o.a || []).length || (o.x || '').indexOf('o') < 0);
     if (dem) c.push({k: 'dem', on: !!(s.ld || ob(s.pb) || s.dw != null || ob(s.mq) || s.mh || ob(s.sp) || ob(s.at) || (s.mo && String(s.mo).trim()))});
     if (o.xe) c.push({k: 'ex', on: !!(s.ex && Object.keys(s.ex).some(function (k) { return s.ex[k] && s.ex[k].f; }))});
-    if (l35tlFinDem(o)) c.push({k: 'fin', on: l35tlFinNote(o, s)}); }
+    if (l35tlFinDem(o, s)) c.push({k: 'fin', on: l35tlFinNote(o, s)}); }
   else if (o.ld) c.push({k: 'dem', on: !!s.ld});
   if (G.length) c.push({k: 'tests', on: G.some(function (g) { return l33tEtat(g).note; })});
   L35TS_CRANS.forEach(function (f) { try { var x = f(L, e); if (x) c.push(x); } catch (z) { /* sans ce cran */ } });
@@ -1440,7 +1443,7 @@ function l35tsLigneB(e, t) { var o = e.o, pa = o.pa && typeof o.pa === 'object' 
 /* les comptes de la liste : patients, faits, réévaluations, à renvoyer (par patient), codes notés (pour « Renvoyer au Mac ») */
 function l35tsComptes(L) { var t = auj(), ids = {}; L.forEach(function (e) { if (l35gEstJ(e)) ids[e.id] = 1; });
   var R = L.filter(function (e) { return l35gEstJ(e) || !(e.o.de && ids[e.o.de]); }), c = {R: R, fait: 0, rv: 0, bi: 0, ar: 0, vieux: 0};
-  R.forEach(function (e) { if (l35gEstJ(e)) { var b = l35gBilan(L, e); if (b.fait) c.fait++; if (e.o.c === 'r') c.rv++; if (l35tsSorteQ(e.o) === 'bi' || (b.cr || []).some(function (x) { return x.k === 'bilan'; })) c.bi++; if (b.notes && b.etat !== 'renvoye' && (e.o.k || b.G.length)) c.ar++; }
+  R.forEach(function (e) { if (l35gEstJ(e)) { var b = l35gBilan(L, e); if (b.fait) c.fait++; if (e.o.c === 'r') c.rv++; if (l35tsSorteQ(e.o) === 'bi' || (b.cr || []).some(function (x) { return x.k === 'bilan'; })) c.bi++; if (b.notes && b.etat !== 'renvoye' && (e.o.k || e.o.hj || b.G.length)) c.ar++; }   /* 3.5-test11 : un « + Patient » part sans clé */
     else { var s = l33tEtat(e); if (e.o.m === 'r') c.rv++; if (s.note && !e.r) c.ar++; } });
   L.forEach(function (e) { if ((e.j || '') < t && l33tEtat(e).note) c.vieux++; }); return c; }
 l33tRendreListe = function (msg) { B = null; S = null; V.feuille = null; V.code = null; V.inc = null; V.l35gFiche = null; try { clearInterval(V.chr.minuteur); V.chr.t0 = 0; } catch (z) { /* rien */ }
@@ -1514,7 +1517,7 @@ function l35tsExHtml(e) { var o = e.o, id = e.id, d = o.xe[0], L = l35tsLignes(e
         : f ? '<button type="button" class="l35ts-kg l35ts-kg-plus" data-l35ts-x="kg" data-id="' + esc(id) + '" data-k="' + x.k + '" aria-expanded="' + ouv + '" aria-label="' + esc(nom + ', ajouter une charge') + '">+ kg</button>' : '';
       var ed = ouv && num ? '<div class="l35ts-kged"><button type="button" data-l35ts-x="m" data-id="' + esc(id) + '" data-k="' + x.k + '" aria-label="Moins 2,5 kg">− 2,5</button><label><input type="text" inputmode="decimal" data-l35ts-in="kg" data-id="' + esc(id) + '" data-k="' + x.k + '" value="' + esc(c == null ? '' : String(c).replace('.', ',')) + '" aria-label="' + esc(nom + ', charge en kg') + '" autocomplete="off"><span>kg</span></label><button type="button" data-l35ts-x="p" data-id="' + esc(id) + '" data-k="' + x.k + '" aria-label="Plus 2,5 kg">+ 2,5</button></div>'
         + '<p class="petit l35ts-avant">' + esc(x.c0 == null ? (x.aj ? 'ajouté aujourd’hui' : 'pas de charge notée avant') : l35tsKgTxt(x.c0) + (d > 0 ? ' le ' + l33tDfr(l35tsJmoins(e.j || auj(), d)) : ' prévus')) + '</p>' : '';
-      return '<li class="l35ts-exi' + (f ? ' l35ts-on' : '') + '"><div class="l35ts-exr"><button type="button" class="l35ts-exb" data-l35ts-x="f" data-id="' + esc(id) + '" data-k="' + x.k + '" aria-pressed="' + f + '"><i class="l35ts-cc" aria-hidden="true">' + (f ? COCHE : '') + '</i><span>' + esc(nom) + '</span></button>' + kg + '</div>' + ed + '</li>'; }).join('') + '</ul>';
+      return '<li class="l35ts-exi' + (f ? ' l35ts-on' : '') + '"><div class="l35ts-exr"><button type="button" class="l35ts-exb" data-l35ts-x="f" data-id="' + esc(id) + '" data-k="' + x.k + '" aria-pressed="' + f + '"><i class="l35ts-cc" aria-hidden="true">' + (f ? COCHE : '') + '</i>' + l35p3Vign(nom) + '<span>' + esc(nom) + '</span></button>' + kg + '</div>' + ed + '</li>'; }).join('') + '</ul>';
   var q = V.l35tsQ && V.l35tsQ.id === id;
   h += q ? '<div class="l35ts-cherche"><input type="search" id="l35ts-q" data-l35ts-in="q" data-id="' + esc(id) + '" value="' + esc(V.l35tsQ.t || '') + '" placeholder="Chercher un exercice (trois lettres)" aria-label="Chercher un exercice" autocomplete="off" enterkeyhint="search"><div id="l35ts-res" class="l35ts-res">' + l35tsResultats(e, V.l35tsQ.t || '') + '</div></div>'
     : '<button type="button" class="l35tl-plus l35ts-plus" id="l35ts-plus" data-l35ts-x="plus" data-id="' + esc(id) + '" data-k="">+ Exercice</button>';
@@ -1822,5 +1825,185 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
 l35gRendreFiche = (function (f) { return function (id) { var y = V.l35tsY != null ? V.l35tsY : V.l35tlY; f.apply(this, arguments); try { var L = l33tListe(), e = L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || V.l35gFiche !== id) return;
   l35ftRanger(e, L); if (y != null) window.scrollTo(0, y); l35ftSuivre(); } catch (z) { /* la fiche d'avant, en cartes */ } }; })(l35gRendreFiche);
 /* ===== fin du lot FT de la 3.5 (praticien) ===== */
+/* ===== 3.5, lot PP (l35pp), praticien version 12 : « + Patient » (décision d'Antoine du 15/12, point 3 de « À changer ou à ajouter »).
+   Sous « Ma journée », « + Patient » : un patient hors de la journée, son nom tapé ici, noté comme les autres (depuis la dernière séance, la douleur de
+   la semaine, ses mots, la fin de séance). Le lien de la journée porte hk, la clé « hors de la journée » du Mac (gardée ici sous « kine-praticien-hj ») :
+   sans elle (un Mac d'avant, rien de visé), pas de « + Patient ». L'entrée est une entrée légère comme les autres ({t:'j', id:'h…', n, k:hk, e:'hj', tl:1,
+   p, w, x, hj:1}) ; son retour, chiffré à cette clé, porte en plus hj {n : le nom tapé, j : le jour} : le nom ne quitte ce téléphone que dans le code
+   chiffré du retour (jamais dans une adresse, jamais vers un serveur). Au Mac, la ligne « Hors de la journée » la rattache à un dossier.
+   « Tout effacer » efface aussi la clé. VERSION_PRATICIEN reste 5.
+   3.5-test11 : fin de séance et clé (Antoine, 15/12, « non pas besoin ») : plus de clé « hors de la journée » ni de chiffrement. Le nom tapé part en clair
+   dans le code KINE1 du retour (mode « p »), comme le reste du retour, par le presse-papiers ou le QR, jamais vers un serveur. « + Patient » paraît dès
+   que « Ma journée » d'un Mac de la 3.5 est là (une entrée de la journée) ; la clé d'une page d'avant, gardée ici, s'efface. ===== */
+var L35PP_CLE = 'kine-praticien-hj';
+try { localStorage.removeItem(L35PP_CLE); } catch (z) { /* rien */ }
+function l35ppCle() { try { return l33tListe().some(l35gEstJ) ? 1 : 0; } catch (z) { return 0; } }   /* « + Patient » possible : une journée de la 3.5 est là */
+function l35ppNom(v) { return txt(String(v == null ? '' : v).replace(/\s+/g, ' '), 40); }
+function l35ppAjouter(nom) { nom = l35ppNom(nom); if (!l35ppCle() || !nom) return ''; var id = 'h', u = Codec.alea(8); for (var i = 0; i < 8; i++) id += L28T_ABC[u[i] % L28T_ABC.length];
+  l33tAjouter({t: 'j', id: id, n: nom, k: '', e: 'hj', rg: 'Hors de la journée', tl: 1, x: '', p: [['', '', 1, 0]], w: -1, hj: 1}, auj()); return id; }
+function l35ppBloc() { if (!l35ppCle()) return '';
+  return V.l35ppForm ? '<div class="carte l35pp-form" id="l35pp-form"><label for="l35pp-nom">Un patient hors de la journée</label><input id="l35pp-nom" type="text" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Prénom Nom">'
+      + '<p class="petit">Son nom reste sur ' + l25jIci() + ' ; il ne part qu’au Mac, dans le code du retour. Au Mac, tu le rattaches à son dossier.</p>'
+      + '<div class="l35pp-fb"><button type="button" class="btn sec" data-l35pp="annuler">Annuler</button><button type="button" class="btn" id="l35pp-ok" data-l35pp="ok">Ajouter</button></div></div>'
+    : '<button type="button" class="btn sec l35pp-plus" id="l35pp-plus" data-l35pp="plus">+ Patient</button>'; }
+l33tRendreListe = (function (f) { return function () { var r = f.apply(this, arguments); try { var b = l35ppBloc(); if (!b) return r;
+    var ul = document.getElementById('l33t-liste'), v = app.querySelector('.l35ts-vide'); if (ul) ul.insertAdjacentHTML('afterend', b); else if (v) v.insertAdjacentHTML('beforeend', b); else app.insertAdjacentHTML('beforeend', b); } catch (z) { /* la liste sans « + Patient » */ } return r; }; })(l33tRendreListe);
+function l35ppValider() { var i = document.getElementById('l35pp-nom'), id = l35ppAjouter(i ? i.value : ''); if (!id) { if (i) { try { i.focus(); } catch (z) { /* rien */ } } return; } V.l35ppForm = 0; l33tOuvrirId(id); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l35pp]') : null; if (!el || B) return; var a = el.dataset.l35pp;
+  if (a === 'plus') { V.l35ppForm = 1; l33tRendreListe(); var i = document.getElementById('l35pp-nom'); if (i) { try { i.focus(); i.scrollIntoView({block: 'center'}); } catch (z) { /* rien */ } } }
+  else if (a === 'annuler') { V.l35ppForm = 0; l33tRendreListe(); }
+  else if (a === 'ok') l35ppValider();
+  else if (a === 'oter') { var id = el.dataset.id, e = l33tListe().filter(function (x) { return x.id === id && l35gEstJ(x) && x.o.hj; })[0]; if (!e) return;
+    if (V.l35ppOter !== id) { V.l35ppOter = id; el.textContent = 'Toucher encore pour retirer ' + e.o.n; setTimeout(function () { if (V.l35ppOter === id) { V.l35ppOter = ''; var b = document.getElementById('l35pp-oter'); if (b) b.textContent = 'Retirer ce patient de ' + l25jIci(); } }, 4000); return; }
+    V.l35ppOter = ''; l33tOter(id); l33tRendreListe(e.o.n + ' : retiré de ' + l25jIci() + '.'); } });
+app.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target && ev.target.id === 'l35pp-nom') { ev.preventDefault(); l35ppValider(); } });
+/* la fiche d'un patient ajouté ici : la même que les autres, et « Retirer ce patient » (deux touchers) */
+l35gRendreFiche = (function (f) { return function (id) { f.apply(this, arguments); try { var e = l33tListe().filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || !e.o.hj || V.l35gFiche !== id) return; V.l35ppOter = '';
+    var h = '<button type="button" class="btn sec l35pp-oter" id="l35pp-oter" data-l35pp="oter" data-id="' + esc(id) + '">Retirer ce patient de ' + l25jIci() + '</button>', ms = app.querySelectorAll('.l35ft-m'), fin = ms.length ? ms[ms.length - 1] : null;
+    if (fin) fin.insertAdjacentHTML('afterend', h); else app.insertAdjacentHTML('beforeend', h); } catch (z) { /* la fiche sans « Retirer » */ } }; })(l35gRendreFiche);
+/* le retour : le nom tapé et le jour, dans le code du retour (en clair, sans clé) */
+l35tlRetourJ = (function (f) { return function (e, h) { var r = f.apply(this, arguments); try { if (r && e && e.o && e.o.hj) r.hj = {n: l35ppNom(e.o.n), j: l33tDate(e.j) || auj()}; } catch (z) { /* le retour d'avant */ } return r; }; })(l35tlRetourJ);
+/* « Tout effacer » referme le champ de « + Patient » */
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l33t-j=effacer]') : null; if (!el) return;
+  setTimeout(function () { if (l33tListe().length || V.l33tEff) return; V.l35ppForm = 0; if (!B && !V.l35gFiche) l33tRendreListe('Tout est effacé de ' + l25jIci() + '.'); }, 0); });
+/* ===== fin du lot PP de la 3.5 (praticien) ===== */
+/* ===== 3.5, lot P3 (l35p3), praticien version 13 : la miniature 3D de l'exercice dans la carte « Exercices » de la fiche d'un patient (pictos3d.js, lu par son nom) ;
+   sans pictos3d.js (une page en ligne pas encore mise à jour), ou pour un exercice sans image, la ligne reste comme avant. ===== */
+function l35p3Vign(nom) { try { var P = window.Pictos3dTel, id = P && P.deNom ? P.deNom(nom) : ''; return id ? '<span class="l35p3-v" aria-hidden="true">' + P.svg(id, 44, nom) + '</span>' : ''; } catch (e) { return ''; } }
+/* ===== fin du lot P3 de la 3.5 (praticien) ===== */
+/* ===== 3.5-test11, lot B52 (b5), praticien version 15 : le bilan de 5 minutes d'un nouveau problème (Antoine, 15/12, 13 h 50 : la maquette B5 telle
+   quelle, et « ok » aux quatre choix). « + Nouveau problème » en tête de la fiche d'un patient de la journée ; un seul écran qui défile : Où (la région,
+   puis le côté), Ce qui le module (ce qui le déclenche, ce qui le soulage, « En ses mots » à la dictée), Examen (1 à 3 marqueurs de 0 à 10, trois signes
+   proposés selon la région, Oui / Non / ±, « + Un autre test »), Drapeaux rouges, la note de fin à la dictée ; en bas « Annuler » (rien n'est écrit) et
+   « Garder pour le Mac ». Ce qui est gardé vit dans l'état de l'entrée (e.s.b5, trois au plus, « Revoir » le rouvre) et part dans le retour de la journée,
+   clé np (lue au Mac par la page du retour, lot RP2) : np : [{rg, c, mq, sg, dt, dd, ag, so, dr, nf}, …] ; rg une clé de REGIONS du Mac (les douze clés
+   d'ici sont les siennes, mot pour mot) ; c 'D', 'G', 'bilat' (les deux) ou 'axial' (central), sinon '' ; mq [[nom, gêne 0-10], …] ; sg les signes notés
+   « nom : Oui » (huit au plus) ; dt « En ses mots », dd le temps de sa dictée en s ; ajoutés par ce lot : ag ce qui le déclenche, so ce qui le soulage
+   (textes des touches), dr 1 « À voir au Mac » ou 0 « Rien d'inquiétant », nf la note de fin. VERSION_PRATICIEN reste 5. ===== */
+var B5_REG = [['epaule', 'Épaule'], ['coude', 'Coude'], ['poignet', 'Poignet, main'], ['cervical', 'Cervical'], ['thoracique', 'Dorsal'], ['lombaire', 'Lombaire'],
+  ['hanche', 'Hanche'], ['cuisse', 'Cuisse'], ['genou', 'Genou'], ['jambe', 'Jambe'], ['cheville', 'Cheville'], ['pied', 'Pied']];   /* les clés de REGIONS du Mac */
+var B5_RACHIS = {cervical: 1, thoracique: 1, lombaire: 1};
+var B5_AGG = {lombaire: ['Assis prolongé', 'Se pencher en avant', 'Port de charge', 'Debout prolongé', 'Toux ou éternuement'], thoracique: ['Inspiration profonde', 'Rotation du tronc', 'Assis prolongé', 'Port de charge'],
+  cervical: ['Écran', 'Conduite', 'Tourner la tête', 'Sommeil et oreiller'], epaule: ['Bras au-dessus de la tête', 'Main dans le dos', 'Dormir sur l’épaule', 'Lancer', 'Nager'],
+  coude: ['Serrer ou saisir', 'Souris et clavier', 'Porter un sac', 'Raquette'], poignet: ['Appui sur la main', 'Saisir ou serrer', 'Tordre', 'Clavier ou téléphone'],
+  hanche: ['Assis prolongé', 'Sortir de voiture', 'Course', 'Escaliers', 'Couché sur le côté'], cuisse: ['Sprint', 'Accélération', 'Frappe de balle', 'Étirement'],
+  genou: ['Descente d’escaliers', 'Accroupissement', 'Assis genoux pliés', 'Course', 'Sauts', 'Pivot'], jambe: ['Course', 'Sauts', 'Impacts', 'Côte'],
+  cheville: ['Terrain irrégulier', 'Course', 'Sauts', 'Changements de direction'], pied: ['Premiers pas du matin', 'Debout prolongé', 'Course', 'Chaussures']};
+var B5_SOUL = ['Repos', 'Mouvement', 'Froid', 'Chaleur', 'Antalgiques'];
+var B5_SIG = {genou: ['Épanchement (choc rotulien)', 'Douleur à l’interligne', 'Step-down'], epaule: ['Arc douloureux', 'Hawkins', 'Rotation externe résistée'],
+  lombaire: ['SLR', 'Extensions répétées', 'Slump'], cervical: ['Spurling', 'Rotation active', 'ULTT 1'], cheville: ['Ottawa (palpation)', 'Tiroir antérieur', 'Squeeze test'],
+  hanche: ['FADIR', 'FABER', 'Pont unipodal'], cuisse: ['Palpation du site', 'Étirement passif', 'Contraction résistée'], coude: ['Palpation de l’épicondyle', 'Cozen', 'Grip douloureux']};
+var B5_SIG0 = ['Palpation douloureuse', 'Mouvement actif douloureux', 'Contraction résistée douloureuse'];
+var B5_RES = [['oui', 'Oui'], ['non', 'Non'], ['pm', '±']];
+var B5_COTE = {d: 'D', g: 'G', gd: 'bilat', c: 'axial'};   /* le côté d'ici, le côté du dossier au Mac */
+function b5Vide() { return {rg: '', co: '', ag: [], so: [], mo: '', dd: 0, mq: [{n: '', g: null}], sg: {}, sx: [], dr: '', no: ''}; }
+var b5Reg = function (k) { var r = B5_REG.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : ''; };
+function b5Titre(z) { if (!z || !z.rg) return 'Nouveau problème'; var n = b5Reg(z.rg), m = /^(Genou|Coude|Poignet|Pied|Dorsal|Cervical|Lombaire)/.test(n);
+  var c = z.co === 'g' ? 'gauche' : z.co === 'd' ? (m ? 'droit' : 'droite') : z.co === 'gd' ? 'des deux côtés' : ''; return n + (c ? ' ' + c : ''); }
+function b5B(k, v, on, lab, c) { return '<button type="button" data-b5="' + k + '" data-v="' + esc(v) + '"' + (c != null ? ' data-c="' + c + '"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + lab + '</button>'; }
+function b5Puces(k, l, cur, eq, c) { return '<div class="l35tl-ch' + (eq ? ' l35ft-eq' : '') + '">' + l.map(function (x) { var v = Array.isArray(x) ? x[0] : x, lab = Array.isArray(x) ? x[1] : x; return b5B(k, v, Array.isArray(cur) ? cur.indexOf(v) >= 0 : cur === v, esc(lab), c); }).join('') + '</div>'; }
+function b5Onze(c, cur) { var h = ''; for (var i = 0; i <= 10; i++) h += b5B('mg', String(i), cur === i, String(i), c); return '<div class="l35tl-onze">' + h + '</div>'; }
+function b5Mic(k) { var on = !!(V.b5Dic && V.b5Dic.k === k); return '<button type="button" class="micb' + (on ? ' l27b-ecoute' : '') + '" data-b5="dic" data-v="' + k + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Arrêter la dictée' : 'Dicter') + '">' + MICRO + '</button>'; }
+var b5Peut = function (e) { return !!(e && e.o && (e.o.k || e.o.hj)); };   /* un patient dont le retour peut partir (sa clé, ou « + Patient ») */
+var b5Gardes = function (e) { var l = e && e.s && Array.isArray(e.s.b5) ? e.s.b5 : []; return l.filter(function (z) { return z && typeof z === 'object' && typeof z.rg === 'string'; }).slice(0, 3); };
+function b5Html(e) { var z = V.b5, o = e.o, r = function (id, corps) { return '<div class="l35ft-r" id="' + id + '">' + corps + '</div>'; }, Q = function (t, p) { return '<div class="l35tl-q">' + t + (p ? '<small> · ' + p + '</small>' : '') + '</div>'; };
+  var cad = function (id, t, rows) { return '<div class="l35ft-m" id="' + id + '"><div class="gt l35ft-gt"><span>' + t + '</span></div><div class="carte l35ft-c">' + rows + '</div></div>'; };
+  var cotes = B5_RACHIS[z.rg] ? [['c', 'Central'], ['g', 'Gauche'], ['d', 'Droite']] : [['g', 'Gauche'], ['d', 'Droite'], ['gd', 'Les deux']];
+  var h = '<div class="hp"><button class="l26e1-ret l33t-ret" data-b5="fermer" aria-label="Retour à la fiche">' + L26E1_CHEV + '</button><b class="l35ft-nom" id="l35g-nom">' + esc(b5Titre(z)) + '</b><span class="l35ft-sous">' + esc(o.n) + ' · bilan de 5 minutes</span></div>'
+    + '<nav class="l35ft-nav" id="l35ft-nav"><button type="button" data-l35ft="m" data-m="b5-ou" class="on"><span>Où</span>' + (z.rg && z.co ? '<i class="l35ts-pz"></i>' : '') + '</button><button type="button" data-l35ft="m" data-m="b5-mod"><span>Modulation</span>' + (z.ag.length || z.so.length ? '<i class="l35ts-pz"></i>' : '') + '</button><button type="button" data-l35ft="m" data-m="b5-ex"><span>Examen</span>' + (Object.keys(z.sg).length ? '<i class="l35ts-pz"></i>' : '') + '</button></nav>';
+  h += cad('b5-ou', 'Où', r('b5-rg', Q('Région') + '<div class="b5-grille">' + B5_REG.map(function (x) { return b5B('rg', x[0], z.rg === x[0], esc(x[1])); }).join('') + '</div>')
+    + (z.rg ? r('b5-co', Q('Côté') + b5Puces('co', cotes, z.co, 1)) : ''));
+  if (z.rg) {
+    h += cad('b5-mod', 'Ce qui le module', r('b5-ag', Q('Ce qui le déclenche', 'un ou plusieurs') + b5Puces('ag', (B5_AGG[z.rg] || []).concat(['Autre']), z.ag))
+      + r('b5-so', Q('Ce qui le soulage') + b5Puces('so', B5_SOUL.concat(['Rien']), z.so))
+      + r('b5-mo', Q('En ses mots', 'dictés, sans nom') + '<div class="rnote l35tl-mo l35ft-mots"><textarea id="b5-mo-t" rows="2" maxlength="300" placeholder="Quand, depuis quand, comment">' + esc(z.mo) + '</textarea>' + b5Mic('mo') + '</div>'));
+    var sig = B5_SIG[z.rg] || B5_SIG0;
+    h += cad('b5-ex', 'Examen', r('b5-mq', Q('Marqueurs patient', 'le geste qui gêne, 1 à 3, gêne de 0 à 10') + z.mq.map(function (m, i) {
+        return '<div class="b5-mq"><input class="b5-in" type="text" maxlength="80" data-b5in="mqn" data-c="' + i + '" value="' + esc(m.n) + '" placeholder="Le geste qui gêne" aria-label="Marqueur ' + (i + 1) + '">' + b5Onze(i, m.g) + '</div>'; }).join('')
+        + (z.mq.length < 3 ? '<button type="button" class="l35tl-plus" data-b5="mq+">+ Un marqueur</button>' : ''))
+      + r('b5-sg', Q('Signes et tests', 'proposés pour ' + esc(b5Reg(z.rg).toLowerCase())) + sig.map(function (n, i) { return '<div class="b5-sig"><span>' + esc(n) + '</span>' + b5Puces('sg', B5_RES, z.sg[i] || '', 1, i) + '</div>'; }).join('')
+        + z.sx.map(function (x, i) { return '<div class="b5-sig"><input class="b5-in" type="text" maxlength="60" data-b5in="sxn" data-c="' + i + '" value="' + esc(x.n) + '" placeholder="Le nom du test" aria-label="Autre test ' + (i + 1) + '">' + b5Puces('sx', B5_RES, x.v || '', 1, i) + '</div>'; }).join('')
+        + (sig.length + z.sx.length < 8 ? '<button type="button" class="l35tl-plus" data-b5="sg+">+ Un autre test</button>' : ''))
+      + r('b5-dr', Q('Drapeaux rouges') + b5Puces('dr', [['rien', 'Rien d’inquiétant'], ['voir', 'À voir au Mac']], z.dr, 1))
+      + r('b5-no', Q('Note', 'dictée ou tapée') + '<div class="rnote l35tl-mo l35ft-mots"><textarea id="b5-no-t" rows="3" maxlength="500" placeholder="Ce que tu en penses, ce qui reste à faire au Mac">' + esc(z.no) + '</textarea>' + b5Mic('no') + '</div>'));
+  }
+  h += '<div class="l35ft-bas b5-bas" id="l35ft-bas"><button type="button" class="l35ft-vo l35ft-av" data-b5="fermer"><span>Annuler</span></button><button class="btn" id="b5-garder" data-b5="garder"' + (z.rg ? '' : ' disabled') + '>Garder pour le Mac</button></div>';
+  return h; }
+/* le bilan gardé, tel qu'il part dans le retour (clé np) */
+function b5Np(z) { var t = function (v, n) { return txt(String(v == null ? '' : v).replace(/\s+/g, ' '), n); }, lab = function (v) { var x = B5_RES.filter(function (y) { return y[0] === v; })[0]; return x ? x[1] : ''; };
+  var sig = B5_SIG[z.rg] || B5_SIG0, y = {rg: z.rg, c: B5_COTE[z.co] || ''};
+  y.mq = (z.mq || []).filter(function (m) { return m && t(m.n, 80); }).slice(0, 3).map(function (m) { return [t(m.n, 80), typeof m.g === 'number' ? m.g : null]; });
+  y.sg = sig.map(function (n, i) { return (z.sg || {})[i] ? n + ' : ' + lab(z.sg[i]) : ''; }).concat((z.sx || []).map(function (x) { return x && t(x.n, 60) && x.v ? t(x.n, 60) + ' : ' + lab(x.v) : ''; })).filter(Boolean).slice(0, 8);
+  var mo = t(z.mo, 300); if (mo) { y.dt = mo; if (z.dd > 0) y.dd = Math.min(3600, Math.round(z.dd)); }
+  var ag = (z.ag || []).filter(function (x) { return x !== 'Autre'; }); if (ag.length) y.ag = ag.slice(0, 8);
+  if ((z.so || []).length) y.so = z.so.slice(0, 8);
+  if (z.dr === 'voir') y.dr = 1; else if (z.dr === 'rien') y.dr = 0;
+  var nf = t(z.no, 500); if (nf) y.nf = nf;
+  return y; }
+l35tlRetourJ = (function (f) { return function (e, h) { var r = f.apply(this, arguments); try { var g = b5Gardes(e); if (r && g.length && b5Peut(e)) r.np = g.map(b5Np); } catch (z) { /* le retour sans le nouveau problème */ } return r; }; })(l35tlRetourJ);
+/* un nouveau problème gardé compte comme une note : « Renvoyer au Mac », « Tout renvoyer au Mac » */
+l33tEtat = (function (f) { return function (e) { var r = f.apply(this, arguments); try { if (l35gEstJ(e) && b5Gardes(e).length && b5Peut(e) && r && !r.note) { r.note = 1; r.etat = e.r ? 'renvoye' : 'encours'; } } catch (z) { /* l'état d'avant */ } return r; }; })(l33tEtat);
+/* la dictée (comme « Ses mots ») ; « En ses mots » compte son temps (dd) */
+function b5DicStop() { var d = V.b5Dic; if (d) { try { d.rec.stop(); } catch (z) { /* déjà arrêtée */ } } }
+function b5DicFin(d) { if (V.b5Dic !== d) return; V.b5Dic = null; if (d.k === 'mo' && V.b5 && d.t0) V.b5.dd = (V.b5.dd || 0) + (Date.now() - d.t0) / 1000; b5MicMaj(); }
+function b5MicMaj() { Array.prototype.forEach.call(app.querySelectorAll('[data-b5=dic]'), function (b) { var on = !!(V.b5Dic && V.b5Dic.k === b.dataset.v); b.classList.toggle('l27b-ecoute', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Arrêter la dictée' : 'Dicter'); }); }
+function b5Dicter(k) { var id = 'b5-' + k + '-t', t = document.getElementById(id), SR = l27bSR(); if (!t || !V.b5) return;
+  if (V.b5Dic) { var autre = V.b5Dic.k !== k; b5DicStop(); if (!autre) return; }
+  if (!SR) { l27bClavier(id); return; }
+  var rec; try { rec = new SR(); } catch (z) { V.l27bSans = 1; l27bClavier(id); return; }
+  var d = V.b5Dic = {rec: rec, k: k, base: String(t.value || '').replace(/\s+$/, ''), fin: '', t0: Date.now()}; rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = function (ev) { if (V.b5Dic !== d || !ev || !ev.results || !V.b5) return; var prov = ''; for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var x = ev.results[i], s = x && x[0] ? String(x[0].transcript || '') : ''; if (x && x.isFinal) d.fin += s; else prov += s; }
+    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), z = document.getElementById(id), v = (d.base && neuf ? d.base + ' ' + neuf : d.base || neuf).slice(0, Number(z ? z.getAttribute('maxlength') : 500) || 500); if (z) z.value = v; V.b5[k] = v; };
+  rec.onend = function () { b5DicFin(d); }; rec.onerror = function () { b5DicFin(d); };
+  try { rec.start(); } catch (z) { V.b5Dic = null; l27bClavier(id); return; } b5MicMaj(); }
+/* la fiche : « + Nouveau problème » en tête, les problèmes gardés (« Revoir ») ; ouvert, l'écran du bilan de 5 minutes à la place */
+l35gRendreFiche = (function (f) { return function (id) { f.apply(this, arguments); try { var e = l33tListe().filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || V.l35gFiche !== id || !b5Peut(e)) return;
+  if (V.b5 && V.b5Id === id && V.b5Ouvert) { app.innerHTML = b5Html(e); app.classList.add('l35ft-fiche', 'l35tl-fiche'); ['b5-mo-t', 'b5-no-t'].forEach(function (k) { var t = document.getElementById(k); if (t) { t.style.height = ''; t.style.height = (t.scrollHeight + 3) + 'px'; } }); window.scrollTo(0, V.b5Y || 0); V.b5Y = null; return; }
+  var g = b5Gardes(e), ent = '<div id="b5-np-z">' + (g.length ? '<div class="carte b5-np-c">' + g.map(function (z, i) { return '<div class="l35ft-r b5-np-g"><div class="b5-np-l"><span><b>Nouveau problème · ' + esc(b5Titre(z)) + '</b><br><small>bilan de 5 minutes · part au Mac avec le retour</small></span><button type="button" class="l35tl-plus" data-b5="rouvrir" data-c="' + i + '">Revoir</button></div></div>'; }).join('') + '</div>' : '')
+    + (g.length < 3 ? '<button type="button" class="l35tl-plus" id="b5-np" data-b5="ouvrir">+ Nouveau problème</button>' : '') + '</div>';
+  var m = app.querySelector('.l35ft-m') || document.getElementById('l35g-fait'); if (m) m.insertAdjacentHTML('beforebegin', ent); else app.insertAdjacentHTML('beforeend', ent); } catch (z) { /* la fiche sans le bilan de 5 minutes */ } }; })(l35gRendreFiche);
+function b5Redessiner() { V.b5Y = window.scrollY || 0; l35gRendreFiche(V.b5Id); }
+function b5Fermer(id) { b5DicStop(); V.b5Dic = null; V.b5Ouvert = 0; V.b5 = null; V.b5I = null; V.b5Y = 0; l35gRendreFiche(id); window.scrollTo(0, 0); }
+function b5Garder(id) { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0], z = V.b5; if (!e || !z || !z.rg) return;
+  b5DicStop(); if (V.b5Dic && V.b5Dic.k === 'mo' && V.b5Dic.t0) z.dd = (z.dd || 0) + (Date.now() - V.b5Dic.t0) / 1000; V.b5Dic = null;
+  var s = e.s = e.s && typeof e.s === 'object' ? e.s : {}, l = b5Gardes(e), c = JSON.parse(JSON.stringify(z));
+  if (V.b5I != null && l[V.b5I]) l[V.b5I] = c; else if (l.length < 3) l.push(c); s.b5 = l; s.h = Date.now(); e.r = 0; l33tEcrire(J); b5Fermer(id); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-b5]') : null; if (!el || B || !V.l35gFiche) return; var a = el.dataset.b5, v = el.dataset.v, c = el.dataset.c, z = V.b5, id = V.l35gFiche;
+  if (a === 'ouvrir') { V.b5 = b5Vide(); V.b5I = null; V.b5Id = id; V.b5Ouvert = 1; V.b5Y = 0; l35gRendreFiche(id); return; }
+  if (a === 'rouvrir') { var e = l33tListe().filter(function (x) { return x.id === id; })[0], g = b5Gardes(e)[Number(c)]; if (!g) return; V.b5 = Object.assign(b5Vide(), JSON.parse(JSON.stringify(g))); V.b5I = Number(c); V.b5Id = id; V.b5Ouvert = 1; V.b5Y = 0; l35gRendreFiche(id); return; }
+  if (a === 'fermer') { b5Fermer(id); return; }
+  if (a === 'garder') { b5Garder(id); return; }
+  if (!z || V.b5Id !== id) return;
+  if (a === 'dic') { b5Dicter(v); return; }
+  var bas = function (k) { var l = z[k], i = l.indexOf(v); if (i >= 0) l.splice(i, 1); else l.push(v); };
+  if (a === 'rg') { if (z.rg !== v) { z.rg = v; z.co = ''; z.ag = []; z.sg = {}; } }
+  else if (a === 'co') z.co = z.co === v ? '' : v; else if (a === 'ag' || a === 'so') bas(a); else if (a === 'dr') z.dr = z.dr === v ? '' : v;
+  else if (a === 'mg') { var m = z.mq[c]; if (m) m.g = m.g === Number(v) ? null : Number(v); } else if (a === 'mq+') { if (z.mq.length < 3) z.mq.push({n: '', g: null}); }
+  else if (a === 'sg') { if (z.sg[c] === v) delete z.sg[c]; else z.sg[c] = v; }
+  else if (a === 'sx') { var x = z.sx[c]; if (x) x.v = x.v === v ? '' : v; } else if (a === 'sg+') { if ((B5_SIG[z.rg] || B5_SIG0).length + z.sx.length < 8) z.sx.push({n: '', v: ''}); }
+  else return;
+  b5Redessiner(); });
+app.addEventListener('input', function (ev) { var t = ev.target, z = V.b5; if (!t || !z || B || !V.b5Ouvert) return; if (t.id === 'b5-mo-t') z.mo = t.value; else if (t.id === 'b5-no-t') z.no = t.value;
+  else if (t.dataset && t.dataset.b5in === 'mqn' && z.mq[t.dataset.c]) z.mq[t.dataset.c].n = t.value; else if (t.dataset && t.dataset.b5in === 'sxn' && z.sx[t.dataset.c]) z.sx[t.dataset.c].n = t.value; });
+/* ===== fin du lot B52 de la 3.5 (praticien) ===== */
+/* ===== 3.5-test11 : Ma journée repliée (Antoine, 15/12, « Replie les séances effectuées (pouvoir les chercher si besoin mais replier quand effectué ou
+   validé) »), praticien version 16. Dans « Ma journée », seules les séances qui restent à faire sont dépliées ; les faites (la rangée « fait » : touchée
+   « Fait » ou toutes ses cartes notées, qu'elle soit à renvoyer ou renvoyée ; un billet d'avant noté ou renvoyé) passent derrière une ligne « Faites · n »
+   en bas de la liste, qui s'ouvre et se referme d'un toucher (V.l35mjOuv, le temps de la page). Ouverte, les faites reviennent sous la ligne, telles
+   qu'avant : un toucher sur le nom rouvre la fiche, un toucher sur l'anneau la rouvre à faire (elle remonte alors parmi les dépliées). Pas de recherche
+   dans « Ma journée » : on les retrouve en ouvrant « Faites ». La barre « n à renvoyer · Renvoyer au Mac » ne change pas. Aucune donnée neuve. ===== */
+var l35mjAvant = function () { try { return !!localStorage.getItem('kine-avant-mj'); } catch (z) { return false; } };   /* le contrôle seulement : la liste d'avant, dépliée */
+function l35mjFaite(L, li) { if (li.classList.contains('l35ts-fait')) return true; if (li.classList.contains('l35g-li')) return false;
+  var b = li.querySelector('[data-l33t-j=ouvrir]'), id = b ? b.getAttribute('data-id') : '', e = L.filter(function (x) { return x.id === id; })[0];
+  try { return !!(e && !l35gEstJ(e) && (l33tEtat(e).note || e.r)); } catch (z) { return false; } }
+l33tRendreListe = (function (f) { return function () { var r = f.apply(this, arguments); try { var ul = document.getElementById('l33t-liste'); if (!ul || l35mjAvant()) return r; var L = l33tListe();
+  var F = [].filter.call(ul.children, function (li) { return li.tagName === 'LI' && l35mjFaite(L, li); }); if (!F.length) return r;
+  var ouv = !!V.l35mjOuv, t = document.createElement('li'); t.className = 'l35mj-li' + (ouv ? ' l35mj-ouv' : '');
+  t.innerHTML = '<button type="button" class="l35mj-b" id="l35mj-faites" data-l35mj="faites" aria-expanded="' + ouv + '" aria-controls="l33t-liste"><span>Faites · ' + F.length + '</span><i class="l35mj-chev" aria-hidden="true">' + L26E1_CHEV + '</i></button>';
+  ul.appendChild(t); F.forEach(function (li) { if (ouv) { li.classList.add('l35mj-faite'); ul.appendChild(li); } else ul.removeChild(li); });
+  } catch (z) { /* la liste dépliée, comme avant */ } return r; }; })(l33tRendreListe);
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l35mj=faites]') : null; if (!el || B || V.l35gFiche) return;
+  V.l35mjOuv = V.l35mjOuv ? 0 : 1; var y = window.scrollY || 0; l33tRendreListe(); window.scrollTo(0, y); var b = document.getElementById('l35mj-faites'); if (b) { try { b.focus({preventScroll: true}); } catch (z) { /* rien */ } } });
+/* ===== fin de « Ma journée repliée » (praticien) ===== */
 ouvrir();
 })();
