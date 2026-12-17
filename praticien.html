@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Praticien, version 20 (3.5-test14, lot PD : l’encart de Ma journée, Antoine le 16/12) : l’encart gris complet (qui, séance et semaine en rectangles sans la douleur, « Ne pas faire » en rouge, la dernière fois en familles, le prévu, son attente), ouvert d’office pour le premier patient pas encore fait ; plus le mot « renvoyé » sur la rangée ; les champs de texte sans propositions d’adresses ni de contacts (autocomplete="off"), la majuscule en début de phrase et la correction gardées.
+<!-- Praticien, version 23 (3.5-test16, lot BIB : la nouvelle bibliothèque d’exercices du Mac, Antoine le 16/12 : les noms de ligne, l’ancienne signature toujours lue, « + Exercice » sans les retirés ni les variantes). Version 22 (3.5-test15, lot HO, Antoine le 16/12 à 23 h 37 : les notes de 0 à 10 en barre d’un seul tenant, rangée de 48 px, aux couleurs de la note ; tous les boutons en 48 px). Version 21 (3.5-test14, lot TQ : quatre Tindeq retirés, Antoine le 16/12) : « + Exercice » ne propose plus l’abduction et l’adduction de hanche isométriques au long levier, le cou au harnais ni les ischios en 90/90 ; déjà dans un dossier, ils s’affichent toujours.
+     Praticien, version 20 (3.5-test14, lot PD : l’encart de Ma journée, Antoine le 16/12) : l’encart gris complet (qui, séance et semaine en rectangles sans la douleur, « Ne pas faire » en rouge, la dernière fois en familles, le prévu, son attente), ouvert d’office pour le premier patient pas encore fait ; plus le mot « renvoyé » sur la rangée ; les champs de texte sans propositions d’adresses ni de contacts (autocomplete="off"), la majuscule en début de phrase et la correction gardées.
      Praticien, version 19 (3.5-test12 : le code par AirDrop, en fichier, Antoine le 16/12) : « Partager (AirDrop…) » envoie un fichier texte retour-kine-AAAA-MM-JJ-HHMM.txt, sans nom de patient, sur la feuille d’un patient et sur « Tout renvoyer au Mac » ; au Mac, le fichier se glisse dans « Coller le code du téléphone ».
      Praticien, version 18 (3.5-test11 : le code renvoyé se refait, Antoine le 16/12) : quand tout est renvoyé, une barre discrète « Tout est renvoyé · Renvoyer encore » refait les codes des patients notés ; les notes restent sur le téléphone.
      Praticien, version 17 (3.5-test11 : téléphone sans ovale, Antoine le 15/12) : plus aucun ovale allongé (touches, bascules, touches de réponse, étiquettes) : des rectangles, coins de 8 px sous 34 px de haut, 10 px au-dessus, les ronds gardés ; 8 px entre deux touches et sous un titre, 12 px entre deux cartes ; une seule règle de style en fin de page, aucun comportement ni donnée ne change.
@@ -820,6 +821,18 @@ html.l25j-tab .l27b-garde{font-size:16px}
 .l35pd-v{font-size:16px;line-height:1.35;color:var(--encre)}
 .l35pd-v + .l35pd-v{margin-top:2px}
 /* ===== fin du lot PD (style) ===== */
+/* ===== 3.5-test15, lot HO (l35ho) : les notes de 0 à 10 (douleur de la semaine, gêne des marqueurs, effort) en barre d’un seul tenant, rangée de 48 px ;
+   le remplissage jusqu’à la note, à sa couleur (vert 0-3, ocre 4-6, rouge 7-10), l’Effort en anthracite ; tous les boutons de la page en 48 px. Seul le dessin change. ===== */
+.l35tl-onze,.l35tl-dix,.reva,.l35ft-fiche .l35tl-onze,.l35ft-fiche .l35tl-dix{display:flex!important;flex-wrap:nowrap;gap:0!important;border:1px solid var(--filet);border-radius:10px;overflow:hidden;background:var(--carte)}
+:is(.l35tl-onze,.l35tl-dix,.reva) > button,.l35ft-fiche :is(.l35tl-onze,.l35tl-dix) > button{flex:1 1 0;min-width:0;height:48px;min-height:48px;margin:0;border:0!important;border-radius:0!important;box-shadow:inset -1px 0 0 var(--filet);background:var(--carte);color:var(--encre);font-size:16px;font-weight:600;padding:0;transition:background-color .15s ease-out,color .15s ease-out}
+:is(.l35tl-onze,.l35tl-dix,.reva) > button:last-child{box-shadow:none}
+:is(.l35tl-onze,.l35tl-dix,.reva) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])),.l35ft-fiche :is(.l35tl-onze,.l35tl-dix) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--accent);color:var(--onaccent,#fff)}
+:is(.l35tl-onze,.reva):has(> [aria-pressed=true]:is([data-v="0"],[data-v="1"],[data-v="2"],[data-v="3"])) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--ok)}
+:is(.l35tl-onze,.reva):has(> [aria-pressed=true]:is([data-v="4"],[data-v="5"],[data-v="6"])) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--vig)}
+:is(.l35tl-onze,.reva):has(> [aria-pressed=true]:is([data-v="7"],[data-v="8"],[data-v="9"],[data-v="10"])) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--alerte)}
+:is(.l35tl-onze,.l35tl-dix,.reva):has(> [data-l35tl=rpe]) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--accent)}
+button{min-height:48px!important;box-sizing:border-box}
+/* ===== fin du lot HO ===== */
 </style>
 </head>
 <body>
