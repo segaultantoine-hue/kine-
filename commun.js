@@ -219,3 +219,24 @@ var L27R2Metro = (function () {
   return {lancer: lancer, arreter: arreter, son: son, etat: etat, ecouter: ecouter, borne: borne};
 })();
 /* ===== fin du lot R2 de la 2.7 (commun.js) ===== */
+
+/* ===== 3.5.1-test1, lot GL (l351gl) : glisser le doigt sur une échelle de 0 à 10 (retour d'Antoine du 17/12). Sur les deux pages.
+   Le doigt posé puis glissé de côté : la note suit le doigt, le remplissage avec elle ; le doigt levé, la note est choisie comme d'un toucher.
+   Un toucher simple ne change pas. Un geste vertical rend la main au défilement et remet l'échelle comme avant. Rien d'écrit en plus. ===== */
+(function () {
+  var SEL = '.ech, .l35tl-onze, .l35tl-dix, .reva, .sp2-ech', g = null, taire = 0;
+  function boutons(c) { return Array.prototype.filter.call(c.children, function (b) { return b.tagName === 'BUTTON' && !b.disabled; }); }
+  function sous(c, x, y) { var l = boutons(c), m = null, dm = 1e9; l.forEach(function (b) { var r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dd = Math.abs(cx - x) + 3 * Math.abs(cy - y); if (dd < dm) { dm = dd; m = b; } }); return m; }
+  function montrer(b) { if (!g || g.b === b) return; g.b = b; g.l.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); try { if (navigator.vibrate) navigator.vibrate(4); } catch (e) {} }
+  function remettre() { if (!g) return; g.l.forEach(function (x, i) { if (g.av[i] == null) x.removeAttribute('aria-pressed'); else x.setAttribute('aria-pressed', g.av[i]); }); g.c.classList.remove('l351gl-glisse'); }
+  document.addEventListener('pointerdown', function (ev) { var b = ev.target.closest && ev.target.closest('button'), c = b && b.parentElement; if (!c || !c.matches || !c.matches(SEL) || b.disabled || ev.button > 0) { g = null; return; }
+    var l = boutons(c); g = {c: c, l: l, av: l.map(function (x) { return x.getAttribute('aria-pressed'); }), x: ev.clientX, y: ev.clientY, b: null, on: false, id: ev.pointerId}; }, true);
+  document.addEventListener('pointermove', function (ev) { if (!g || ev.pointerId !== g.id) return; var dx = ev.clientX - g.x, dy = ev.clientY - g.y;
+    if (!g.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 8) return; g.on = true; g.c.classList.add('l351gl-glisse'); }
+    ev.preventDefault(); montrer(sous(g.c, ev.clientX, ev.clientY)); }, {capture: true, passive: false});
+  document.addEventListener('pointerup', function (ev) { if (!g || ev.pointerId !== g.id) return; var x = g; g = null; if (!x.on) return; var b = x.b; g = x; remettre(); g = null;
+    taire = Date.now() + 450; if (b && x.av[x.l.indexOf(b)] !== 'true') b.click(); }, true);   /* la note déjà choisie reste choisie (un toucher l’ôterait) */
+  document.addEventListener('pointercancel', function () { if (g && g.on) remettre(); g = null; }, true);
+  document.addEventListener('click', function (ev) { if (taire && Date.now() < taire && ev.isTrusted) { taire = 0; ev.stopPropagation(); ev.preventDefault(); } }, true);
+})();
+/* ===== fin du lot GL de la 3.5.1 (commun.js) ===== */

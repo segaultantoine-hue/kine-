@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Praticien, version 23 (3.5-test16, lot BIB : la nouvelle bibliothèque d’exercices du Mac, Antoine le 16/12 : les noms de ligne, l’ancienne signature toujours lue, « + Exercice » sans les retirés ni les variantes). Version 22 (3.5-test15, lot HO, Antoine le 16/12 à 23 h 37 : les notes de 0 à 10 en barre d’un seul tenant, rangée de 48 px, aux couleurs de la note ; tous les boutons en 48 px). Version 21 (3.5-test14, lot TQ : quatre Tindeq retirés, Antoine le 16/12) : « + Exercice » ne propose plus l’abduction et l’adduction de hanche isométriques au long levier, le cou au harnais ni les ischios en 90/90 ; déjà dans un dossier, ils s’affichent toujours.
+<!-- Praticien, version 26 (3.5.1-test1, lot MQ : le retest d’un marqueur séance chiffré dans son unité, avant › après). Version 25 (3.5.1-test1, lot TB : « Terminer le bilan » au téléphone, Antoine le 17/12 : sur un patient au bilan pas fini, la carte « Terminer le bilan » ne montre que les parties vides au Mac ; la carte « À compléter dans le bilan » entre dedans). Version 24 (3.5.1-test1, lots GL et UL : l’échelle de 0 à 10 se glisse au doigt ; les trois ULTT, nerf écrit, à l’Examen du cervical). Version 23 (3.5-test16, lot BIB : la nouvelle bibliothèque d’exercices du Mac, Antoine le 16/12 : les noms de ligne, l’ancienne signature toujours lue, « + Exercice » sans les retirés ni les variantes). Version 22 (3.5-test15, lot HO, Antoine le 16/12 à 23 h 37 : les notes de 0 à 10 en barre d’un seul tenant, rangée de 48 px, aux couleurs de la note ; tous les boutons en 48 px). Version 21 (3.5-test14, lot TQ : quatre Tindeq retirés, Antoine le 16/12) : « + Exercice » ne propose plus l’abduction et l’adduction de hanche isométriques au long levier, le cou au harnais ni les ischios en 90/90 ; déjà dans un dossier, ils s’affichent toujours.
      Praticien, version 20 (3.5-test14, lot PD : l’encart de Ma journée, Antoine le 16/12) : l’encart gris complet (qui, séance et semaine en rectangles sans la douleur, « Ne pas faire » en rouge, la dernière fois en familles, le prévu, son attente), ouvert d’office pour le premier patient pas encore fait ; plus le mot « renvoyé » sur la rangée ; les champs de texte sans propositions d’adresses ni de contacts (autocomplete="off"), la majuscule en début de phrase et la correction gardées.
      Praticien, version 19 (3.5-test12 : le code par AirDrop, en fichier, Antoine le 16/12) : « Partager (AirDrop…) » envoie un fichier texte retour-kine-AAAA-MM-JJ-HHMM.txt, sans nom de patient, sur la feuille d’un patient et sur « Tout renvoyer au Mac » ; au Mac, le fichier se glisse dans « Coller le code du téléphone ».
      Praticien, version 18 (3.5-test11 : le code renvoyé se refait, Antoine le 16/12) : quand tout est renvoyé, une barre discrète « Tout est renvoyé · Renvoyer encore » refait les codes des patients notés ; les notes restent sur le téléphone.
@@ -833,6 +833,11 @@ html.l25j-tab .l27b-garde{font-size:16px}
 :is(.l35tl-onze,.l35tl-dix,.reva):has(> [data-l35tl=rpe]) > button:is([aria-pressed=true],:has(~ [aria-pressed=true])){background:var(--accent)}
 button{min-height:48px!important;box-sizing:border-box}
 /* ===== fin du lot HO ===== */
+/* ===== 3.5.1-test1, lot GL (l351gl) : l'échelle se glisse au doigt ; le remplissage suit en douceur. ===== */
+:is(.ech,.l35tl-onze,.l35tl-dix,.reva,.sp2-ech){touch-action:pan-y;-webkit-user-select:none;user-select:none}
+:is(.ech,.l35tl-onze,.l35tl-dix,.reva,.sp2-ech) > button{transition:background-color .12s ease,color .12s ease}
+.l351gl-glisse > button[aria-pressed=true]{transform:none}
+/* ===== fin du lot GL ===== */
 </style>
 </head>
 <body>
