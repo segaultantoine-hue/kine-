@@ -2247,5 +2247,59 @@ l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, argum
   return mqU(e.o, y[0]) && Array.isArray(w) && typeof w[0] === 'number' && typeof w[1] === 'number' ? [y[0], w[0], w[1]] : null; }).filter(Boolean); if (rc.length) r.rc = rc; } } catch (z) { /* le retour d'avant */ } return r; }; })(l35tlRetourJ);
 (function () { var st = document.createElement('style'); st.textContent = '.mq-av{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.mq-ch{display:inline-flex;align-items:center;gap:4px}.mq-ch input{width:5.5em;min-height:48px;font:inherit;font-size:20px;text-align:center;border:1px solid var(--hair, #D5D8DD);border-radius:10px;background:var(--card, #fff);color:inherit}.mq-ch em{font-style:normal;font-weight:600}.mq-fl{color:var(--l2, #5B6068);font-size:14px}'; document.head.appendChild(st); })();
 /* ===== fin du lot MQ de la 3.5.1 (praticien) ===== */
+/* ===== 3.5.2-test1, lot TA (l352ta), praticien version 27 : deux retours d'Antoine du 18/12.
+   1. « Ses mots » (et « En ses mots », la Note du bilan de 5 minutes, le Diagnostic de « Terminer le bilan ») : Safari d'iOS proposait encore
+      « Préremplir le contact » et des adresses, malgré autocomplete="off" (Safari ne le respecte pas). Ces champs deviennent des zones de texte
+      modifiables (contenteditable="plaintext-only"), que Safari ne remplit jamais : le texte, la dictée, la majuscule et la correction restent ;
+      la zone garde son id, ses data-* et une propriété value, lue et écrite par le code d'avant comme celle d'un textarea.
+   2. « Pendant » › Exercices › « + Exercice » : d'abord des exercices à toucher (ceux de son dossier, puis ceux que tu ajoutes le plus souvent
+      sur ce téléphone), la recherche en second, sans clavier ouvert d'office. Version simple : la liste d'exercices va changer. ===== */
+var L352_ZONES = ['l35tl-mo', 'b5-mo-t', 'b5-no-t', 'tb-dg-t'];
+function l352Vide(d) { d.classList.toggle('l352z-vide', !String(d.textContent || '').trim()); }
+function l352Zone(t) { var d = document.createElement('div'), foc = document.activeElement === t, v = t.value || '';
+  Array.prototype.forEach.call(t.attributes, function (a) { if (/^(id|class|data-.*|aria-label)$/.test(a.name)) d.setAttribute(a.name, a.value); });
+  d.classList.add('l352z'); d.setAttribute('contenteditable', 'plaintext-only'); if (d.contentEditable !== 'plaintext-only') d.setAttribute('contenteditable', 'true');
+  d.setAttribute('role', 'textbox'); d.setAttribute('aria-multiline', 'true'); d.setAttribute('data-ph', t.getAttribute('placeholder') || '');
+  d.setAttribute('autocomplete', 'off'); d.setAttribute('autocapitalize', 'sentences'); d.setAttribute('autocorrect', 'on'); d.spellcheck = true; d.dataset.l35pd = '1';
+  var max = Number(t.getAttribute('maxlength')) || 500; d.dataset.max = String(max);
+  Object.defineProperty(d, 'value', {configurable: true, get: function () { return String(d.innerText == null ? d.textContent : d.innerText).replace(/\n$/, '').slice(0, max); },
+    set: function (x) { d.textContent = x == null ? '' : String(x).slice(0, max); l352Vide(d); }});
+  d.textContent = v; l352Vide(d); t.parentNode.replaceChild(d, t);
+  if (foc) { d.focus(); try { var r = document.createRange(); r.selectNodeContents(d); r.collapse(false); var sl = window.getSelection(); sl.removeAllRanges(); sl.addRange(r); } catch (z) { /* sans curseur */ } } }
+function l352Zones() { L352_ZONES.forEach(function (k) { var t = document.getElementById(k); if (t && t.tagName === 'TEXTAREA') l352Zone(t); }); }
+app.addEventListener('input', function (ev) { var d = ev.target; if (d && d.classList && d.classList.contains('l352z')) l352Vide(d); }, true);
+app.addEventListener('beforeinput', function (ev) { var d = ev.target; if (!d || !d.classList || !d.classList.contains('l352z') || !/^insert/.test(ev.inputType || '')) return;
+  var sl = window.getSelection(), pris = sl && sl.rangeCount ? String(sl.getRangeAt(0)).length : 0; if (d.value.length - pris >= Number(d.dataset.max || 500)) ev.preventDefault(); }, true);
+var l352Attente = false;
+new MutationObserver(function () { if (l352Attente) return; l352Attente = true; Promise.resolve().then(function () { l352Attente = false; l352Zones(); }); }).observe(document.body, {childList: true, subtree: true});
+l352Zones();
+/* 2. « + Exercice » : les propositions d'abord */
+var L352_AJ = 'kine-l352-aj';
+function l352AjLire() { try { var o = JSON.parse(localStorage.getItem(L352_AJ) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (z) { return {}; } }
+function l352AjNoter(nom) { nom = txt(nom, 40); if (!nom) return; var o = l352AjLire(); o[nom] = Math.min(9999, (Number(o[nom]) || 0) + 1);
+  var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, 60), n = {}; k.forEach(function (x) { n[x] = o[x]; });
+  try { localStorage.setItem(L352_AJ, JSON.stringify(n)); } catch (z) { /* sans mémoire */ } }
+function l352Ref(o, nom) { var i = l35tsSigOk(o) || !(o.xe || []).length ? L35TS_NOMS.indexOf(nom) : -1; return i >= 0 && L35TQ_HORS.indexOf(nom) < 0 ? '#' + i : nom; }
+function l352Propose(e) { var o = e.o, id = e.id, deja = {}, h = '';
+  l35tsLignes(e).forEach(function (x) { var n = l35tsNom(o, x.r); if (n) deja[l27bPlat(n)] = 1; });
+  var bt = function (r, n) { return '<button type="button" class="l35ts-r l352-p" data-l35ts-x="aj" data-id="' + esc(id) + '" data-k="" data-r="' + esc(r) + '"><span>' + esc(n) + '</span></button>'; };
+  var dos = [], sou = [];
+  (o.xd || []).forEach(function (r) { var n = l35tsNom(o, r); if (!n || deja[l27bPlat(n)]) return; deja[l27bPlat(n)] = 1; dos.push(bt(typeof r === 'number' ? '#' + r : r, n)); });
+  var c = l352AjLire(); Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).forEach(function (n) { if (sou.length >= 6 || deja[l27bPlat(n)]) return; deja[l27bPlat(n)] = 1; sou.push(bt(l352Ref(o, n), n)); });
+  if (dos.length) h += '<p class="l352-g">De son dossier</p>' + dos.join('');
+  if (sou.length) h += '<p class="l352-g">Souvent ajoutés</p>' + sou.join('');
+  return h; }
+var l352Resultats = l35tsResultats;
+l35tsResultats = function (e, t) { if (l27bPlat(t).trim().length >= 3) return l352Resultats.apply(this, arguments);
+  var p = l352Propose(e); return p + '<p class="petit">' + (p ? 'Ou cherche plus bas : trois lettres suffisent.' : 'Trois lettres suffisent.') + '</p>'; };
+l35tsExHtml = (function (f) { return function (e) { var h = f.apply(this, arguments); if (!V.l35tsQ || V.l35tsQ.id !== e.id) return h;
+  /* les propositions au-dessus du champ de recherche : le champ en second */
+  var m = /<div class="l35ts-cherche">(<input [^>]*>)(<div id="l35ts-res" class="l35ts-res">[\s\S]*<\/div>)<\/div>$/.exec(h); if (!m) return h;
+  return h.slice(0, m.index) + '<div class="l35ts-cherche l352-cherche">' + m[2] + m[1].replace('placeholder="Chercher un exercice (trois lettres)"', 'placeholder="Chercher un autre exercice"') + '</div>'; }; })(l35tsExHtml);
+l35tsClic = (function (f) { return function (el) { var a = el.dataset.l35tsX;
+  if (a === 'aj') { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === el.dataset.id && l35gEstJ(x); })[0], r = String(el.dataset.r || ''); if (e) l352AjNoter(/^#\d+$/.test(r) ? l35tsNom(e.o, Number(r.slice(1))) : r); }
+  if (a !== 'plus') return f.apply(this, arguments);
+  V.l35tsQ = {id: el.dataset.id, t: ''}; l35tsRedessiner(el.dataset.id); var c = document.getElementById('l35ts-res'); if (c && c.scrollIntoView) try { c.scrollIntoView({block: 'nearest'}); } catch (z) { /* rien */ } }; })(l35tsClic);
+/* ===== fin du lot TA de la 3.5.2 (praticien) ===== */
 ouvrir();
 })();
