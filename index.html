@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 29 (3.5.2-test5, lot PE, Antoine le 21/12 : « + Exercice » sous « Toute la séance », sa liste et son plan d’abord, puis toute la bibliothèque ; ce qu’il ajoute remonte au Mac « ajouté par le patient »). -->
 <!-- Version 28 (3.5.2-test4, lot WS, Antoine le 21/12 : une séance précise depuis l’adresse, index.html?seance=<nom>[&jour=AAAA-MM-JJ], pour un widget de l’iPhone). -->
 <!-- Version 27 (3.5.1-test1, lot PS, Antoine le 17/12 : la séance maison en un geste, la liste de la salle en cartes, coins de 10, l’anneau à crans, « Comment faire » et « Consigne », « C’est fait » sur la fiche, la forme du matin sans double titre ; rien ne change dans le billet). Version 26 (3.5.1-test1, lot GL, Antoine le 17/12 : les échelles de 0 à 10 se glissent au doigt, la note suit le doigt). Version 25 (3.5-test15, lot HO, Antoine le 16/12 à 23 h 41 : les échelles de 0 à 10 des questionnaires en barre d’un seul tenant, tous les boutons à 48 px au moins, le désactivé à 0,45 ; mêmes valeurs enregistrées, VERSION_LECTEUR et le billet inchangés). Version 24 (3.5-test14, lot PD : les champs de texte sans propositions d’adresses ni de contacts (autocomplete="off"), la majuscule en début de phrase et la correction gardées ; VERSION_LECTEUR et le billet inchangés). Version 23 (3.5-test11, lot TV3D : vidéos 3D au téléphone (Antoine, 15/12) : les images et vidéos 3D du programme seulement, dans p3d/ à côté de la page (p3d.js à la place de pictos3d.js), gardées hors connexion, le dessin 2D sans réseau ; la vidéo en boucle muette sur la fiche, une fois à l’arrivée en séance puis ▶ ; 88 px dans la liste du programme, 64 px dans la liste de départ ; le fond clair en sombre ; « Votre sport, la semaine passée » en une ligne ; VERSION_LECTEUR et le billet inchangés). Version 22 (3.5, lot K : sous la douleur de la semaine, « Cette semaine, à quel point ça vous gêne ? », une ligne de 0 à 10 par marqueur patient, trois au plus ; clé gm du lien et du retour). Version 21 (3.4, lot T : AME-368, la page vue par le patient : la douleur facultative, un seul champ pour écrire au kiné, la mesure sur la ligne de la série (RET-1041), le D+ de la semaine en trail (AME-367), la forme du matin en haut ; clés du lien mx[i].so, mx[i].p, ex[i].bx, spd ; du retour xe[i].ms, chd). Version 20 (3.3, lot T : la page du praticien, version 5 : le recueil par type de test, la journée sur le téléphone « Ma journée », gardée hors connexion ; la page du patient ne change pas ; retouche de la 3.3-test2 : le minuteur d'un exercice tenu, lancé pendant un repos, arrête le repos). Version 19 (3.2, lot D : la charge de sport de la semaine passée et « Votre forme ce matin », l’indice de Hooper, deux cartes facultatives à côté de « Ma semaine » ; clés spo et hoo du lien, chs et hoo du retour). Version 18 (3.1, lot T : « Une question pour mon kiné » part avec le retour sous la clé qp, le texte et l’heure de la saisie ; la question aussi à la fin d’un questionnaire). Version 17 (3.0, lot T : la séance au dessin en grand, « Valider » seul en bas, « Passer » et « Remplacer cet exercice » en liens, la règle de la gêne, le repos en grand, la récompense d’abord, le code replié, « Votre mail est parti ? », sans réseau, les jours en pastilles, la version courte, le questionnaire sans « Commencer », la consigne en encart, les parties qui se déroulent, les trois feux, le compte du calendrier, « Une question pour mon kiné », la douleur de la semaine). Version 16 (2.86, lot T : un seul lien et son sommaire, les textes des questionnaires dans la page, un seul minuteur pour la mobilité, le cardio en temps, le sprint et la course, pas, VFC, courbatures, « Ajouter à mon calendrier », une répétition de plus, les trois feux, « Garder tes acquis »). Version 15 (2.8, lot T : ✎ sur l’exercice, une note et « Fait autrement », la charge d’un iso ; l’angle du banc ; « + Mesure » ; « Où ? » et la Difficulté au programme maison). Version 14 (2.7, lot A : une seule page d’envoi, « Valider les séries qui restent », « Ailleurs », « Valider sans chrono », la Difficulté, G et D, l’angle). Version 13 (2.6, lot E1). Version 12 (2.3.3, RET-548/549). Version 11 (2.3.2, RET-538/539). Version 10 (2.3.1 : sans lien vers le manifeste, l’icône garde le lien entier). Version 9 (2.3, T14 : d’un lien à l’autre, les séances faites et le journal gardés, rangés d’après l’étiquette de chaque séance, jamais d’après sa place). Version 8 (2.2-test8, lot 4 : deux semaines dans un lien, « La semaine suivante »). Version 7 (2.2-test6, lot 3 B de la 2.2 : la course guidée du billet ac.g et son retour co, l’effort de 0 à 10). Version 6 (2.1, lot 1 de la commande v11 : le moteur de séance unique, la maison en ronds et en coches, la fin de séance en visages, « Ma progression », les séances de l'athlète, « Finir sur son téléphone », le retour forme 3 ; format : FORMAT-TELEPHONE-V6.md). Version 5 (1.30-test23, lot C5 : la charte de l’appli et un mode sombre, celui du téléphone, DES-254). Version 4 (1.30-test12, lot 11 : la fiche conseil et les exercices à garder, à lire). Version 3 (12 novembre 2026, avec le lot 4 b : échauffement, supersets, circuits ; et le lot 5 : le pré-bilan de l'athlète ; la version 2 du 11 novembre).
      Revue avec la 1.30-test1 (lot 1 de la 1.30, 13 novembre) : le billet contrôlé champ par champ (AME-157), l'heure de chaque séance à la maison (AME-160),
@@ -13,7 +14,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-36btAjoV/BhtAQtPv7gZmXd6UXySc5dJBx9zcrfQ9xA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zkWNqkxIjo00wya1uSHG7orw3tfF8qG1i0SysOeNVDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1107,6 +1108,8 @@ button{min-height:48px!important;box-sizing:border-box}
 html.l25j-q .ech > button{height:72px;min-height:72px!important;font-size:20px}   /* à l’iPad, en grand (2.5, lot J) : la barre garde ses touches de 72 px */
 button:disabled,button[aria-disabled=true],.btn:disabled{opacity:.45!important;cursor:default}
 /* ===== fin du lot HO ===== */
+/* 3.5.2-test5, retour DL : les onze crans des colonnes Douleur et Difficulté reprennent leur part de la colonne (les 48 px du lot HO n'en laissaient voir que 0 à 4) */
+.v6-col button{min-height:0!important}
 /* ===== 3.5.1-test1, lot GL (l351gl) : l'échelle se glisse au doigt ; le remplissage suit en douceur. ===== */
 :is(.ech,.l35tl-onze,.l35tl-dix,.reva,.sp2-ech){touch-action:pan-y;-webkit-user-select:none;user-select:none}
 :is(.ech,.l35tl-onze,.l35tl-dix,.reva,.sp2-ech) > button{transition:background-color .12s ease,color .12s ease}
@@ -1123,6 +1126,7 @@ button:disabled,button[aria-disabled=true],.btn:disabled{opacity:.45!important;c
 <script src="p3d.js"></script>
 <script src="fiches.js"></script>
 <script src="questionnaires.js"></script>
+<script src="choix.js"></script>
 <script>
 (function () {
 'use strict';
@@ -4782,6 +4786,183 @@ rendre = (function (r0) { return function () {
   else if (WS && E && ETAT && V.ecran !== 'vide') { WS = null; wsNettoyer(); }
   return r0.apply(this, arguments); }; })(rendre);
 /* ===== fin du lot WS de la 3.5.2 (téléphone du patient) ===== */
+/* ===== 3.5.2-test5, lot PE (version 29) : « + Exercice » dans la séance du patient (retour d'Antoine du 21/12 : « un bouton pour aller chercher des
+   exercices, même méthode que le reste » ; décidé par lui : le patient voit d'abord sa liste et son plan, puis il cherche dans toute la bibliothèque, et ce
+   qu'il ajoute remonte au Mac marqué « ajouté par le patient »). Sous « Toute la séance », « + Exercice » ouvre une feuille sur tout l'écran, comme celle du
+   téléphone du praticien (lot CE) : la recherche en haut (sans majuscule ni correction, clavier fermé à l'ouverture) ; dessous « Pour vous » : « Vos
+   séances » (les exercices de ses autres séances de la semaine et de ses trois dernières séances au cabinet, xn.t) et « Votre plan » (xn.p) ; puis « Par
+   mouvement » et « Par matériel ». La recherche : débuts de mots dans n'importe quel ordre, autres noms, muscles, une faute pardonnée, une ligne par
+   exercice et ses variantes derrière « n variantes › », « tel quel, sans dessin » en dernier. La table vient de l'appli (choix.js, fabriqué par
+   outils/telephone_choix.py) ; les retirés n'y sont pas proposés. Un toucher coche, un second retire (tant qu'aucune série n'est faite) ; « Terminé · n ».
+   L'exercice ajouté se fait comme les autres, à sa dose de départ (celle de la bibliothèque du Mac, sans la fréquence ; 3 × 10 sinon), corrigée série par
+   série ; il dit « ajouté par vous ». L'état : b.aj, [{n, p}] par séance (ajoutés en fin de liste, leurs séries dans b.x) ; le retour : o.aj, [[rang dans x, nom, dessin]], qu'une appli
+   d'avant ignore. Rien ne part sur un serveur. « kine-avant-352pe » (localStorage, 1) cache le bouton. ===== */
+var PE_MAXA = 10;
+function peOn() { try { return localStorage.getItem('kine-avant-352pe') !== '1' && typeof ChoixTel === 'object' && !!ChoixTel && Array.isArray(ChoixTel.E) && E && E.t === 'g' && E.lv >= 6; } catch (z) { return false; } }
+var PE_VIDES = ['de', 'du', 'des', 'la', 'le', 'les', 'a', 'au', 'aux', 'sur', 'en', 'avec', 'un', 'une', 'd', 'l', 'vers', 'puis', 'par', 'pour', 'qui', 'se', 'son', 'sa', 'sans', 'dans', 'et'];
+var pePl = function (s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’']/g, ' ').replace(/[^a-z0-9°/ ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
+var peMots = function (s) { return pePl(s).split(' ').filter(Boolean); };
+var PE_IX = null, PE_PAR_NOM = null;
+function peIx() { if (PE_IX) return PE_IX; var T = ChoixTel, I = [], par = {}; PE_PAR_NOM = {};
+  T.E.forEach(function (x, i) { x[4].forEach(function (j) { (par[j] = par[j] || []).push(i); }); });
+  T.E.forEach(function (x, i) { var nom = T.noms[i]; if (!nom) return; if (PE_PAR_NOM[pePl(nom)] == null) PE_PAR_NOM[pePl(nom)] = i; if (x[5]) return;
+    (x[0] ? x[0].split('|') : []).forEach(function (a) { if (PE_PAR_NOM[pePl(a)] == null) PE_PAR_NOM[pePl(a)] = i; });
+    var tg = T.T.filter(function (t, k) { return x[3] & (1 << k); });
+    I[i] = {i: i, nom: nom, id: T.ids[i] || '', hors: T.hors.indexOf(nom) >= 0, w: peMots(nom), wa: peMots(x[0].replace(/\|/g, ' ')), wc: peMots([T.G[x[2]] || ''].concat(tg).join(' ')), mus: x[1] ? x[1].split('|') : [], g: x[2], t: x[3],
+      v: x[4].filter(function (j) { return !T.E[j][5] && T.noms[j]; }), par: (par[i] || []).filter(function (j) { return !T.E[j][5] && T.hors.indexOf(T.noms[j]) < 0; }) };
+    I[i].ini = I[i].w.filter(function (w) { return PE_VIDES.indexOf(w) < 0; }).map(function (w) { return w[0]; }).join(''); });
+  PE_IX = I; return I; }
+/* un nom (de la séance, du Mac) vers son numéro dans la table, s'il y est et n'est pas retiré */
+function peNum(nom) { peIx(); var i = PE_PAR_NOM[pePl(nom)]; return i != null && PE_IX[i] ? i : null; }
+function peMus(t) { if (t.length < 3) return []; var S = ChoixTel.S, out = []; Object.keys(S).forEach(function (w) { if (pePl(w).indexOf(t) === 0) S[w].forEach(function (k) { if (out.indexOf(k) < 0) out.push(k); }); }); return out; }
+function peScore(x, ts, mus) { var s = 0;
+  for (var k = 0; k < ts.length; k++) { var t = ts[k], b = 0, deb = function (l) { return l.some(function (w) { return w.indexOf(t) === 0; }); };
+    if (deb(x.w)) b = x.w[0].indexOf(t) === 0 ? 100 : 80;
+    else if (deb(x.wa)) b = 50;
+    else if (mus[k].length && x.mus.some(function (m) { return mus[k].indexOf(m) >= 0; })) b = 40;
+    else if (t.length >= 2 && t.length <= 4 && x.ini.length >= 2 && x.ini.indexOf(t) === 0) b = 40;
+    else if (deb(x.wc)) b = 30;
+    if (!b) return 0; s += b; }
+  return s / ts.length + (x.w.join(' ') === ts.join(' ') ? 50 : 0); }
+/* à résultat égal : ses exercices d'abord (ses séances, son plan) */
+function peRang() { var r = {}, n = 0; peListesNoms().forEach(function (nom) { var i = peNum(nom); if (i != null && r[i] == null) r[i] = n++; }); return r; }
+var peLev1 = function (a, b) { if (Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; } } return d + (a.length - i) + (b.length - j) <= 1; };
+var PE_VOC = null;
+function peVoc() { if (!PE_VOC) { var v = {}; peIx().forEach(function (x) { if (x) x.w.concat(x.wa).forEach(function (w) { if (w.length >= 4) v[w] = 1; }); }); PE_VOC = Object.keys(v); } return PE_VOC; }
+function peCherche(q, corr0) { var ts = peMots(q).filter(function (t) { return PE_VIDES.indexOf(t) < 0; }); if (!ts.length) return {L: [], corr: ''};
+  var mus = ts.map(peMus), rg = peRang(), I = peIx(), hits = [];
+  I.forEach(function (x) { if (!x) return; var s = peScore(x, ts, mus); if (s > 0) hits.push({x: x, s: s}); });
+  hits.sort(function (a, b) { var ra = rg[a.x.i] != null ? rg[a.x.i] : 9999, rb = rg[b.x.i] != null ? rg[b.x.i] : 9999; return b.s - a.s || ra - rb || a.x.i - b.x.i; });
+  var G = [], vu = {};
+  hits.forEach(function (h) { var x = h.x;
+    if (!x.hors || !x.par.length) { if (!vu[x.i]) { vu[x.i] = {x: x, vs: [], direct: true}; G.push(vu[x.i]); } else vu[x.i].direct = true; return; }
+    x.par.forEach(function (p) { var o = vu[p]; if (!o) { if (!I[p]) return; o = vu[p] = {x: I[p], vs: [], direct: false}; G.push(o); } if (o.vs.indexOf(x.i) < 0) o.vs.push(x.i); }); });
+  if (!G.length && !corr0) { var voc = peVoc(), t2 = ts.map(function (t) { if (t.length < 5) return t; var m = null; voc.some(function (w) { if (peLev1(t, w.slice(0, t.length)) || peLev1(t, w.slice(0, t.length + 1)) || peLev1(t, w.slice(0, t.length - 1))) { m = w; return true; } return false; }); return m || t; });
+    if (t2.join(' ') !== ts.join(' ')) { var r = peCherche(t2.join(' '), 1); if (r.L.length) return {L: r.L, corr: t2.join(' ')}; } }
+  return {L: G, corr: ''}; }
+function peHi(nom, q) { var ts = peMots(q); if (!ts.length) return esc(nom);
+  return nom.split(/(\s+)/).map(function (w) { var p = pePl(w), t = ts.filter(function (t) { return p && p.indexOf(t) === 0; }).sort(function (a, b) { return b.length - a.length; })[0]; if (!t) return esc(w);
+    var k = 0, c = 0; while (k < w.length && c < t.length) { c += pePl(w[k]).length || (/[’'\-]/.test(w[k]) ? 0 : 1); k++; } return '<mark>' + esc(w.slice(0, k)) + '</mark>' + esc(w.slice(k)); }).join(''); }
+/* une référence : un numéro de la table, ou un nom écrit tel quel */
+function peNom(r) { return typeof r === 'number' ? ChoixTel.noms[r] : String(r); }
+function peId(r) { var i = typeof r === 'number' ? r : peNum(r), id = i != null ? ChoixTel.ids[i] : ''; return id && window.PictosTel && PictosTel.connu(id) ? id : ''; }
+function peImg(r) { var id = peId(r); return id ? '<span class="pe-v" aria-hidden="true">' + PictosTel.svg(id, 44) + '</span>' : '<span class="pe-v0" aria-hidden="true"></span>'; }
+/* l'exercice d'un ajout : 3 séries de 10 d'office ; les kilos peuvent s'écrire (kc) */
+function peDose(nom) { var i = peNum(nom), d = i != null && Array.isArray(ChoixTel.doses) ? String(ChoixTel.doses[i] || '').split(',')[0].trim() : '', m = d.match(/^(\d+)\s*[×x]\s*(\d+)\s*(min|s|m)?(?![a-zà-ÿ])/i);
+  if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] < 1) return {d: '3 × 10', s: 3, r: 10};
+  var o = {d: d, s: +m[1], r: +m[2]}, u = (m[3] || '').toLowerCase(); if (u === 'min') { o.r *= 60; o.u = 's'; } else if (u === 's') o.u = 's'; else if (u === 'm') o.um = 1; return o; }
+function peExo(a) { var z = peDose(a.n), o = {n: a.n, d: z.d + ' · ajouté par vous', s: z.s, r: z.r, q: z.u ? '' : 'r', pe: 1}; if (z.u) o.u = z.u; else o.kc = 1; if (z.um) o.um = 1; if (!o.q) delete o.q; if (a.p && window.PictosTel && PictosTel.connu(a.p)) o.p = a.p; return o; }
+function peBase() { return E.ex.filter(function (x) { return x && !x.pe; }); }
+/* les ajoutés vont en fin de liste ; b.x a une ligne de séries par exercice */
+function peAppliquer(b) { if (!E || E.t !== 'g' || !Array.isArray(E.ex) || !b) return;
+  for (var i = E.ex.length - 1; i >= 0; i--) if (E.ex[i] && E.ex[i].pe) E.ex.splice(i, 1);
+  (Array.isArray(b.aj) ? b.aj : []).forEach(function (a) { if (a && typeof a.n === 'string' && a.n) E.ex.push(peExo(a)); });
+  if (Array.isArray(b.x)) while (b.x.length < E.ex.length) { var l = [], x = E.ex[b.x.length]; for (var j = 0; j < nSer(x); j++) l.push({}); b.x.push(l); } }
+s3neuf = (function (f) { return function () { if (E && Array.isArray(E.ex)) for (var i = E.ex.length - 1; i >= 0; i--) if (E.ex[i] && E.ex[i].pe) E.ex.splice(i, 1); return f.apply(this, arguments); }; })(s3neuf);
+s3 = (function (f) { return function () { var b = f.apply(this, arguments); try { peAppliquer(b); } catch (z) { /* sans les ajouts */ } return b; }; })(s3);
+objetSeance = (function (f) { return function (b, k, partielle) { var o = f.apply(this, arguments);
+  try { var aj = Array.isArray(b && b.aj) ? b.aj.filter(function (a) { return a && a.n; }) : [], n0 = (o.x || []).length - aj.length; if (aj.length && n0 >= 0) o.aj = aj.map(function (a, j) { return [n0 + j, String(a.n).slice(0, 60), a.p || '']; }); } catch (z) { /* sans les ajouts */ }
+  return o; }; })(objetSeance);
+/* ce qui est dans la séance : -1 prévu par le kiné ; le rang dans b.aj d'un ajouté ; null sinon */
+function peDans(b, r) { var k = pePl(peNom(r)), d = null; peBase().forEach(function (x) { if (d == null && pePl(x.n) === k) d = -1; });
+  if (d == null) (b.aj || []).forEach(function (a, j) { if (d == null && pePl(a.n) === k) d = j; }); return d; }
+function peCommence(b, a) { var l = b.x[peBase().length + a]; return !!(l && l.some(function (s) { return s && (s.f || s.c); })); }
+function peBasculer(r) { var b = s3(), F = V.pe, d = peDans(b, r); if (d === -1) return;
+  if (d != null) { if (peCommence(b, d)) return; var i = peBase().length + d; b.aj.splice(d, 1); b.x.splice(i, 1); ['pc', 'me', 'rm'].forEach(function (c) { if (Array.isArray(b[c]) && b[c].length > i) b[c].splice(i, 1); });
+    if (!b.aj.length) delete b.aj; if (b.i >= i) b.i = Math.max(0, Math.min(b.i, E.ex.length - 2)); if (F) F.n = Math.max(0, F.n - 1); }
+  else { b.aj = Array.isArray(b.aj) ? b.aj : []; if (b.aj.length >= PE_MAXA) return; var nom = String(peNom(r) || '').trim().slice(0, 60); if (!nom) return; b.aj.push({n: nom, p: peId(r)}); if (F) F.n++; }
+  peAppliquer(b); sauver(); }
+/* « Pour vous » : ses autres séances de la semaine et ses dernières séances au cabinet (xn.t), son plan (xn.p) */
+function peListesNoms() { var l = []; if (Array.isArray(E.se)) E.se.forEach(function (s, k) { if (k !== V.k && s && Array.isArray(s.ex)) s.ex.forEach(function (x) { if (x && !x.pe && x.n) l.push(x.n); }); });
+  var xn = E.xn || {}; return l.concat(xn.t || [], xn.p || []); }
+function peListes(b) { var net = function (l) { var vu = {}, out = []; l.forEach(function (nom) { var i = peNum(nom), r = i != null ? i : String(nom || '').trim(), c = pePl(peNom(r)); if (!c || vu[c] || peDans(b, r) === -1) return; vu[c] = 1; out.push(r); }); return out.slice(0, 12); };
+  var se = []; if (Array.isArray(E.se)) E.se.forEach(function (s, k) { if (k !== V.k && s && Array.isArray(s.ex)) s.ex.forEach(function (x) { if (x && !x.pe && x.n) se.push(x.n); }); });
+  var xn = E.xn || {};
+  return [['se', 'Vos séances', net(se.concat(xn.t || []))], ['plan', 'Votre plan', net(xn.p || [])]].filter(function (x) { return x[2].length; }); }
+function peLigne(b, x, vs, q) { var F = V.pe, ouv = F.ouv === x.i, d = peDans(b, x.i), on = d != null, nv = x.v.length, bl = d === -1 || (d != null && d >= 0 && peCommence(b, d));
+  var pris = x.v.filter(function (j) { return peDans(b, j) != null; }).length;
+  var h = '<div class="pe-lg"><button type="button" class="pe-r" data-pe="tog" data-i="' + x.i + '" aria-pressed="' + on + '"' + (bl ? ' aria-disabled="true"' : '') + '>' + peImg(x.i)
+    + '<span class="pe-n">' + peHi(x.nom, q) + (d === -1 ? '<small>déjà dans votre séance</small>' : bl ? '<small>commencé</small>' : !ouv && pris ? '<small>' + pris + ' variante' + (pris > 1 ? 's' : '') + ' dans votre séance</small>' : '') + '</span><i class="pe-c" aria-hidden="true">' + (on ? CK : '') + '</i></button>'
+    + (nv ? '<button type="button" class="pe-vb" data-pe="ouv" data-i="' + x.i + '" aria-expanded="' + ouv + '">' + nv + ' variante' + (nv > 1 ? 's' : '') + ' ' + (ouv ? '▾' : '›') + '</button>' : '') + '</div>';
+  (ouv ? x.v : (vs || []).slice(0, 3)).forEach(function (j) { var dj = peDans(b, j), o = dj != null;
+    h += '<div class="pe-lg pe-sv"><button type="button" class="pe-r" data-pe="tog" data-i="' + j + '" aria-pressed="' + o + '"' + (dj === -1 ? ' aria-disabled="true"' : '') + '>' + peImg(j) + '<span class="pe-n">' + (ouv ? esc(ChoixTel.noms[j]) : peHi(ChoixTel.noms[j], q)) + (dj === -1 ? '<small>déjà dans votre séance</small>' : '') + '</span><i class="pe-c" aria-hidden="true">' + (o ? CK : '') + '</i></button></div>'; });
+  if (!ouv && vs && vs.length > 3) h += '<div class="pe-lg pe-sv"><button type="button" class="pe-r pe-plusv" data-pe="ouv" data-i="' + x.i + '"><span class="pe-n">' + (vs.length - 3) + ' autres variantes ›</span></button></div>';
+  return h; }
+function peTuile(b, r) { var d = peDans(b, r), on = d != null, bl = d != null && d >= 0 && peCommence(b, d), t = typeof r === 'number' ? ' data-i="' + r + '"' : ' data-n="' + esc(r) + '"';
+  return '<button type="button" class="pe-t" data-pe="tog"' + t + ' aria-pressed="' + on + '"' + (bl ? ' aria-disabled="true" title="Commencé"' : '') + '>' + peImg(r) + '<span>' + esc(peNom(r)) + '</span><i class="pe-c" aria-hidden="true">' + (on ? CK : '') + '</i></button>'; }
+function peCorps(b) { var F = V.pe, q = F.q.trim(), I = peIx(), T = ChoixTel;
+  if (pePl(q).length >= 2) { var R = peCherche(q), h = R.corr ? '<p class="pe-note">Rien pour « ' + esc(q) + ' » : voici « ' + esc(R.corr) + ' ».</p>' : '', q2 = R.corr || q, seul = peMots(q2).length < 2;
+    h += R.L.slice(0, 30).map(function (o) { return peLigne(b, o.x, o.direct && seul ? [] : o.vs, q2); }).join('');
+    var libre = q.replace(/\s+/g, ' ').slice(0, 40), dj = peDans(b, libre) != null;
+    return h + '<p class="pe-note">' + (R.L.length ? pl(R.L.length, 'exercice') : 'Aucun exercice de ce nom') + '</p><button type="button" class="pe-r pe-libre" data-pe="libre" aria-pressed="' + dj + '"><span class="pe-n">« ' + esc(libre) + ' » tel quel<small>sans dessin</small></span><i class="pe-c" aria-hidden="true">' + (dj ? CK : '') + '</i></button>'; }
+  if (F.mv != null || F.tag != null) { var es = [];
+    if (F.mv != null) I.forEach(function (x) { if (x && !x.hors && x.g === F.mv) es.push([x, []]); });
+    else { var bit = 1 << F.tag, vu = {}; I.forEach(function (x) { if (!x || !(x.t & bit)) return; if (!x.hors) { if (!vu[x.i]) { vu[x.i] = [x, []]; es.push(vu[x.i]); } return; }
+        x.par.forEach(function (p) { if (!I[p]) return; if (!vu[p]) { vu[p] = [I[p], []]; es.push(vu[p]); } vu[p][1].push(x.i); }); }); }
+    return '<button type="button" class="pe-retour" data-pe="retour">‹ Retour</button><p class="pe-k">' + esc(F.mv != null ? T.G[F.mv] : T.T[F.tag]) + ' <em>' + pl(es.length, 'exercice') + '</em></p>' + es.map(function (y) { return peLigne(b, y[0], y[1], ''); }).join(''); }
+  var L = peListes(b), c = L.filter(function (x) { return x[0] === F.on; })[0] || L[0], h = '';
+  if (c) h += '<p class="pe-k">Pour vous</p><div class="pe-ch" role="group" aria-label="Propositions">' + L.map(function (x) { return '<button type="button" class="pe-o" data-pe="on" data-v="' + x[0] + '" aria-pressed="' + (x === c) + '">' + x[1] + '</button>'; }).join('') + '</div><div class="pe-tu">' + c[2].map(function (r) { return peTuile(b, r); }).join('') + '</div>';
+  var vus = {}, ses = []; peBase().map(function (x) { return x.n; }).concat(peListesNoms()).forEach(function (nom) { var i = peNum(nom), x = i != null && I[i]; if (x && T.G[x.g] && !vus[x.g]) { vus[x.g] = 1; ses.push(x.g); } });
+  var tous = T.G.map(function (g, k) { return k; }).filter(function (k) { return T.G[k] && I.some(function (x) { return x && !x.hors && x.g === k; }); });
+  var mv = F.tousMv || ses.length < 2 ? ses.concat(tous.filter(function (k) { return ses.indexOf(k) < 0; })) : ses;
+  h += '<p class="pe-k">Par mouvement</p><div class="pe-ch">' + mv.map(function (k) { return '<button type="button" class="pe-o" data-pe="mv" data-v="' + k + '">' + esc(T.G[k]) + '</button>'; }).join('')
+    + (mv.length < tous.length ? '<button type="button" class="pe-o pe-tous" data-pe="tousmv">Tous (' + tous.length + ') ›</button>' : '') + '</div>';
+  h += '<p class="pe-k">Par matériel</p><div class="pe-ch">' + T.T.map(function (t, k) { return I.some(function (x) { return x && x.t & (1 << k); }) ? '<button type="button" class="pe-o" data-pe="tag" data-v="' + k + '">' + esc(t) + '</button>' : ''; }).join('') + '</div>';
+  return h; }
+function peFin() { var F = V.pe; return 'Terminé' + (F && F.n > 0 ? ' · ' + F.n : ''); }
+function peFeuille() { var F = V.pe, el = document.getElementById('pe'); if (!F || !E || !ETAT) { if (el) el.remove(); document.documentElement.classList.remove('pe-ouv'); return; }
+  var b = s3(), h = '<div class="pe-tete"><h2>Ajouter un exercice</h2><button type="button" class="pe-fin" id="pe-fin" data-pe="fin">' + peFin() + '</button></div>'
+    + '<div class="pe-q"><input id="pe-q" type="search" placeholder="Chercher : nom, muscle, matériel" aria-label="Chercher un exercice" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' + esc(F.q) + '">'
+    + '<button type="button" class="pe-x" data-pe="effacer" aria-label="Effacer la recherche"' + (F.q ? '' : ' hidden') + '>×</button></div><div class="pe-corps" id="pe-corps">' + peCorps(b) + '</div>';
+  if (!el) { el = document.createElement('div'); el.id = 'pe'; el.className = 'pe'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Ajouter un exercice'); document.body.appendChild(el); }
+  el.innerHTML = h; document.documentElement.classList.add('pe-ouv'); }
+function peCorpsMaj() { var c = document.getElementById('pe-corps'), F = V.pe; if (!c || !F) return peFeuille(); var y = c.scrollTop; c.innerHTML = peCorps(s3()); c.scrollTop = y;
+  var f = document.getElementById('pe-fin'); if (f) f.textContent = peFin(); var x = document.querySelector('#pe .pe-x'); if (x) x.hidden = !F.q; }
+function peFermer() { V.pe = null; peFeuille(); V.garde = true; rendre(); }
+A['pe-ouvrir'] = function () { if (!peOn()) return; prendre3(); V.pe = {q: '', on: '', mv: null, tag: null, tousMv: 0, ouv: -1, n: 0}; peFeuille(); return true; };
+document.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-pe]') : null, F = V.pe, P = document.getElementById('pe'); if (!el || !F || !P || !P.contains(el)) return;
+  var a = el.dataset.pe, v = el.dataset.v;
+  if (a === 'fin') return peFermer();
+  if (a === 'tog') peBasculer(el.dataset.i != null ? Number(el.dataset.i) : String(el.dataset.n || ''));
+  else if (a === 'libre') { var t = F.q.replace(/\s+/g, ' ').trim().slice(0, 40); if (t) peBasculer(t); }
+  else if (a === 'ouv') { var i = Number(el.dataset.i); F.ouv = F.ouv === i ? -1 : i; }
+  else if (a === 'on') F.on = v;
+  else if (a === 'mv') { F.mv = Number(v); F.tag = null; F.ouv = -1; }
+  else if (a === 'tag') { F.tag = Number(v); F.mv = null; F.ouv = -1; }
+  else if (a === 'tousmv') F.tousMv = 1;
+  else if (a === 'retour') { F.mv = null; F.tag = null; F.ouv = -1; }
+  else if (a === 'effacer') { F.q = ''; F.ouv = -1; var q = document.getElementById('pe-q'); if (q) q.value = ''; }
+  else return;
+  peCorpsMaj(); if (a === 'mv' || a === 'tag' || a === 'retour') { var c = document.getElementById('pe-corps'); if (c) c.scrollTop = 0; } });
+document.addEventListener('input', function (ev) { var t = ev.target, F = V.pe; if (!t || t.id !== 'pe-q' || !F) return; F.q = String(t.value).slice(0, 40); F.ouv = -1; peCorpsMaj(); var c = document.getElementById('pe-corps'); if (c) c.scrollTop = 0; });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && V.pe) peFermer(); else if (ev.key === 'Enter' && ev.target && ev.target.id === 'pe-q') { try { ev.target.blur(); } catch (z) { /* rien */ } } });
+/* le bouton, sous « Toute la séance », avant « Terminer la séance maintenant » */
+tel3Vue = (function (f) { return function () { var h = f.apply(this, arguments); if (!peOn()) return h; var m = '<button class="btn lien" data-act="s3-terminer">', i = h.lastIndexOf(m);
+  return i < 0 ? h : h.slice(0, i) + '<button class="btn sec pe-plus" id="pe-plus" data-act="pe-ouvrir">+ Exercice</button>' + h.slice(i); }; })(tel3Vue);
+/* le billet : xn, les noms de ses dernières séances au cabinet (t) et de son plan (p), huit chacun au plus */
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0(o);
+  try { if (b && b.t === 'g' && o && o.xn && typeof o.xn === 'object' && !Array.isArray(o.xn)) { var xn = {}; ['t', 'p'].forEach(function (k) { if (Array.isArray(o.xn[k])) { var l = o.xn[k].slice(0, 8).filter(function (n) { return typeof n === 'string' && n.trim() && n.length <= 60; }); if (l.length) xn[k] = l; } }); if (xn.t || xn.p) b.xn = xn; } } catch (z) { /* sans les listes */ }
+  return b; }; })();
+(function () { var st = document.createElement('style'); st.textContent = '.pe{position:fixed;inset:0;z-index:60;background:var(--carte);color:var(--encre);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}'
+  + 'html.pe-ouv,html.pe-ouv body{overflow:hidden}.pe-plus{display:block;width:100%;margin-top:12px}'
+  + '.pe-tete{display:flex;align-items:center;gap:12px;padding:12px 16px 8px;flex:none}.pe-tete h2{flex:1;min-width:0;margin:0;font-size:20px;font-weight:700}'
+  + '.pe-fin{min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:600;font-size:16px;white-space:nowrap}'
+  + '.pe-q{position:relative;margin:4px 16px 8px;flex:none}.pe-q input{width:100%;height:48px;box-sizing:border-box;border:1px solid var(--filet);border-radius:10px;padding:0 48px 0 12px;background:var(--fond);color:var(--encre);font:inherit;font-size:18px;-webkit-appearance:none;appearance:none}'
+  + '.pe-q input::-webkit-search-cancel-button{display:none}.pe-x{position:absolute;right:0;top:0;width:48px;height:48px;border:0;background:none;color:var(--gris);font-size:22px}'
+  + '.pe-corps{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(16px + env(safe-area-inset-bottom))}'
+  + '.pe-k{margin:16px 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}.pe-k em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;margin-left:6px}'
+  + '.pe-ch{display:flex;flex-wrap:wrap;gap:8px}.pe-o{min-height:48px;padding:0 12px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:16px}.pe-o[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}.pe-tous{color:var(--gris)}'
+  + '.pe-tu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.pe-t{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 8px 4px 4px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:15px;line-height:1.15;text-align:left}.pe-t span:not(.pe-v):not(.pe-v0){flex:1;min-width:0}'
+  + '.pe-t[aria-pressed=true]{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--ok)}'
+  + '.pe-lg{display:flex;align-items:stretch;border-bottom:1px solid var(--filet)}.pe-r{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 4px;border:0;border-radius:8px;background:none;color:var(--encre);font:inherit;text-align:left}'
+  + '.pe-r[aria-pressed=true]{background:var(--okbg)}.pe-r[aria-disabled=true]{color:var(--gris)}.pe-n{flex:1;min-width:0;font-size:17px;line-height:1.15}.pe-n small{display:block;margin-top:2px;font-size:14px;color:var(--gris)}'
+  + '.pe-n mark{background:var(--prepbg);color:inherit;border-radius:3px;padding:0 1px}.pe-c{flex:0 0 20px;width:20px;height:20px;color:var(--ok)}.pe-c svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}'
+  + '.pe-vb{align-self:center;flex:none;min-height:48px;margin-left:6px;padding:0 10px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:15px;white-space:nowrap}.pe-vb[aria-expanded=true]{background:var(--wash)}'
+  + '.pe-sv{padding-left:40px}.pe-sv .pe-r{min-height:48px}.pe-sv .pe-n{font-size:16px}.pe-plusv .pe-n{font-size:15px;color:var(--gris)}'
+  + '.pe-v{flex:0 0 44px;width:44px;height:44px;border-radius:8px;overflow:hidden;display:block}.pe-v svg,.pe-v img{width:44px;height:44px;display:block}.pe-v0{flex:0 0 44px;width:44px;height:44px;border-radius:8px;background:var(--wash);display:block}'
+  + '.pe-note{margin:8px 0;font-size:15px;color:var(--gris)}.pe-libre{width:100%;border-top:1px solid var(--filet)}.pe-retour{min-height:48px;padding:0;border:0;background:none;color:var(--gris);font:inherit;font-size:16px;text-decoration:underline}';
+  document.head.appendChild(st); })();
+/* ===== fin du lot PE de la 3.5.2 (téléphone du patient) ===== */
 })();
 </script>
 </body>
