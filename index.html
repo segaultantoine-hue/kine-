@@ -14,7 +14,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zkWNqkxIjo00wya1uSHG7orw3tfF8qG1i0SysOeNVDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-JGueYqJBeQrnOckoQmZklnu/8ZixyXj4EJ5BcmtZTm8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2452,7 +2452,7 @@ function sp2Mot() { var t = document.getElementById('sp2-mot'); return t ? t.val
 (function () { var a0 = tel3Apercu; tel3Apercu = function () { var h = a0.apply(this, arguments), r = E.se ? sp2Rappel(V.k) : ''; return r ? h.replace('</h1>', '</h1>' + r) : h; }; })();
 /* la vitesse de la sentinelle (une ancre à la vitesse) : la valeur mesurée de l'exercice, notée après la série d'approche */
 (function () { var m0 = mesure3; mesure3 = function (x, b) { var h = m0.apply(this, arguments); return x && x.me && x.me.u === 'm/s' ? h.replace(': votre meilleur essai, facultatif', ': à la charge sentinelle, facultatif') : h; }; })();
-ecranSemaine = sp2EcranSemaine;
+ecranSemaine = function () { return sp2EcranSemaine.apply(this, arguments); };   /* 3.5.2-test6 (audit de l'Athlète, point 1) : lu à l'appel, pour que les cartes « Ma semaine », la forme du matin et le sport de la semaine, posées plus bas sur sp2EcranSemaine, s'affichent */
 /* les touches */
 A['sp2-matin'] = function (el) { var t = auj(), mt = sp2E().mt, m = mt[t] = mt[t] && typeof mt[t] === 'object' ? mt[t] : {}, v = +el.dataset.v; if (!(v >= 0 && v <= 10)) return true;
   if (el.dataset.q === 'c') m.c = v; else { var q = sp2Questions(t).z[+el.dataset.i]; if (!q) return true; m.z = m.z && typeof m.z === 'object' ? m.z : {}; m.z[q.z] = v; }
@@ -4002,7 +4002,7 @@ function l286tResoudre(o) { if (!Array.isArray(o.q)) return o; var manque = [], 
 function l286tAbsentH() { return '<h1>Questionnaire pas encore sur cette page</h1><p id="l286t-absent">' + esc((V.l286tAbsent || []).join(', ')) + ' : la version que votre kiné vous envoie n’est pas encore sur cette page. Prévenez-le, s’il vous plaît : il mettra la page à jour. Aucun autre texte n’est montré à la place.</p>'; }
 /* --- le sommaire (RET-871) --- */
 function l286tEtatDe(x) { var o = lire('lecteur:' + x.id); return etatOk(o) ? o : null; }
-function l286tLib(x) { if (x.t === 'q') return [x.q.length > 1 ? 'Questionnaires' : 'Questionnaire', x.q.map(function (q) { return q.n; }).join(', ')];
+function l286tLib(x) { if (x.t === 'q') return [x.q.length > 1 ? 'Questionnaires' : 'Questionnaire', x.q.map(function (q) { return typeof l30tNomQ === 'function' ? l30tNomQ(q.n) : q.n; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(', ')];   /* 3.5.2-test6 : les noms du patient (décision du 10/12, point 15), pas les sigles */
   if (x.t === 's') { var fin = (x.ex || []).length && x.ex.every(function (y) { return y.sp && y.sp.s === 'fin'; }); return [fin ? 'Garder vos acquis' : 'Mon programme', (x.ex.length ? pl(x.ex.length, 'exercice') + ' à la maison' : '') + (x.ac && x.ac.g ? (x.ex.length ? ', et ' : '') + 'ma course' : '')]; }
   if (x.t === 'g') return ['Ma séance en salle', (x.nom ? x.nom + ' · ' : '') + pl((x.ex || []).length, 'exercice')];
   return ['Fiche conseil', x.fi ? x.fi.n : '']; }
@@ -4846,7 +4846,7 @@ function peHi(nom, q) { var ts = peMots(q); if (!ts.length) return esc(nom);
 /* une référence : un numéro de la table, ou un nom écrit tel quel */
 function peNom(r) { return typeof r === 'number' ? ChoixTel.noms[r] : String(r); }
 function peId(r) { var i = typeof r === 'number' ? r : peNum(r), id = i != null ? ChoixTel.ids[i] : ''; return id && window.PictosTel && PictosTel.connu(id) ? id : ''; }
-function peImg(r) { var id = peId(r); return id ? '<span class="pe-v" aria-hidden="true">' + PictosTel.svg(id, 44) + '</span>' : '<span class="pe-v0" aria-hidden="true"></span>'; }
+function peImg(r) { var id = peId(r); return id ? '<span class="pe-v" aria-hidden="true">' + PictosTel.svg(id, 44) + '</span>' : '<span class="pe-v0" aria-hidden="true">' + esc((String(peNom(r) || '').trim().charAt(0) || '').toUpperCase()) + '</span>'; }   /* 3.5.2-test6 : un nom sans dessin porte son initiale, plus de vignette vide */
 /* l'exercice d'un ajout : 3 séries de 10 d'office ; les kilos peuvent s'écrire (kc) */
 function peDose(nom) { var i = peNum(nom), d = i != null && Array.isArray(ChoixTel.doses) ? String(ChoixTel.doses[i] || '').split(',')[0].trim() : '', m = d.match(/^(\d+)\s*[×x]\s*(\d+)\s*(min|s|m)?(?![a-zà-ÿ])/i);
   if (!m || +m[1] < 1 || +m[1] > 12 || +m[2] < 1) return {d: '3 × 10', s: 3, r: 10};
@@ -4959,7 +4959,7 @@ tel3Vue = (function (f) { return function () { var h = f.apply(this, arguments);
   + '.pe-n mark{background:var(--prepbg);color:inherit;border-radius:3px;padding:0 1px}.pe-c{flex:0 0 20px;width:20px;height:20px;color:var(--ok)}.pe-c svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}'
   + '.pe-vb{align-self:center;flex:none;min-height:48px;margin-left:6px;padding:0 10px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:15px;white-space:nowrap}.pe-vb[aria-expanded=true]{background:var(--wash)}'
   + '.pe-sv{padding-left:40px}.pe-sv .pe-r{min-height:48px}.pe-sv .pe-n{font-size:16px}.pe-plusv .pe-n{font-size:15px;color:var(--gris)}'
-  + '.pe-v{flex:0 0 44px;width:44px;height:44px;border-radius:8px;overflow:hidden;display:block}.pe-v svg,.pe-v img{width:44px;height:44px;display:block}.pe-v0{flex:0 0 44px;width:44px;height:44px;border-radius:8px;background:var(--wash);display:block}'
+  + '.pe-v{flex:0 0 44px;width:44px;height:44px;border-radius:8px;overflow:hidden;display:block}.pe-v svg,.pe-v img{width:44px;height:44px;display:block}.pe-v0{flex:0 0 44px;width:44px;height:44px;border-radius:8px;background:var(--wash);display:grid;place-items:center;color:var(--gris);font-weight:600;font-size:18px}'
   + '.pe-note{margin:8px 0;font-size:15px;color:var(--gris)}.pe-libre{width:100%;border-top:1px solid var(--filet)}.pe-retour{min-height:48px;padding:0;border:0;background:none;color:var(--gris);font:inherit;font-size:16px;text-decoration:underline}';
   document.head.appendChild(st); })();
 /* ===== fin du lot PE de la 3.5.2 (téléphone du patient) ===== */

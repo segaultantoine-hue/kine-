@@ -2536,5 +2536,45 @@ l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, argum
   + '.l352op .l352op-f{margin-top:12px;min-height:48px}';
   document.head.appendChild(st); })();
 /* ===== fin du lot OP de la 3.5.2 (praticien) ===== */
+/* ===== 3.5.2-test6, lot TV (l352tv), praticien version 29 : la variante dans la séance (Antoine le 20/12, point 10, sur la recommandation ; la démo
+   « rangée Variante dans la séance » pour modèle). Dans le panneau de la charge d'un exercice de la séance (« kg » touché), une rangée « Variante » :
+   l'exercice de base et ses variantes (la table L352CE du lot CE) en pastilles, celle en cours marquée ; un toucher remplace l'exercice par la variante
+   choisie, la charge saisie et la coche gardées ; toucher l'exercice d'origine revient à lui. Pas de variante (ou un exercice tel quel) : pas de rangée.
+   Une variante déjà sur une autre ligne de la séance est grisée. Gardé sur ce téléphone : s.ex[k].v (le numéro de la variante prise, ou son nom sans la
+   signature de la bibliothèque) ; la ligne du Mac et s.xa ne changent pas. Le retour porte la variante à la place de l'exercice, avec sa charge en kilos
+   (sans la charge d'avant, qui était celle de l'exercice d'origine). « kine-avant-352ce » (l'ancien « + Exercice ») ôte aussi la rangée. ===== */
+/* les lignes : une variante prise remplace l'exercice de la ligne (r) ; r0 garde celui d'origine */
+l35tsLignes = (function (f) { return function (e) { var l = f.apply(this, arguments); try { l.forEach(function (x) { var v = x.st && x.st.v; if (v != null && l35tsRefOk(v)) { x.r0 = x.r; x.r = typeof v === 'string' ? txt(v, 40) : v; } }); } catch (z) { /* les lignes d'avant */ } return l; }; })(l35tsLignes);
+/* la famille d'un exercice de la ligne : {i : lui, l : l'exercice de base puis ses variantes}, ou null (pas de variante, pas dans la bibliothèque) */
+function l352tvFam(e, r) { if (!l352ceOn()) return null; var I = l352ceIx(), i = typeof r === 'number' ? (l35tsSigOk(e.o) ? r : -1) : L35TS_NOMS.indexOf(String(r || '')), x = I[i]; if (!x) return null;
+  var b = x.v.length ? i : x.par.length ? x.par[0] : i, xb = I[b]; if (!xb || !xb.v.length) return null;
+  var l = [b]; xb.v.forEach(function (j) { if (l.indexOf(j) < 0 && I[j]) l.push(j); }); if (l.indexOf(i) < 0) l.push(i);
+  return l.length > 1 ? {i: i, l: l} : null; }
+function l352tvHtml(e, x) { var F = l352tvFam(e, x.r); if (!F) return ''; var o = e.o, id = e.id, nom = l35tsNom(o, x.r) || '—';
+  var autres = l35tsLignes(e).filter(function (z) { return z.k !== x.k; }).map(function (z) { return l27bPlat(l35tsNom(o, z.r)); });
+  return '<div class="l352tv" id="l352tv" role="group" aria-label="' + esc('Variante de ' + nom) + '"><p class="l352tv-k">Variante</p><div class="l352tv-ch">' + F.l.map(function (j) { var n = L35TS_NOMS[j], on = j === F.i, pris = !on && autres.indexOf(l27bPlat(n)) >= 0;
+      return '<button type="button" class="l352tv-o" data-l352tv="v" data-id="' + esc(id) + '" data-k="' + x.k + '" data-i="' + j + '" aria-pressed="' + on + '"' + (pris ? ' aria-disabled="true" title="déjà dans la séance"' : '') + '>' + esc(n) + '</button>'; }).join('') + '</div></div>'; }
+/* la rangée entre dans le panneau ouvert, sous la charge et sa ligne « prévus » */
+l35tsExHtml = (function (f) { return function (e) { var h = f.apply(this, arguments); try { var K = V.l35tsKg, p = e.id + '|'; if (!K || K.indexOf(p) !== 0) return h; var k = K.slice(p.length);
+    var x = l35tsLignes(e).filter(function (z) { return z.k === k; })[0], m = h.indexOf('data-l35ts-in="kg" data-id="' + esc(e.id) + '" data-k="' + k + '"'); if (!x || m < 0) return h;
+    var fin = h.indexOf('</li>', m), r = l352tvHtml(e, x); if (fin < 0 || !r) return h; return h.slice(0, fin) + r + h.slice(fin); } catch (z) { return h; } }; })(l35tsExHtml);
+/* un toucher : la variante prend la ligne (la charge et la coche restent) ; l'exercice d'origine efface la variante */
+function l352tvChoisir(el) { var id = el.dataset.id, k = el.dataset.k, j = Number(el.dataset.i), J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0];
+  if (!e || !e.o.tl || !e.o.xe || el.getAttribute('aria-disabled') === 'true' || !L35TS_NOMS[j]) return;
+  var x = l35tsLignes(e).filter(function (z) { return z.k === k; })[0], F = x && l352tvFam(e, x.r); if (!F || F.l.indexOf(j) < 0 || j === F.i) return;
+  var s = e.s = e.s && typeof e.s === 'object' ? e.s : {}, st = s.ex = s.ex && typeof s.ex === 'object' ? s.ex : {}, r0 = x.r0 != null ? x.r0 : x.r;
+  st[k] = Object.assign({}, st[k] || {});
+  if (l27bPlat(l35tsNom(e.o, r0)) === l27bPlat(L35TS_NOMS[j])) delete st[k].v; else st[k].v = l352ceRef(e, j);
+  if (!Object.keys(st[k]).length) delete st[k]; if (!Object.keys(st).length) delete s.ex;
+  s.h = Date.now(); e.r = 0; l33tEcrire(J); l35tsRedessiner(id); }
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l352tv]') : null; if (!el || B) return; if (V.l33tEff) V.l33tEff = 0; l352tvChoisir(el); });
+/* le retour : une ligne changée de variante part sous le nom de la variante, avec sa charge en kilos (pas celle d'avant : c'était l'autre exercice) */
+l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, arguments); try { if (r && Array.isArray(r.ex) && e.o.tl && e.o.xe) { var L = l35tsLignes(e).filter(function (x) { return x.st.f; });
+    if (L.length === r.ex.length) r.ex = r.ex.map(function (y, n) { var x = L[n]; if (x.r0 == null) return y; var c = l35tsCharge(x); return typeof c === 'number' ? [x.r, c] : [x.r]; }); } } catch (z) { /* le retour d'avant */ } return r; }; })(l35tlRetourJ);
+(function () { var st = document.createElement('style'); st.textContent = '.l352tv{margin:0 0 10px 40px}.l352tv-k{margin:4px 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}'
+  + '.l352tv-ch{display:flex;flex-wrap:wrap;gap:8px}.l352tv-o{min-height:48px;padding:4px 12px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:16px;line-height:1.15;text-align:left}'
+  + '.l352tv-o[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent);font-weight:600}.l352tv-o[aria-disabled=true]{opacity:.45}';
+  document.head.appendChild(st); })();
+/* ===== fin du lot TV de la 3.5.2 (praticien) ===== */
 ouvrir();
 })();
