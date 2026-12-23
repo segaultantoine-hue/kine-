@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- Version 37 (3.6.2, lot TC : une fiche qui contredit la dose ou la consigne se tait, le geste est dit en mots ; un programme déjà envoyé se corrige à l’ouverture). -->
+<!-- Version 36 (3.6.2, lot WA, Antoine le 23/12 : un code envoyé par WhatsApp se copie sans rien perdre). -->
+<!-- Version 35 (3.6.2, lot GP, Antoine le 23/12 : « Plus forte », choisi à une série, part au kiné). -->
 <!-- Version 34 (3.6.2, lot PM, Antoine le 23/12 : « rajouter un plan modulation » ; un geste à l’essai, jusqu’à quand, puis Mieux, Pareil ou Pire, et la suite). -->
 <!-- Version 33 (3.6.2, lot GS, Antoine le 23/12 : la gêne d’une série se reprend à la suivante, en un appui). -->
 <!-- Version 32 (3.6.2-test4, lot Q3, Antoine le 23/12 : le questionnaire de l’athlète en version 3, la semaine au tableau et en couleurs, « Votre programme », les nombres dans des carrés). -->
@@ -19,7 +22,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-94lTeqvvFR2oPmpN68FwenX5FGxYs0B2Iu+To3E3N9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3JH9NZvKoySmWUnRkX2cuZNpmgpQUftktX58gw/J6/w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5414,6 +5417,39 @@ A['pm-envoi'] = function (el) { if (brouillon().f.some(function (x) { return x =
   + '.v6-tx small.pm-tag{font-weight:600;color:var(--encre)}.pm-tag span{white-space:nowrap}.v6-ex.pm-co>:not(.v6-tx){display:none}.v6-ex.pm-co .v6-tx{padding-left:4px}'
   + '.pm-sec{margin-top:18px}.pm-sx{display:flex;gap:12px;align-items:center;margin-top:6px}.pm-sx b{display:block;font-weight:600}.pm-sx span>small{color:var(--gris);font-weight:400}.pm-sx .v6-pc{pointer-events:none}'; document.head.appendChild(s); })();
 /* ===== fin du lot PM de la 3.6.2 (page du patient) ===== */
+/* ===== lot GP de la 3.6.2 (page du patient) : « Plus forte » part au kiné =====
+   Antoine, 23/12, sur « Afficher « gêne plus forte » au Mac ? » : « oui ». Suite du lot GS : la série validée sur « Plus forte » porte s.gp = 1, et le retour gp:1 à côté
+   de g et o. L'intensité (gi) reste sur le téléphone. Un Mac d'avant ignore gp et montre la gêne comme avant. */
+function l36gpPlus(v) { var n = function (x) { return L36GS_NIV.indexOf(x); }, z = v && v.g ? v.l36gs : null; if (!v || !v.g) return false;
+  if (!z) { var s = l36gsAvant(v.i, v.j), a = s ? n(s.gi) : -1, c = n(v.t34gi); if (!s) return false;   /* une série corrigée : l'intensité dit si elle est plus forte que la série d'avant ; sans elle, ce qui était dit reste */
+    return a >= 0 && c >= 0 ? c > a || (c === a && c === 2 && v.l36gp === 1) : v.l36gp === 1; }
+  return z.d && n(z.b) >= 0 && n(v.t34gi) >= 0 && v.t34gi !== l36gsNiveau(z.b, z.c) ? n(v.t34gi) > n(z.b) : z.c === '+'; }   /* le détail rouvert et l'intensité changée : c'est elle qui compte */
+(function () { var f0 = A['s3-faite']; A['s3-faite'] = function () { prendre3(); var b = s3(), i = b.i, v = brouillon3(), j = v ? v.j : -1, p = l36gpPlus(v), r = f0.apply(this, arguments), s = j >= 0 && b.x[i] ? b.x[i][j] : null;
+  if (p && s && s.f === 1 && s.g) { s.gp = 1; sauver(); } return r; }; })();
+(function () { var f0 = A['l27a-corr']; A['l27a-corr'] = function (el) { var b = s3(), l = b.x[b.i], s = l ? l[+el.dataset.j] : null, p = s && s.gp === 1, r = f0.apply(this, arguments); if (p && b.v && b.v.g) { b.v.l36gp = 1; sauver(); } return r; }; })();
+(function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && s.gp === 1 && s.f === 1 && o.g === 1) o.gp = 1; return o; }; })();
+/* ===== fin du lot GP de la 3.6.2 (page du patient) ===== */
+/* ===== lot WA de la 3.6.2 (page du patient) : WhatsApp met en italique ce qui est entre deux tirets bas, et une copie peut les perdre. Un code chiffré où un tiret
+   bas ouvre un mot (après un signe qui n'est ni lettre ni chiffre) se refait, avec un autre tirage ; au-delà de 60 essais (un très long journal), il part tel quel ===== */
+(function () { var f0 = Codec.retour; Codec.retour = function () { var a = arguments, n = 0;
+  return (function un() { return f0.apply(Codec, a).then(function (r) { n++; return r.chiffre && n < 60 && /[^A-Za-z0-9]_/.test(r.code) ? un() : r; }); })(); }; })();
+/* ===== fin du lot WA de la 3.6.2 (page du patient) ===== */
+/* ===== lot TC de la 3.6.2 (version 37) : les textes contraires, pour un programme déjà envoyé. Le lien porte la dose et la consigne, la page porte la fiche et l'image : quand elles se
+   contredisent (au sol / au bord d'une marche, tenu / monter et descendre, dans l'orthèse / doigts tendus, « Pas avant… »), la fiche et l'image se taisent et le geste est dit en mots.
+   La liste garde ses rangs (le journal se lit par rang). Rien à garder : le billet se relit à chaque ouverture. Les mêmes mots que l'appli (l362tcTexte). ===== */
+function tcTexte(x, ort) { var k = x.f || x.p || '', d = String(x.d || ''), c = consignesDe(x).join(' ');
+  if (/^\s*pas (de|d['’]|avant)\b/i.test(d)) return ' ';
+  if (k === 'glissements-tendineux-doigts') return /dans l['’]orth[èe]se/i.test(x.n) ? 'Gardez l’orthèse. Pliez le doigt, puis dépliez-le jusqu’à la butée de l’orthèse, sans forcer.' : ort && !c ? 'Gardez l’orthèse. Fermez le poing, puis ouvrez les doigts jusqu’à la butée de l’orthèse, sans forcer.' : '';
+  if (['montee-pointes', 'mollet-assis', 'mollet-unipodal'].indexOf(k) < 0) return '';
+  var jamais = /jamais au bord d['’]une marche/i.test(c), sol = jamais || (/(^|[\s,(])au sol(?![a-zà-ÿ])/i.test(d) && k !== 'mollet-unipodal'), tenu = /isom[ée]tri|tenus? en haut/i.test(d), deuxUn = /mont[ée]e sur deux pieds/i.test(d);
+  if (!sol && !tenu && !deuxUn) return '';
+  return (jamais ? 'Au sol, jamais au bord d’une marche. ' : '') + (k === 'mollet-assis' ? (tenu ? 'Une charge sur les genoux, montez les talons et tenez en haut, sans bouger.' : 'Une charge sur les genoux, montez les talons, puis reposez-les lentement au sol.')
+    : tenu ? 'Montez sur la pointe des pieds et tenez en haut, sans bouger.'
+    : deuxUn ? 'Montez sur les deux pieds, puis redescendez lentement sur un seul, jusqu’à poser le talon.'
+    : k === 'mollet-unipodal' ? 'Montez sur la pointe d’un seul pied, puis redescendez lentement jusqu’à poser le talon.' : 'Montez sur la pointe des pieds, puis redescendez lentement jusqu’à poser les talons.'); }
+Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && (b.t === 's' || b.t === 'p') && Array.isArray(b.ex)) b.ex.forEach(function (x, i, l) { var t = tcTexte(x, l.some(function (y) { return /dans l['’]orth[èe]se/i.test(y.n); })), r; if (!t) return; delete x.f; delete x.p; delete x.g; if (t === ' ') return;
+  r = String(x.c || '').replace(/^\s*Au sol, jamais au bord d['’]une marche\.\s*/i, '').trim(); x.c = t + (r ? ' ' + r : ''); }); return b; }; })(Billet.lire);
+/* ===== fin du lot TC de la 3.6.2 (page du patient) ===== */
 })();
 </script>
 </body>

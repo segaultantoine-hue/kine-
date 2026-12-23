@@ -547,6 +547,7 @@ function l28tLireS(o, b) { b.m = 's'; b.C = []; b.X0 = []; b.g = null;
     if (x.incr === 1) y.incr = 1; if (Number.isInteger(x.inc) && Math.abs(x.inc) <= 90) y.inc = x.inc; b.C.push(y); });
   (Array.isArray(o.X0) ? o.X0 : []).forEach(function (i) { if (Number.isInteger(i) && b.C[i] && b.X0.indexOf(i) < 0) b.X0.push(i); });
   var g = o.g && typeof o.g === 'object' ? o.g : {}; b.g = {e: /^[A-Za-z0-9-]{0,40}$/.test(String(g.e || '')) ? String(g.e || '') : '', lv: Number.isInteger(g.lv) && g.lv >= 1 && g.lv <= 99 ? g.lv : 6, cab: txt(g.cab, 200), mel: /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(String(g.mel || '')) ? String(g.mel) : '',
+    tel: /^[1-9]\d{9,14}$/.test(String(g.tel || '')) ? String(g.tel) : '',   /* 3.6.2, lot WA : le numéro WhatsApp du cabinet, pour le lien du patient */
     go: (Array.isArray(g.go) ? g.go : []).slice(0, 8).map(function (z) { return txt(z, 80); }).filter(Boolean), at: g.at === 1 ? 1 : 0};
   return b.C.some(Boolean) ? b : null; }
 lireBillet = (function (f) { return function (o) { var b = f.apply(this, arguments); if (!b || !o || o.m !== 's') return b; return l28tLireS(o, b); }; })(lireBillet);
@@ -581,7 +582,7 @@ function l28tPied() { var n = S.x.length;
 function l28tCorps() { return {nom: 'Votre séance d’aujourd’hui', lv: B.g.lv, d: auj(), ex: S.x.map(function (y) { var c = B.C[y.c], o = {n: c.n, d: l28tDose(y, c), s: y.s};
     if (y.r != null) o.r = y.r; if (y.kg) o.kg = y.kg; ['u', 'p', 'f', 'c', 'co', 'cq', 'inc', 'incr'].forEach(function (k) { if (c[k] != null) o[k] = c[k]; }); o.rp = 30; return o; })}; }
 function l28tAdresse() { return location.href.split('#')[0].replace(/praticien\.html(\?.*)?$/, 'index.html'); }
-function l28tLien() { var g = B.g, o = {v: 1, id: S.g.id, k: S.g.k, e: g.e, z: 1}; if (g.cab) o.cab = g.cab; if (g.mel) o.mel = g.mel; o.t = 'g'; var c = l28tCorps(); Object.keys(c).forEach(function (k) { o[k] = c[k]; });
+function l28tLien() { var g = B.g, o = {v: 1, id: S.g.id, k: S.g.k, e: g.e, z: 1}; if (g.cab) o.cab = g.cab; if (g.mel) o.mel = g.mel; if (g.tel) o.tel = g.tel; o.t = 'g'; var c = l28tCorps(); Object.keys(c).forEach(function (k) { o[k] = c[k]; });
   if (g.go.length) o.go = g.go; if (g.at) o.at = 1; return Codec.aller(o).then(function (f) { return l28tAdresse() + '#' + f; }); }
 function l28tFeuille() { var p = V.l28tP; if (!p) return '<p class="gros">Préparation du lien…</p>'; if (p.err) return '<p class="err" id="l28t-err">' + esc(p.err) + '</p>';
   var sujet = 'Votre séance d’aujourd’hui', corps = 'Bonjour,\r\n\r\nVoici votre séance d’aujourd’hui : ouvrez ce lien sur votre téléphone, cochez chaque série, puis renvoyez-la.\r\n\r\n' + p.url + '\r\n';
