@@ -2782,5 +2782,166 @@ l35tlCompte = (function (f) { return function (e) { var c = f.apply(this, argume
   + '.l3610-a{padding:4px 16px}.l3610-a button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-top:1px solid var(--filet);background:none;color:inherit;font:inherit;text-align:left;padding:8px 0}.l3610-a button:first-child{border-top:0}.l3610-a b{font-weight:600}.l3610-a button > span{flex:none}'
   + '.l3610-b{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--filet);background:var(--fond)}.l3610-b .btn{margin:0;min-height:50px}'; document.head.appendChild(st); })();
 /* ===== fin du lot 10 de la 3.6 (praticien) ===== */
+/* ===== 3.6.2, lot VT (l36vt), page du praticien (demande d'Antoine du 23/12 : « Pouvoir sélectionner comme note manuel renfo et autre et faire apparaître
+   exercice que avec renforcement », « S'inspirer de note dans l'appli ») : dans « Pendant la séance », « Séance de » Renfo, Manuelle, Autre, plusieurs
+   possibles, les mots et les listes de « Noter » au Mac. Les exercices et l'effort viennent avec Renfo, les techniques avec Manuelle, le reste avec Autre.
+   L'entrée porte vo (le type que le Mac propose, d'après le lieu ou la note du jour), vc (ce qui est déjà coché au Mac), vh (les techniques cachées dans
+   Réglages). Sans vo (un lien d'avant) : la fiche d'avant. Gardé sur ce téléphone : s.vo (le type choisi), s.vt {clé : 1 cochée, 0 retirée}, s.vp (1 : déjà
+   parti une fois, une correction repart toujours). Le retour porte vd (le type proposé), vo (choisi ici), vt (cochées), vr (retirées, le Mac les avait).
+   Rien ne se perd : Renfo retiré, des exercices préparés pour aujourd'hui ou déjà cochés restent sur une ligne, « Voir › » les rouvre ; les cochés partent. ===== */
+var L36VT_VO = [['renfo', 'Renfo'], ['manuelle', 'Manuelle'], ['autre', 'Autre']];
+var L36VT_MA = [['mobilisation', 'Mobilisation'], ['mulligan', 'Mulligan'], ['mdt', 'McKenzie'], ['massage', 'Massage'], ['etirements', 'Étirements'], ['levees-tension', 'Levées de tension'], ['choc', 'Ondes de choc'], ['bfr', 'BFR'], ['electro', 'Électro']];
+var L36VT_AU = [['reevaluation', 'Réévaluation'], ['education', 'Éducation'], ['motivationnel', 'Entretien motivationnel'], ['programme', 'Mise en place du programme'], ['tests-jour', 'Tests du jour']];
+function l36vtCles(l, T) { return T.map(function (x) { return x[0]; }).filter(function (k) { return Array.isArray(l) && l.indexOf(k) >= 0; }); }
+l35gEntree = (function (f) { return function (b) { var o = f.apply(this, arguments); try { if (o && o.tl && o.xe && Array.isArray(b.vo)) { o.vo = l36vtCles(b.vo, L36VT_VO);
+    var c = l36vtCles(b.vc, L36VT_MA.concat(L36VT_AU)), h = l36vtCles(b.vh, L36VT_MA); if (c.length) o.vc = c; if (h.length) o.vh = h; } } catch (z) { /* la fiche sans le type */ } return o; }; })(l35gEntree);
+/* le type proposé (null : un lien d'avant, pas de choix ; un patient ajouté ici : rien de proposé), puis le type à l'écran */
+function l36vtDefaut(o) { return !o || !o.tl || !o.xe ? null : Array.isArray(o.vo) ? o.vo : o.hj ? [] : null; }
+function l36vtChoix(o, s) { var d = l36vtDefaut(o); return d && s && Array.isArray(s.vo) ? s.vo : d; }
+function l36vtCoches(s) { var x = (s && s.ex) || {}; return Object.keys(x).filter(function (k) { return x[k] && x[k].f; }).length; }
+function l36vtCache(e) { var c = l36vtChoix(e.o, e.s); return !!c && c.indexOf('renfo') < 0; }
+function l36vtTouche(s) { return !!s && (Array.isArray(s.vo) || !!s.vp || !!(s.vt && Object.keys(s.vt).length)); }
+function l36vtOn(e, k) { var t = (e.s || {}).vt || {}; return t[k] != null ? !!t[k] : (e.o.vc || []).indexOf(k) >= 0; }
+/* les cases d'un type ; les ondes de choc ont déjà leur carte (réglages compris) quand le patient en a */
+function l36vtListe(e, t) { var o = e.o; return t === 'autre' ? L36VT_AU : t === 'manuelle' ? L36VT_MA.filter(function (x) { return !(x[0] === 'choc' && o.oc) && ((o.vh || []).indexOf(x[0]) < 0 || l36vtOn(e, x[0])); }) : []; }
+/* l'effort garde sa règle du 15/12 (des exercices préparés ou cochés) et part avec Renfo ; un effort déjà noté ou des exercices cochés le gardent */
+l35ft2Renfo = (function (f) { return function (o, s) { var c = l36vtChoix(o, s); return f.apply(this, arguments) && (!c || c.indexOf('renfo') >= 0 || !!(s && s.rpe) || l36vtCoches(s) > 0); }; })(l35ft2Renfo);
+function l36vtB(e, a, k, on, lab) { return '<button type="button" data-l36vt="' + a + '" data-id="' + esc(e.id) + '" data-k="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(lab) + '</button>'; }
+function l36vtLigne(e) { var d = e.o.xe[0] === 0 ? e.o.xe.length - 1 : 0, n = l36vtCoches(e.s); if (!d && !n) return '';
+  var t = [d ? d + (d > 1 ? ' exercices préparés' : ' exercice préparé') : '', n ? n + (d ? '' : n > 1 ? ' exercices' : ' exercice') + (n > 1 ? ' cochés, gardés' : ' coché, gardé') : ''].filter(Boolean).join(' · ');
+  return '<button type="button" class="l36vt-ex" id="l36vt-ex" data-l36vt="voir" data-id="' + esc(e.id) + '" data-k="renfo"><span>' + t + '</span><b>Voir ›</b></button>'; }
+function l36vtHtml(e) { var c = l36vtChoix(e.o, e.s), h = '<div class="l35tl-ch l35ft-eq" role="group" aria-label="Séance de, plusieurs possibles">' + L36VT_VO.map(function (x) { return l36vtB(e, 'vo', x[0], c.indexOf(x[0]) >= 0, x[1]); }).join('') + '</div>';
+  if (c.indexOf('renfo') < 0) h += l36vtLigne(e);
+  [['manuelle', 'Techniques'], ['autre', 'Autre']].forEach(function (t) { if (c.indexOf(t[0]) < 0) return;
+    h += '<div class="l35tl-q l35tl-q2">' + t[1] + '</div><div class="l35tl-ch l36vt-l" role="group" aria-label="' + t[1] + '">' + l36vtListe(e, t[0]).map(function (x) { return l36vtB(e, 'vt', x[0], l36vtOn(e, x[0]), x[1]); }).join('') + '</div>'; });
+  return h; }
+l35ftRanger = (function (f) { return function (e) { var r = f.apply(this, arguments); try { var x = document.querySelector('#l35ft-pen #l35ts-ex'); if (!x || !l36vtChoix(e.o, e.s) || document.getElementById('l36vt')) return r;
+  var s = document.createElement('section'), q = l35ftQ('Séance de', 'plusieurs possibles'), ca = l36vtCache(e); s.className = 'l35ft-r l36vt'; s.id = 'l36vt'; s.innerHTML = l36vtHtml(e); if (ca && l36vtTouche(e.s)) q.appendChild(l35ftPz());
+  s.insertBefore(q, s.firstChild); x.parentNode.insertBefore(s, x); if (ca) x.parentNode.removeChild(x); } catch (z) { /* la fiche avec ses exercices, sans le choix */ } return r; }; })(l35ftRanger);
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l36vt]') : null; if (!el || B) return; if (V.l33tEff) V.l33tEff = 0;
+  var a = el.dataset.l36vt, k = el.dataset.k, id = el.dataset.id, J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0], d = e && l36vtDefaut(e.o); if (!d) return;
+  var s = e.s = e.s && typeof e.s === 'object' ? e.s : {}; if (e.r) s.vp = 1;
+  if (a === 'vt') { var t = s.vt = s.vt && typeof s.vt === 'object' ? s.vt : {}, on = !l36vtOn(e, k); if (on === ((e.o.vc || []).indexOf(k) >= 0)) delete t[k]; else t[k] = on ? 1 : 0; if (!Object.keys(t).length) delete s.vt; }
+  else { var c = l36vtChoix(e.o, s).slice(), i = c.indexOf(k); if (i < 0) c.push(k); else if (a === 'vo') c.splice(i, 1); c = l36vtCles(c, L36VT_VO); if (c.join() === d.join()) delete s.vo; else s.vo = c; }
+  s.h = Date.now(); e.r = 0; l33tEcrire(J); l35tsRedessiner(id); });
+/* ce qui compte : sans Renfo, la question des exercices devient celle de la séance, notée dès qu'on touche le type ou une case */
+l35tlCompte = (function (f) { return function (e) { if (!l36vtChoix(e.o, e.s)) return f.apply(this, arguments); var ca = l36vtCache(e) && !l36vtCoches(e.s), t = l36vtTouche(e.s), c = f.call(this, ca ? Object.assign({}, e, {o: Object.assign({}, e.o, {xe: undefined, vo: [], hj: 0})}) : e);
+  if (ca) { c.N++; if (t) c.n++; } if (t) c.note = true; return c; }; })(l35tlCompte);
+l35tsCrans = (function (f) { return function (L, e) { var c = f.apply(this, arguments); try { if (l36vtChoix(e.o, e.s) && l36vtCache(e) && l36vtTouche(e.s)) c.forEach(function (x) { if (x.k === 'ex') x.on = true; }); } catch (z) { /* les crans d'avant */ } return c; }; })(l35tsCrans);
+l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, arguments); try { var d = l36vtDefaut(e.o), s = e.s || {}; if (!r || !d) return r;
+  if (!l36vtTouche(s) && !Object.keys(r).some(function (k) { return ['e', 't', 'pv', 'm', 'd', 'h'].indexOf(k) < 0; })) return r;
+  var c = l36vtChoix(e.o, s), T = [], R = []; ['manuelle', 'autre'].forEach(function (t) { if (c.indexOf(t) < 0) return; l36vtListe(e, t).forEach(function (x) { var av = (e.o.vc || []).indexOf(x[0]) >= 0, on = l36vtOn(e, x[0]); if (on && !av) T.push(x[0]); else if (!on && av) R.push(x[0]); }); });
+  r.vd = d; if (Array.isArray(s.vo) || s.vp) r.vo = c; if (T.length) r.vt = T; if (R.length) r.vr = R; } catch (z) { /* le retour sans le type */ } return r; }; })(l35tlRetourJ);
+(function () { var st = document.createElement('style'); st.textContent = '.l36vt-ex{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-top:8px;padding:4px 0;border:0;background:none;color:var(--encre);font:inherit;font-size:16px;text-align:left}.l36vt-ex b{flex:none;font-weight:600}'; document.head.appendChild(st); })();
+/* ===== fin du lot VT de la 3.6.2 (praticien) ===== */
+/* ===== 3.6.2, lot NT (l36nt), page du praticien (demande d'Antoine du 23/12 : « vois tu d'autre choses a rajouter pour rapprocher al prise de note de séance
+   du téléphone avec celle de l'ordinateur ? », puis « Oui pour tout »). Se pose sur le lot VT.
+   1. « Note de séance » dans « À la fin » : tapée ou dictée, et « + Phrase » déplie les huit phrases du Mac. Elle ne compte pas comme une question à remplir.
+   2. « Comme le JJ/MM » en tête de « Pendant » : type, techniques, exercices et effort de la dernière séance ; un second appui rend tout, tant que rien n'a changé.
+   3. « Prévu » : une ligne au-dessus, seulement si une suite avait été notée ; trop longue, un appui la déplie.
+   4 et 5. Réévaluation rapide et « À faire » : une valeur tapée compte tout de suite, sans « C'est noté » ; « C'est noté » sans valeur n'écrit plus rien (la
+   dernière valeur se lit en gris dans la case).
+   L'entrée porte np (les phrases, une fois par lien ; celles de départ par leur rang dans L36NT_DEF, le même tableau au Mac), ck [jours, types, cases, effort], sv [suite, jours]. Sans eux (un lien d'avant) : la fiche d'avant.
+   Gardé sur ce téléphone : s.no (la note), s.nv (1 : déjà partie), s.ck {a : avant, p : après}. Le retour porte no (la note, vide si elle est effacée après un
+   envoi) et ck (1 : « Comme le » touché, le Mac reprend aussi les réglages des techniques). ===== */
+var L36NT_DEF = ['Pas de douleur pendant la séance', 'Douleur du lendemain revenue à la normale', 'Charge augmentée, bien tolérée', 'Exercices maîtrisés', 'Programme maison ajusté', 'Consignes de reprise données', 'RAS'];
+l33tFusion = (function (f) { return function (o) { var P = null; (Array.isArray(o && o.J) ? o.J : []).forEach(function (b) { if (b && Array.isArray(b.np)) P = b.np; }); V.l36ntP = P && P.slice(0, 8).map(function (x) { return typeof x === 'number' ? L36NT_DEF[x] || '' : txt(x, 140); }).filter(Boolean);
+  try { return f.apply(this, arguments); } finally { V.l36ntP = null; } }; })(l33tFusion);
+l35gEntree = (function (f) { return function (b) { var o = f.apply(this, arguments), j = function (n) { return Number.isInteger(n) && n > 0 && n < 4000; }; try { if (!o || !Array.isArray(o.vo)) return o; if (V.l36ntP) o.np = V.l36ntP;
+    if (txt(b.dm, 160)) o.dm = txt(b.dm, 160);
+    if (Array.isArray(b.sv) && txt(b.sv[0], 200) && j(b.sv[1])) o.sv = [txt(b.sv[0], 200), b.sv[1]];
+    if (Array.isArray(b.ck) && j(b.ck[0])) o.ck = [b.ck[0], l36vtCles(b.ck[1], L36VT_VO), l36vtCles(b.ck[2], L36VT_MA.concat(L36VT_AU)), Number.isInteger(b.ck[3]) && b.ck[3] >= 1 && b.ck[3] <= 10 ? b.ck[3] : 0]; } catch (z) { /* la fiche d'avant */ } return o; }; })(l35gEntree);
+if (typeof L352_ZONES !== 'undefined') L352_ZONES.push('l36nt-no');
+function l36ntOk(o) { return !!(o && o.np && l36vtDefaut(o)); }
+var l36ntDate = function (e, n) { return l33tDfr(l35tsJmoins(e.j || auj(), n)); };
+function l36ntNote(s) { return s && typeof s.no === 'string' ? s.no.trim() : ''; }
+/* --- 1. la note --- */
+function l36ntFinHtml(e) { var id = esc(e.id), t = l36ntNote(e.s), ouv = V.l36ntPh === e.id;
+  return '<div class="rnote l35tl-mo l35ft-mots"><textarea id="l36nt-no" data-l36nt-in="no" data-id="' + id + '" rows="1" maxlength="2000" placeholder="Dictée ou tapée, sans nom" aria-label="Note de séance">' + esc((e.s || {}).no || '') + '</textarea>'
+    + '<button type="button" class="micb" data-l36nt="dic" data-id="' + id + '">' + MICRO + '</button></div>'
+    + '<button type="button" class="l36nt-plus" id="l36nt-plus" data-l36nt="plus" data-id="' + id + '" aria-expanded="' + ouv + '">' + (ouv ? 'Fermer les phrases' : '+ Phrase') + '</button>'
+    + (ouv ? '<div class="l36nt-ph" role="group" aria-label="Phrases rapides">' + e.o.np.map(function (p, i) { return '<button type="button" data-l36nt="ph" data-id="' + id + '" data-k="' + i + '" aria-pressed="' + (t.indexOf(p) >= 0) + '">' + esc(p) + '</button>'; }).join('') + '</div>' : ''); }
+/* comme au Mac : un point avant s'il manque, un point après ; une phrase déjà là s'enlève */
+function l36ntPhrase(t, p) { t = String(t || ''); var i = t.indexOf(p); if (i >= 0) { var n = i + p.length; if (t.charAt(n) === '.') n++; return (t.slice(0, i) + t.slice(n).replace(/^\s+/, '')).replace(/\s+$/, ''); }
+  t = t.replace(/\s+$/, ''); if (t && !/[.!?…:;]$/.test(t)) t += '.'; return ((t ? t + ' ' : '') + p + (/[.!?…]$/.test(p) ? '' : '.')).slice(0, 2000); }
+function l36ntPoser(id, v) { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || !l36ntOk(e.o)) return null; var s = e.s = e.s && typeof e.s === 'object' ? e.s : {};
+  v = String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').slice(0, 2000); if (e.r && l36ntNote(s)) s.nv = 1; if (v.trim()) s.no = v; else delete s.no; s.h = Date.now(); e.r = 0; l33tEcrire(J); return e; }
+/* lot NS : une note tapée ou dictée, sans rien d'autre, ouvre tout de suite « Renvoyer au Mac » (« Ses mots » aussi : avant, le bouton restait gris jusqu'à la réouverture) */
+function l36ntRenvoi(id) { var b = document.getElementById('l35g-renvoyer'), L = l33tLire().L, e = L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!b || !e || b.dataset.id !== id) return;
+  var x = l35gBilan(L, e); b.disabled = !(x.notes && (e.o.k || e.o.hj || x.G.length)); }
+l36ntPoser = (function (f) { return function (id) { var r = f.apply(this, arguments); l36ntRenvoi(id); return r; }; })(l36ntPoser);
+l35tlEcrireIn = (function (f) { return function (id) { var r = f.apply(this, arguments); l36ntRenvoi(id); return r; }; })(l35tlEcrireIn);
+/* les deux micros se partagent l'écoute : chacun montre la sienne */
+function l36ntMic() { var d = V.l35tlDic, no = !!(d && d.no); [['[data-l36nt=dic]', no, 'la note de séance'], ['[data-l35tl=dicter]', !!d && !no, 'ses mots']].forEach(function (x) { var b = app.querySelector(x[0]); if (!b) return;
+  b.setAttribute('aria-pressed', String(x[1])); b.classList.toggle('l27b-ecoute', x[1]); b.setAttribute('aria-label', x[1] ? 'Arrêter la dictée' : 'Dicter ' + x[2]); }); }
+function l36ntDicter(id) { var t = document.getElementById('l36nt-no'), SR = l27bSR(), rec; if (!t) return; if (V.l35tlDic) { try { V.l35tlDic.rec.stop(); } catch (z) { /* déjà arrêtée */ } return; }
+  try { rec = SR ? new SR() : null; } catch (z) { V.l27bSans = 1; } if (!rec) { l27bClavier('l36nt-no'); return; }
+  var d = V.l35tlDic = {rec: rec, no: 1, base: String(t.value || '').replace(/\s+$/, ''), fin: ''}, fini = function () { if (V.l35tlDic === d) V.l35tlDic = null; l36ntMic(); }; rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = function (ev) { if (V.l35tlDic !== d || !ev || !ev.results) return; var prov = ''; for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var r = ev.results[i], x = r && r[0] ? String(r[0].transcript || '') : ''; if (r && r.isFinal) d.fin += x; else prov += x; }
+    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), v = brPlein('l36nt-no', d.base && neuf ? d.base + ' ' + neuf : d.base || neuf, 2000, d.rec), z = document.getElementById('l36nt-no'); if (z) z.value = v; l36ntPoser(id, v); };
+  rec.onend = fini; rec.onerror = fini; try { rec.start(); } catch (z) { V.l35tlDic = null; l27bClavier('l36nt-no'); } l36ntMic(); }
+/* --- 2. « Comme le JJ/MM » : l'état d'avant et celui d'après se gardent, le bouton reste allumé tant que la fiche est encore « comme » --- */
+var L36NT_CK = ['vo', 'vt', 'ex', 'rpe', 'exT', 'oc'];
+function l36ntEtat(s) { return JSON.stringify(L36NT_CK.map(function (k) { return s && s[k] != null ? s[k] : null; })); }
+function l36ntComme(s) { return !!(s && s.ck && s.ck.p === l36ntEtat(s)); }
+function l36ntReprendre(e) { var o = e.o, s = e.s = e.s && typeof e.s === 'object' ? e.s : {}, ck = o.ck, d = l36vtDefaut(o); if (!ck || !d) return; if (e.r) s.vp = 1;
+  if (l36ntComme(s)) { var a = JSON.parse(s.ck.a); L36NT_CK.forEach(function (k, i) { if (a[i] == null) delete s[k]; else s[k] = a[i]; }); delete s.ck; return; }
+  var av = l36ntEtat(s), prep = o.xe[0] === 0 && o.xe.length > 1, c = l36vtCles((Array.isArray(s.vo) ? s.vo : []).concat(ck[1], prep ? ['renfo'] : []), L36VT_VO), t = s.vt = s.vt && typeof s.vt === 'object' ? s.vt : {};
+  if (c.length) { if (c.join() === d.join()) delete s.vo; else s.vo = c; }
+  ck[2].forEach(function (k) { if (k === 'choc' && o.oc) { s.oc = Object.assign({z: []}, s.oc, {f: 1}); delete s.oc.non; return; }   /* les ondes de choc ont leur carte, avec ses réglages */
+    if ((o.vc || []).indexOf(k) >= 0) delete t[k]; else t[k] = 1; }); if (!Object.keys(t).length) delete s.vt;
+  /* les exercices : ceux préparés pour aujourd'hui, sinon ceux de ce jour-là ; la liste d'un jour plus ancien ne se coche pas */
+  if (prep || (o.xe[0] === ck[0] && c.indexOf('renfo') >= 0)) { var st = s.ex = s.ex && typeof s.ex === 'object' ? s.ex : {}; l35tsLignes(e).forEach(function (x) { st[x.k] = Object.assign(st[x.k] || {}, {f: 1}); }); }
+  if (!s.rpe && ck[3] && l35ft2Effort(o, s)) s.rpe = String(ck[3]);
+  s.ck = {a: av, p: l36ntEtat(s)}; }
+/* --- la fiche --- */
+l35ftRanger = (function (f) { return function (e) { var ok = l36ntOk(e.o) && !app.querySelector('.l35ft-m'), id = esc(e.id), x; if (ok && !document.getElementById('l35tl-fin')) { x = document.createElement('section'); x.id = 'l35tl-fin'; x.className = 'carte l35tl-c l35tl-fin'; app.appendChild(x); }
+  var r = f.apply(this, arguments); if (!ok) return r; try { var fin = document.querySelector('#l35ft-fin #l35tl-fin'), pen = document.querySelector('#l35ft-pen .l35ft-c'), h = '';
+    if (fin) { var n = document.createElement('div'); n.id = 'l36nt-f'; n.className = 'l36nt-f'; n.innerHTML = l36ntFinHtml(e); var q = l35ftQ('Note de séance'); if (l36ntNote(e.s)) q.appendChild(l35ftPz()); n.insertBefore(q, n.firstChild); fin.appendChild(n); }
+    if (e.o.dm) h += '<button type="button" class="l36nt-pv" id="l36nt-dm" data-l36nt="pv" data-id="' + id + '" aria-expanded="false"><b>Déjà au Mac</b> ' + esc(e.o.dm) + '</button>';
+    if (e.o.sv) h += '<button type="button" class="l36nt-pv" id="l36nt-pv" data-l36nt="pv" data-id="' + id + '" aria-expanded="false" aria-label="' + esc('Prévu, noté le ' + l36ntDate(e, e.o.sv[1]) + ' : ' + e.o.sv[0]) + '"><b>Prévu</b> ' + esc(e.o.sv[0]) + '</button>';
+    if (e.o.ck) h += '<div class="l35tl-ch"><button type="button" id="l36nt-ck" data-l36nt="ck" data-id="' + id + '" aria-pressed="' + l36ntComme(e.s) + '">Comme le ' + l36ntDate(e, e.o.ck[0]) + '</button></div>';
+    if (pen && h) { var g = document.createElement('section'); g.className = 'l35ft-r l36nt-t'; g.id = 'l36nt-t'; g.innerHTML = h; pen.insertBefore(g, pen.firstChild); }
+    l36ntMic(); if (V.l35ftVise == null) l35ftSuivre(); } catch (z) { /* la fiche sans ces ajouts */ } return r; }; })(l35ftRanger);
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l36nt]') : null; if (!el || B) return; if (V.l33tEff) V.l33tEff = 0; var a = el.dataset.l36nt, id = el.dataset.id;
+  if (a === 'pv') { el.setAttribute('aria-expanded', String(el.getAttribute('aria-expanded') !== 'true')); return; }
+  if (a === 'dic') { l36ntDicter(id); return; }
+  if (a === 'plus') V.l36ntPh = V.l36ntPh === id ? null : id;
+  else { var J = l33tLire(), e = J.L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || !l36ntOk(e.o)) return;
+    if (a === 'ph') { if (V.l35tlDic && V.l35tlDic.no) { try { V.l35tlDic.rec.abort(); } catch (z) { /* déjà arrêtée */ } V.l35tlDic = null; } l36ntPoser(id, l36ntPhrase((e.s || {}).no, e.o.np[Number(el.dataset.k)])); }
+    else if (a === 'ck') { l36ntReprendre(e); e.s.h = Date.now(); e.r = 0; l33tEcrire(J); } else return; }
+  l35tsRedessiner(id); });
+app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.dataset || t.dataset.l36ntIn !== 'no' || B) return; var d = V.l35tlDic; if (d && d.no) { try { d.rec.abort(); } catch (z) { /* déjà arrêtée */ } V.l35tlDic = null; l36ntMic(); }
+  var e = l36ntPoser(t.dataset.id, t.value), n = l36ntNote(e && e.s); [].forEach.call(app.querySelectorAll('[data-l36nt=ph]'), function (b) { b.setAttribute('aria-pressed', String(n.indexOf(b.textContent) >= 0)); }); });
+/* ce qui compte : la note rend la fiche « notée » sans devenir une question de plus */
+l35tlCompte = (function (f) { return function (e) { var c = f.apply(this, arguments); if (l36ntOk(e.o) && (l36ntNote(e.s) || (e.s || {}).nv)) c.note = true; return c; }; })(l35tlCompte);
+l35tsCrans = (function (f) { return function (L, e) { var c = f.apply(this, arguments); if (l36ntOk(e.o) && l36ntNote(e.s) && !c.some(function (x) { return x.k === 'fin'; })) c.push({k: 'fin', on: true}); return c; }; })(l35tsCrans);
+l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, arguments); try { var s = e.s || {}, n = l36ntNote(s), d = l36vtDefaut(e.o); if (!r || !l36ntOk(e.o)) return r; if (n || s.nv) { r.no = n; if (!r.vd) r.vd = d; } if (s.ck && r.vt) r.ck = 1; } catch (z) { /* le retour sans la note */ } return r; }; })(l35tlRetourJ);
+/* --- 4 et 5. la valeur d'une carte : écrite dès qu'elle est tapée, jamais écrite d'office --- */
+function l36ntBon(x, n) { return x.y === 'num' ? Number.isFinite(n) && Math.abs(n) < 10000 : Number.isFinite(n) && n < 10000 && (n > 0 || (n === 0 && l27bErr(x))); }
+function l36ntVals(x, t) { var o = {}; cotesR(x).forEach(function (c) { if (t && t[c] != null && t[c] !== '' && l36ntBon(x, Number(t[c]))) o[c] = Math.round(Number(t[c]) * (x.y === 'num' ? 10 : 100)) / (x.y === 'num' ? 10 : 100); }); return o; }
+function l36ntVif(k) { var x = B && B.m === 'r' && B.R[k], t = V.tmp[k]; if (!x || !t) return; var v = x.y === 'txt' ? txt(String(t.t || ''), 200) : x.y === 'num' || x.y === 'mes' ? l36ntVals(x, t) : null; if (v == null) return;
+  if (typeof v === 'object' ? Object.keys(v).length : v) S.r[k] = v; else if (S.r[k] !== 'mac') delete S.r[k]; V.ouvre = k; garder(); majComptes(); var n = document.getElementById('pr-n'); if (n) n.textContent = comptesR().n; }
+/* un côté qui manque : la carte reste ouverte et le pied le dit ; une mesure chiffrée part quand même avec le côté noté */
+function l36ntManque(k) { var x = B.R[k], v = S.r[k]; return !!x && (x.y === 'num' || x.y === 'mes') && !!v && typeof v === 'object' && Object.keys(v).length > 0 && cotesR(x).some(function (c) { return v[c] == null; }); }
+faiteR = (function (f) { return function (k) { return f.apply(this, arguments) || (B.R[k] && B.R[k].y === 'num' && l36ntManque(k)); }; })(faiteR);
+carteR = (function (f) { return function (x, k) { var o = V.ouvre, m = x && l36ntManque(k); if (m) V.ouvre = k; try { return f.apply(this, arguments); } finally { if (m) V.ouvre = o; } }; })(carteR);
+valTxtR = (function (f) { return function (x, v) { if (x && x.y === 'num' && v && typeof v === 'object' && cotesR(x).some(function (c) { return v[c] == null; })) return cotesR(x).filter(function (c) { return v[c] != null; }).map(function (c) { return c.toUpperCase() + ' ' + nf1(v[c]) + uniteR(x); }).join(' · ') + ', un seul côté'; return f.apply(this, arguments); }; })(valTxtR);
+piedR = (function (f) { return function () { var h = f.apply(this, arguments), m = B.R.filter(function (x, k) { return l36ntManque(k); }); return m.length ? h.replace(/(<span id="pr-p2">)[^<]*/, function (z, a) { return a + 'Il manque un côté : ' + esc(m[0].n) + (m.length > 1 ? ' et ' + (m.length - 1) + ' autre' + (m.length > 2 ? 's' : '') : '') + '.'; }) : h; }; })(piedR);
+corpsR = (function (f) { return function (x, k) { if (!x || x.y !== 'num') return f.apply(this, arguments); var v = S.r[k], cs = cotesR(x), t = V.tmp[k]; if (!t) { t = V.tmp[k] = {}; cs.forEach(function (c) { t[c] = v && typeof v === 'object' && v[c] != null ? v[c] : null; }); }
+  var h = f.apply(this, arguments); cs.forEach(function (c) { if (t[c] != null || typeof h !== 'string') return; var a = x.av[c] != null ? x.av[c] : x.a; h = h.replace(new RegExp('(id="pr-r-' + k + '-' + c + '"[^>]*?) value="[^"]*"'), function (z, d) { return d + ' value="" placeholder="' + (a != null ? nf1(a) : '—') + '"'; }); }); return h; }; })(corpsR);
+clicR = (function (f) { return function (a, el) { var k = Number(el.dataset.k), x = B.R[k], c = el.dataset.c, t = V.tmp[k];
+  if (x && t && x.y === 'num' && a === 'r-pas' && cotesR(x).indexOf(c) >= 0) { var p = Number(el.dataset.v) * (x.u === 'cm' || x.u === 'kg' ? 0.5 : 1), av = x.av[c] != null ? x.av[c] : x.a; t[c] = t[c] != null || av != null ? Math.round(((t[c] != null ? t[c] : av) + p) * 10) / 10 : Math.max(0, p);   /* RET-784 : − et + partent de la dernière valeur */
+    var o = document.getElementById('pr-r-' + k + '-' + c); if (o) { o.value = nf1(t[c]); o.classList.remove('l27b-manque'); } l36ntVif(k); return true; }
+  if (x && t && x.y === 'num' && a === 'r-ok') { var w = l36ntVals(x, t); if (Object.keys(w).length) { choisirR(k, w); return true; } var z = document.getElementById('pr-r-' + k + '-' + cotesR(x)[0]); if (z) { z.focus(); z.classList.add('l27b-manque'); } return true; }
+  var r = f.apply(this, arguments); if (a === 'r-pas' && x && x.y === 'mes') l36ntVif(k); return r; }; })(clicR);
+garderIncR = function () { var d = V.inc, x = d && B.R[d.i]; if (!x || d.ang == null) return; (V.tmp[d.i] = V.tmp[d.i] || {})[d.c] = Math.round(d.ang); l36ntVif(d.i); incFermer(); };
+l27bEcrire = (function (f) { return function (id) { var r = f.apply(this, arguments), t = document.getElementById(id); if (t && t.dataset.s === 'rt') l36ntVif(Number(t.dataset.k)); return r; }; })(l27bEcrire);
+app.addEventListener('input', function (ev) { var t = ev.target; if (!B || B.m !== 'r' || !t || !t.dataset || (t.dataset.s !== 'r' && t.dataset.s !== 'rt')) return; var k = Number(t.dataset.k), x = B.R[k];
+  if (x && x.y === 'num' && V.tmp[k] && String(t.value).trim() === '') V.tmp[k][t.dataset.c] = null; t.classList.remove('l27b-manque'); l36ntVif(k); });
+app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l27r3c=plus]') : null; if (el && B && B.m === 'r') l36ntVif(Number(el.dataset.k)); });
+(function () { var st = document.createElement('style'); st.textContent = '.l36nt-pv{display:block;width:100%;min-height:48px;padding:4px 0;border:0;background:none;color:var(--encre);font:inherit;font-size:16px;line-height:1.35;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.l36nt-pv[aria-expanded=true]{white-space:normal}.l36nt-pv b{font-weight:600;margin-right:4px}'
+  + '.l36nt-plus{display:block;min-height:48px;padding:4px 2px;border:0;background:none;color:var(--encre);font:inherit;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.l36nt-f:not(:first-child){margin-top:14px}.l36nt-ph{display:grid;gap:8px}.l36nt-ph button{min-height:48px;border:1.5px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:16px;text-align:left;padding:6px 12px}.l36nt-ph button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}'; document.head.appendChild(st); })();
+/* ===== fin du lot NT de la 3.6.2 (praticien) ===== */
 ouvrir();
 })();
