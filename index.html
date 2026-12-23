@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- Version 33 (3.6.2, lot GS, Antoine le 23/12 : la gêne d’une série se reprend à la suivante, en un appui). -->
+<!-- Version 32 (3.6.2-test4, lot Q3, Antoine le 23/12 : le questionnaire de l’athlète en version 3, la semaine au tableau et en couleurs, « Votre programme », les nombres dans des carrés). -->
 <!-- Version 31 (3.6, lot 8, Antoine le 22/12 : les exercices du jour d’abord, les autres pâles dessous ; « Rien de prévu aujourd’hui » ; la suite de jours, « Tout fait » et « Pas fait » ne comptent que les jours et les exercices prévus ; rien ne change pour un programme de tous les jours, ni dans le billet, ni dans le retour). -->
 <!-- Version 30 (3.5.2-test9, lots 12 à 14, Antoine les 21 et 22/12 : le questionnaire de l’athlète, une partie par écran ; « + Exercice » dans sa liste, la fin et l’envoi sans redites, « Pourquoi ? » une fois pour tous, la fiche suivante s’ouvre, « Arrêter la séance » toujours là ; rien ne change dans le billet ni dans le retour). -->
 <!-- Version 29 (3.5.2-test5, lot PE, Antoine le 21/12 : « + Exercice » sous « Toute la séance », sa liste et son plan d’abord, puis toute la bibliothèque ; ce qu’il ajoute remonte au Mac « ajouté par le patient »). -->
@@ -16,7 +18,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-z9n0q0Re9Lkp3kyu5oMu8Qu843+5fnCPSqZhZ8+6G4c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rhT+EOVf7fI+3Hq40ErJRDBjNPPhDH46To0aBHVGp2k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1195,6 +1197,51 @@ button:disabled,button[aria-disabled=true],.btn:disabled{opacity:.45!important;c
 .ath .sl{font-size:16px;color:var(--gris);margin:10px 0 4px}
 .btn.ath-passer{background:var(--carte);color:var(--accent)}
 .ath .entre{animation:l14-entre .18s ease-out both}
+/* 3.6.2-test4, lot Q3 : la semaine au tableau. Une couleur par activité, la même partout ; le rouge seulement pour le match et le fractionné ; --k le fond, --ko ce qui s'écrit dessus */
+.ath{--c1:#84BEB0;--c2:#BF5558;--c2o:#FFFFFF;--c3:#DBB868;--c4:#33507A;--c4m:#829FD3;--c5:#6E4F36;--c5o:#FFFFFF;--c7:#6C849C;--c7o:#141519;--c6:#C6CAD1}
+@media (prefers-color-scheme:dark){.ath{--c1:#7CC4B6;--c2:#CB7071;--c2o:#141519;--c3:#D3B05A;--c4:#5575A5;--c4m:#9DB4E6;--c5:#EADBCB;--c5o:#141519;--c7:#43616B;--c7o:#FFFFFF;--c6:#7E8692}}
+.ath .c1{--k:var(--c1);--ko:#141519}.ath .c2{--k:var(--c2);--ko:var(--c2o)}.ath .c3{--k:var(--c3);--ko:#141519}.ath .c4{--k:var(--c4);--ko:#FFFFFF}.ath .c4m{--k:var(--c4m);--ko:#141519}.ath .c5{--k:var(--c5);--ko:var(--c5o)}.ath .c6{--k:var(--c6);--ko:#141519}.ath .c7{--k:var(--c7);--ko:var(--c7o)}
+.ath .doute{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--vig)}
+.ath .doute:empty{display:none}
+.ath .ta,.ath .td{display:grid;gap:6px 4px;align-items:center}
+.ath .ta{grid-template-columns:94px repeat(7,minmax(0,1fr))}
+.ath .td{grid-template-columns:94px minmax(0,1fr)}
+.ath .ta>span{font-size:14px;color:var(--gris);text-align:center}
+.ath .ta>.nl,.ath .td>.nl{font-size:16px;line-height:1.15;text-align:left;color:var(--encre);overflow-wrap:anywhere}
+.ath .ta>.deja{color:var(--gris)}
+.ath .ta .o{display:grid;place-items:center;width:100%;min-height:44px;padding:0}
+.ath .ta .o[aria-pressed=true]{background:var(--k)!important;border-color:var(--k)!important}
+.ath .ta .o[aria-pressed=true]::after{content:"";width:14px;height:7px;border:solid var(--ko);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) translate(1px,-2px)}
+.ath .ta>.nl:not(.deja),.ath .td>.nl{position:relative;padding-left:10px}
+.ath .pa{position:absolute;left:0;top:1px;bottom:1px;width:4px;border-radius:2px;background:var(--k)}
+.ath .pt{min-height:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px}
+.ath .pt i{width:11px;height:11px;border-radius:50%;background:var(--k)}
+.ath .sg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--filet);border-radius:10px;background:var(--carte);overflow:hidden}
+.ath .sg .o{border:0;border-left:1px solid var(--filet);border-radius:0;background:none;min-height:44px;padding:2px 0;font-size:14px;line-height:1.1}
+.ath .sg .o:first-child{border-left:0}
+.ath .sg .o[aria-pressed=true]{background:var(--k)!important;border-color:var(--k)!important;color:var(--ko)!important}
+.ath .sg .o:focus-visible{outline-offset:-3px}
+.ath .tot{margin:10px 0 0;font-size:16px;font-weight:600}
+.ath .ds{display:grid;grid-template-columns:94px repeat(7,minmax(0,1fr));gap:0 4px;margin-top:14px}
+.ath .ds>div{display:grid;gap:4px;text-align:center}
+.ath .dc{height:66px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;border-bottom:1px solid var(--l3)}
+.ath .dc i{display:block;border-radius:4px;background:var(--k)}
+.ath .dc i.nd0{background:none;border:1.5px dashed var(--k)}
+.ath .ds small{font-size:14px;color:var(--gris)}
+.ath .dit{margin:22px 0 0;font-size:18px;line-height:1.35}
+.ath .bx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ath .bx.un{grid-template-columns:minmax(0,1fr)}
+.ath .bx.dd{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.ath .bo{display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--carte);border:1px solid var(--filet);border-radius:10px;padding:7px 9px 9px}
+.ath .bo .nd em{min-width:0;color:var(--encre)}
+.ath .bo .f,.ath .k .bo .f{background-color:var(--fond);border-color:transparent}
+.ath .bo .f:focus,.ath .k .bo .f:focus{border-color:var(--accent)}
+.ath .nw{white-space:nowrap}
+.ath .un>.bo,.ath .bx:not(.dd):not(.un)>.bo:last-child:nth-child(odd){flex-direction:row;align-items:center;padding:6px 10px 6px 12px;min-height:58px}
+.ath .bx:not(.dd):not(.un)>.bo:last-child:nth-child(odd){grid-column:1/-1}
+.ath .esp{height:8px}
+@media (max-width:405px){.ath .ta,.ath .ds{grid-template-columns:86px repeat(7,minmax(0,1fr))}.ath .td{grid-template-columns:86px minmax(0,1fr)}.ath .ta>.nl,.ath .td>.nl{font-size:14px}}
+@media (max-width:392px){.ath .un>.bo.tps{flex-direction:column;align-items:stretch;padding:8px 10px 10px}}
 @keyframes l14-entre{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ath .entre{animation:none}}
 @media (max-width:350px){.ath .f.c{width:64px}.ath .f.c.s{width:48px}.ath .nd{gap:4px}.ath .nd em{min-width:20px;font-size:14px}.ath .o{padding:8px 11px}.ath .k{padding:12px 11px 14px}.ath .g3 .o{font-size:14px}}
@@ -1220,7 +1267,7 @@ html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))
 var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort, des vomissements ou une crise convulsive : urgences tout de suite, même plusieurs jours après le choc","une somnolence inhabituelle, de la confusion, du mal à parler ou à marcher droit : urgences tout de suite","une faiblesse ou des fourmis dans les bras ou les jambes, ou vous voyez double : urgences tout de suite"],"sciatique":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, ou un changement de la sexualité : urgences le jour même"],"spondylolyse":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir : urgences le jour même"],"ncb":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"cervicalgie":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"apophysite-genou":["une douleur brutale sur un saut, et le genou ne se tend plus tout seul : urgences"],"rhumatisme-inflammatoire":["un mal de tête nouveau, la mâchoire qui fait mal en mâchant, ou un trouble de la vue : voyez un médecin le jour même","de la fièvre, ou une seule articulation rouge, très chaude et très douloureuse : voyez un médecin le jour même","des mains plus maladroites, ou une marche moins sûre : voyez un médecin le jour même"],"mollet":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"ischios":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"quadriceps":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"coude-posterieur":["l’arrière du coude devient rouge et chaud, avec ou sans fièvre, ou il y a une plaie : voyez un médecin le jour même"],"aine":["une douleur de l’aine en marchant ou en sautant sur une jambe : arrêtez de courir et voyez un médecin sans attendre"],"prothese":["une douleur brutale de la hanche, la jambe plus courte ou tournée : urgences"]};
 (function () {
 'use strict';
-var VERSION_LECTEUR = 11;   /* 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
+var VERSION_LECTEUR = 12;   /* 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
 var app = document.getElementById('app');
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
 var auj = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
@@ -5149,10 +5196,10 @@ l286tCorps = (function (f) { return function (o, b) { var r = f.apply(this, argu
    réponses vivent dans ETAT.qa et partent nommées, en codes, dans le retour qa (format 11). Puis la saisie de tous les questionnaires : la barre au-dessus du
    clavier, « Passer » qui devient « Suivant » dès la première réponse, la touche Retour qui passe au champ suivant. ===== */
 var L14 = window.AthQ ? window.AthQ.monter({etat: function () { return ETAT; }, lien: function () { return E; }, V: V, app: app, auj: auj, reduit: REDUIT, sauver: function () { return sauver(); }, rendre: function () { rendre(); }}) : null;
-function l14Qa(o, non) { var q = o.qa; if (!q || typeof q !== 'object' || Array.isArray(q) || o.q != null || q.v !== 2 || (q.g !== 'F' && q.g !== 'H') || (q.m != null && q.m !== 1) || (q.gr != null && (q.gr !== 1 || q.g !== 'F' || q.m === 1))) non('athlète');
-  Object.keys(q).forEach(function (k) { if (['v', 'g', 'm', 'gr'].indexOf(k) < 0) non('athlète'); });
+function l14Qa(o, non) { var q = o.qa; if (!q || typeof q !== 'object' || Array.isArray(q) || o.q != null || (q.v !== 2 && q.v !== 3) || (q.g !== 'F' && q.g !== 'H') || (q.m != null && q.m !== 1) || (q.gr != null && (q.gr !== 1 || q.g !== 'F' || q.m === 1)) || (q.so != null && (q.so !== 1 || q.m === 1))) non('athlète');
+  Object.keys(q).forEach(function (k) { if (['v', 'g', 'm', 'gr', 'so'].indexOf(k) < 0) non('athlète'); });
   if (!L14) { V.l286tMaj = true; throw new Error('maj'); }   /* la page neuve servie avec un fichier manquant */
-  var r = {v: 2, g: q.g}; if (q.m) r.m = 1; if (q.gr) r.gr = 1; return r; }
+  var r = {v: q.v, g: q.g}; if (q.m) r.m = 1; if (q.gr) r.gr = 1; if (q.so) r.so = 1; return r; }
 L26E1_RET.push('ath-retour');
 A['ath-retour'] = function () { if (E && E.qa) L14.retour(); };
 (function () { ['commencer', 'reprendre', 'revoir'].forEach(function (k) { var f0 = A[k]; A[k] = function () { if (E && E.qa) { V.ecran = 'ath'; V.err = ''; return; } return f0.apply(this, arguments); }; });
@@ -5217,6 +5264,40 @@ function l368Seance() { if (V.ecran !== 'seance' || !E || E.t !== 's' || !E.ex.l
   var fi = app.querySelector('[data-act=finir]'); if (fi && !c.n) { ote(fi.closest('#l26e1-bas') || fi); app.classList.remove('l26e1-avec-bas'); } }
 (function () { var h0 = l26e1Habiller; l26e1Habiller = function () { var r = h0.apply(this, arguments); try { l368Seance(); } catch (e) { /* la page d'avant */ } return r; }; var s = document.createElement('style'); s.textContent = '.l368-rien{margin:8px 0 12px;font-size:20px;line-height:28px;font-weight:700}.v6-exw:not(.l368-hj)+.v6-exw.l368-hj{margin-top:14px}'; document.head.appendChild(s); })();
 /* ===== fin du lot 8 de la 3.6 (page du patient) ===== */
+/* ===== lot GS de la 3.6.2 (page du patient) : la gêne d'une série se reprend à la suivante =====
+   Antoine, 23/12 : « quand le patient enregistre une gêne sur un exo, la préremplir pour les séries suivantes (et éventuellement raccourcir avec même gêne,
+   + ou arrêt) ». Après une série faite avec une gêne, la suivante du même exercice montre « Moins forte · Même · Plus forte · Non » et « Arrêter
+   l'exercice » ; « Même » est choisi, avec l'endroit et l'intensité d'avant. Dans l'état seulement : v.l36gs {b : l'intensité d'avant, c : le choix, d : 1 si
+   le détail est ouvert} et s.gi (l'intensité de la série faite). Le retour ne change pas : g et o, comme si le patient les avait touchés. */
+var L36GS = [['-', 'Moins forte'], ['=', 'Même'], ['+', 'Plus forte'], ['0', 'Non']], L36GS_NIV = ['l', 'm', 'f'];
+/* la dernière série faite de l'exercice, si elle porte une gêne ; après un remplacement, les séries de l'exercice d'avant ne comptent pas */
+function l36gsAvant(i, j) { var b = s3la(), n = b && Array.isArray(b.l27aRj) ? +b.l27aRj[i] || 0 : 0, s = !b ? null : b.x[i].filter(function (y, k) { return k >= n && k < j && y.f === 1 && !y.c; }).pop(); return s && s.g ? s : null; }
+function l36gsNiveau(b, c) { var k = L36GS_NIV.indexOf(b); return k < 0 ? '' : L36GS_NIV[Math.max(0, Math.min(2, k + (c === '+' ? 1 : c === '-' ? -1 : 0)))]; }
+(function () { var f0 = brouillon3; brouillon3 = function () { var a = s3().v, v = f0.apply(this, arguments); if (!v || v === a) return v; var s = l36gsAvant(v.i, v.j); if (!s) return v;
+  v.g = 'oui'; if (s.o) v.o = s.o; v.t34gi = s.gi || ''; v.l36gs = {b: s.gi || '', c: '='}; return v; }; })();
+A['l36gs'] = function (el) { prendre3(); var v = brouillon3(), z = v && v.l36gs, c = el.dataset.v; if (!z || !L36GS.some(function (x) { return x[0] === c; })) return; z.c = c; v.g = c === '0' ? '' : 'oui'; v.t34gi = c === '0' ? '' : l36gsNiveau(z.b, c); sauver(); V.garde = true; };
+A['l36gs-detail'] = function () { prendre3(); var v = brouillon3(); if (v && v.l36gs) v.l36gs.d = 1; sauver(); V.garde = true; };
+/* l'intensité reste avec la série faite (jamais envoyée : propre3 ne la prend pas) ; une série corrigée la retrouve */
+(function () { var f0 = A['s3-faite']; A['s3-faite'] = function () { var b = s3(), i = b.i, v = brouillon3(), j = v ? v.j : -1, gi = v && v.g ? v.t34gi : '', r = f0.apply(this, arguments), s = j >= 0 && b.x[i] ? b.x[i][j] : null;
+  if (gi && s && s.f === 1 && s.g) { s.gi = gi; sauver(); } return r; }; })();
+(function () { var f0 = A['l27a-corr']; A['l27a-corr'] = function (el) { var b = s3(), l = b.x[b.i], s = l ? l[+el.dataset.j] : null, gi = s && s.gi, r = f0.apply(this, arguments); if (gi && b.v && b.v.g) { b.v.t34gi = gi; sauver(); } return r; }; })();
+/* « Valider les séries qui restent » : si la ligne courte est à l'écran, son choix vaut pour elles aussi */
+(function () { var f0 = A['l27a-tout']; A['l27a-tout'] = function () { prendre3(); var b = s3(), i = b.i, v = brouillon3(), z = v && v.l36gs && !v.l36gs.d && v.g ? {o: v.o, gi: v.t34gi} : null, av = b.x[i].map(function (s) { return !!s.f; }), r = f0.apply(this, arguments);
+  if (z) { b.x[i].forEach(function (s, k) { if (av[k] || s.f !== 1) return; s.g = 'oui'; if (z.o) s.o = z.o; if (z.gi) s.gi = z.gi; }); sauver(); } return r; }; })();
+function l36gsMot(v, court) { var g = L34T_GI.filter(function (x) { return x[0] === v.t34gi; })[0]; return [v.o ? (court && !/^Ailleurs/.test(v.o) ? t34Court(v.o) : String(v.o).replace(/^Ailleurs : /, '')) : '', g ? g[1].replace(/ \(.*$/, '').toLowerCase() : ''].filter(Boolean).join(' · '); }
+function l36gsHabiller() { if (V.ecran !== 'salle3' || V.liste || !E || E.t !== 'g') return; var b = s3la(), v = b && b.v, z = v && v.l36gs, S = document.getElementById('s3-serie'); if (!z || z.d || !S || b.ten) return;
+  ['s3-gene', 'l4-ou', 'l27a-ail', 't34-gi', 't34-regle', 'l30t-regle'].forEach(function (k) { var x = document.getElementById(k); if (x && k !== 's3-gene') x.parentNode.removeChild(x); });
+  var g = document.getElementById('s3-gene'), d = document.createElement('div'), mot = l36gsMot(v), k = v.g && (z.c === '+' || v.t34gi === 'f') ? L36GS_NIV.indexOf(v.t34gi) : -1; d.id = 'l36gs'; d.className = 'l36gs';
+  d.innerHTML = '<p class="l36gs-t">' + (v.g ? '<button data-act="l36gs-detail" id="l36gs-detail" aria-label="' + esc('Gêne' + (mot ? ', ' + mot : '') + ' : la préciser') + '">' + esc('Gêne : ' + (l36gsMot(v, true) || 'préciser')) + ' ›</button>' : '<em>Une gêne ?</em>')
+    + (document.getElementById('s3-mal') || !v.g ? '' : '<button class="l36gs-stop" id="l36gs-stop" data-act="s3-sauter-tout">Arrêter l’exercice</button>') + '</p>'
+    + '<div class="v6-gene" id="l36gs-ch" role="group" aria-label="La gêne, par rapport à la série d’avant">' + L36GS.map(function (x) { return '<button data-act="l36gs" data-v="' + x[0] + '" aria-pressed="' + (z.c === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'
+    + (k >= 0 ? '<p class="l30t-regle" id="l36gs-regle">' + esc(t34Regle(k)) + '</p>' : '');
+  if (g) g.parentNode.replaceChild(d, g); else { var m = document.getElementById('s3-chrono'); if (m) m.parentNode.insertBefore(d, m); } }   /* une tenue : avant « Valider sans chrono », qui valide aussitôt */
+(function () { var h0 = l26e1Habiller; l26e1Habiller = function () { var r = h0.apply(this, arguments); try { l36gsHabiller(); } catch (e) { /* l'écran d'avant */ } return r; };
+  var s = document.createElement('style'); s.textContent = '.l36gs{margin:8px 0 2px}.l36gs-t{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;min-height:44px}.l36gs-t em{font-style:normal;font-size:14px;color:var(--gris)}'
+    + '.l36gs-t button{font:inherit;font-size:14px;color:var(--gris);background:none;border:0;padding:0;min-height:48px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l36gs-t .l36gs-stop{flex:none;padding-left:12px;color:var(--encre);font-weight:600;text-decoration:underline;text-underline-offset:3px}'
+    + '.l36gs .v6-gene{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:0}.l36gs .v6-gene button{padding:2px 4px;font-size:15px;white-space:nowrap;min-height:48px}'; document.head.appendChild(s); })();
+/* ===== fin du lot GS de la 3.6.2 (page du patient) ===== */
 })();
 </script>
 </body>
