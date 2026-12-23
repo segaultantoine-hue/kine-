@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 34 (3.6.2, lot PM, Antoine le 23/12 : « rajouter un plan modulation » ; un geste à l’essai, jusqu’à quand, puis Mieux, Pareil ou Pire, et la suite). -->
 <!-- Version 33 (3.6.2, lot GS, Antoine le 23/12 : la gêne d’une série se reprend à la suivante, en un appui). -->
 <!-- Version 32 (3.6.2-test4, lot Q3, Antoine le 23/12 : le questionnaire de l’athlète en version 3, la semaine au tableau et en couleurs, « Votre programme », les nombres dans des carrés). -->
 <!-- Version 31 (3.6, lot 8, Antoine le 22/12 : les exercices du jour d’abord, les autres pâles dessous ; « Rien de prévu aujourd’hui » ; la suite de jours, « Tout fait » et « Pas fait » ne comptent que les jours et les exercices prévus ; rien ne change pour un programme de tous les jours, ni dans le billet, ni dans le retour). -->
@@ -18,7 +19,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rhT+EOVf7fI+3Hq40ErJRDBjNPPhDH46To0aBHVGp2k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-94lTeqvvFR2oPmpN68FwenX5FGxYs0B2Iu+To3E3N9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5298,6 +5299,121 @@ function l36gsHabiller() { if (V.ecran !== 'salle3' || V.liste || !E || E.t !== 
     + '.l36gs-t button{font:inherit;font-size:14px;color:var(--gris);background:none;border:0;padding:0;min-height:48px;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l36gs-t .l36gs-stop{flex:none;padding-left:12px;color:var(--encre);font-weight:600;text-decoration:underline;text-underline-offset:3px}'
     + '.l36gs .v6-gene{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:0}.l36gs .v6-gene button{padding:2px 4px;font-size:15px;white-space:nowrap;min-height:48px}'; document.head.appendChild(s); })();
 /* ===== fin du lot GS de la 3.6.2 (page du patient) ===== */
+/* ===== 3.6.2, lot PM (version 34) : le plan de modulation, côté patient (Antoine, 23/12, deux tours). Un geste à l’essai : jusqu’à quand, ce qui doit faire continuer ou arrêter, puis
+   Mieux, Pareil ou Pire, et la suite.
+   Le lien porte, facultatif, ess = {j : les jours (0 : prochain rendez-vous) ; fin : le dernier jour ; lim : sans dernier jour, celui où la question vient d’elle-même ; z : 'c' cou, 'l' dos ;
+   k : 'r' mouvements répétés, 'm' le reste ; q : 1, demander jusqu’où descend la douleur ; i, t, s : les rangs à l’essai, ceux qui sont une consigne écrite, ceux qui attendent la fin ;
+   c : la marque de cet essai}, et sec, les rangs des exercices gardés « si la douleur revient ». Sans l’un ni l’autre, la page ne change en rien.
+   E.ex est la liste montrée, E.ex0 celle du lien, ETAT.pmVis les rangs montrés. Le retour, dans la case 6 de la ligne du jour : ess ('m', 'p', 'x'), su (1 : « Pareil » a fait passer à la
+   suite), db (jusqu’où descend la douleur), vu (les rangs montrés ce jour-là : un exercice caché n’est pas un exercice pas fait). La ligne est à la longueur de ce qui est montré ici, à celle
+   du lien quand elle part. La réponse de la fin se garde (ETAT.ess = {v, d, c}) : elle ne se redemande pas le lendemain. ===== */
+var PM_Z = {c: ['la nuque', 'le bras'], l: ['le bas du dos', 'la jambe']}, PM_SEC = /\s*[,·]?\s*si la douleur revient\s*$/i, PM_CLES = ['f', 'g', 's', 'c', 'l28tO', 'l286tCb', 'l286tMg'], PM_RDV = 'jusqu’à votre prochain rendez-vous';
+/* --- les lignes du journal : les cases qui vont exercice par exercice, repliées à ce qui est montré ou remises à la longueur du lien --- */
+function pmRangs(vu) { var l = []; for (var i = 0; i < vu.length; i++) if (vu.charAt(i) === '1') l.push(i); return l; }
+function pmPlier(l, f) { var q = l[6] || {}, p = {}, r = l.slice(0, 6), car = function (s, v) { return f(String(s).split(''), v).join(''); };
+  Object.keys(q).forEach(function (k) { p[k] = k === 'g' || k === 'pc' || k === 'cb' ? car(q[k], '0') : k === 's' ? car(q[k], '-') : (k === 'pj' || k === 'pt') && Array.isArray(q[k]) ? f(q[k], 0) : k === 'o' && Array.isArray(q[k]) ? f(q[k], '') : q[k]; });
+  r[1] = car(l[1], '0'); r.push(p); return r; }
+function pmCourte(l) { var R = pmRangs(l[6].vu); return pmPlier(l, function (a, v) { return R.map(function (i) { return a[i] == null ? v : a[i]; }); }); }
+function pmLongue(l) { var q = l && l[6], vu = q && q.vu, n = l ? String(l[1]).length : 0; if (typeof vu !== 'string' || vu.length === n || pmRangs(vu).length !== n) return l;
+  var R = pmRangs(vu), z = pmPlier(l, function (a, v) { return vu.split('').map(function (x, i) { var k = R.indexOf(i); return k < 0 || a[k] == null ? v : a[k]; }); }), av = z[6].av; delete z[6].av;
+  if (av) { var u = function (s) { return s.split('').map(function (c, i) { return av.charAt(i) === '1' ? '1' : c; }).join(''); }; z[1] = u(z[1]); z[6].vu = u(z[6].vu); }   /* fait plus tôt ce jour-là, caché depuis */
+  return z; }
+/* --- le lien : tout est vérifié ; de travers, il est refusé --- */
+function pmBillet(o, b) { if (!o || !b || b.t !== 's' || !Array.isArray(b.ex)) return; var n = b.ex.length, non = function () { var z = new Error('refus'); z.refus = 'essai'; throw z; },
+  rangs = function (l) { if (!Array.isArray(l) || l.some(function (r, k) { return typeof r !== 'number' || r % 1 || r < 0 || r >= n || l.indexOf(r) !== k; })) non(); return l.slice(); };
+  if (Array.isArray(b.jr)) b.jr = b.jr.map(function (l, k) { var q = (o.jr[k] || [])[6], p = {}; if (!q || typeof q !== 'object') return l; if (typeof q.vu === 'string' && q.vu.length === l[1].length && /^[01]*0[01]*$/.test(q.vu)) p.vu = q.vu; if (/^[mpx]$/.test(q.ess)) p.ess = q.ess; if (q.su === 1) p.su = 1;
+    if (!Object.keys(p).length) return l; Object.keys(l[6] || {}).forEach(function (c) { p[c] = l[6][c]; }); var r = l.slice(0, 6); r.push(p); return p.vu ? pmCourte(r) : r; });
+  if (o.sec != null) { var sec = rangs(o.sec); if (sec.length) b.sec = sec; }
+  if (o.ess != null) { var e = o.ess; if (typeof e !== 'object' || Array.isArray(e) || typeof e.j !== 'number' || e.j % 1 || e.j < 0 || e.j > 999 || (e.fin && !dateOk(e.fin)) || (e.lim && !dateOk(e.lim)) || ['', 'c', 'l'].indexOf(e.z || '') < 0 || ['r', 'm'].indexOf(e.k) < 0 || typeof e.c !== 'string' || !/^[a-z0-9]{1,12}$/.test(e.c)) non();
+    var r = {j: e.j, fin: e.fin || '', lim: e.lim || '', z: e.z || '', k: e.k, q: e.q === 1 && e.z ? 1 : 0, i: rangs(e.i), t: rangs(e.t || []), s: rangs(e.s || []), c: e.c};
+    if (!r.i.length || r.t.some(function (x) { return r.i.indexOf(x) < 0; }) || r.s.some(function (x) { return r.i.indexOf(x) >= 0; })) non(); b.ess = r; }
+  if (b.ess || b.sec) b.ex0 = b.ex; }
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0(o); pmBillet(o, b); return b; }; })();
+/* --- où en est l'essai --- */
+function pmOn() { return !!(E && E.t === 's' && E.ex0 && ETAT); }
+function pmFini() { var e = E.ess; return !!e && (e.fin ? auj() > e.fin : !!e.lim && auj() >= e.lim); }
+function pmRep() { var r = ETAT.ess; return r && r.c === E.ess.c && /^[mpx]$/.test(r.v) && pmFini() ? r : null; }
+function pmSuite() { var r = E.ess ? pmRep() : null; return !!r && r.v === 'p' && E.ess.s.length > 0; }
+/* l'essai est seul : rien d'autre à faire en même temps */
+function pmSeul() { var e = E.ess, sec = E.sec || []; return E.ex0.every(function (x, i) { return e.i.indexOf(i) >= 0 || e.s.indexOf(i) >= 0 || sec.indexOf(i) >= 0; }); }
+function pmGestes() { return E.ess.i.filter(function (i) { return E.ess.t.indexOf(i) < 0; }); }
+/* --- la liste du moment : pendant l'essai, ce qui attend n'y est pas ; « Pareil » à la fin, la suite prend la place du geste (une consigne reste) ; « Pire », il s'arrête ; un geste de secours n'y est jamais --- */
+function pmVisibles() { var e = E.ess, r = e ? pmRep() : null, v = r ? r.v : '', sec = E.sec || [], l = []; E.ex0.forEach(function (x, i) { if (sec.indexOf(i) >= 0) return;
+  if (e && (e.i.indexOf(i) >= 0 ? v === 'x' || (v === 'p' && e.t.indexOf(i) < 0) : v !== 'p' && e.s.indexOf(i) >= 0)) return; l.push(i); }); return l; }
+/* le brouillon du jour et « pas compris » suivent leurs exercices ; ce qui est noté sur un exercice qui se cache se retrouve s'il revient le jour même */
+function pmRanger(av, ap) { var b = ETAT.b && ETAT.b.d === auj() ? ETAT.b : null, G = b ? b.pmG = b.pmG || {} : {};
+  var un = function (o, k) { var g = G[k] = G[k] || {}, n = Array.isArray(o) ? [] : {}; av.forEach(function (r, i) { if (o[i]) g[r] = o[i]; else delete g[r]; }); ap.forEach(function (r, i) { if (g[r]) n[i] = g[r]; else if (Array.isArray(n)) n[i] = 0; }); return n; };
+  if (b) PM_CLES.forEach(function (k) { if (b[k] && typeof b[k] === 'object') b[k] = un(b[k], k); }); if (Array.isArray(ETAT.pc)) ETAT.pc = un(ETAT.pc, 'pc'); }
+function pmPose() { if (!E || E.t !== 's' || !ETAT || (!E.ex0 && !ETAT.pmVis)) return; var T = E.ex0 || E.ex, tous = T.map(function (x, i) { return i; }), ap = E.ex0 ? pmVisibles() : tous,
+  av = Array.isArray(ETAT.pmVis) && ETAT.pmVis.every(function (r) { return r < T.length; }) ? ETAT.pmVis : tous, l = ligneDu(auj());
+  E.ex = ap.length === T.length ? T : ap.map(function (i) { return T[i]; }); if (String(av) === String(ap)) return;
+  pmRanger(av, ap); if (ap.length === T.length) delete ETAT.pmVis; else ETAT.pmVis = ap;
+  if (l) { var z = pmLongue(l); if (String(z[1]).length === T.length) { var p = z[6] || {}, q = {}; Object.keys(p).forEach(function (k) { if (k !== 'vu') q[k] = p[k]; }); z = z.slice(0, 6); z.push(q);
+    if (ap.length < T.length) { q.av = tous.map(function (i) { return ap.indexOf(i) < 0 && z[1].charAt(i) === '1' ? '1' : '0'; }).join(''); if (q.av.indexOf('1') < 0) delete q.av; q.vu = pmMasque(); z = pmCourte(z); } if (!Object.keys(z[6]).length) z.pop(); ETAT.journal[ETAT.journal.indexOf(l)] = z; } } }
+function pmMasque() { return E.ex0.map(function (x, i) { return ETAT.pmVis && ETAT.pmVis.indexOf(i) < 0 ? '0' : '1'; }).join(''); }
+(function () { var o0 = l26e1Ouvrir; l26e1Ouvrir = function () { var r = o0.apply(this, arguments); try { pmPose(); } catch (z) { /* la liste du lien */ } return r; }; var r0 = rendre; rendre = function () { try { pmPose(); } catch (z) { /* la liste du lien */ } return r0.apply(this, arguments); }; })();
+/* --- la ligne du jour : ce qui était montré, la réponse, jusqu'où descend la douleur ; écrite même sans séance quand il répond à la fin de l'essai --- */
+function pmDb() { return !!(E.ess && E.ess.q && !E.ex.some(function (x) { return x.dp; })); }   /* « Compter les passages » pose déjà la question, sous l'exercice */
+function pmMarquer() { if (!pmOn() || !Array.isArray(ETAT.journal)) return; var t = auj(), b = ETAT.b && ETAT.b.d === t ? ETAT.b : null, r = E.ess ? pmRep() : null, fin = r && r.d === t ? r : null, l = ligneDu(t), v = fin ? fin.v : b && b.ess != null ? b.ess : null, neuve = !l;
+  if (neuve) { if (!fin) return; l = [t, E.ex.map(function () { return '0'; }).join(''), null, 0, '', 0]; }
+  var p = l[6] && typeof l[6] === 'object' ? l[6] : {}, n = {}, db = pmDb() && b && b.db != null, m = pmMasque(), G = (b && b.pmG && b.pmG.f) || {};
+  Object.keys(p).forEach(function (k) { if (['vu', 'av'].indexOf(k) < 0 && !(v != null && (k === 'ess' || k === 'su')) && !(db && k === 'db')) n[k] = p[k]; });
+  if (m.indexOf('0') >= 0) { n.vu = m; var av = m.split('').map(function (c, i) { return c === '0' && (G[i] === 1 || String(p.av || '').charAt(i) === '1') ? '1' : '0'; }).join(''); if (av.indexOf('1') >= 0) n.av = av; }
+  if (v) { n.ess = v; if (fin && pmSuite()) n.su = 1; } if (db && b.db) n.db = b.db;
+  var c = Object.keys(n); if (!neuve && c.length === Object.keys(p).length && c.every(function (k) { return JSON.stringify(n[k]) === JSON.stringify(p[k]); })) return;
+  ETAT.journal = ETAT.journal.filter(function (x) { return x !== l; }); if (ETAT.rdu) delete ETAT.rdu[t];
+  if (l[1].indexOf('1') < 0 && l[2] == null && !l[4] && c.every(function (k) { return k === 'vu'; })) return;   /* la réponse retirée, il ne reste rien à dire de ce jour */
+  l = l.slice(0, 6); l[5] = Date.now(); if (c.length) l.push(n); ETAT.journal = ETAT.journal.concat([l]).sort(triJournal); }
+sauver = (function (f) { return function () { try { pmMarquer(); } catch (z) { /* la ligne d'avant */ } return f.apply(this, arguments); }; })(sauver);
+aEnvoyer = (function (f) { return function () { var l = f.apply(this, arguments); l.forEach(function (o) { if (o && o.t === 's' && Array.isArray(o.j)) o.j = o.j.map(pmLongue); }); return l; }; })(aEnvoyer);
+/* --- l'écran du jour --- */
+function pmJusque() { return E.ess.fin ? 'jusqu’au ' + dLongue(E.ess.fin) : PM_RDV; }
+function pmTrois(v) { return '<div class="pm-3" role="group" aria-label="Depuis le début de l’essai">' + [['m', 'Mieux'], ['p', 'Pareil'], ['x', 'Pire']].map(function (x) { return '<button data-act="pm-v" data-v="' + x[0] + '" aria-pressed="' + (v === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+function pmArret() { var g = pmGestes().length; return !g ? '' : 'Arrêtez ' + (pmSeul() ? (g > 1 ? 'ces exercices' : 'cet exercice') : g > 1 ? 'les exercices à l’essai' : 'l’exercice à l’essai'); }
+function pmPire() { var a = pmArret(); return '<p class="pm-al" role="status">' + (a ? a + ' et appelez votre kiné.' : 'Appelez votre kiné.') + '</p>'; }
+function pmFeux() { var e = E.ess, z = PM_Z[e.z], L = !pmGestes().length ? [['o', 'Moins mal, ou pareil : continuez.'], ['a', 'Plus mal, et ça reste : appelez votre kiné.']]
+  : e.k === 'r' && z ? [['o', 'Moins mal, ou la douleur remonte vers ' + z[0] + ' : continuez.'], ['v', 'Plus mal pendant, comme avant juste après : continuez doucement.'], ['a', 'La douleur descend dans ' + z[1] + ', ou reste plus forte : arrêtez et appelez votre kiné.']]
+  : [['o', 'Sans douleur pendant, plus facile après : continuez.'], ['v', 'Douleur pendant : moins loin, ou moins fort.'], ['a', 'Plus mal après, et ça reste : arrêtez et appelez votre kiné.']];
+  return '<ul class="pm-f">' + L.map(function (f) { return '<li class="pm-' + f[0] + '">' + esc(f[1]).replace(/ :/g, '\u00a0:') + '</li>'; }).join('') + '</ul>'; }
+/* la question de la fin, et ce qu'il fait ensuite */
+function pmFin(v) { var a = pmArret(), t = v === 'm' || (v === 'p' && !a && !pmSuite()) ? 'Continuez ' + PM_RDV + '.' : v === 'p' ? (pmSuite() ? (a || 'Continuez') + '. Voici la suite, ' + PM_RDV + '.' : a + '\u00a0: votre kiné vous proposera autre chose.') : '';
+  return '<div class="pm-fin" id="pm-fin"><h2>Depuis le début de l’essai</h2>' + pmTrois(v) + (v === 'x' ? pmPire() : t ? '<p class="pm-ok" role="status">' + t + '</p>' : '') + '</div>'; }
+/* un geste gardé en secours : à part, sous la séance du jour, sans coche */
+function pmSecours() { return '<div class="v6-consk pm-sec" id="pm-sec"><small>Si la douleur revient</small>' + E.sec.map(function (i) { var x = E.ex0[i], p = dessinDe(x), c = consignesDe(x)[0];
+  return '<div class="pm-sx">' + (p ? '<span class="v6-pc">' + PictosTel.svg(p, 64) + '</span>' : '') + '<span><b>' + esc(x.n) + '</b><small>' + esc(String(x.d || '').replace(PM_SEC, '')) + '</small>' + (c ? '<small>' + esc(c) + '</small>' : '') + '</span></div>'; }).join('') + '</div>'; }
+function pmEcran(h) { var t = document.createElement('template'); t.innerHTML = h; var c = t.content, q = function (s) { return c.querySelector(s); }, sous = q('h1 + .v6-sous'), fi = q('[data-act="finir"]'), W = c.querySelectorAll('.v6-exw');
+  if (!q('#v6-exl') && sous) { var vide = document.createElement('div'); vide.className = 'v6-exl'; vide.id = 'v6-exl'; sous.parentNode.insertBefore(vide, sous.nextSibling); }
+  if (E.sec) { var ap = fi || q('#v6-exl'); if (ap) ap.insertAdjacentHTML('afterend', pmSecours()); }
+  if (!E.ess) return t.innerHTML;
+  var e = E.ess, seul = pmSeul(), fini = pmFini(), r = pmRep(), v = r ? r.v : '', ce = !r || r.d === auj(), su = pmSuite(), V0 = ETAT.pmVis || E.ex0.map(function (x, i) { return i; }), ou = function (l) { return l.map(function (i) { return V0.indexOf(i); }).filter(function (i) { return i >= 0; }); }, P = ou(e.i), der = W[(ou(pmGestes()).length ? ou(pmGestes()) : P).pop()];
+  P.forEach(function (i) { var w = W[i], x = w && w.querySelector('#l286t-feux-' + i), g = w && w.querySelector('.v6-ex'), s = w && w.querySelector('.v6-tx small'); if (!w) return; if (x) x.remove(); if (g && e.t.indexOf(V0[i]) >= 0) g.classList.add('pm-co');
+    if (!seul && s && (!fini || !v)) s.insertAdjacentHTML('afterend', '<small class="v6-c1 pm-tag">' + (fini ? 'Essai terminé' : 'À l’essai ' + esc(pmJusque()).replace('rendez-vous', '<span>rendez-vous</span>')) + '</small>'); });
+  if (der && !su && (v === '' || v === 'm' || !pmGestes().length)) der.insertAdjacentHTML('beforeend', pmFeux());
+  var suite = v === 'm' || (v === 'p' && !pmGestes().length), poser = fini && (ce || (seul && !suite && !su));   /* la question ne revient pas le lendemain ; arrêté et sans suite, l'écran le dit encore */
+  if (seul && sous && !(su && !ce)) { sous.classList.add('pm-t'); sous.textContent = !fini ? 'À essayer ' + pmJusque() : poser ? (e.fin ? 'Essai terminé' : 'Deux semaines d’essai') : 'À continuer ' + PM_RDV; }
+  if (poser && sous) sous.insertAdjacentHTML('afterend', pmFin(v));
+  if (poser && seul && v && !su && nonEnvoyees()) { if (fi) fi.remove(); ['#v6-repos', '#v6-repos-dit', '#non-envoye'].forEach(function (s) { var x = q(s); if (x) x.remove(); }); var z = q('#pm-sec') || q('#v6-exl'); if (z) z.insertAdjacentHTML('afterend', '<button class="btn" data-act="pm-envoi">Envoyer à mon kiné</button>'); }
+  return t.innerHTML; }
+ecranSeance = (function (f) { return function () { var h = f.apply(this, arguments); if (!pmOn()) return h; try { return pmEcran(h); } catch (z) { return h; } }; })(ecranSeance);
+/* une réponse seule n'est pas une séance */
+ligneGardees = (function (f) { return function () { var h = f.apply(this, arguments), h0 = +ETAT.envoyeH || 0, rdu = ETAT.rdu || {}, l = pmOn() && nonEnvoyees() === 1 ? ETAT.journal.filter(function (x) { return (+x[5] || 0) > h0 && rdu[x[0]] !== +x[5]; }) : [];
+  return l.length === 1 && l[0][6] && l[0][6].ess && String(l[0][1]).indexOf('1') < 0 && !l[0][6].rp ? h.replace(/<span>[^<]*<\/span>/, '<span>Votre réponse n’est pas encore envoyée</span>') : h; }; })(ligneGardees);
+/* --- la fin de séance pendant l'essai : seul, ses questions prennent la place des visages et des jauges ; sinon elles viennent au-dessus --- */
+finForm = (function (f) { return function (b, pre) { var h = f.apply(this, arguments); if (pre || !pmOn() || !E.ess || pmFini()) return h; var z = E.ess.z, l = pmDb() ? L27R1_NIV[z] : null;
+  var q = '<h2>Depuis le début de l’essai</h2>' + pmTrois(b.ess || '') + (b.ess === 'x' ? pmPire() : '')
+    + (l ? '<h2>La douleur descend jusqu’où\u00a0?</h2><div class="pm-5" role="group" aria-label="La douleur descend jusqu’où">' + l.map(function (t, j) { return '<button data-act="pm-db" data-v="' + z + j + '" aria-pressed="' + (b.db === z + j) + '">' + t.replace('Avant-bras', 'Avant-<br>bras') + '</button>'; }).join('') + '</div>' : '');
+  return pmSeul() ? q : q + h; }; })(finForm);
+A['pm-v'] = function (el) { garderMot(); var b = brouillon(), v = el.dataset.v, r = pmRep(); if (!pmFini()) b.ess = b.ess === v ? '' : v; else { b.ess = r && r.v === v ? '' : v; ETAT.ess = b.ess ? {v: v, d: auj(), c: E.ess.c} : null; pmPose(); } sauver(); V.garde = true; };
+A['pm-db'] = function (el) { garderMot(); var b = brouillon(), v = el.dataset.v; b.db = b.db === v ? '' : v; sauver(); V.garde = true; };
+/* « Envoyer à mon kiné » : avec ce qui est coché, comme une séance ; sans rien de coché, la réponse seule */
+A['pm-envoi'] = function (el) { if (brouillon().f.some(function (x) { return x === 1; })) { var r = A.noter(el); return V.ecran === 'resume' ? A.envoi() : r; } return A.envoi(); };
+(function () { var s = document.createElement('style'); s.textContent = '.v6-sous.pm-t{color:var(--encre);font-weight:600;font-size:18px;line-height:24px}.pm-fin{margin:0 0 14px}.pm-ok,.pm-al{margin:10px 0 0;font-weight:600}.pm-al{color:var(--alerte)}'
+  + '.pm-3,.pm-5{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}.pm-3 button,.pm-5 button{min-height:52px;border-radius:10px;border:1px solid var(--filet);background:var(--carte);color:var(--encre);font:inherit;font-size:16px;font-weight:600;padding:4px}.pm-fin .pm-3{margin:0}'
+  + '.pm-5{grid-template-columns:repeat(5,1fr);gap:6px}.pm-5 button{min-height:48px;font-size:14px;line-height:1.2}.pm-3 button[aria-pressed=true],.pm-5 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}'
+  + '.pm-f{list-style:none;margin:8px 0 6px;padding:0}.pm-f li{position:relative;padding:3px 0 3px 20px;font-size:16px;line-height:22px}.pm-f li::before{content:"";position:absolute;left:2px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--ok)}.pm-f li.pm-o{font-weight:600}.pm-f li.pm-v::before{background:var(--vig)}.pm-f li.pm-a::before{background:var(--alerte)}'
+  + '.v6-tx small.pm-tag{font-weight:600;color:var(--encre)}.pm-tag span{white-space:nowrap}.v6-ex.pm-co>:not(.v6-tx){display:none}.v6-ex.pm-co .v6-tx{padding-left:4px}'
+  + '.pm-sec{margin-top:18px}.pm-sx{display:flex;gap:12px;align-items:center;margin-top:6px}.pm-sx b{display:block;font-weight:600}.pm-sx span>small{color:var(--gris);font-weight:400}.pm-sx .v6-pc{pointer-events:none}'; document.head.appendChild(s); })();
+/* ===== fin du lot PM de la 3.6.2 (page du patient) ===== */
 })();
 </script>
 </body>

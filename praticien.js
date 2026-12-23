@@ -3009,5 +3009,22 @@ l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, argum
   + '.l36gl-u{display:flex;align-items:center;gap:8px;min-height:52px;border-top:1px solid var(--filet2);font-size:16px}.l36gl-u span{flex:1;min-width:0}.l36gl-u b{font-weight:600}.l36gl-u button{min-width:72px;min-height:48px;border:0;background:none;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:right;padding:0 2px}'
   + '@media (prefers-reduced-motion:reduce){.l36gl-rend .l35ts-exr{transition:none}}'; document.head.appendChild(st); })();
 /* ===== fin du lot GL de la 3.6.2 (praticien) ===== */
+/* ===== 3.6.2, lot PM (l362pm) : l'essai à la maison (Antoine, 23/12 : « rajouter un plan modulation », second tour, point 10). Sous « Programme maison », une ligne par geste à l'essai :
+   Continuer, Changer, Arrêter ; un second toucher annule. L'entrée du jour porte es [[l'exercice, son nom court]…], seulement quand un essai court ; gardé sur ce téléphone dans
+   s.es {l'exercice : 'c' | 'x' | 'a'} ; le retour porte es [[l'exercice, la décision]…], et la décision rejoint la note du jour au Mac. ===== */
+var L362PM_V = [['c', 'Continuer'], ['x', 'Changer'], ['a', 'Arrêter']];
+var l362pmNote = function (e) { var d = (e.s || {}).es || {}; return (e.o.es || []).filter(function (y) { return d[y[0]]; }).length; };
+l35tlLire = (function (f) { return function (b, o) { var r = f.apply(this, arguments); if (r && r.tl && Array.isArray(b.es)) { var l = b.es.slice(0, 3).filter(Array.isArray).map(function (y) { return [typeof y[0] === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(y[0]) ? y[0] : '', txt(y[1], 60)]; }).filter(function (y) { return y[0] && y[1]; }); if (l.length) r.es = l; } return r; }; })(l35tlLire);
+l35tlCompte = (function (f) { return function (e) { var c = f.apply(this, arguments), n = l362pmNote(e); if (e.o.es) { c.N += e.o.es.length; c.n += n; if (n) c.note = true; } return c; }; })(l35tlCompte);
+l35tsCrans = (function (f) { return function (L, e) { var c = f.apply(this, arguments), n = l362pmNote(e), d = c.filter(function (x) { return x.k === 'dem'; })[0]; if (e.o.es && d) { if (n) d.on = true; } else if (e.o.es) c.unshift({k: 'dem', on: n > 0}); return c; }; })(l35tsCrans);
+l35tlHtml = (function (f) { return function (e) { var h = f.apply(this, arguments), d = (e.s || {}).es || {}, i = h.indexOf('id="l35tl-mh"'); if (!e.o.es) return h;
+  var s = e.o.es.map(function (y) { return '<section class="carte l35tl-c" id="l35tl-es-' + esc(y[0]) + '"><div class="l35tl-q">Essai à la maison<small> · ' + esc(lc0(y[1])) + '</small></div>' + l35tlPuces(e.id, 'es', y[0], L362PM_V, d[y[0]] || '', 'Essai à la maison : ' + y[1]) + '</section>'; }).join('');
+  /* sous « Programme maison » ; quand cette question n'est pas posée (le patient note sur son téléphone), à sa place : devant ce qui la suit */
+  if (i >= 0) i = h.indexOf('</section>', i) + 10; else { ['dp', 'sp', 'at', 'mots', 'fin'].some(function (k) { var j = h.indexOf('id="l35tl-' + k + '"'); i = j < 0 ? -1 : h.lastIndexOf('<section', j); return i >= 0; }); if (i < 0) i = h.length; }
+  return h.slice(0, i) + s + h.slice(i); }; })(l35tlHtml);
+l35tlClic = (function (f) { return function (el) { if (el.dataset.l35tl !== 'es') return f.apply(this, arguments); var J = l33tLire(), e = J.L.filter(function (x) { return x.id === el.dataset.id && l35gEstJ(x); })[0], c = el.dataset.c, v = el.dataset.v; if (!e || !(e.o.es || []).some(function (y) { return y[0] === c; })) return;
+  var s = e.s = e.s && typeof e.s === 'object' ? e.s : {}, d = s.es = s.es && typeof s.es === 'object' ? s.es : {}; if (d[c] === v) delete d[c]; else d[c] = v; if (!Object.keys(d).length) delete s.es; s.h = Date.now(); e.r = 0; l33tEcrire(J); l35tlRedessiner(e.id); }; })(l35tlClic);
+l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, arguments), d = (e.s || {}).es || {}, l = (e.o.es || []).filter(function (y) { return /^[cxa]$/.test(d[y[0]]); }).map(function (y) { return [y[0], d[y[0]]]; }); if (r && l.length) r.es = l; return r; }; })(l35tlRetourJ);
+/* ===== fin du lot PM de la 3.6.2 (praticien) ===== */
 ouvrir();
 })();
