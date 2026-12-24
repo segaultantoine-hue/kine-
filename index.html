@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même téléphone ; un navigateur qui ne garde rien le dit). Version 45 (3.7-test2, lot 8, Antoine le 24/12 : le lien unique des nouveaux clients, « Qui êtes-vous ? », le questionnaire, puis l’envoi par mail ou WhatsApp, chiffré pour le cabinet). -->
+<!-- Version 47 (3.7-test4 : un exercice au nom long, ajouté par le patient, revient au Mac en entier).
+Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même téléphone ; un navigateur qui ne garde rien le dit). Version 45 (3.7-test2, lot 8, Antoine le 24/12 : le lien unique des nouveaux clients, « Qui êtes-vous ? », le questionnaire, puis l’envoi par mail ou WhatsApp, chiffré pour le cabinet). -->
 <!-- Version 44 (3.7-test1, le 24/12 : une réponse à signaler, urines ou malaise : son message reste à l’écran jusqu’à « Suivant »). -->
 <!-- Version 43 (3.7-test1, le 24/12, page du réveil et grande page : hier et avant-hier se notent, un programme plus récent se dit, « Malade » et « Toute la semaine », le mot de la semaine, la gêne sans réponse, le questionnaire de l’athlète). -->
 <!-- Version 42 (3.6.2, lot RU, le 24/12 : la gêne à la maison dit quoi faire, la règle de l’os et celle de la douleur persistante, le mot jusqu’à 400 signes, le questionnaire de l’athlète). -->
@@ -30,7 +31,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QYpeqty/l434WV57mA7lJPDcrLCg0vvDyxvUDQ5NQKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZZej7C0DpGlILP7c0fdt9b3u7D41l9OxHe+vzqndh2o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5074,7 +5075,7 @@ function peAppliquer(b) { if (!E || E.t !== 'g' || !Array.isArray(E.ex) || !b) r
 s3neuf = (function (f) { return function () { if (E && Array.isArray(E.ex)) for (var i = E.ex.length - 1; i >= 0; i--) if (E.ex[i] && E.ex[i].pe) E.ex.splice(i, 1); return f.apply(this, arguments); }; })(s3neuf);
 s3 = (function (f) { return function () { var b = f.apply(this, arguments); try { peAppliquer(b); } catch (z) { /* sans les ajouts */ } return b; }; })(s3);
 objetSeance = (function (f) { return function (b, k, partielle) { var o = f.apply(this, arguments);
-  try { var aj = Array.isArray(b && b.aj) ? b.aj.filter(function (a) { return a && a.n; }) : [], n0 = (o.x || []).length - aj.length; if (aj.length && n0 >= 0) o.aj = aj.map(function (a, j) { return [n0 + j, String(a.n).slice(0, 60), a.p || '']; }); } catch (z) { /* sans les ajouts */ }
+  try { var aj = Array.isArray(b && b.aj) ? b.aj.filter(function (a) { return a && a.n; }) : [], n0 = (o.x || []).length - aj.length; if (aj.length && n0 >= 0) o.aj = aj.map(function (a, j) { return [n0 + j, String(a.n).slice(0, 90), a.p || '']; }); } catch (z) { /* sans les ajouts */ }
   return o; }; })(objetSeance);
 /* ce qui est dans la séance : -1 prévu par le kiné ; le rang dans b.aj d'un ajouté ; null sinon */
 function peDans(b, r) { var k = pePl(peNom(r)), d = null; peBase().forEach(function (x) { if (d == null && pePl(x.n) === k) d = -1; });
@@ -5083,7 +5084,7 @@ function peCommence(b, a) { var l = b.x[peBase().length + a]; return !!(l && l.s
 function peBasculer(r) { var b = s3(), F = V.pe, d = peDans(b, r); if (d === -1) return;
   if (d != null) { if (peCommence(b, d)) return; var i = peBase().length + d; b.aj.splice(d, 1); b.x.splice(i, 1); ['pc', 'me', 'rm'].forEach(function (c) { if (Array.isArray(b[c]) && b[c].length > i) b[c].splice(i, 1); });
     if (!b.aj.length) delete b.aj; if (b.i >= i) b.i = Math.max(0, Math.min(b.i, E.ex.length - 2)); if (F) F.n = Math.max(0, F.n - 1); }
-  else { b.aj = Array.isArray(b.aj) ? b.aj : []; if (b.aj.length >= PE_MAXA) return; var nom = String(peNom(r) || '').trim().slice(0, 60); if (!nom) return; b.aj.push({n: nom, p: peId(r)}); if (F) F.n++; }
+  else { b.aj = Array.isArray(b.aj) ? b.aj : []; if (b.aj.length >= PE_MAXA) return; var nom = String(peNom(r) || '').trim().slice(0, 90); if (!nom) return; b.aj.push({n: nom, p: peId(r)}); if (F) F.n++; }
   peAppliquer(b); sauver(); }
 /* « Pour vous » : ses autres séances de la semaine et ses dernières séances au cabinet (xn.t), son plan (xn.p) */
 function peListesNoms() { var l = []; if (Array.isArray(E.se)) E.se.forEach(function (s, k) { if (k !== V.k && s && Array.isArray(s.ex)) s.ex.forEach(function (x) { if (x && !x.pe && x.n) l.push(x.n); }); });
