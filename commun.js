@@ -170,9 +170,9 @@ var Codec = (function () {
     var iv = alea(12), d = !!z && peutCompresser();
     return (d ? flux(u8, CompressionStream) : Promise.resolve(u8)).then(function (v) { return cle(k).then(function (c) { return crypto.subtle.encrypt({name: 'AES-GCM', iv: iv}, c, v); }); }).then(function (b) { var c = new Uint8Array(b), o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12);
       return {code: 'KINE1.' + id + '.' + (d ? 'd' : 'c') + b64u(o) + '.FIN', chiffre: true}; }); }
-  var MOTIF = /KINE1\.([A-Za-z0-9]{4,12})\.([cpd])([A-Za-z0-9_-]{8,})/;
+  var MOTIF = /KINE1\.([A-Za-z0-9]{4,12})\.([acpd])([A-Za-z0-9_-]{8,})/;
   /* avec « .FIN », le code supporte d'être coupé par un mail (retours à la ligne, espaces, « > » d'une citation, « = » de fin de ligne) */
-  var MOTIF_FIN = /KINE1\.([A-Za-z0-9]{4,12})\.([cpd])([A-Za-z0-9_\-\s>=]{8,}?)\.FIN/;
+  var MOTIF_FIN = /KINE1\.([A-Za-z0-9]{4,12})\.([acpd])([A-Za-z0-9_\-\s>=]{8,}?)\.FIN/;
   function trouverRetour(texte) { texte = String(texte || ''); var m = MOTIF_FIN.exec(texte);
     if (m) { var d = m[3].replace(/[\s>=]/g, ''); return {id: m[1], mode: m[2], donnees: d, code: 'KINE1.' + m[1] + '.' + m[2] + d + '.FIN'}; }
     m = MOTIF.exec(texte); return m ? {id: m[1], mode: m[2], donnees: m[3], code: m[0]} : null; }
@@ -182,12 +182,39 @@ var Codec = (function () {
     return l; }
   function lireRetour(r, k) { var u8 = unb64u(r.donnees);
     if (r.mode === 'p') return Promise.resolve(JSON.parse(versTexte(u8)));
-    if (!k || !peutChiffrer()) return Promise.reject(new Error('cle'));
+    if (r.mode === 'a' || !k || !peutChiffrer()) return Promise.reject(new Error('cle'));
     return cle(k).then(function (c) { return crypto.subtle.decrypt({name: 'AES-GCM', iv: u8.slice(0, 12)}, c, u8.slice(12)); }).then(function (b) { var v = new Uint8Array(b);
       if (r.mode !== 'd') return JSON.parse(versTexte(v)); if (!peutCompresser()) throw new Error('ancien'); return flux(v, DecompressionStream).then(function (x) { return JSON.parse(versTexte(x)); }); }); }
 
+  /* 3.7, lot 8 (l37qr) : le lien des nouveaux clients et son retour (mode « a »). Le lien porte la clé publique du cabinet (« a » + 65 octets), son mail et, s'il y en a un, son
+     numéro WhatsApp. Le retour est chiffré pour cette clé (ECDH P-256, HKDF, AES-GCM) : seule la clé privée, gardée dans KINÉ, l'ouvre. Jamais en clair : sans chiffrement, une erreur. */
+  var ARV = {name: 'ECDH', namedCurve: 'P-256'}, ARV_MAX = 200000;
+  function lireLienArrivee(h) { var p = String(h || '').replace(/^#/, '').split('.'), m = ''; if (!/^aB[A-Za-z0-9_-]{86}$/.test(p[0]) || !/^[A-Za-z0-9_-]{4,280}$/.test(p[1] || '')) return null;
+    try { m = versTexte(unb64u(p[1])); } catch (e) { return null; } if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m)) return null;
+    return {pub: p[0].slice(1), mel: m, tel: p.length === 3 && /^[1-9]\d{9,14}$/.test(p[2]) ? p[2] : ''}; }
+  function lienArrivee(pub, mel, tel) { return 'a' + pub + '.' + b64u(versOctets(mel)) + (tel ? '.' + tel : ''); }
+  function paireArrivee() { var S = crypto.subtle; return S.generateKey(ARV, true, ['deriveBits']).then(function (k) { return Promise.all([S.exportKey('raw', k.publicKey), S.exportKey('jwk', k.privateKey)]); })
+    .then(function (r) { return {pub: b64u(new Uint8Array(r[0])), priv: {kty: r[1].kty, crv: r[1].crv, x: r[1].x, y: r[1].y, d: r[1].d}}; }); }
+  function cleArrivee(priv, pub, sel, usage) { var S = crypto.subtle; return S.deriveBits({name: 'ECDH', public: pub}, priv, 256).then(function (b) { return S.importKey('raw', b, 'HKDF', false, ['deriveKey']); })
+    .then(function (k) { return S.deriveKey({name: 'HKDF', hash: 'SHA-256', salt: sel, info: versOctets('kine-arrivee-1')}, k, {name: 'AES-GCM', length: 256}, false, [usage]); }); }
+  function arrivee(pub, id, objet) { if (!peutChiffrer()) return Promise.reject(new Error('chiffre'));
+    var S = crypto.subtle, u8 = versOctets(JSON.stringify(objet)), n = 0;
+    return (peutCompresser() ? flux(u8, CompressionStream).catch(function () { return u8; }) : Promise.resolve(u8)).then(function (v) { return S.importKey('raw', unb64u(pub), ARV, false, []).then(function (P) {
+      /* WhatsApp met en italique ce qui est entre deux tirets bas : un code où un tiret bas ouvre un mot se refait, avec un autre tirage */
+      return (function un() { var iv = alea(12); return S.generateKey(ARV, true, ['deriveBits']).then(function (J) { return S.exportKey('raw', J.publicKey).then(function (r) { var moi = new Uint8Array(r);
+        return cleArrivee(J.privateKey, P, moi, 'encrypt').then(function (k) { return S.encrypt({name: 'AES-GCM', iv: iv}, k, v); }).then(function (b) { var c = new Uint8Array(b), t = new Uint8Array(77 + c.length); t.set(moi); t.set(iv, 65); t.set(c, 77);
+          var code = 'KINE1.' + id + '.a' + b64u(t) + '.FIN'; return ++n < 60 && /-_|__/.test(code) ? un() : code; }); }); }); })(); }); }); }
+  function gonfler(u8) { var l = new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).body.getReader(), m = [], n = 0;
+    return (function un() { return l.read().then(function (r) { if (r.done) { var o = new Uint8Array(n), i = 0; m.forEach(function (x) { o.set(x, i); i += x.length; }); return o; }
+      n += r.value.length; if (n > ARV_MAX) { l.cancel().catch(function () {}); throw new Error('trop long'); } m.push(r.value); return un(); }); })(); }
+  function lireArrivee(r, priv) { var u = unb64u(r.donnees), S; if (!peutChiffrer() || u.length < 94 || u.length > ARV_MAX) return Promise.reject(new Error('lien')); S = crypto.subtle; var moi = u.slice(0, 65);
+    return Promise.all([S.importKey('jwk', priv, ARV, false, ['deriveBits']), S.importKey('raw', moi, ARV, false, [])]).then(function (k) { return cleArrivee(k[0], k[1], moi, 'decrypt'); })
+      .then(function (k) { return S.decrypt({name: 'AES-GCM', iv: u.slice(65, 77)}, k, u.slice(77)); }).then(function (b) { var v = new Uint8Array(b);
+        if (v[0] === 123) { try { return JSON.parse(versTexte(v)); } catch (e) { /* compressé */ } } return gonfler(v).then(function (x) { return JSON.parse(versTexte(x)); }); }); }
+
   return {b64u: b64u, unb64u: unb64u, aller: aller, lireAller: lireAller, retour: retour, trouverRetour: trouverRetour, trouverTous: trouverTous, lireRetour: lireRetour,
-    alea: alea, peutCompresser: peutCompresser, peutChiffrer: peutChiffrer};
+    alea: alea, peutCompresser: peutCompresser, peutChiffrer: peutChiffrer,
+    lireLienArrivee: lireLienArrivee, lienArrivee: lienArrivee, paireArrivee: paireArrivee, arrivee: arrivee, lireArrivee: lireArrivee};
 })();
 /* ===== 2.7, lot R2 (l27r2) : AME-207, le métronome et ses bips. Un moteur seul, sans écran : la page du patient (index.html) le montre ; la page du
    praticien pourra le reprendre pour AME-211 (le heel raise au métronome dans la réévaluation). Le son se fait par Web Audio, sans fichier ni réseau ;

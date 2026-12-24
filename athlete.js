@@ -227,12 +227,14 @@ function pBless() { var s = S(), au = aucun(), h = b('bless', l('Une blessure ou
     + (a(T.operable, k) ? l(op) + un('opere/' + k, T.opere, 'ch', op) : k === 'op' ? l('Ces 12 derniers mois ?') + un('opRecente', NO, 'g2', 'Ces 12 derniers mois ?') : k === 'comm' ? l('Ces 3 derniers mois ?') + un('commRecente', NO, 'g2', 'Commotion, ces 3 derniers mois ?') + (s.commRecente === 'oui' ? msg('Ni contact ni risque de chute sans l’accord d’un médecin.') : '') : '')); });
   if (!au) h += b('reflexe', l('Quand une douleur arrive pendant le sport…') + un('reflexe', T.reflexe, 'g2', 'Quand une douleur arrive pendant le sport'));
   return h; }
-function msg(x) { return '<p class="msg" data-b="msg">' + x + ' Nous en reparlerons au rendez-vous.</p>'; }
-var MSG = msg('Parlez-en à votre médecin avant tout effort intense.');
+/* 3.7, lot 8 : l'arrivée par le lien des nouveaux clients : un client, pas un patient, et pas de rendez-vous */
+function arr() { return !!(C && C.lien() && C.lien().arr); }
+function msg(x) { return '<p class="msg" data-b="msg">' + x + (arr() ? ' Nous en reparlerons.</p>' : ' Nous en reparlerons au rendez-vous.</p>'); }
+function MSG() { return msg('Parlez-en à votre médecin avant tout effort intense.'); }
 function pSante() { var s = S(), q = function (k, t, x) { return '<div class="sa b" data-b="' + k + '"><p>' + esc(t) + '</p>' + un(k, NO, 'g2', t) + (x || '') + '</div>'; };
   return (mineur() ? '<p class="intro">Remplissez cette partie avec un de vos parents.</p>' : '') + '<p class="intro">' + esc('Un « oui » ne vous empêche pas de venir : il m’aide à vous orienter, vers un soin ou vers votre médecin, avant de charger l’entraînement.') + '</p>'
-    + q('coeur1', 'Un membre de votre famille est-il décédé subitement, avant 55 ans, d’une cause cardiaque ou inexpliquée ?', s.coeur1 === 'oui' ? MSG : '')
-    + q('coeur2', 'Avez-vous déjà eu, pendant un effort, une douleur dans la poitrine, des palpitations, un malaise ou un essoufflement anormal ?', s.coeur2 === 'oui' ? MSG : '')
+    + q('coeur1', 'Un membre de votre famille est-il décédé subitement, avant 55 ans, d’une cause cardiaque ou inexpliquée ?', s.coeur1 === 'oui' ? MSG() : '')
+    + q('coeur2', 'Avez-vous déjà eu, pendant un effort, une douleur dans la poitrine, des palpitations, un malaise ou un essoufflement anormal ?', s.coeur2 === 'oui' ? MSG() : '')
     + q('trait', 'Êtes-vous ' + acc('suivi', 'suivie') + ' pour une maladie, ou prenez-vous un traitement ?', s.trait === 'oui' ? '<div class="aj" data-b="trait-quoi">' + texte('traitQuoi', 'Laquelle, ou lequel ?', 'ex. tension, asthme, ou le nom du médicament') + '</div>' : '')
     + (!aucun() || geneEncore() ? q('ains', 'Prenez-vous des anti-inflammatoires (ibuprofène…) avant ou pendant le sport ?') : '') + (mineur() ? q('grandi', 'Avez-vous beaucoup grandi ces six derniers mois ?') : '')
     + (soixante() ? '<div class="sa b" data-b="chute"><p>' + esc('Êtes-vous ' + acc('tombé', 'tombée') + ' ces 12 derniers mois ?') + '</p>' + un('chute', T.chute, 'g3', 'Chutes') + '</div>' : '')
@@ -248,12 +250,12 @@ function pCourses() { var s = S(), h = b('tps', l('Avez-vous couru une course ch
   return h + (s.courses.length < 6 ? plusB('courses', plusCourse()) : ''); }
 function matos() { var m = aLaMaison(); return !m && !coureur() && !rando() ? [] : (m ? T.materielMaison : []).concat(rando() || trail() ? ['batons'] : [], T.materielDehors); }
 function pFin() { var s = S(), M = matos();
-  return b('suiviPar', l('Qui vous suit déjà ?', 'sport, blessure ou maladie') + des('suiviPar', T.suiviLien.map(function (c) { return [c, femme() && T.suiviFemme[c] || mot(T.suivi, c)]; }), {excl: 'personne', nom: 'Qui vous suit déjà ?'}))
+  return b('suiviPar', l('Qui vous suit déjà ?', 'sport, blessure ou maladie') + des('suiviPar', (arr() ? T.suiviArrivee.codes : T.suiviLien).map(function (c) { return [c, arr() && c !== 'codes' && T.suiviArrivee[c] || femme() && T.suiviFemme[c] || mot(T.suivi, c)]; }), {excl: 'personne', nom: 'Qui vous suit déjà ?'}))
     + (mineur() ? '' : b('travail', l('Votre travail se fait surtout…', 'plusieurs possibles') + des('travail', T.travail, {excl: 'aucun', nom: 'Votre travail'})))
     + (M.length ? b('mat', l('Chez vous ou tout près, vous avez…', 'plusieurs possibles') + des('mat', M.map(function (c) { return [c, mot(T.materiel, c)]; }), {nom: 'Matériel', fin: '<button type="button" class="o" data-ath="autre-mat" aria-pressed="' + !!s.matAjout + '">Autre…</button>'}) + (s.matAjout ? '<div class="aj">' + texte('matAutre', 'Autre matériel', 'Lequel ?') + '</div>' : '')) : '')
     + b('autre', l('Autre chose que je devrais savoir ?', 'facultatif') + long('autre', 'Autre chose', 'vacances, déplacements, ce que vous n’aimez pas faire')); }
-function pAccord() { var m = mineur(); return (m ? '<p class="intro">À lire avec un de vos parents.</p>' : '')
-  + b('accord', '<p style="margin:14px 0 14px">' + (m ? 'Mon parent et moi acceptons que mon kiné garde mes réponses et mes séances pour préparer et suivre mon programme.' : 'J’accepte que mon kiné garde mes réponses et mes séances pour préparer et suivre mon programme.') + '</p>' + un('accord', [['oui', m ? 'Nous acceptons' : 'J’accepte']], 'li', 'Accord')); }
+function pAccord() { var m = mineur(), q = arr() ? 'que le cabinet garde mon nom, mes réponses' : 'que mon kiné garde mes réponses'; return (m ? '<p class="intro">À lire avec un de vos parents.</p>' : '')
+  + b('accord', '<p style="margin:14px 0 14px">' + (m ? 'Mon parent et moi acceptons ' + q + ' et mes séances pour préparer et suivre mon programme.' : 'J’accepte ' + q + ' et mes séances pour préparer et suivre mon programme.') + '</p>' + un('accord', [['oui', m ? 'Nous acceptons' : 'J’accepte']], 'li', 'Accord')); }
 function fautBless() { var s = S(); if (!s.bless) return 'Répondez à la première question.'; if (s.bless === 'oui' && s.blesses.some(function (x) { return x.zone && !x.gene; })) return 'Dites si ça vous gêne encore.';
   if (s.bless === 'oui' && !s.blesses.some(function (x) { return x.zone; })) return 'Touchez où vous avez eu mal.'; if (!s.deja.length) return 'Dernière question : touchez une case, ou « Rien de tout ça ».';
   if (T.operable.some(function (k) { return aDeja(k) && !s.opere[k]; })) return 'Dites si vous avez été ' + acc('opéré', 'opérée') + '.';
@@ -275,10 +277,10 @@ function rang() { var L = parts(), k = Q().k, i, n = 0; for (i = 0; i < L.length
 function rempli(x) { return x.c.some(function (k) { return plein(S()[k]); }); }
 function htmlPartie() { var L = parts(), i = rang(), x = L[i], ed = x.faut || rempli(x); C.V.i = i; C.V.j = 0; Q().k = x.k;
   return '<div class="ath" data-partie="' + x.k + '"><div class="seg" aria-hidden="true">' + L.map(function (_, n) { return '<i' + (n <= i ? ' class="on"' : '') + '></i>'; }).join('') + '</div>'
-    + (i === 0 ? '<p class="intro" id="ath-quoi"><b>Avant notre premier rendez-vous</b> · environ 10 min, 10 parties au plus</p>' : '') + '<h1 class="q" tabindex="-1">' + esc(x.t) + '</h1>'
-    + (i === 0 ? '<p class="intro">' + esc('Pour préparer votre bilan et votre plan. Une réponse courte suffit ; laissez vide ce que vous ne savez pas. N’écrivez pas votre nom dans vos réponses.') + '</p>' : '')
+    + (i === 0 && !arr() ? '<p class="intro" id="ath-quoi"><b>Avant notre premier rendez-vous</b> · environ 10 min, 10 parties au plus</p>' : '') + '<h1 class="q" tabindex="-1">' + esc(x.t) + '</h1>'
+    + (i === 0 ? '<p class="intro">' + esc(arr() ? 'Pour préparer votre bilan et votre programme. Une réponse courte suffit ; laissez vide ce que vous ne savez pas.' : 'Pour préparer votre bilan et votre plan. Une réponse courte suffit ; laissez vide ce que vous ne savez pas. N’écrivez pas votre nom dans vos réponses.') + '</p>' : '')
     + x.f() + (U.manque ? '<p class="manque" role="alert">' + esc(U.manque) + '</p>' : '') + (i === 0 ? '<p class="petit" id="ath-garde">Vos réponses restent sur ce téléphone, même après l’envoi, jusqu’à ce que vous les effaciez.</p>' : '') + '</div>'
-    + '<button type="button" class="btn' + (ed ? '' : ' ath-passer') + '" id="ath-suivant" data-ath="suivant">' + (ed ? 'Suivant' : 'Passer cette partie') + '</button>' + (i ? '<button class="btn lien" data-act="ath-retour">Partie précédente</button>' : ''); }
+    + '<button type="button" class="btn' + (ed ? '' : ' ath-passer') + '" id="ath-suivant" data-ath="suivant">' + (ed ? 'Suivant' : 'Passer cette partie') + '</button>' + (i || arr() ? '<button class="btn lien" data-act="ath-retour">Partie précédente</button>' : ''); }
 function rdv() { var s = S(), A = [opereRecent() ? 'le compte rendu de votre opération' : '', a(s.suiviPar, 'coach') || a(s.suiviPar, 'appli') || (!habitue() && s.progr === 'encours') ? 'le programme que vous suivez' : '', geneEncore() ? 'vos examens (radio, IRM), si vous en avez' : ''].filter(Boolean);
   return 'Pour votre rendez-vous : ' + (un1(/fauteuil|handi/i) ? 'tenue de sport' : 'short et chaussures de sport') + ' ; ' + (aucun() || RA.test(nom(princ())) ? 'pas de gros effort' : equipe() ? 'ni match ni grosse séance' : coureur() ? 'ni course ni grosse séance' : 'pas de grosse séance') + ' dans les 48 heures avant.' + (A.length ? ' Apportez ' + (A.length > 2 ? A.slice(0, -1).join(', ') + ' et ' + A[A.length - 1] : A.join(' et ')) + '.' : ''); }
 function htmlFin() { return '<h1>Merci, c’est presque terminé</h1><p id="ath-rdv">' + esc(rdv()) + '</p><button class="btn" data-act="envoi">Envoyer à mon kiné</button><button class="btn lien" data-act="ath-retour">Partie précédente</button>'; }
@@ -372,6 +374,6 @@ function maj() { var bt = document.getElementById('ath-suivant'), x = parts()[ra
 function apres() { if (!ici()) return; var x = parts()[rang()].k, meme = U.k === x, vus = {}; [].forEach.call(C.app.querySelectorAll('[data-b]'), function (e) { var id = e.dataset.b; if (meme && !U.vus[id] && !(e.parentElement.closest('.entre'))) e.classList.add('entre'); vus[id] = 1; }); U.vus = vus; U.k = x; }
 var api = {monter: monter, html: htmlPartie, fin: htmlFin, repere: function () { return 'partie ' + (rang() + 1) + ' sur ' + parts().length; }, partie: function () { return parts()[rang()].k; },
   aller: function (k) { U.manque = ''; Q().k = k; }, retour: function () { top(); U.manque = ''; if (C.V.ecran !== 'fin') { var i = rang(); if (i) Q().k = parts()[i - 1].k; } else { var L = parts(); Q().k = L[L.length - 1].k; } C.V.ecran = 'ath'; C.sauver(); },
-  manque: manque, apres: apres, objet: function () { return {v: 3, du: duree(), r: rendu()}; }, commence: function (st) { return !!(st && st.qa && st.qa.S && plein(st.qa.S)); }, parties: function () { return parts().map(function (x) { return x.t; }); }, rdv: rdv};
+  manque: manque, premiere: function () { return rang() === 0; }, debut: function () { U.manque = ''; Q().k = parts()[0].k; C.sauver(); }, apres: apres, objet: function () { return {v: 3, du: duree(), r: rendu()}; }, commence: function (st) { return !!(st && st.qa && st.qa.S && plein(st.qa.S)); }, parties: function () { return parts().map(function (x) { return x.t; }); }, rdv: rdv};
 return api;
 })();
