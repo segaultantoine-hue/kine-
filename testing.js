@@ -22,7 +22,10 @@ const memeLieu=(id,c,lieux,c2)=>(LIEU[id]||[]).some(z=>lieux.includes(z)&&(AXIAL
 // Épaule luxée ou instable (plan, ou antécédent) : une amplitude se note et ne s'étire pas, et aucun exercice d'office ne met le bras levé tourné en dehors.
 const instable=(per,c)=>!!per.instable&&(per.instable==='x'||!c||per.instable===c),ARME=/à la porte|90\/90 à l'élastique|open book|quatre pattes|back squat|développé couché/i;
 // L'exercice : celui de son plan (phase en cours, sinon une phase d'avant). Sur l'articulation soignée, ou opérée depuis moins d'un an, rien d'autre ; ailleurs, l'exercice d'office du test.
-const exosDe=(id,c,liste,per)=>{const R=per.reeduc||per.vise,p=R&&R.exos&&R.exos[id];if(p&&p.length)return p.slice(0,2);if(R&&memeLieu(id,c,R.lieux||[],R.cote))return [];
+// per.soins : ses autres problèmes encore en rééducation, d'où qu'on ouvre Testing (règle C, 24/12) ; sur leur articulation, les exercices de leur plan, rien d'autre.
+const soinsDe=(id,c,per)=>(per.soins||[]).filter(s=>memeLieu(id,c,s.lieux||[],s.cote));
+const exosDe=(id,c,liste,per)=>{const R=per.reeduc||per.vise,p=R&&R.exos&&R.exos[id];if(p&&p.length)return p.slice(0,2);if(per.reeduc&&memeLieu(id,c,R.lieux||[],R.cote))return [];
+ const so=soinsDe(id,c,per);if(so.length)return so.flatMap(s=>(s.exos||{})[id]||[]).slice(0,2);if(R&&memeLieu(id,c,R.lieux||[],R.cote))return [];
  return (liste||[]).filter(n=>!ARME.test(n)||!(EPAULE.includes(id)?instable(per,c):per.instable)).slice(0,2).map(n=>({nom:n}))};
 const LIEN={lev:['cuisses'],step:['cuisses'],mar:['équilibre'],sol:['mollets'],hr:['mollets'],isch:['arrière des cuisses'],isch2:['arrière des cuisses']};
 const nb=s=>{const x=parseFloat(String(s==null?'':s).replace(',','.').replace('−','-').trim());return isFinite(x)?x:null};
@@ -70,7 +73,7 @@ function un(id,ses,per){
   // l'écran ne demande pas où ça fait mal : ni lui ni la feuille ne nomment une articulation
   r.conseil=id==='slr'&&per.nerf?'Douleur dans la jambe : test neurologique, pas un étirement.':`Douleur${ou} pendant ce test : à examiner avant de charger.`;r.pourquoi='Test arrêté : il ne compte ni dans l’écart ni dans la comparaison.';
   r.personne=dl==null||dl>0?`${lu} : ce test a fait mal${ou}, on examine cette douleur avant d’aller plus loin.`:`${lu} : test arrêté, à reprendre ensemble.`;return r}
- const fin=()=>{const n=[];const a=r.hors.filter(h=>!h.compte);if(a.length)n.push(`${a.map(h=>fr(h.v,1)).join(' et ')} mis de côté : trop loin des autres essais.`);if(r.doute.length)n.push('Deux essais trop éloignés l’un de l’autre : refais-en un.');if(dl>0)n.push(`Douleur ${fr(dl,0)} sur 10 pendant le test.`);if(r.etat==='travail'&&!r.exos.length&&(t.exercices||[]).length)n.push(per.reeduc?'Son plan n’a pas d’exercice pour ce test : à choisir.':per.vise?'Opéré depuis moins d’un an : exercice à choisir.':'Épaule instable : exercice à choisir.');r.notes=n;return r};
+ const fin=()=>{const n=[];const a=r.hors.filter(h=>!h.compte);if(a.length)n.push(`${a.map(h=>fr(h.v,1)).join(' et ')} mis de côté : trop loin des autres essais.`);if(r.doute.length)n.push('Deux essais trop éloignés l’un de l’autre : refais-en un.');if(dl>0)n.push(`Douleur ${fr(dl,0)} sur 10 pendant le test.`);if(r.etat==='travail'&&!r.exos.length&&(t.exercices||[]).length)n.push(per.reeduc||soinsDe(id,r.cote,per).length?'Son plan n’a pas d’exercice pour ce test : à choisir.':per.vise?'Opéré depuis moins d’un an : exercice à choisir.':'Épaule instable : exercice à choisir.');r.notes=n;return r};
  let v,geste='';
  if(id==='sebt')return fin(Object.assign(r,sebt(t,S,per)));
  if(id==='shc'&&(per.ante||[]).includes('Entorse de cheville')&&v0&&(v0.G!=null||v0.D!=null)){const b=(per.reeduc||{}).cote||(per.coteAnte||{})['Entorse de cheville']||(v0.G!=null&&v0.D!=null?(v0.G>v0.D?'G':'D'):v0.G!=null?'G':'D');r.points=ago(id,v0,b,S)}
@@ -96,8 +99,9 @@ function un(id,ses,per){
  if(P){const m=['G','D','x'].map(c=>bouge(v[c],P[c])).concat(fe?[bouge(fe.f,lire(t,prev,'flexion').x),bouge(fe.e,lire(t,prev,'extension').x)]:[]).filter(x=>x!=null);if(m.length)r.evo=m.some(x=>x<0)?(m.some(x=>x>0)?'stable':'en baisse'):m.some(x=>x>0)?'en progrès':'stable'}
  const G=l37teContenu.geste,hors=()=>{if(per.genre!=='athlete'||!G.mobilite.includes(id))return false;const l=(per.sports||[]).flatMap(s=>G.par_famille[s]||['*']);if(!l.length||l.includes('*')||l.includes(id))return false;return !(per.ante||[]).some(a=>(G.ancienne_blessure[a]||[]).includes(id))};
  // une douleur notée pendant le test (3 sur 10 au plus) le fait passer devant, d'un demi-seuil
- const travail=(poids,pourquoi,c,suite)=>{Object.assign(r,{etat:'travail',cote:c||null,poids:Math.max(1,poids||1)+(dl>0?.5:0),pourquoi,conseil:t.travail||'',personne:c?phraseCote(t,c,suite):'',exos:exosDe(id,c,t.exercices,per)});
-  if(EPAULE.includes(id)&&instable(per,c))Object.assign(r,{etat:'note',conseil:'Épaule instable : noté, pas étiré.',exos:[]});
+ const travail=(poids,pourquoi,c,suite)=>{const m=c||(v.x!=null?'x':null);if(m&&P&&v[m]!=null&&P[m]!=null&&seuilE==null&&(inv?v[m]<P[m]:v[m]>P[m]))r.avantDit=fr(P[m],k)+cv;   /* pas d'erreur connue pour ce test : la valeur d'avant, sans dire « en progrès » */
+  if(m&&P&&v[m]!=null&&bouge(v[m],P[m])===1)r.mieux=`${m==='x'?'':` à ${m==='G'?'gauche':'droite'}`} : de ${fr(P[m],k)} à ${fr(v[m],k)}${cv}`;Object.assign(r,{etat:'travail',cote:c||null,poids:Math.max(1,poids||1)+(dl>0?.5:0),pourquoi,conseil:t.travail||'',personne:c?phraseCote(t,c,suite):'',exos:exosDe(id,c,t.exercices,per)});
+  if(EPAULE.includes(id)&&instable(per,c))Object.assign(r,{ecart:r.etat==='travail'&&v.G!=null&&v.D!=null,etat:'note',conseil:'Épaule instable : noté, pas étiré.',exos:[]});
   else if(hors())Object.assign(r,{etat:'note',conseil:'Hors du geste de son sport : noté, pas travaillé.'});return fin()};
  const bien=p=>{Object.assign(r,{etat:'ok',pourquoi:p,conseil:t.ok||''});return fin()};
  const gris=(p,refaire)=>{r.etat='gris';r.pourquoi=p||'';if(refaire)r.refaire=true;return fin()};
@@ -253,6 +257,7 @@ function vers(per, prenom){ const r = per.reeduc, a = per.avant, o = {g:G.indexO
  if (per.region) o.r = R.indexOf(per.region);
  if (r) o.re = fin([r.cote || '', cibles(r.cibles), (r.plus || {}).ago || 0, (r.plus || {}).lev || 0, ids(Object.keys(r.exos || {})), Object.keys(L37TE_LIEUX).find(k => L37TE_LIEUX[k].join() === (r.lieux || []).join()) || '']);
  if (per.vise) o.vi = [per.vise.cote, ids(Object.keys(per.vise.cibles || {})), (per.vise.lieux || []).join(','), per.vise.motif || ''];
+ if ((per.soins || []).length) o.so = per.soins.map(s => [s.cote || '', Object.keys(L37TE_LIEUX).find(k => L37TE_LIEUX[k].join() === (s.lieux || []).join()) || '', ids(Object.keys(s.exos || {}))]);
  if (per.avis) o.av = [per.avis.titre, per.avis.court, per.avis.bt, per.avis.genre]; if (per.norme) o.no = ['F', 'H'].map(s => (per.norme.lev || {})[s] || 0);
  if (a) { const v = {}; Object.keys(a.v).forEach(i => { const x = resume(i, a.v[i]); if (un(i) && x) v[un(i)] = x; }); if (Object.keys(v).length) o.d = fin([v, a.dernier ? ids(a.dernier.ids) : '', a.dernier ? ids(a.dernier.nums) : '', ids(a.revoir)]); }
  return o; }
@@ -263,6 +268,7 @@ function de(o){ const b = o.b || 0, per = {prenom:String(o.n || ''), genre:G[o.g
  if (per.genre === 'patient') per.region = R[o.r] || R[0];
  if (Array.isArray(o.re)) { const x = {}, p = {}; dIds(o.re[4]).forEach(i => { x[i] = [{nom:''}]; }); if (o.re[2]) p.ago = o.re[2]; if (o.re[3]) p.lev = o.re[3]; per.reeduc = {cote:o.re[0] || null, cibles:dCibles(o.re[1]), plus:p, exos:x, lieux:L37TE_LIEUX[o.re[5]] || []}; }
  if (Array.isArray(o.vi)) per.vise = {cote:o.vi[0], cibles:Object.fromEntries(dIds(o.vi[1]).map(i => [i, {pct:90}])), lieux:String(o.vi[2] || '').split(',').filter(Boolean), motif:String(o.vi[3] || '')};
+ if (Array.isArray(o.so)) per.soins = o.so.filter(Array.isArray).slice(0, 6).map(z => ({cote:z[0] === 'G' || z[0] === 'D' ? z[0] : null, lieux:L37TE_LIEUX[z[1]] || [], exos:Object.fromEntries(dIds(z[2]).map(i => [i, [{nom:''}]]))}));
  if (Array.isArray(o.av)) per.avis = {titre:String(o.av[0] || ''), court:String(o.av[1] || ''), bt:String(o.av[2] || ''), genre:String(o.av[3] || '')};
  if (Array.isArray(o.no)) { const n = {}; if (o.no[0]) n.F = o.no[0]; if (o.no[1]) n.H = o.no[1]; per.norme = {lev:n}; }
  if (Array.isArray(o.d)) per.avant = {v:dSes(o.d[0]), dernier:o.d[1] ? {ids:dIds(o.d[1]), nums:dIds(o.d[2])} : null, revoir:dIds(o.d[3])};
@@ -332,7 +338,7 @@ function lireR(){const t=J.t,r=lecture(),p=J.per,prio=t.numsMain&&t.nums?t.nums:
  const l=r.l.filter(x=>x.etat!=='vide').map((x,n)=>[x,n]).sort((a,b)=>rang(a[0])-rang(b[0])||a[1]-b[1]).map(x=>x[0]);
  const lig=x=>{const n=prio.indexOf(x.id)+1,o=J.ouvert===x.id,pr=r.priorites.find(y=>y.id===x.id)||x,q=x.etat==='douleur',e=q?null:exo(n?pr:x.etat==='travail'?x:{}),c=q?'r':x.etat==='travail'?'a':x.etat==='ok'||x.etat==='progres'?'k2':x.etat==='note'?'note':'';
   return bt('l',x.id,'v'+(o?' o':''),`<span class="pt">${n?`<i class="n1${q?' r':''}">${n}</i>`:`<i class="${c}"></i>`}</span><b>${court(x.id)}</b><span${q?' class="r0"':''}>${x.valeur}</span><u>${o?'⌄':'›'}</u>`,` aria-expanded="${o}"`)+(o?`<div class="pv">${pr.conseil?`<p>${pr.conseil}</p>`:''}${[x.detail,x.pourquoi,der(x.id)&&!/dernière fois/.test(x.pourquoi||'')?`La dernière fois : ${der(x.id)}.`:''].concat(x.notes||[],!p.mineur&&!q?repere(x):'').filter(Boolean).map(s=>`<small>${s}</small>`).join('')}${e?`<small>Exercice : ${e.nom?esc(e.affiche)+(e.dose?', '+esc(e.dose):''):'celui de son plan'}</small>`:''}${q?'':`<div class="ex">${x.manque==='sexe'||t.sexeDe===x.id?chip('sexe','F','Femme',p.sexe==='F')+chip('sexe','H','Homme',p.sexe==='H'):''}${chip('num',x.id,'À travailler',!!n)}</div>`}</div>`:'')};
- const val=prio.filter(i=>l.some(x=>x.id===i)),dT=l.filter(x=>x.etat==='douleur').length,nT=val.filter(i=>(l.find(x=>x.id===i)||{}).etat!=='douleur').length,phr=[dT?mots(dT,'test')+' à examiner':'',nT?mots(nT,'point')+' à travailler':''].filter(Boolean).join(', ')||(l.length?'Rien à travailler':'Aucun test noté'),vides=ids().filter(i=>!l.some(x=>x.id===i)),mi=pause();
+ const val=prio.filter(i=>l.some(x=>x.id===i)),dT=l.filter(x=>x.etat==='douleur').length,nT=val.filter(i=>(l.find(x=>x.id===i)||{}).etat!=='douleur').length,phr=[dT?mots(dT,'test')+' à examiner':'',l.some(x=>x.ecart)?'Épaule instable, écart à examiner':'',nT?mots(nT,'point')+' à travailler':''].filter(Boolean).join(', ')||(l.length?'Rien à travailler':'Aucun test noté'),vides=ids().filter(i=>!l.some(x=>x.id===i)),mi=pause();
  return page(tete('Testing · '+(mi?'1re fois':'résultat'),100,1)+`<div class="z">${l.length?`<div class="c l">${l.map(lig).join('')}</div>`:''}<p class="fin">${phr}</p>${vides.length&&l.length?`<p class="p">Pas faits : ${liste(vides.map(i=>court(i).toLowerCase()))}.</p>`:''}${J.jour&&l.length?'<p class="p">Gardé dans sa fiche : il part avec « Renvoyer au Mac ».</p>':''}</div>`,J.jour?bt('fiche','','btn','Retour à sa fiche'):bt('renvoyer','','btn','Renvoyer au Mac',l.length?'':' disabled'))}
 
 const peint=haut=>{const z=app.querySelector('.z'),y=z?z.scrollTop:0;app.innerHTML=({choix,saisie,lire:lireR})[J.ecran]();const n=app.querySelector('.z');if(n)n.scrollTop=haut?0:y};

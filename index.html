@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<!-- Version 47 (3.7-test4 : un exercice au nom long, ajouté par le patient, revient au Mac en entier).
+<!-- Version 53 (3.7 : ce que le lien unique rend se lit aussi dans un KINÉ d'avant). -->
+<!-- Version 52 (3.7, AT-22 et AT-23, 24/12 : « J'ai mal » à 8 sur 10 et plus arrête et envoie vers le kiné ; genou, cheville, pied : un choc récent ; « appelez le 15 » visible sur un petit écran). -->
+<!-- Version 51 (3.7, AT-19 et AT-20 : sous une mise en garde, « J'ai mal » ne montre plus d'échelle ; tous les endroits touchés comptent). -->
+<!-- Version 50 (3.7, lot MT, Antoine le 24/12 : le mail, la taille et le poids). -->
+<!-- Version 49 (3.7, lot CQ, Antoine le 24/12 : l’endroit de la gêne se touche sur un schéma du corps, celui de l’appli ; la suite des questions en dépend). -->
+<!-- Version 48 (3.7-test5, lot 9 : la feuille de route de l’athlète, « J’ai mal », un mot à son kiné ; une question à poser en fin de questionnaire).
+Version 47 (3.7-test4 : un exercice au nom long, ajouté par le patient, revient au Mac en entier).
 Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même téléphone ; un navigateur qui ne garde rien le dit). Version 45 (3.7-test2, lot 8, Antoine le 24/12 : le lien unique des nouveaux clients, « Qui êtes-vous ? », le questionnaire, puis l’envoi par mail ou WhatsApp, chiffré pour le cabinet). -->
 <!-- Version 44 (3.7-test1, le 24/12 : une réponse à signaler, urines ou malaise : son message reste à l’écran jusqu’à « Suivant »). -->
 <!-- Version 43 (3.7-test1, le 24/12, page du réveil et grande page : hier et avant-hier se notent, un programme plus récent se dit, « Malade » et « Toute la semaine », le mot de la semaine, la gêne sans réponse, le questionnaire de l’athlète). -->
@@ -31,7 +37,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZZej7C0DpGlILP7c0fdt9b3u7D41l9OxHe+vzqndh2o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/ZbHOK2xV1wPlXYDAli3pB+iWK6Ihse3vRiHLI1fVoY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1278,6 +1284,42 @@ html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))
 .t11c-tt[aria-pressed=true] i{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
 .t11c-tt small{margin-left:auto;color:var(--gris)}
 .t11c-tt[aria-pressed=true] small{color:inherit}
+/* le corps à toucher : les couleurs du schéma de la page du praticien */
+:root{--cq-fond:#F8F9FA;--cq-img:.6;--cq-filtre:none;--cq-bord:#A7AFBA;--cq-lim:#9EA7B3;--cq-ici:#9B100E;--cq-deja:#8D99A9}
+@media (prefers-color-scheme:dark){:root{--cq-fond:#414A56;--cq-img:.27;--cq-filtre:invert(1) brightness(1.35);--cq-bord:#748090;--cq-lim:#9EA9B8;--cq-ici:#E0503C;--cq-deja:#8290A3}}
+.cq{margin:0 auto}
+.cq,.cq-w,.cq-f{transition-property:none}   /* « Réduire les animations » donne 10 ms de transition à tout : la hauteur serait lue trop tôt */
+/* le corps entier tient dans l'écran, sans descendre sous 300 px de large : téléphone court, téléphone couché, tablette */
+.cq{max-width:clamp(300px,calc((100vh - 206px)/1.286 + 6px),520px);max-width:clamp(300px,calc((100svh - 206px)/1.286 + 6px),520px)}
+.cq-pres.cq{max-width:460px}
+.cq-w{position:relative;display:flex;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.cq-f{position:relative;flex:none;height:100%;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.cq-s{display:block;width:100%;height:100%}
+.cq-fond{fill:var(--cq-fond)}
+.cq-img{opacity:var(--cq-img);filter:var(--cq-filtre)}
+.cq-lim{fill:none;stroke:var(--cq-lim);stroke-width:.7;stroke-opacity:.6;vector-effect:non-scaling-stroke}
+.cq-bord{fill:none;stroke:var(--cq-bord);stroke-width:.9;vector-effect:non-scaling-stroke}
+.cq-ici{fill:var(--cq-ici);fill-opacity:.62;stroke:var(--cq-ici);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cq-deja{fill:var(--cq-deja);fill-opacity:.8}
+.cq-pres .cq-f{border-radius:10px;background:var(--fond)}
+.cq-pres .cq-lim{stroke-width:1;stroke-opacity:.85}
+.cq-c{position:absolute;left:0;right:0;top:61.5%;display:flex;justify-content:space-between;pointer-events:none;font-size:14px;line-height:1.2;color:var(--gris);transition:opacity .12s}
+.cq-c i{font-style:normal}
+@media (max-width:350px){.cq-c{top:87%}}
+.cq-pres .cq-c{opacity:0}
+.cq-l{display:flex;font-size:14px;color:var(--gris);line-height:1.3;margin-top:4px}
+.cq-l span{flex:1;text-align:center}
+.ath .cq-t{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px;min-height:44px}
+.ath .k>.b:first-child>.cq-t:first-child{margin-top:-8px}
+.cq-t b{font-size:16px;font-weight:600;line-height:1.3}
+.ath .cq-t .lien{flex:none}
+.ath .cq-a{margin:2px 0 -10px}
+/* « Avant votre rendez-vous » : le corps dans une question seule */
+.pbc>.l:first-child{margin-top:4px}
+.pbc>.k:first-child{margin-top:0}
+.pbc>.k{padding-top:6px}
+.pbc .cq-t span{display:flex;gap:16px;flex:none}
+.pbc .y span{color:var(--accent);font-weight:600}
 </style>
 </head>
 <body>
@@ -1288,12 +1330,13 @@ html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))
 <script src="fiches.js"></script>
 <script src="questionnaires.js"></script>
 <script src="choix.js"></script>
+<script src="corpsq.js"></script>
 <script src="athlete.js"></script>
 <script>
 var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort, des vomissements ou une crise convulsive : urgences tout de suite, même plusieurs jours après le choc","une somnolence inhabituelle, de la confusion, du mal à parler ou à marcher droit : urgences tout de suite","une faiblesse ou des fourmis dans les bras ou les jambes, ou vous voyez double : urgences tout de suite"],"sciatique":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, ou un changement de la sexualité : urgences le jour même"],"spondylolyse":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir : urgences le jour même"],"ncb":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"cervicalgie":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"apophysite-genou":["une douleur brutale sur un saut, et le genou ne se tend plus tout seul : urgences"],"rhumatisme-inflammatoire":["un mal de tête nouveau, la mâchoire qui fait mal en mâchant, ou un trouble de la vue : voyez un médecin le jour même","de la fièvre, ou une seule articulation rouge, très chaude et très douloureuse : voyez un médecin le jour même","des mains plus maladroites, ou une marche moins sûre : voyez un médecin le jour même"],"mollet":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"ischios":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"quadriceps":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"coude-posterieur":["l’arrière du coude devient rouge et chaud, avec ou sans fièvre, ou il y a une plaie : voyez un médecin le jour même"],"aine":["une douleur de l’aine en marchant ou en sautant sur une jambe : arrêtez de courir et voyez un médecin sans attendre"],"prothese":["une douleur brutale de la hanche, la jambe plus courte ou tournée : urgences"]};
 (function () {
 'use strict';
-var VERSION_LECTEUR = 12;   /* 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
+var VERSION_LECTEUR = 13;   /* 3.7, lot 9 : 13 (la feuille de route de l'athlète, billet « r ») ; 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
 var app = document.getElementById('app');
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
 var auj = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
@@ -1335,6 +1378,7 @@ var Billet = (function () {
     if (t === 'choix') o.o = options(c.o); if (c.lg != null) o.lg = nb(c.lg, 1, 2000, true); return o; }
   function item(it) { objet(it); if (SORTES.indexOf(it.t) < 0) non('question'); var o = {t: it.t, q: txt(it.q, 1000)};
     if (it.f) o.f = 1; if (it.autre) o.autre = 1;
+    if (it.corps === 1) o.corps = 1; if (it.sb != null) o.sb = nb(it.sb, 0, 149, true); if (it.sq != null) o.sq = nb(it.sq, 1, 2, true); if (it.ag === 1) o.ag = 1; if (it.so === 1) o.so = 1; if (it.sx != null) o.sx = textes(it.sx, 13, 60);   /* 3.7, lot CQ */
     if (it.intro != null) o.intro = txt(it.intro, 4000); if (it.na != null) o.na = txt(it.na, 200); if (it.unite != null) o.unite = txt(it.unite, 30);
     if (it.a != null) o.a = textes(it.a, 2, 200); if (it.o != null) o.o = options(it.o);
     if (it.min != null) o.min = nb(it.min, -100000, 100000); if (it.max != null) o.max = nb(it.max, -100000, 100000);
@@ -1461,7 +1505,7 @@ var Billet = (function () {
     return o; }
   function sp2Ev(v) { objet(v); var o = {d: jour(v.d), n: txt(v.n, 80), so: v.so === 'j' ? 'j' : 'k'}; if (!o.n.trim()) non('vide'); if (v.cg != null) o.cg = txt(v.cg, 200); if (v.h != null && v.h !== '') o.h = sp2Heure(v.h); if (v.du != null) o.du = txt(v.du, 20); return o; }
   function lire(o) { objet(o); if (o.v !== 1) non('version'); var b = {v: 1, id: txt(o.id, 12), t: o.t};
-    if (!/^[A-Za-z0-9]{4,12}$/.test(b.id)) non('envoi'); if (['q', 's', 'g', 'f', 'p', 'c'].indexOf(o.t) < 0) non('sorte');
+    if (!/^[A-Za-z0-9]{4,12}$/.test(b.id)) non('envoi'); if (['q', 's', 'g', 'f', 'p', 'c', 'r'].indexOf(o.t) < 0) non('sorte');
     if (o.k != null && o.k !== '') { b.k = txt(o.k, 64); if (!/^[A-Za-z0-9_-]{16,64}$/.test(b.k)) non('clé'); }
     if (o.e != null) { b.e = txt(o.e, 40); if (!/^[A-Za-z0-9-]*$/.test(b.e)) non('repère'); }
     if (o.cab != null) b.cab = txt(o.cab, 200);
@@ -1470,8 +1514,9 @@ var Billet = (function () {
     if (o.tel != null && o.tel !== '') b.tel = txt(o.tel, 40);
     if (o.lv != null) b.lv = nb(o.lv, 1, 99, true); if (o.nom != null) b.nom = txt(o.nom, 300); if (o.mot != null) b.mot = txt(o.mot, 2000);
     if (o.t === 'f') b.fi = fiche(o.fi);   /* 1.30-test12, GA-11 : la fiche conseil, à lire */
-    else if (o.t === 'q' && o.qa != null) { b.qa = l14Qa(o, non); b.q = [{n: 'Avant notre premier rendez-vous', c: '', it: []}]; }   /* 3.5.2-test9, lot 14 */
+    else if (o.t === 'q' && o.qa != null) { b.qa = l14Qa(o, non); if (o.cq === 1) b.cq = 1;   /* 3.7, lot CQ : l'appli lit l'endroit touché */ b.q = [{n: 'Avant notre premier rendez-vous', c: '', it: []}]; }   /* 3.5.2-test9, lot 14 */
     else if (o.t === 'q') { b.q = liste(o.q, 12).map(quest); if (!b.q.length) non('vide'); }
+    else if (o.t === 'r') b.at = 1;   /* 3.7, lot 9 : la feuille de route seule (fr, lue plus bas) */
     else if (o.t === 'c') b.jo = nb(o.jo, 1, 7, true) || 3;   /* 1.30-test12, GA-15 : le calendrier mictionnel, jo jours */
     else { if (o.t === 'g' && o.se != null) { b.se = liste(o.se, 28).map(seanceSem); if (!b.se.length) non('vide'); }   /* version 6 : la semaine d'un athlète, une séance par date */
       if (o.t === 'g' && b.se && o.ev != null) b.ev = liste(o.ev, 42).map(sp2Ev);   /* 2.1, lot S2 : le club et le match de la semaine */
@@ -1540,7 +1585,7 @@ function ouvrir() {
     if (+o.lv > VERSION_LECTEUR) { V.ecran = 'maj'; rendre(); return; }   /* un billet fait pour une page plus récente (avant le contrôle : ses champs peuvent être nouveaux) */
     E = Billet.lire(o); var der = lire('lecteur:dernier') || {};
     V.ficheSeule = E.t === 'f' && !!der.h && der.h !== h;   /* 1.30-test12, GA-11 : une fiche ne prend pas la place du programme gardé ; elle se rouvre par son lien */
-    var salleSeule = E.t === 'g' && !!der.h && der.h !== h && der.t !== 'g';   /* version 6, R6 : un billet de salle non plus ; il ne cède sa place qu'à un autre billet de salle */
+    var salleSeule = E.t === 'g' && !!der.h && der.h !== h && der.t !== 'g' && der.t !== 'r' || E.t === 'r' && der.t === 's' && der.h !== h;   /* 3.7, lot 9 : la feuille de route ne prend pas la place du programme de la maison ; version 6, R6 : un billet de salle non plus ; il ne cède sa place qu'à un autre billet de salle */
     if (!V.ficheSeule && !salleSeule) garder('lecteur:dernier', {h: h, le: auj(), t: E.t});
     ETAT = lire(cleEtat()); if (!etatOk(ETAT)) ETAT = {rep: [], fini: false, journal: [], montre: ''};
     l26e1Ouvrir(h);   /* 2.6, lot E1 */
@@ -1549,7 +1594,7 @@ function ouvrir() {
     if (E.t === 's' && E.ac && E.ac.g) crsFusion();   /* 2.2-test6 : la course guidée du billet, fusionnée par g.d */
     if (E.t === 'g' && E.lv >= 3) { E.cgSem = E.cg; jourNeuf(); cabinet(); }   /* R3, puis « Finir sur son téléphone » */
     if (E.t === 'f' || E.t === 'p') V.ecran = E.t === 'f' ? 'fiche' : 'entretien';   /* 1.30-test12, GA-11 et GA-27 : à lire, sans rien à noter ni à envoyer */
-    else if (E.t === 'q') { V.ecran = ETAT.fini ? 'fin' : 'accueil'; } else if (E.t === 'g') V.ecran = E.lv >= 3 && E.se ? 'semaine' : ETAT.fini ? 'fin' : E.lv >= 3 ? 'salle3' : 'salle'; else if (E.t === 'c') V.ecran = 'cal'; else V.ecran = 'seance';
+    else if (E.t === 'q') { V.ecran = ETAT.fini ? 'fin' : 'accueil'; } else if (E.t === 'g') V.ecran = E.lv >= 3 && E.se ? 'semaine' : ETAT.fini ? 'fin' : E.lv >= 3 ? 'salle3' : 'salle'; else if (E.t === 'c') V.ecran = 'cal'; else if (E.t === 'r') V.ecran = 'route'; else V.ecran = 'seance';
     rendre();
   }).catch(function (e) { E = null; ETAT = null; if (e && e.refus) { refuser(); return; } V.ecran = e && e.message === 'ancien' ? 'ancien' : 'illisible'; rendre(); });
 }
@@ -1589,6 +1634,7 @@ function ecranQuestion() { var q = quest(), it = item(), v = repDe()[V.j], h = '
     h += '<div class="ancres"><span>' + (enMin ? '' : '0 · ') + esc((it.a || [])[0] || '') + '</span><span>' + esc((it.a || [])[1] || '') + (enMin ? '' : ' · 10') + '</span></div><div class="ech">';
     for (var n = 0; n <= 10; n++) h += '<button data-act="rep" data-v="' + n + '" aria-pressed="' + (v === n) + '">' + (mn.length === 2 && mn[0] && mn[1] ? Math.round(+mn[0][1] + (+mn[1][1] - +mn[0][1]) * n / 10) : n) + '</button>';
     h += '</div>' + (it.na ? '<div class="choix" style="margin-top:8px"><button data-act="rep" data-v="na" aria-pressed="' + (v === 'na') + '">' + esc(it.na) + '</button></div>' : ''); }
+  else if (it.t === 'choix' && pbcPeut(it)) h += ecranCorps(it, v);   /* 3.7, lot CQ */
   else if (it.t === 'choix') h += '<div class="choix">' + (it.o || []).map(function (o) { return '<button data-act="rep" data-v="' + esc(o[0]) + '" aria-pressed="' + (v != null && String(v) === String(o[0])) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
   else if (it.t === 'nombre') { var mi = it.min != null ? +it.min : 0, ma = it.max != null ? +it.max : 100, mil = mi < 0 && ma === -mi && ma <= 10, cur = ma - mi >= 50 && !mil;   /* un curseur pour les échelles de 0 à 100, un champ pour un petit nombre (des jours) */
     if (!mil && !cur && Array.isArray(it.a) && it.a.length === 2) h += '<div class="ancres"><span>' + mi + ' · ' + esc(it.a[0]) + '</span><span>' + esc(it.a[1]) + ' · ' + ma + '</span></div>';
@@ -5267,7 +5313,9 @@ l286tCorps = (function (f) { return function (o, b) { var r = f.apply(this, argu
 /* ===== 3.5.2-test9, lot 14 : le questionnaire de l'athlète (athlete.js : une partie par écran). Le lien porte qa (v, g, m, gr) et aucune question ; les
    réponses vivent dans ETAT.qa et partent nommées, en codes, dans le retour qa (format 11). Puis la saisie de tous les questionnaires : la barre au-dessus du
    clavier, « Passer » qui devient « Suivant » dès la première réponse, la touche Retour qui passe au champ suivant. ===== */
-var L14 = window.AthQ ? window.AthQ.monter({etat: function () { return ETAT; }, lien: function () { return E; }, V: V, app: app, auj: auj, reduit: REDUIT, sauver: function () { return sauver(); }, rendre: function () { rendre(); }}) : null;
+/* 3.7-test5, AT-17 : le dernier questionnaire terminé du même dossier, encore sur ce téléphone */
+function l37atPasse() { if (!E || !E.e) return null; var m = null; clesLecteur().forEach(function (k) { var o = k === cleEtat() ? null : lire(k), q = o && o.qa; if (q && o.fini && q.e === E.e && q.S && dateOk(o.finLe) && (!m || o.finLe > m.d)) m = {S: q.S, d: o.finLe}; }); return m ? {S: m.S, le: dLongue(m.d)} : null; }
+var L14 = window.AthQ ? window.AthQ.monter({etat: function () { return ETAT; }, lien: function () { return E; }, passe: l37atPasse, V: V, app: app, auj: auj, reduit: REDUIT, sauver: function () { return sauver(); }, rendre: function () { rendre(); }}) : null;
 function l14Qa(o, non) { var q = o.qa; if (!q || typeof q !== 'object' || Array.isArray(q) || o.q != null || (q.v !== 2 && q.v !== 3) || (q.g !== 'F' && q.g !== 'H') || (q.m != null && q.m !== 1) || (q.gr != null && (q.gr !== 1 || q.g !== 'F' || q.m === 1)) || (q.so != null && (q.so !== 1 || q.m === 1))) non('athlète');
   Object.keys(q).forEach(function (k) { if (['v', 'g', 'm', 'gr', 'so'].indexOf(k) < 0) non('athlète'); });
   if (!L14) { V.l286tMaj = true; throw new Error('maj'); }   /* la page neuve servie avec un fichier manquant */
@@ -5643,6 +5691,266 @@ rendre = (function (f) { return function () {
 function l37qrBandeau() { var c = document.getElementById('l26e1-cab'), x = document.getElementById('l26e1-ctx'); if (c) c.textContent = 'Votre projet sportif'; if (x) x.textContent = ''; }
 (function () { var st = document.createElement('style'); st.textContent = '.l37qr-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.l37qr-3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.l37qr-c{display:block;font-size:14px;color:var(--gris)}.l37qr-c>span{display:block;margin:0 0 4px}.l37qr-c .f.c{width:100%}.l37qr-s{margin-top:24px}.l37qr-s .o{min-height:48px}#l37qr-mot{resize:vertical}@media(max-width:350px){.l37qr-2{grid-template-columns:1fr}}'; document.head.appendChild(st); })();
 /* ===== fin du lot 8 de la 3.7 (page du patient) ===== */
+/* ===== 3.7, lot 9 (l37fr) : la feuille de route de l'athlète sur son téléphone, page version 13. Le billet porte fr (l37frCorps au Mac : le but, les étapes, ce qu'il y a à
+   faire, les points, ce qui retient le programme, la règle de douleur), avec la semaine (t 'g') ou seul (t 'r'). Ce qui est coché et répondu reste d'un lien à l'autre,
+   sous « lecteur:route:<repère> ». « J'ai mal », une étape, le lendemain d'une course, la fin des trois mois : un mot tout prêt, à relire, part sous la clé qp (chiffré comme
+   le reste). Les textes de sécurité sont ceux de la feuille (L37EN_TX au Mac ; le contrôle compare). ===== */
+var L37FR_TX = {coeur: 'Douleur dans la poitrine, malaise, essoufflement inhabituel : arrêtez et appelez le 15.',
+  dos: 'Mal de dos avec du mal à uriner ou à se retenir, la zone de la selle endormie, ou une jambe qui faiblit : urgences, le jour même.',
+  cou: 'Mal de cou avec un bras ou une jambe qui faiblit, ou une marche maladroite : urgences, le jour même.',
+  tete: ['Maux de tête, vertiges, vision trouble pendant l’effort : arrêtez, et parlez-en à votre médecin.', 'Mal de tête qui s’aggrave, vomissements, somnolence, confusion : urgences.'],
+  acc: 'Des fuites ou une sensation de pesanteur : dites-le à la personne qui suit votre périnée.',
+  gross: ['Vous pouvez parler pendant l’effort : c’est la bonne intensité.', 'Saignement, perte de liquide, contractions douloureuses et régulières, essoufflement qui ne passe pas au repos, douleur dans la poitrine, malaise qui persiste : arrêtez et consultez sans attendre.'],
+  os2: 'Une douleur sur l’os au repos ou la nuit : parlez-en à votre médecin, sans attendre.'};
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0.apply(this, arguments), x = o && o.fr; if (x == null || (o.t !== 'r' && o.t !== 'g')) { if (o && o.t === 'r') l37frNon(); return b; }
+  if (typeof x !== 'object' || Array.isArray(x)) l37frNon();
+  var c = function (v, n) { if (typeof v !== 'string' || v.length > n) l37frNon(); return v; }, l = function (v, m, n) { if (!Array.isArray(v) || v.length > m) l37frNon(); return v.map(function (y) { return c(y, n); }); }, d = function (v) { if (!dateOk(v)) l37frNon(); return v; };
+  var r = {le: d(x.le), b: c(x.b || '', 240), md: 'fotg'.indexOf(x.md) >= 0 && String(x.md).length === 1 ? x.md : 'f', j: []};
+  if (!Array.isArray(x.j) || x.j.length > 8) l37frNon(); x.j.forEach(function (y) { if (!Array.isArray(y)) l37frNon(); r.j.push({t: c(y[0], 80), d: y[1] ? d(y[1]) : '', s: c(y[2] || '', 60), un: y[3] === 1}); });
+  if (x.f != null) r.f = l(x.f, 10, 200); if (x.p != null) r.p = l(x.p, 2, 200); if (x.at != null) r.at = c(x.at, 120); if ('samu'.indexOf(x.n) >= 0 && String(x.n).length === 1) r.n = x.n; if (x.dx === 1 || x.dx === 2) r.dx = x.dx;
+  ['co', 'ds', 'cu', 'ac', 'fe'].forEach(function (k) { if (x[k] === 1) r[k] = 1; }); if (x.ou != null) r.ou = c(x.ou, 80); r.rq = /^c?f?j?$/.test(x.rq || '') ? x.rq || '' : ''; if (x.s1 != null) r.s1 = d(x.s1); if (/^[0-6]{1,7}$/.test(x.js || '')) r.js = x.js;
+  if (Array.isArray(x.ap)) r.ap = {n: c(x.ap[0], 80), d: d(x.ap[1]), sp: x.ap[2] === 1}; if (Array.isArray(x.nb) && x.nb.every(function (n) { return typeof n === 'number' && n >= 0 && n < 1000; })) r.nb = [Math.round(x.nb[0]), Math.round(x.nb[1])];
+  b.fr = r; return b; }; })();
+function l37frNon() { var e = new Error('feuille de route'); e.refus = true; throw e; }
+/* --- ce que la page garde : r {fr : la dernière feuille reçue, f : ce qui est coché, x : les réponses, par moment ; br : le mot en cours} --- */
+var l37frCle = function () { return 'lecteur:route:' + (E && E.e || ''); };
+function l37frR() { var k = l37frCle(); if (!V.frR || V.frRk !== k) { var o = lire(k); V.frRk = k; V.frR = o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } var r = V.frR; ['f', 'x'].forEach(function (c) { if (!r[c] || typeof r[c] !== 'object') r[c] = {}; }); return r; }
+function l37frGarder() { if (V.frR) garder(l37frCle(), V.frR); }
+function l37fr() { if (!E || !ETAT || !E.e || (E.t !== 'r' && !(E.t === 'g' && E.se))) return null; var r = l37frR(), f = E.fr;
+  if (f) { var vieux = r.fr && r.fr.le === f.le ? r.fr : null; if (vieux && !f.f && !f.p) { if (vieux.f) f.f = vieux.f; if (vieux.p) f.p = vieux.p; }   /* un QR code court ne porte ni les points ni les choses à faire */
+    if (JSON.stringify(r.fr) !== JSON.stringify(f)) { r.fr = f; l37frGarder(); } return f; }
+  f = r.fr; return f && dateOk(f.le) && Array.isArray(f.j) && ecartJours(f.le, auj()) <= 130 ? f : null; }
+/* --- les mots --- */
+function l37frT(s) { return esc(String(s || '')).replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d)|k?m(?![a-zà-ÿ])|kg)/g, '$1\u00a0'); }
+var l37frJm = function (d) { var x = dateDe(d); return (x.getDate() === 1 ? '1er' : x.getDate()) + ' ' + MOIS[x.getMonth()]; };
+var l37frCarte = function (t, h, id) { return '<section class="carte l37fr-c"' + (id ? ' id="' + id + '"' : '') + '>' + (t ? '<h2>' + l37frT(t) + '</h2>' : '') + h + '</section>'; };
+function l37frChoix(k, l, v) { return '<div class="choix l37fr-n' + l.length + '" role="group">' + l.map(function (x, i) { return '<button data-act="fr-x" data-k="' + k + '" data-v="' + i + '" aria-pressed="' + (v === i) + '">' + l37frT(x) + '</button>'; }).join('') + '</div>'; }
+var l37frDoux = function (f) { return f.dx ? '<p class="l37fr-w">Sans effort intense, jusqu’à ' + (f.dx === 2 ? 'l’avis de la personne qui vous suit' : 'l’avis de votre médecin') + '.</p>' : ''; };
+/* --- le bandeau : l'objectif, le compte à rebours, les étapes --- */
+function l37frBande(f) { var t = auj(), a = f.ap, n = a ? ecartJours(t, a.d) : -1, c = n < 0 ? '' : n < 14 ? '<b>' + n + '</b> jour' + (n > 1 ? 's' : '') : '<b>' + Math.round(n / 7) + '</b> semaines', o = !!V.frO;
+  var pro = f.j.filter(function (x, i) { return i && x.d && x.d >= t; })[0] || (f.j.every(function (x) { return x.d; }) ? null : f.j.filter(function (x) { return !x.d; })[0]);
+  return '<section class="l37fr-b" id="l37fr-b">' + (f.b ? '<small>Votre objectif</small><div class="l37fr-o"><strong>' + l37frT(f.b) + '</strong>' + (c ? '<span>' + c + '</span>' : '') + '</div>' : '') + (f.j.length > 1 ? '<button data-act="fr-o" aria-expanded="' + o + '"><span>' + (pro && !o ? 'Prochaine étape : <b>' + l37frT(pro.t) + '</b>' : 'Vos étapes') + '</span><i aria-hidden="true">' + (o ? '▴' : '▾') + '</i></button>'
+    + (o ? '<ol>' + f.j.map(function (x, i) { return '<li class="' + (!i || (x.d && x.d < t) ? 'l37fr-p' : '') + '"><b>' + l37frT(!i && x.d < t ? 'Le départ' : x.t) + '</b><span>' + (x.un ? 'le ' + l37frJm(x.d) : l37frT(x.s)) + '</span></li>'; }).join('') + '</ol>' : '') : '') + '</section>'; }
+function l37frFaire(f) { var l = f.f || [], r = l37frR(); if (!l.length || ecartJours(f.le, auj()) > 42 || (!V.frTouche && l.every(function (x) { return r.f[x]; }))) return '';
+  return l37frCarte('D’ici la prochaine fois', l.map(function (x, i) { return '<button class="l37fr-k" data-act="fr-f" data-i="' + i + '" aria-pressed="' + !!r.f[x] + '"><i aria-hidden="true"></i><span>' + l37frT(x) + '</span></button>'; }).join(''), 'l37fr-faire'); }
+/* --- les moments : la première étape, la semaine d'une échéance, son lendemain, la fin des trois mois ; une réponse envoyée ne se redemande pas --- */
+function l37frMoments(f) { var t = auj(), r = l37frR(), h = '', un = f.j.filter(function (x) { return x.un; })[0], a = f.ap, y = function (k) { return r.x[k] || {}; };
+  var env = function (k, mot) { return '<button class="btn" data-act="fr-dire" data-k="' + k + '">' + mot + '</button>'; }, seul = !f.n || f.n === 'a' || f.n === 's';
+  if (a && t <= a.d && ecartJours(t, a.d) <= 6) h += l37frCarte(a.n, '<p class="l37fr-q">' + (a.d === t ? 'C’est aujourd’hui.' : maj1(dLongue(a.d))) + '</p>' + (f.dx ? l37frDoux(f) : f.at ? '<p class="l37fr-w">Pas encore d’effort intense : d’abord ' + l37frT(f.at) + '.</p>' : '<p>Semaine allégée : gardez de la marge.</p>'), 'l37fr-avant');
+  if (a) { var ka = 'a' + a.d, z = y(ka), n = ecartJours(a.d, t); if (n >= 1 && n <= 10 && !z.env) h += l37frCarte(a.n, '<p class="l37fr-q">Comment ça s’est passé ?</p>' + l37frChoix(ka + '.r', a.sp ? ['Fini', 'Arrêté avant', f.fe ? 'Pas partie' : 'Pas parti'] : ['Bien', 'Moyen', 'Pas pu le faire'], z.r)
+    + (a.sp && z.r === 0 ? '<label class="l37fr-l">Votre temps<input id="fr-temps" data-k="' + ka + '" maxlength="20" value="' + esc(z.temps || '') + '" placeholder="11 h 42"></label>' : '') + '<p class="l37fr-q">Une gêne ?</p>' + l37frChoix(ka + '.g', ['Non', 'Oui'], z.g) + (z.r == null ? '' : env(ka, 'Me l’envoyer')), 'l37fr-apres'); }
+  if (un && un.d) { var ke = 'e' + un.d, e = y(ke), m = ecartJours(un.d, t); if (m >= 0 && m <= 21 && !e.env) { var su = f.j[f.j.indexOf(un) + 1];
+    h += l37frCarte('', '<p class="l37fr-q">' + l37frT(un.t + ' : vous y êtes ?') + '</p>' + l37frChoix(ke + '.r', ['Oui', 'Presque', 'Pas encore'], e.r) + (e.r == null ? '' : '<p class="l37fr-v ' + (e.r ? 'o' : 'v') + '" role="status">' + (e.r ? 'Rien de grave : gardez le même rythme, on ajuste ensemble.' : 'Bravo.' + (su ? ' La suite : ' + l37frT(su.t) + '.' : '')).replace(/ :/g, '\u00a0:') + '</p>' + env(ke, seul ? 'Me l’écrire' : 'Me l’envoyer')), 'l37fr-etape'); } }
+  var j = ecartJours(f.le, t), kf = 'f' + f.le, s = y(kf); if (f.n && f.n !== 's' && j >= 90 && j <= 130 && !s.env) h += l37frCarte('Vos trois mois', (f.nb ? '<p><b>' + f.nb[0] + '</b> séance' + (f.nb[0] > 1 ? 's' : '') + ' faite' + (f.nb[0] > 1 ? 's' : '') + ' sur ' + f.nb[1] + '.</p>' : '') + '<p class="l37fr-q">Et maintenant ?</p>' + l37frChoix(kf + '.r', ['Continuer 3 mois', 'Refaire les tests', 'M’arrêter là'], s.r)
+    + (s.r == null ? '' : '<p class="l37fr-v v" role="status">' + ['Je vous prépare la suite et je vous écris.', 'Je vous propose un créneau.', 'C’est noté. Vos exercices restent sur cette page, et vous pouvez revenir quand vous voulez.'][s.r] + '</p>' + env(kf, 'Me l’envoyer')), 'l37fr-fin');
+  return h; }
+function l37frBas(f) { var pas = f.md === 't' || f.md === 'g'; return (f.n === 'm' ? '<button class="l37fr-r" data-act="fr-dire" data-k="m"><span>Votre point du mois<small>Comment ça se passe, en quelques mots</small></span><i aria-hidden="true">›</i></button>' : '')
+  + '<button class="btn sec l37fr-m" id="l37fr-mal" data-act="fr-mal">' + (pas ? 'Je ne me sens pas bien' : 'J’ai mal') + '</button><button class="l37fr-r" data-act="fr-dire" data-k="q"><span>Une question à votre kiné</span><i aria-hidden="true">›</i></button>'; }
+var l37frMerci = function () { if (!V.frMerci) return ''; V.frMerci = false; return '<p class="v6-msg" id="l37fr-ok" role="status">C’est envoyé. Merci.</p>'; };
+/* seule, sans séance prévue */
+function l37frEcran() { var f = l37fr(), J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'], js = (f.js || '').split('').map(function (i) { return J[+i]; }), t = auj(), pr = '';
+  if (f.n !== 's') pr = f.at ? '<p>Il arrive après ' + l37frT(f.at) + '.</p>' : (f.s1 && f.s1 >= t ? '<p>Première séance ' + dLongue(f.s1) + '.</p>' : js.length ? '<p>Vos jours : ' + (js.length > 1 ? js.slice(0, -1).join(', ') + ' et ' + js[js.length - 1] : js[0]) + '. Vos séances arrivent par un nouveau lien.</p>' : '<p>Première séance à fixer.</p>').replace(/ :/g, '\u00a0:') + l37frDoux(f);
+  return '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(t) + '</span></div>' + l37frMerci() + l37frBande(f) + l37frMoments(f) + l37frFaire(f) + (pr ? l37frCarte('Votre programme', pr, 'l37fr-prog') : l37frDoux(f)) + ((f.p || []).length ? l37frCarte(f.p.length > 1 ? 'Vos deux points' : 'Votre point', f.p.map(function (x) { return '<p>' + l37frT(x) + '</p>'; }).join(''), 'l37fr-pts') : '') + l37frBas(f); }
+/* en tête et au pied de « Vos séances » */
+ecranSemaine = (function (f0) { return function () { var h = f0.apply(this, arguments), f = l37fr(); if (!f) return h; var i = h.indexOf('<h1>'), p = '<button class="v6-pil" data-act="journal">', j = h.lastIndexOf(p); if (i < 0) return h; if (j < i) j = h.length;
+  return h.slice(0, i) + l37frMerci() + l37frBande(f) + l37frMoments(f) + h.slice(i, j) + l37frFaire(f) + (f.ap && auj() <= f.ap.d && ecartJours(auj(), f.ap.d) <= 6 ? '' : l37frDoux(f)) + l37frBas(f) + h.slice(j); }; })(ecranSemaine);
+/* --- « J'ai mal » : la même règle que sur la feuille --- */
+/* AT-19 : une mise en garde reste seule, sans échelle ni « Continuez » dessous ; AT-20 : tous les endroits touchés comptent, et la douleur connue aussi */
+var L37FR_AINE = 'Une douleur de l’aine en courant : arrêtez de courir et voyez un médecin sans attendre.';
+/* AT-23 : à 8 et plus, on arrête et on contacte son kiné ; genou, cheville, pied : après un choc, gonflé dans les 24 heures ou quatre pas impossibles, se faire examiner aujourd'hui */
+var L37FR_FORT = 8, L37FR_FORTE = 'Arrêtez l’activité et contactez votre kiné avant de reprendre. S’il ne répond pas aujourd’hui et que la douleur reste aussi forte, voyez un médecin.', L37FR_FORTE_OS = 'Une douleur sur l’os aussi forte, au repos ou la nuit : arrêtez l’activité et parlez-en à votre médecin, sans attendre.',
+  L37FR_CHOC = 'Arrêtez l’activité et faites-vous examiner aujourd’hui. Par un médecin si vous ne pouvez plus faire quatre pas ou si c’est très gonflé ; sinon, par un médecin ou votre kiné.', L37FR_CHOCQ = 'Depuis un choc ou une torsion récente : ça a gonflé dans les 24 heures, ou vous ne pouvez plus faire quatre pas ?';
+function l37frChoc(z) { return /genou|cheville|pied/.test(z || ''); }
+function l37frVerdict(md, a, O) { var v = l37frVerdict0(md, a, O); if (v && O && O.tr && a.t == null && !O.co && !O.ai && !(O.ch && a.c === 0) && !(a.n >= L37FR_FORT) && v[1] !== L37FR_TX.os2) return null; return v && v[0] !== 'r' && O && (O.ch && a.c == null || (O.ds || O.cu) && md !== 'o' && a.b == null) ? null : v; }
+function l37frVerdict0(md, a, O) { if (O && O.co) return ['r', L37FR_TX.coeur]; if (O && O.ai) return ['r', L37FR_AINE]; if (O && O.ch && a.c === 0) return ['r', 'Voyez un médecin aujourd’hui, et prévenez votre kiné. Ne massez pas ce mollet.']; if (O && O.tr && a.t === 0) return ['r', L37FR_CHOC]; if (a.n >= L37FR_FORT) return ['r', md === 'o' && a.r === 0 ? L37FR_FORTE_OS : L37FR_FORTE]; var n = a.n, m = a.m, x = 'Pour l’instant, ça va. Regardez demain matin.';
+  if (md === 'o') { if (a.r === 0) return ['r', L37FR_TX.os2]; if (n == null) return null; if (n > 2 || m === 1) return ['r', 'Arrêtez la séance. Reprenez au palier d’avant une fois la douleur partie, et dites-le-nous.']; if (a.r == null || m == null) return null; return ['v', m === 2 ? x : 'Continuez à cette dose.']; }
+  if (a.b === 0) return ['r', 'Réduisez la prochaine séance, sans tout arrêter, et dites-le-moi.']; if (n == null) return null; if (n > 5 || m === 1) return ['r', 'Réduisez la prochaine séance, sans tout arrêter. Si ça recommence deux séances de suite, écrivez-moi.']; if (m == null) return null;
+  if (n <= 2) return ['v', m === 2 ? x : 'Continuez.']; return ['o', 'Gardez la même dose, sans augmenter.' + (m === 2 ? ' Regardez demain matin.' : '')]; }
+var L37FR_MATIN = ['Oui', 'Non', 'Pas encore su'];
+/* où : la douleur connue du dossier (f.ou), sinon l'endroit touché sur le corps (lot CQ) ; la règle suit l'endroit. rq : c, coureur ; f, déjà une fracture de fatigue ; j, 18 ans ou moins.
+   Sans le dessin, la règle du dossier, comme avant */
+function l37frOu(f, a) { var dessin = typeof cqPeut === 'function' && cqPeut(), o = {md: f.md, ds: f.ds, cu: f.cu, pret: true}; if (f.md === 't' || f.md === 'g' || !dessin) return o; if (f.ou && a.l !== 1) { o.pret = a.l === 0; if (/jambe|mollet/.test(f.ou)) o.ch = 1; if (/poitrine/.test(f.ou)) o.co = 1; if (l37frChoc(f.ou)) o.tr = 1; if (/aine/.test(f.ou) && f.md === 'o' && /c/.test(f.rq || '')) o.ai = 1; return o; }
+  o = {md: 'f', corps: true, pret: false}; var L = a.p || [], a1 = function (c) { return (f.rq || '').indexOf(c) >= 0; }; if (!L.length) return o; o.pret = true; L.forEach(function (k) { var z = CorpsQ.region(k), t = o.md === 't'; if (l37frChoc(z)) o.tr = 1;
+  if (z === 'tete') o.md = 't'; else if (z === 'basdos' && a1('j')) { o.md = 'o'; o.ds = 1; } else if (z === 'cou') o.cu = 1; else if (z === 'hautdos' || z === 'basdos') o.ds = 1; else if (z === 'thorax') o.co = 1;
+  else if (/^dos:jambe_/.test(k)) { o.ch = 1; if (a1('f')) o.md = 'o'; }
+  else if ((a1('f') && ['hanche', 'cuisse', 'jambe', 'cheville', 'pied'].indexOf(z) >= 0) || (a1('c') && /^face:(hanche|jambe_int|jambe_ext|pied)_[gd]$/.test(k))) { o.md = 'o'; if (a1('c') && /^face:hanche_[gd]$/.test(k)) o.ai = 1; } if (t) o.md = 't'; });
+  return o; }
+function l37frCorpsQ(a) { cqDemander(); if (!CorpsQ.pret()) return l37frCarte('', cqAttente(420)); var x = a, pr = (a.p || []).length > 0 && !a.large, tr = pr && CorpsQ.tronc(CorpsQ.region(a.p[0]));
+  return '<div class="ath pbc"><div class="k">' + (pr ? '<div class="cq-t"><b>' + esc(tr ? CorpsQ.dit(x) : CorpsQ.nom(x.p)) + '</b><span>' + cqLien('fr-large', 'Changer') + '</span></div>' : '<p class="l">Touchez l’endroit</p>') + '<div data-frcorps></div>' + (!pr || tr || !CorpsQ.cote(a.p[0]) ? '' : cqCotes('fr-cote', x)) + '</div></div>'; }
+/* le même élément d'un redessin à l'autre, comme aux deux autres endroits */
+function l37frPoser() { var e = app.querySelector('[data-frcorps]'), a = V.frA; if (!e || !a) return; var pr = (a.p || []).length > 0 && !a.large, vu = (pr ? 'pres' : 'entier') + (a.cote || ''), st = {codes: CorpsQ.codes({p: a.p || [], cote: a.cote || ''}), de: pr ? 'pres' : 'entier', y: a.y};
+  if (a.moi) { e.parentNode.replaceChild(a.moi.boite, e); a.moi.maj(st, a.vu !== vu ? true : null); }
+  else { st.reduit = REDUIT; st.touche = function (k, pres, y) { if (!pres) { a.y = y; a.large = false; } a.p = a.p || []; a.cote = a.cote || ''; a.neuf = CorpsQ.geste(a, k, pres, a.neuf); V.garde = true; rendre(); }; a.moi = CorpsQ.creer(e, st); } a.vu = vu; }
+/* une mise en garde qui paraît sous la barre du bas se montre d'elle-même, une fois */
+function l37frVoirU() { var l = V.ecran === 'fr-mal' ? app.querySelectorAll('.l37fr-u, .l37fr-v.r') : [], c = [].map.call(l, function (e) { return e.textContent; }).join('|'), v = V.frVu || '', b = document.getElementById('l26e1-bas'), d; V.frVu = c; if (!c || c === v || !l.length) return;
+  d = l[l.length - 1].getBoundingClientRect().bottom + 12 - (b ? b.getBoundingClientRect().top : window.innerHeight); if (d > 0) window.scrollBy({top: d, behavior: REDUIT ? 'auto' : 'smooth'}); }
+A['fr-large'] = function () { if (V.frA) V.frA.large = true; V.garde = true; };
+A['fr-cote'] = function (el) { if (V.frA && (V.frA.p || []).length) CorpsQ.tourner(V.frA, el.dataset.v); V.garde = true; };
+function l37frDit(f, a) { var o = l37frOu(f, a), t = o.corps ? ((a.p || []).length ? CorpsQ.dit(a) : '') : a.l === 0 ? String(f.ou || '').replace(/^vo(tre|s) /, '') : ''; return t ? t.charAt(0).toLowerCase() + t.slice(1) : ''; }
+function l37frMal() { if (typeof cqDemander === 'function') cqDemander(); var f = l37fr(), a = V.frA = V.frA || {}, O = l37frOu(f, a), md = O.md, u = function (t) { return '<p class="l37fr-u">' + l37frT(t) + '</p>'; }, q = function (k, t, l) { return '<p class="l37fr-q">' + l37frT(t) + '</p>' + l37frChoix('mal.' + k, l, a[k]); }, X = L37FR_TX;
+  var h = '<h1>' + (f.md === 't' || f.md === 'g' ? 'Je ne me sens pas bien' : 'J’ai mal') + '</h1>' + (f.co && !O.co ? u(X.coeur) : ''); if (f.md !== 't' && f.md !== 'g' && f.ou && typeof cqPeut === 'function' && cqPeut()) h += l37frCarte('', q('l', 'C’est ' + f.ou + ' ?', ['Oui', 'Non, ailleurs'])); if (O.corps) h += l37frCorpsQ(a);
+  if (!O.pret) return h + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; var W = (O.ds ? u(X.dos) : '') + (O.cu ? u(X.cou) : '');
+  if (O.co || O.ai) return h + (O.co ? u(X.coeur) : '') + (O.ai ? u(L37FR_AINE) : '') + (md === 't' ? u(X.tete[1]) : '') + W + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; if (O.ch) { h += l37frCarte('', q('c', 'Le mollet est-il devenu chaud ou gonflé, sans coup ?', ['Oui', 'Non'])); if (a.c === 0) return h + '<p class="l37fr-v g r" id="l37fr-verdict" role="status">' + l37frT(l37frVerdict(md, a, O)[1]) + '</p><button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
+  if (O.tr && md !== 't' && md !== 'g') { h += l37frCarte('', q('t', L37FR_CHOCQ, ['Oui', 'Non'])); if (a.t === 0) return h + W + '<p class="l37fr-v g r" id="l37fr-verdict" role="status">' + l37frT(L37FR_CHOC) + '</p><button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
+  if (md === 't' || md === 'g') { var T = md === 't' ? X.tete : X.gross; h += u(T[1]) + W + l37frCarte('', '<p>' + l37frT(T[0]) + '</p>'); }
+  else { h += W + (f.ac ? l37frCarte('', '<p>' + l37frT(X.acc) + '</p>') : ''); var e = ''; for (var n = 0; n <= 10; n++) e += '<button data-act="fr-x" data-k="mal.n" data-v="' + n + '" aria-pressed="' + (a.n === n) + '">' + n + '</button>';
+    h += l37frCarte('', '<p class="l37fr-q">Au pire, pendant l’effort</p><div class="ech">' + e + '</div><p class="l37fr-01"><span>rien</span><span>insupportable</span></p>' + q('m', 'Partie, ou comme d’habitude, le lendemain matin ?', L37FR_MATIN) + (md === 'o' ? q('r', 'Mal au repos ou la nuit ?', ['Oui', 'Non']) : O.ds || O.cu ? q('b', 'Elle descend plus loin qu’avant, dans la jambe ou le bras ?', ['Oui', 'Non']) : '')); var v = l37frVerdict(md, a, O); if (v) h += '<p class="l37fr-v g ' + v[0] + '" id="l37fr-verdict" role="status">' + l37frT(v[1]) + '</p>'; }
+  return h + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
+/* --- le mot, tout prêt, à relire ; il part par la page d'envoi de tous les retours --- */
+function l37frMot(k) { var f = l37fr(), r = l37frR(), y = r.x[k] || {}, a = V.frA || {}, un = f.j.filter(function (x) { return x.un; })[0], A = f.ap || {};
+  if (k === 'q') return ''; if (k === 'm') return 'Mon point du mois : ';
+  if (k === 'mal') { if (f.md === 't' || f.md === 'g') return 'Je ne me sens pas bien : '; var O = l37frOu(f, a), ou = l37frDit(f, a), v = O.pret && O.md !== 't' ? l37frVerdict(O.md, a, O) : null, l = [ou ? 'J’ai mal : ' + ou + '.' : 'J’ai mal.']; if (O.ch && a.c != null) l.push(a.c ? 'Mollet ni chaud ni gonflé.' : 'Mollet chaud ou gonflé, sans coup.'); if (O.tr && O.md !== 't' && a.t != null) l.push(a.t ? 'Pas de choc suivi d’un gonflement, et je peux faire quatre pas.' : 'Depuis un choc ou une torsion : gonflé dans les 24 heures, ou quatre pas impossibles.'); if (a.n != null) l.push('Au pire ' + a.n + ' sur 10 pendant l’effort.'); if (a.m != null) l.push(['Partie le lendemain matin.', 'Encore là le lendemain matin.', 'Le lendemain matin, je ne sais pas encore.'][a.m]);
+    if (O.md === 'o' && a.r != null) l.push(a.r ? 'Pas de mal au repos ni la nuit.' : 'Mal aussi au repos ou la nuit.'); if ((O.ds || O.cu) && a.b != null) l.push(a.b ? 'Elle ne descend pas plus loin qu’avant.' : 'Elle descend plus loin qu’avant.'); if (v) l.push('Ma page a répondu : « ' + v[1].split('. ')[0].replace(/\.$/, '') + ' ».'); return l.join(' ') + ' '; }
+  if (k[0] === 'e') return un.t + ' : ' + ['oui, j’y suis', 'presque', 'pas encore'][y.r] + '. ';
+  if (k[0] === 'f') return 'Après mes trois mois : ' + ['je continue 3 mois', 'je voudrais refaire les tests', 'je m’arrête là'][y.r] + '. ';
+  return A.n + ' : ' + (A.sp ? ['fini' + (y.temps ? ' en ' + y.temps : ''), 'arrêté avant', f.fe ? 'pas partie' : 'pas parti'] : ['bien passé', 'moyen', 'pas pu le faire'])[y.r] + '.' + (y.g === 1 ? ' J’ai eu une gêne : ' : y.g === 0 ? ' Pas de gêne. ' : ' '); }
+function l37frEcrire() { var m = V.frM || {}; return '<h1>' + (m.k === 'q' ? 'Une question à votre kiné' : 'Votre message') + '</h1><p class="v6-sous">' + (m.k === 'q' ? 'Il la verra en ouvrant votre dossier.' : 'Relisez, ajoutez ce que vous voulez.') + '</p><textarea id="fr-mot" rows="6" maxlength="' + motQ() + '" aria-label="Votre message">' + esc(m.t || '') + '</textarea>' + (V.err ? '<p class="err" role="alert">' + esc(V.err) + '</p>' : '')
+  + '<p class="petit">Une urgence : appelez le 15. Ce message n’est pas lu tout de suite.</p><button class="btn" data-act="fr-envoi">Envoyer</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
+var l37frChez = function () { V.ecran = E.t === 'r' ? 'route' : 'semaine'; V.err = ''; V.frEnv = false; V.code = null; };
+A['fr-o'] = function () { V.frO = !V.frO; V.garde = true; };
+A['fr-f'] = function (el) { var f = l37fr(), r = l37frR(), x = (f.f || [])[+el.dataset.i]; if (!x) return; if (r.f[x]) delete r.f[x]; else r.f[x] = 1; V.frTouche = true; l37frGarder(); V.garde = true; };
+A['fr-x'] = function (el) { var k = el.dataset.k.split('.'), v = +el.dataset.v, r = l37frR(), o = k[0] === 'mal' ? (V.frA = V.frA || {}) : (r.x[k[0]] = r.x[k[0]] || {}); if (o[k[1]] === v) delete o[k[1]]; else o[k[1]] = v; if (k[0] !== 'mal') l37frGarder(); V.garde = true; };
+A['fr-mal'] = function () { V.frA = {}; V.ecran = 'fr-mal'; };
+A['fr-dire'] = function (el) { var k = el.dataset.k; V.frM = {k: k, t: l37frMot(k), h: Date.now()}; V.frM.t0 = V.frM.t; V.frDe = V.ecran; V.ecran = 'fr-mot'; V.err = ''; };
+A['fr-retour'] = function () { if (V.ecran === 'envoi') { V.ecran = 'fr-mot'; V.frEnv = false; return; } if (V.ecran === 'fr-mot' && V.frDe === 'fr-mal') { V.ecran = 'fr-mal'; V.err = ''; return; } l37frChez(); };
+A['fr-envoi'] = function () { var m = V.frM; if (!m || !l31tQp(m.t, m.h)) { V.err = 'Écrivez d’abord votre message.'; return; } if (/^(Je ne me sens pas bien|Mon point du mois) :$/.test(m.t.replace(/\s+/g, ' ').trim())) { V.err = 'Ajoutez quelques mots.'; return; } V.err = ''; V.frEnv = true; V.l27aEnr = false; V.l30tEnv = ''; preparerEnvoi(); return true; };
+document.addEventListener('input', function (ev) { var t = ev.target; if (!t || !E || !ETAT) return; if (t.id === 'fr-mot' && V.frM) V.frM.t = t.value; if (t.id === 'fr-temps') { var r = l37frR(), k = t.dataset.k; (r.x[k] = r.x[k] || {}).temps = t.value.trim().slice(0, 20); l37frGarder(); } });
+/* ce qui part : le mot seul ; les séances gardées restent à envoyer */
+aEnvoyer = (function (f) { return function () { if (!V.frEnv || !V.frM || !E) return f.apply(this, arguments); V.t14src = []; V.t14prep = []; return [{e: E.e, t: E.t, lv: VERSION_LECTEUR, d: auj(), fr: 1, qp: l31tQp(V.frM.t, V.frM.h)}]; }; })(aEnvoyer);
+marquerRendu = (function (f) { return function () { if (!V.frEnv || !V.frM || !E) return f.apply(this, arguments); var r = l37frR(), k = V.frM.k; if (/^[aef]\d/.test(k)) { (r.x[k] = r.x[k] || {}).env = Date.now(); l37frGarder(); } if (E.ca === 1) setTimeout(l26e1EffacerCa, 1500); }; })(marquerRendu);
+objetMail = (function (f) { return function () { return V.frEnv && E ? 'Un message pour mon kiné · réf. ' + E.id : f.apply(this, arguments); }; })(objetMail);
+texteMessage = (function (f) { return function () { return V.frEnv && V.code ? 'Un message pour mon kiné (à ne pas modifier) : ' + V.code.code : f.apply(this, arguments); }; })(texteMessage);
+ecranEnvoi = (function (f) { return function () { var h = f.apply(this, arguments); return !V.frEnv || !V.code ? h : h.split(encodeURIComponent('Voici ma séance.')).join(encodeURIComponent('Voici mon message.')).replace('data-act="fin">Revenir', 'data-act="fr-retour">Revenir'); }; })(ecranEnvoi);
+effacer = (function (f) { return function (tout) { var k = E && E.e && !tout ? l37frCle() : '', r = f.apply(this, arguments); if (k) try { localStorage.removeItem(k); } catch (e) {} V.frR = null; V.frRk = ''; V.frM = null; V.frEnv = false; return r; }; })(effacer);
+ecranEffacer = (function (f) { return function () { var h = f.apply(this, arguments); return E && E.t === 'r' ? h.replace('votre séance et les séries notées, et le programme lui-même', 'votre feuille de route, ce que vous avez coché et vos réponses') : h; }; })(ecranEffacer);
+L26E1_RET.push('fr-retour'); L26E1_SANS_BAS.push('route');
+rendre = (function (f) { return function () { var e = V.ecran; if (e !== 'envoi' && e !== 'effacer') V.frEnv = false; if (!E || !ETAT || ['route', 'fr-mal', 'fr-mot'].indexOf(e) < 0) { var r = f.apply(this, arguments);
+    if (V.frEnv && e === 'envoi' && V.code) { var p = document.querySelector('#l30t-env p'), n = document.getElementById('l30t-reseau'); if (p) p.textContent = 'Votre message est parti ?'; if (n) n.textContent = 'Pas de réseau : revenez l’envoyer plus tard.'.replace(' :', '\u00a0:'); if (V.l30tEnv === 'oui') { l37frChez(); V.l30tEnv = ''; V.frMerci = true; rendre(); } } return r; }
+  if (!l37fr()) { V.ecran = 'refuse'; return f.apply(this, arguments); }
+  var g = V.garde, y = g ? window.scrollY : 0; V.garde = false; l4Classe(); app.innerHTML = (e === 'route' ? l37frEcran() + lienEffacer() : e === 'fr-mal' ? l37frMal() : l37frEcrire()); l25jPoser(); l26e1Habiller(g); window.scrollTo(0, y); apresRendu(); l37frPoser(); l37frVoirU(); }; })(rendre);
+(function () { var st = document.createElement('style'); st.textContent = '.l37fr-b{background:var(--accent);color:var(--onaccent);border-radius:10px;padding:16px;margin:12px 0}.l37fr-b small{font-size:14px;opacity:.8}.l37fr-o{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;margin-top:4px}.l37fr-o strong{font-size:18px;line-height:1.3;min-width:0;overflow-wrap:anywhere}.l37fr-o span{flex:none;text-align:center;font-size:12px;line-height:1.2}.l37fr-o span b{display:block;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}'
+  + '.l37fr-b>button{display:flex;width:100%;min-height:44px;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;padding:8px 0 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);background:none;color:inherit;font:inherit;font-size:16px;text-align:left}.l37fr-b>button i{font-style:normal}.l37fr-b ol{list-style:none;margin:8px 0 0;padding:0}.l37fr-b li{position:relative;padding:0 0 12px 24px;font-size:16px;line-height:1.3}.l37fr-b li:last-child{padding-bottom:0}.l37fr-b li:before{content:"";position:absolute;left:2px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}.l37fr-b li.l37fr-p:before{background:currentColor}.l37fr-b li b{display:block}.l37fr-b li span{font-size:14px;opacity:.8}'
+  + '.l37fr-c h2{margin:0 0 8px}.l37fr-c p{margin:0 0 8px;line-height:1.4}.l37fr-c>:last-child{margin-bottom:0}.l37fr-q{font-weight:600}.l37fr-c .choix{margin:0 0 12px}.l37fr-n2,.l37fr-n3{grid-template-columns:repeat(2,minmax(0,1fr))}.l37fr-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.choix.l37fr-n2 button,.choix.l37fr-n3 button{text-align:center;font-size:16px;padding:8px 4px;min-height:48px;line-height:1.2}'
+  + '.l37fr-k{display:flex;gap:12px;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;line-height:1.35}.l37fr-k i{flex:none;width:22px;height:22px;border:2px solid var(--l3);border-radius:6px;box-sizing:border-box;position:relative}.l37fr-k[aria-pressed=true]{background:none!important;color:inherit!important}.l37fr-k[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}.l37fr-k[aria-pressed=true] i:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--carte);border-width:0 2px 2px 0;transform:rotate(45deg)}.l37fr-k[aria-pressed=true] span{color:var(--gris)}'
+  + '.l37fr-w,.l37fr-v,.l37fr-u{border-radius:10px;padding:12px;margin:12px 0;line-height:1.4}.l37fr-w,.l37fr-v.o{background:var(--watchbg)}.l37fr-v.v{background:var(--wash)}.l37fr-u,.l37fr-v.r{background:var(--alertbg)}.l37fr-u{font-weight:600}.l37fr-v.g{font-size:18px;font-weight:600}.l37fr-01{display:flex;justify-content:space-between;font-size:14px;color:var(--gris);margin:4px 0 12px!important}.l37fr-l{display:block;font-size:14px;color:var(--gris);margin:0 0 12px}.l37fr-l input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:18px}'
+  + '.l37fr-r{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:12px;border:0;border-top:1px solid var(--filet);background:none;color:inherit;font:inherit;padding:8px 2px;text-align:left}.l37fr-r small{display:block;font-size:14px;color:var(--gris)}.l37fr-r i{font-style:normal;color:var(--gris)}.btn.sec.l37fr-m{margin:16px 0 8px}#fr-mot{width:100%;min-height:160px}'; document.head.appendChild(st); })();
+/* ===== fin du lot 9 de la 3.7 (page du patient) ===== */
+/* ===== 3.7, lot CQ (page du patient) : l'endroit de la gêne se touche sur le schéma du corps, celui de l'appli (Antoine, 24/12 : « ca serais plus simple qu'elle
+   puisse cliqué (appuyer sur telephone) sur l'endroit ou elle a des gène »). Trois endroits : « Vos blessures » (athlete.js), « Où avez-vous mal ? » d'« Avant
+   votre rendez-vous », et « Ailleurs » d'une gêne en séance. Le module est corpsq.js, le dessin corps-q.js.
+   Le dessin n'est demandé que si une question en a besoin ; sa place est gardée pendant qu'il arrive (cq-att). Pas venu : la liste ou le champ d'avant. ===== */
+function cqPeut() { return typeof CorpsQ !== 'undefined' && (CorpsQ.pret() || CorpsQ.attend()); }
+function cqFini() { if (!app.querySelector('.cq-att')) return; if (V.ecran === 'salle3') prendre3(); if (E && E.qa) { L14.redessiner(); return; } V.garde = true; rendre(); }
+function cqDemander() { if (typeof CorpsQ !== 'undefined') CorpsQ.charger(cqFini); }
+function cqAttente(h) { return '<div class="cq-att" style="min-height:' + h + 'px"></div>'; }
+function cqCotes(act, x) { return '<p class="l">Côté</p><div class="p"><div class="g3" role="group" aria-label="Côté">' + [['G', 'Gauche'], ['D', 'Droit'], ['2', 'Les deux']].map(function (c) { return '<button type="button" class="o" data-act="' + act + '" data-v="' + c[0] + '" aria-pressed="' + (x.cote === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</div></div>'; }
+function cqLien(act, t, plus) { return '<button type="button" class="lien" data-act="' + act + '"' + (plus || '') + '>' + t + '</button>'; }
+/* le corps se voit d'un coup : la page descend juste ce qu'il faut, ou remonte quand ce qui précède s'est replié ; repere (la question) reste visible */
+function cqVoir(sel, repere) { var e = app.querySelector(sel); if (!e) return; var r = e.getBoundingClientRect(), f = r.top + (parseFloat(e.style.minHeight) || r.height), d = Math.min(Math.max(f - (window.innerHeight - 96), 0), r.top - 110), t = repere && app.querySelector(repere), b = app.querySelector('.l26e1-h');
+  if (t) d = Math.min(d, t.getBoundingClientRect().top - (b ? b.getBoundingClientRect().bottom : 50) - 8); if (d) window.scrollBy({top: d, behavior: REDUIT ? 'auto' : 'smooth'}); }
+/* --- « Avant votre rendez-vous » : la question du billet qui porte corps:1 (posé par l'appli) se répond sur le dessin ; six endroits au plus. La réponse vaut
+   {l: [{p: [codes], cote}]} ; par la liste, elle reste celle d'avant (un mot). sb : « De quel côté ? » ne se pose pas quand l'endroit vient du corps. Ce qui n'est
+   qu'à l'écran (V.pbc) repart de zéro quand les réponses changent de mains : un autre lien dans le même onglet, ou tout effacé --- */
+function pbcPeut(it) { return !!(it && it.corps && cqPeut()); }
+function pbcLieux(v) { return v && typeof v === 'object' && Array.isArray(v.l) ? v.l : []; }
+/* ce que lisent les questions à condition : les régions de la liste d'avant, « plusieurs » dès deux ; pour les urines et les selles, « fesse », et « jambes » (les deux) */
+function pbcMots(v) { var L = [], fesse = false, c = '', n; pbcLieux(v).forEach(function (x) { x.p.forEach(function (k) { var r = CorpsQ.appli(CorpsQ.region(k)); if (r && L.indexOf(r) < 0) L.push(r); if (CorpsQ.base(k) === 'fesse') fesse = true; });
+    CorpsQ.codes(x).forEach(function (k) { if (CorpsQ.region(k) === 'jambe') c += CorpsQ.cote(k); }); });
+  n = L.length; if (n > 1) L.push('plusieurs'); if (fesse) L.push('fesse'); if (/G/.test(c) && /D/.test(c)) L.push('jambes'); return L; }
+function pbcU() { var c = V.i + '.' + V.j, v = repDe()[V.j], L = pbcLieux(v); if (!V.pbc || V.pbc.c !== c || V.pbc.e !== ETAT || V.pbc.i > L.length) V.pbc = {c: c, e: ETAT, i: Math.max(0, L.length - 1), de: L.length ? 'pres' : 'entier', y: null, liste: typeof v === 'string' && v !== ''}; return V.pbc; }
+function ecranCorps(it, v) { var u = pbcU(), L = pbcLieux(v), x = L[u.i], pr = u.de === 'pres' && !!x, h = '';
+  if (u.liste) return '<div class="choix">' + (it.o || []).map(function (o) { return '<button data-act="rep" data-v="' + esc(o[0]) + '" aria-pressed="' + (v === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div><div class="ath"><p class="cq-a">' + cqLien('pbc-corps', 'Montrer sur le corps') + '</p></div>';
+  if (!CorpsQ.pret()) return cqAttente(420); var tronc = pr && CorpsQ.tronc(CorpsQ.region(x.p[0]));
+  if (pr) h = '<div class="k"><div class="cq-t"><b>' + esc(tronc ? CorpsQ.dit(x) : CorpsQ.nom(x.p)) + '</b><span>' + cqLien('pbc-tout', 'Changer') + (L.length > 1 ? cqLien('pbc-moins', 'Retirer') : '') + '</span></div><div data-pbc></div>'
+    + (tronc || !CorpsQ.cote(x.p[0]) ? '' : cqCotes('pbc-cote', x)) + '</div>';
+  else h = '<p class="l">Touchez l’endroit</p><div data-pbc></div>' + (L.length ? '' : '<p class="cq-a">' + cqLien('pbc-liste', 'Choisir dans une liste') + '</p>');
+  h += L.map(function (y, i) { return i === u.i && (pr || L.length === 1) ? '' : '<button type="button" class="y plus" data-act="pbc-ouvrir" data-i="' + i + '"><b>' + esc(CorpsQ.dit(y)) + '</b><span>Modifier</span></button>'; }).join('');
+  if (pr && L.length < 6) h += '<button type="button" class="ath-plus" data-act="pbc-plus">Un autre endroit</button>';
+  return '<div class="ath pbc">' + h + '</div>'; }
+/* le dessin reste le même élément d'un redessin à l'autre : il garde son image et son mouvement. Tout ce qui est rouge fait mal ; le premier code règle le cadre */
+function pbcPoser() { var e = app.querySelector('[data-pbc]'); if (!e) { if (V.pbc) V.pbc.moi = null; return; } var u = pbcU(), L = pbcLieux(repDe()[V.j]), x = L[u.i], pr = u.de === 'pres' && !!x, vu = (pr ? 'pres' : 'entier') + u.i + (x ? x.cote : '');
+  var st = {codes: L.reduce(function (M, y, i) { return i === u.i ? M : M.concat(CorpsQ.codes(y)); }, x ? CorpsQ.codes(x) : []), de: pr ? 'pres' : 'entier', y: u.y};
+  if (u.moi) { e.parentNode.replaceChild(u.moi.boite, e); u.moi.maj(st, u.vu !== vu ? true : null); }
+  else { st.reduit = REDUIT; st.touche = pbcTouche; u.moi = CorpsQ.creer(e, st); if (!pr) cqVoir('.pbc .cq', '.q'); } u.vu = vu; }
+function pbcTouche(k, pres, y) { var u = pbcU(), r = repDe(), L = pbcLieux(r[V.j]).slice(), deja = -1; if (!pres) { L.forEach(function (z, i) { if (i !== u.i && CorpsQ.codes(z).indexOf(k) >= 0) deja = i; }); u.y = y; u.de = 'pres'; }
+  if (deja >= 0) { u.i = deja; u.neuf = false; } else { var x = L[u.i] || {p: [], cote: ''}; u.neuf = CorpsQ.geste(x, k, pres, u.neuf); L[u.i] = x; r[V.j] = {l: L}; }
+  V.err = ''; sauver(); V.garde = true; rendre(); }
+A['pbc-tout'] = function () { pbcU().de = 'entier'; V.garde = true; rendre(); cqVoir('.pbc .cq', '.q'); return true; };
+A['pbc-plus'] = function () { var u = pbcU(); u.i = pbcLieux(repDe()[V.j]).length; u.de = 'entier'; u.y = null; V.garde = true; rendre(); cqVoir('.pbc .cq', '.q'); return true; };
+A['pbc-ouvrir'] = function (el) { var u = pbcU(); u.i = +el.dataset.i; u.de = 'pres'; u.y = null; u.neuf = false; V.garde = true; };
+A['pbc-moins'] = function () { var u = pbcU(), r = repDe(), L = pbcLieux(r[V.j]).slice(); L.splice(u.i, 1); r[V.j] = L.length ? {l: L} : null; u.i = Math.max(0, L.length - 1); u.y = null; u.de = L.length ? 'pres' : 'entier'; sauver(); V.garde = true; };
+A['pbc-cote'] = function (el) { var x = pbcLieux(repDe()[V.j])[pbcU().i]; if (x) CorpsQ.tourner(x, el.dataset.v); sauver(); V.garde = true; };
+A['pbc-liste'] = function () { var u = pbcU(); u.liste = true; repDe()[V.j] = null; sauver(); V.garde = true; };
+A['pbc-corps'] = function () { V.pbc = null; repDe()[V.j] = null; sauver(); V.garde = true; };
+/* --- l'endroit touché prépare la suite. Marques posées par l'appli sur les questions du billet, que les pages d'avant ignorent : sq (1 ou 2) la question que l'endroit
+   appelle (CorpsQ.suites) ; ag « Qu'est-ce qui augmente la douleur ? » en cases ; so ce qui la calme, avec les
+   cases de cette région ; sx les régions pour lesquelles la question ne sert pas --- */
+var PBC_MAX = 10;
+function pbcOu(i) { var q = E && E.q && E.q[i], n = -1; if (q) q.it.forEach(function (it, j) { if (it.corps) n = j; }); return typeof CorpsQ === 'undefined' ? -1 : n; }
+/* ce que dit la réponse à « Où avez-vous mal ? », touchée ou prise dans la liste : r, les régions de l'appli ; s, les questions qu'elles appellent */
+function pbcDit(i) { var j = pbcOu(i), v = j < 0 ? null : (ETAT.rep[i] || [])[j], L = pbcLieux(v); if (L.length) return {r: CorpsQ.sens(L).r, s: CorpsQ.suites(L)};
+  return typeof v === 'string' && v && v !== 'plusieurs' ? {r: [v], s: ['genou', 'epaule', 'pied'].indexOf(v) >= 0 ? [v] : []} : {r: [], s: []}; }
+function pbcGarde(it, v) { return Array.isArray(v) ? v.filter(function (x) { return Array.isArray(x) || it.o.some(function (o) { return o[0] === x; }); }) : v; }
+function pbcPreparer() { if (!E || E.t !== 'q' || !ETAT || !Array.isArray(E.q)) return; E.q.forEach(function (q, i) { if (pbcOu(i) < 0) return; var d = pbcDit(i), r = ETAT.rep[i] = ETAT.rep[i] || [], m = ETAT.pbq = ETAT.pbq || {};
+  q.it.forEach(function (it, j) { var v = r[j], k, x, L;
+    if (it.sq && (k = d.s[it.sq - 1])) { x = CorpsQ.suite(k); ['t', 'q', 'o', 'ex', 'al', 'msg'].forEach(function (c) { if (x[c] == null) delete it[c]; else it[c] = x[c]; }); if (m[i + '.' + j] !== k) { r[j] = null; m[i + '.' + j] = k; } }
+    if (it.ag) { it.q0 = it.q0 || it.q; L = CorpsQ.agg(d.r).slice(0, PBC_MAX); if (L.length && (typeof v !== 'string' || !v)) { it.t = 'multi'; it.q = it.q0 + ' Plusieurs réponses possibles.'; it.o = L.concat([['rien', 'Rien de précis']]); it.ex = ['rien']; it.autre = 1; r[j] = pbcGarde(it, v); }
+      else { it.t = 'texte'; it.q = it.q0; if (Array.isArray(v)) r[j] = v.filter(Array.isArray).map(function (y) { return y[1]; })[0] || null; } }
+    if (it.so) { it.o0 = it.o0 || it.o; L = CorpsQ.soul(d.r).filter(function (o) { return !it.o0.some(function (y) { return y[0] === o[0]; }); }); it.o = it.o0.filter(function (o) { return o[0] !== 'rien'; }).concat(L, it.o0.filter(function (o) { return o[0] === 'rien'; })); r[j] = pbcGarde(it, v); } }); }); }
+t11dVue = (function (f) { return function (i, j) { var q = E && E.q && E.q[i], it = q && q.it[j], r = ETAT.rep[i] || [], d; if (it && it.sq) return pbcDit(i).s.length >= it.sq; if (it && it.sx && (d = pbcDit(i).r).length && d.every(function (k) { return it.sx.indexOf(k) >= 0; })) return false;
+  if (it && it.sb != null && pbcLieux(r[it.sb]).length) return false;
+  if (it && it.si && pbcLieux(r[it.si[0]]).length) { var m = pbcMots(r[it.si[0]]); return it.si[1].some(function (x) { return m.indexOf(x) >= 0; }); } return f.apply(this, arguments); }; })(t11dVue);
+/* le compte : ce qui se posera encore, d'après ce qui est déjà répondu ; une question dont la condition n'est pas encore passée compte */
+function pbcCompte(ii, jj) { var n = 0; E.q.forEach(function (q, i) { q.it.forEach(function (it, j) { if (ii != null && (i > ii || (i === ii && j >= jj))) return; var passe = !it.si || i < V.i || (i === V.i && it.si[0] < V.j) || !vide1((ETAT.rep[i] || [])[it.si[0]]); if (passe || it.sq ? t11dVue(i, j) : true) n++; }); }); return n; }
+function pbcIci() { return !!(E && E.t === 'q' && ETAT && Array.isArray(E.q) && E.q.some(function (q, i) { return pbcOu(i) >= 0; })); }
+total = (function (f) { return function () { return pbcIci() ? pbcCompte() : f.apply(this, arguments); }; })(total);
+rang = (function (f) { return function () { return pbcIci() ? pbcCompte(V.i, V.j) : f.apply(this, arguments); }; })(rang);
+rendre = (function (f) { return function () { if (E && ((E.qa && E.cq) || pbcIci())) cqDemander(); pbcPreparer(); return f.apply(this, arguments); }; })(rendre);
+/* un message sous une question à cases ; et les réponses relues : les endroits en mots, les cases avec leurs mots, la date du début en clair (elle s'y lisait « 2026-11-02 ») */
+t11dMessage = (function (f) { return function (it, v) { if (!Array.isArray(v)) return f.apply(this, arguments); var k = it && Array.isArray(it.al) ? v.filter(function (x) { return it.al.indexOf(x) >= 0; })[0] : null; return k ? f.call(this, it, k) : ''; }; })(t11dMessage);
+t34RepTxt = (function (f) { return function (it, v) { if (pbcLieux(v).length) return pbcLieux(v).map(CorpsQ.dit).join(' ; '); if (it && it.t === 'groupe' && Array.isArray(v)) return f.call(this, it, v.map(function (x) { return dateOk(x) ? dLongue(x).replace(/^\S+ /, '') + ' ' + x.slice(0, 4) : x; })); if (!it || it.t !== 'multi' || !Array.isArray(v) || !v.length) return f.apply(this, arguments);
+  return v.map(function (x) { if (Array.isArray(x)) return x[1] || ''; var o = (it.o || []).filter(function (y) { return y[0] === x; })[0]; return o ? o[1] : ''; }).filter(Boolean).join(' · ') || 'Répondu'; }; })(t34RepTxt);
+/* ce qui part : les endroits touchés, un paquet de codes par lieu ; une question appelée par l'endroit dit laquelle */
+t11dRendu = (function (f) { return function (i, j, v) { var it = E.q[i] && E.q[i].it[j]; if (it && it.sq) return t11dVue(i, j) && !vide1(v) ? [pbcDit(i).s[it.sq - 1]].concat(v) : null; return t11dVue(i, j) && pbcLieux(v).length ? pbcLieux(v).map(function (x) { return CorpsQ.codes(x); }) : f.apply(this, arguments); }; })(t11dRendu);
+/* --- « Une gêne ? Oui », « Où ? », « Ailleurs » : le corps à la place du champ à taper, à la maison (la clé est le numéro de l'exercice) et en salle (« s »). Ce qui part
+   ne change pas : « Ailleurs : mollet, à gauche », 49 signes au plus après « Ailleurs : ». Un seul corps ouvert à la fois (V.ailc) ; les autres se replient en mots --- */
+var AILC = {};   /* {t : ce que le lieu disait, x : le lieu, de : « entier », « pres » ou « dit » (une ligne relue : ses mots seuls)} ; jamais gardé : le texte l'est */
+function ailcU(c, t) { var u = AILC[c]; if (!u || u.t !== t) u = AILC[c] = {t: t, x: {p: [], cote: ''}, de: t ? 'dit' : 'entier', y: null}; return u; }
+function ailcTexte(o) { o = String(o || ''); return o.indexOf(L27A_AIL + ' : ') === 0 ? o.slice(L27A_AIL.length + 3) : ''; }
+function ailcHtml(c, t) { var u = ailcU(c, t), x = u.x, ici = V.ailc === c, i = ' data-c="' + c + '"', pr = u.de === 'pres' && x.p.length > 0, tronc = pr && CorpsQ.tronc(CorpsQ.region(x.p[0])), h;
+  if (!CorpsQ.pret()) h = cqAttente(300);
+  else if (!ici || u.de === 'dit') h = t ? '<div class="cq-t"><b>' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</b><span>' + cqLien('ailc-tout', 'Changer', i) + '</span></div>' : '<p class="cq-a">' + cqLien('ailc-tout', 'Montrer sur le corps', i) + '</p>';
+  else h = (pr ? '<div class="cq-t"><b>' + esc(tronc ? CorpsQ.dit(x) : CorpsQ.nom(x.p)) + '</b><span>' + cqLien('ailc-tout', 'Changer', i) + '</span></div>' : '<p class="l">Touchez l’endroit</p>') + '<div data-ailc="' + c + '"></div>' + (!pr || tronc || !CorpsQ.cote(x.p[0]) ? '' : cqCotes('ailc-cote', x));
+  return '<div class="ath pbc ailc" id="' + (c === 's' ? 'ailc-s' : 'l28t-ail-' + c) + '"><div class="k">' + h + '</div></div>'; }
+/* le texte part tel que le champ l'aurait gardé */
+function ailcEcrire(c) { var u = AILC[c], o = CorpsQ.court(u.x, 49); u.t = o.charAt(0).toLowerCase() + o.slice(1); o = L27A_AIL + ' : ' + u.t; if (c === 's') { prendre3(); var v = brouillon3(); if (v) v.o = o; } else l28tObj(brouillon(), 'l28tO')[+c] = o; sauver(); V.garde = true; }
+function ailcTouche(c, k, pres, y) { var u = AILC[c]; if (!u) return; if (!pres) { u.y = y; u.de = 'pres'; } u.neuf = CorpsQ.geste(u.x, k, pres, u.neuf); ailcEcrire(c); rendre(); }
+function ailcPoser() { var e = app.querySelector('[data-ailc]'); if (!e) return; var c = e.dataset.ailc, u = AILC[c], pr = u.de === 'pres' && u.x.p.length > 0, vu = (pr ? 'pres' : 'entier') + u.x.cote, st = {codes: CorpsQ.codes(u.x), de: pr ? 'pres' : 'entier', y: u.y};
+  if (u.moi) { e.parentNode.replaceChild(u.moi.boite, e); u.moi.maj(st, u.vu !== vu ? true : null); } else { st.reduit = REDUIT; st.touche = function (k, pres, y) { ailcTouche(c, k, pres, y); }; u.moi = CorpsQ.creer(e, st); } u.vu = vu; }
+/* « Voyez un médecin aujourd’hui » se lit toujours : sous cinq cases, sur un petit téléphone, la barre du bas le cachait. Une fois, quand il paraît */
+function pbcMsg() { var m = document.getElementById('t11d-msg'), c = m ? V.i + '.' + V.j : '', b = document.getElementById('l26e1-bas'), d; if (c === (V.pbcM || '') && V.pbcE === ETAT) return; V.pbcM = c; V.pbcE = ETAT; if (!m) return;
+  d = m.getBoundingClientRect().bottom + 12 - (b ? b.getBoundingClientRect().top : window.innerHeight); if (d > 0) window.scrollBy({top: d, behavior: REDUIT ? 'auto' : 'smooth'}); }
+apresRendu = (function (f) { return function () { pbcPoser(); ailcPoser(); pbcMsg(); return f.apply(this, arguments); }; })(apresRendu);
+l28tOu = (function (f) { return function (b, i) { var h = f.apply(this, arguments); cqDemander(); return cqPeut() ? h.replace(/<input class="l27a-ail l28t-ail"[^>]*>/, function () { return ailcHtml(String(i), ailcTexte(l28tObj(b, 'l28tO')[i])); }) : h; }; })(l28tOu);
+l4Ou = (function (f) { return function (v) { var h = f.apply(this, arguments); if (!h) return h; cqDemander(); return cqPeut() ? h.replace(/<input class="l27a-ail" id="l27a-ail"[^>]*>/, function () { return ailcHtml('s', ailcTexte(v.o)); }) : h; }; })(l4Ou);
+/* « Combien ? » reste sous le corps ; la ligne courte d'une gêne reprise d'une série à l'autre l'enlève, comme le champ */
+t34Gene = (function (f) { return function (q) { return f.call(this, function (s) { return (s === '#l27a-ail' && q('#ailc-s')) || q(s); }); }; })(t34Gene);
+l36gsHabiller = (function (f) { return function () { var r = f.apply(this, arguments), x = document.getElementById('l36gs') && document.getElementById('ailc-s'); if (x) x.parentNode.removeChild(x); return r; }; })(l36gsHabiller);
+function ailcOuvrir(c) { V.ailc = c; delete AILC[c]; setTimeout(function () { cqVoir('.ailc .cq'); }, 0); }
+A['ailc-tout'] = function (el) { var c = el.dataset.c, u = AILC[c]; V.ailc = c; if (u) { u.de = 'entier'; if (!u.x.p.length) u.y = null; } if (c === 's') prendre3(); V.garde = true; setTimeout(function () { cqVoir('.ailc .cq'); }, 0); };
+A['ailc-cote'] = function (el) { var c = V.ailc, u = AILC[c]; if (!u) return; CorpsQ.tourner(u.x, el.dataset.v); ailcEcrire(c); };
+A['l28t-mail'] = (function (f) { return function (el) { var r = f.apply(this, arguments); ailcOuvrir(String(+el.dataset.i)); return r; }; })(A['l28t-mail']);
+A['l27a-ail'] = (function (f) { return function () { var r = f.apply(this, arguments); ailcOuvrir('s'); return r; }; })(A['l27a-ail']);
+/* ===== fin du lot CQ de la 3.7 (page du patient) ===== */
+/* ===== 3.7, lot MT (page du patient) : le mail se demande pour de bon sur « Qui êtes-vous ? », et se passe d'un geste (Antoine, 24/12 : « je voudrasi récupéré les info
+   mail et taille poids »). « Commencer » sans mail le rappelle une fois ; « Continuer sans mail » (qui.sm) ne le redemande plus. ===== */
+var L37MT_MAIL = 'Il manque votre mail.';
+l37qrEcranQui = (function (f) { return function () { var h = f.apply(this, arguments).replace('<small>facultatif, pour recevoir votre programme</small>', '<small>pour recevoir votre programme</small>'), i;
+  if (V.err !== L37MT_MAIL) return h; i = h.indexOf('</button>', h.indexOf('data-act="l37qr-go"')) + 9; return h.slice(0, i) + '<button type="button" class="btn lien" data-act="l37mt-sans">Continuer sans mail</button>' + h.slice(i); }; })(l37qrEcranQui);
+A['l37qr-go'] = (function (f) { return function () { var q = l37qrQui(); if (l37qrManque() || String(q.mail || '').trim() || q.sm) return f.apply(this, arguments);
+  V.err = L37MT_MAIL; V.garde = true; setTimeout(function () { var m = app.querySelector('.l37qr .manque'); if (m) m.scrollIntoView({block: 'center'}); }, 0); }; })(A['l37qr-go']);
+A['l37mt-sans'] = function (el) { l37qrQui().sm = 1; V.err = ''; l37qrGarder(); return A['l37qr-go'](el); };
+/* ===== fin du lot MT de la 3.7 (page du patient) ===== */
 })();
 </script>
 </body>
