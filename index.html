@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- Version 43 (3.7-test1, le 24/12, page du réveil et grande page : hier et avant-hier se notent, un programme plus récent se dit, « Malade » et « Toute la semaine », le mot de la semaine, la gêne sans réponse, le questionnaire de l’athlète). -->
+<!-- Version 42 (3.6.2, lot RU, le 24/12 : la gêne à la maison dit quoi faire, la règle de l’os et celle de la douleur persistante, le mot jusqu’à 400 signes, le questionnaire de l’athlète). -->
+<!-- Version 41 (3.6.2, lot BQ, le 24/12 : « Trop douloureux aujourd’hui » puis « Terminer la séance » ouvre l’écran de fin, avec la douleur et le mot ; « Sans gêne » se tait quand une douleur est notée ; sans mémoire, « Séance notée » ; la note à un exercice tient sur un écran agrandi). -->
+<!-- Version 40 (3.6.2, lot BN, le 24/12 : une séance de salle finie et pas envoyée se rappelle à l’ouverture ; deux appuis de suite sur « Terminer la séance » n’en font qu’un). -->
+<!-- Version 39 (3.6.2, lot BL, le 24/12 : un lien de deux semaines a un point « Votre semaine » par semaine). -->
+<!-- Version 38 (3.6.2, lot AD, audit de la nuit du 23/12 : un exercice remplacé ne garde pas l’ancienne charge ; une journée cochée sans « Terminer la séance » n’est plus perdue). -->
 <!-- Version 37 (3.6.2, lot TC : une fiche qui contredit la dose ou la consigne se tait, le geste est dit en mots ; un programme déjà envoyé se corrige à l’ouverture). -->
 <!-- Version 36 (3.6.2, lot WA, Antoine le 23/12 : un code envoyé par WhatsApp se copie sans rien perdre). -->
 <!-- Version 35 (3.6.2, lot GP, Antoine le 23/12 : « Plus forte », choisi à une série, part au kiné). -->
@@ -22,7 +28,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3JH9NZvKoySmWUnRkX2cuZNpmgpQUftktX58gw/J6/w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ZrLzaPkS8+2UX/qBDun6IUrQ4uzhPfSowz10Ovl9HwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -317,6 +323,7 @@ input[type=number],input[type=text]{border:1px solid var(--filet);border-radius:
 .v6-nav .fl{width:44px;height:44px;border-radius:22px;border:1px solid var(--filet);background:var(--carte);font:inherit;font-size:28px;line-height:1;color:var(--encre);flex:none;padding:0}
 .v6-nav .fl:disabled{opacity:.3}
 .v6-nav.ci .ti{text-align:left}
+@media(max-width:270px){.v6-nav{flex-wrap:wrap}.v6-nav .ti{order:-1;flex:1 0 100%}.v6-rr.l26e1-jg{flex-wrap:wrap}.v6-rr.l26e1-jg>*{flex:1 0 30%}}
 .v6-file{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .v6-file i{font-style:normal;font-size:14px;padding:2px 8px;border-radius:999px;background:var(--wash);color:var(--gris)}
 .v6-file i.on{background:var(--accent);color:var(--onaccent);font-weight:600}
@@ -1216,6 +1223,7 @@ button:disabled,button[aria-disabled=true],.btn:disabled{opacity:.45!important;c
 .ath .ta .o{display:grid;place-items:center;width:100%;min-height:44px;padding:0}
 .ath .ta .o[aria-pressed=true]{background:var(--k)!important;border-color:var(--k)!important}
 .ath .ta .o[aria-pressed=true]::after{content:"";width:14px;height:7px;border:solid var(--ko);border-width:0 0 2.4px 2.4px;transform:rotate(-45deg) translate(1px,-2px)}
+.ath .ta .o[data-deux]::after{content:"× 2";width:auto;height:auto;border:0;transform:none;font-size:16px;font-weight:600;color:var(--ko);white-space:nowrap}
 .ath .ta>.nl:not(.deja),.ath .td>.nl{position:relative;padding-left:10px}
 .ath .pa{position:absolute;left:0;top:1px;bottom:1px;width:4px;border-radius:2px;background:var(--k)}
 .ath .pt{min-height:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px}
@@ -1256,6 +1264,17 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 html.l26e1-clavier.l14-clav .l26e1-bas{display:block;bottom:var(--l14-bas,0px);padding-top:6px;padding-bottom:6px}
 html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))}
 /* ===== fin du lot 14 ===== */
+/* « Ma progression » : les trois jours d'avant se touchent */
+.v6-cal .d[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v6-cal .d[data-act] span{display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--gris);border-radius:10px}
+/* aujourd'hui en gras, sans cercle (Antoine, 24/12 : « J'aime pas le cercle du 24 ») ; fait et aujourd'hui : le vert et le soulignement d'avant */
+.v6-cal .d.auj span{outline:none;font-weight:700}
+/* « Je ne la ferai pas » : toute la semaine d'un coup */
+.t11c-tt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:8px 0 0;padding:0 12px;border:1px solid var(--filet);border-radius:10px;background:var(--carte);color:var(--encre);font:inherit;font-size:16px;text-align:left}
+.t11c-tt i{flex:none;width:22px;height:22px;border:1.5px solid var(--gris);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent}
+.t11c-tt[aria-pressed=true] i{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.t11c-tt small{margin-left:auto;color:var(--gris)}
+.t11c-tt[aria-pressed=true] small{color:inherit}
 </style>
 </head>
 <body>
@@ -1670,7 +1689,17 @@ var MOTS_DOULEUR = ['Pas de douleur', 'Très légère', 'Légère', 'Légère', 
 var RAISONS = [['d', 'Ça fait mal'], ['m', 'Pas le matériel'], ['t', 'Pas le temps'], ['a', 'Autre']];
 var REDUIT = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function ligneDu(d) { for (var k = 0; k < ETAT.journal.length; k++) if (ETAT.journal[k][0] === d) return ETAT.journal[k]; return null; }
-function brouillon() { if (!ETAT.b || ETAT.b.d !== auj()) { if (ETAT.b && ligneDu(ETAT.b.d)) ETAT.pc = [];   /* « pas compris » est parti avec la ligne de ce jour-là */
+/* R3, à la maison : un jour coché et jamais terminé est gardé avec ce qui a été touché, pour partir au prochain envoi : rien de noté ne se perd */
+function jourCoche(b) { if (!b || !dateOk(b.d) || !Array.isArray(b.f) || b.f.length !== E.ex.length || b.f.indexOf(1) < 0) return;
+  var bits = b.f.map(function (v) { return v === 1 ? '1' : '0'; }).join(''), h = +b.h || new Date(b.d + 'T12:00:00').getTime(), l = ligneDu(b.d);
+  if (l) { if (l[1] !== bits && !(l[6] && l[6].rp)) { l[1] = bits; l[5] = Math.max(h, (+l[5] || 0) + 1); if (ETAT.rdu) delete ETAT.rdu[b.d]; sauver(); } return; }
+  var g = Array.isArray(b.g) ? b.g : [], O = b.l28tO && typeof b.l28tO === 'object' ? b.l28tO : {}, p = {}, dg = b.f.map(function (v, i) { return v === 1 && !!g[i]; });
+  if (dg.some(Boolean)) p.g = dg.map(function (v) { return v ? '1' : '0'; }).join('');
+  if (dg.some(function (v, i) { return v && O[i]; })) p.o = dg.map(function (v, i) { return v && O[i] ? String(O[i]).slice(0, 60) : ''; });
+  if (b.vi) p.vi = b.vi; if (Array.isArray(b.ph) && b.ph.length) p.ph = b.ph.slice(0, 5); if (typeof b.rpe === 'number') p.rpe = b.rpe;
+  l = [b.d, bits, typeof b.p === 'number' ? b.p : null, 0, b.m || '', h]; if (Object.keys(p).length) l.push(p);
+  ETAT.journal = ETAT.journal.concat([l]).sort(triJournal); sauver(); }
+function brouillon() { if (!ETAT.b || ETAT.b.d !== auj()) { jourCoche(ETAT.b); if (ETAT.b && ligneDu(ETAT.b.d)) ETAT.pc = [];   /* « pas compris » est parti avec la ligne de ce jour-là */
     ETAT.b = {d: auj(), f: E.ex.map(function () { return 0; }), p: null, e: null, m: ''}; }
   var b = ETAT.b; if (!Array.isArray(b.g)) b.g = []; if (!b.s || typeof b.s !== 'object') b.s = {}; if (!Array.isArray(b.ph)) b.ph = []; return b; }
 /* 132 : le dessin est la porte de la fiche (il grandit jusqu'à son en-tête) ; sans dessin, un rond « i » quand il y a une fiche ou une consigne à lire */
@@ -1707,7 +1736,7 @@ function ecranSeance() { var b = brouillon(), t = auj(), n = E.ex.length, nf = b
   if (E.ac && !E.ac.g) h += '<div class="v6-consk v6-act" id="v6-act"><small>' + esc(E.ac.n) + '</small>' + (E.ac.p.length ? '<ol>' + E.ac.p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') + '</div>';   /* 2.1, lot 10 : sur sa ligne, sans case ni picto */
   /* 128 : une réponse prévue, qui ne casse pas la suite de jours */
   if (n) h += '<div class="v6-duo2" id="v6-repos"><button data-act="repos" data-v="r" aria-pressed="' + (rp === 'r') + '">Jour de repos</button><button data-act="repos" data-v="d" aria-pressed="' + (rp === 'd') + '">Trop douloureux aujourd’hui</button></div>';
-  if (n && rp) h += '<p class="v6-msg" id="v6-repos-dit" role="status">' + (rp === 'r' ? 'C’est noté : jour de repos. Votre suite de jours continue, à demain.' : 'C’est noté. Votre kiné le verra. Reposez-vous ; votre suite de jours continue.') + '</p>';
+  if (n && rp) h += '<p class="v6-msg" id="v6-repos-dit" role="status">' + (rp === 'r' ? 'C’est noté : jour de repos. Votre suite de jours continue, à demain.' : 'C’est noté. Votre kiné le verra quand vous l’enverrez. Reposez-vous ; votre suite de jours continue.') + '</p>';
   if (n) h += (V.err ? '<p class="err" role="alert">' + esc(V.err) + '</p>' : '') + '<button class="btn" data-act="finir">Terminer la séance</button>';
   h += ligneGardees() + '<button class="v6-pil" id="v6-vers-progres" data-act="journal">Ma progression ›</button>';
   V.vient = null; return h + interrupteurSon(); }
@@ -1741,7 +1770,7 @@ function chiffresH(l) { return '<div class="v6-chif" id="v6-chif">' + l.map(func
 /* 123 : le résumé calme, après l'enregistrement : trois chiffres qui montent, le palier s'il y en a un, puis l'envoi (T15 : chaque séance, ou la semaine) */
 function ecranResume() { var t = auj(), l = ligneDu(t) || [t, '', null, 0, ''], nf = String(l[1]).split('1').length - 1, lun = plusJours(t, -((dateDe(t).getDay() + 6) % 7)), o = joursTenus(), sem = 0, n = nonEnvoyees();
   for (var k = 0; k < 7; k++) if (o[plusJours(lun, k)] === 'f') sem++;
-  var h = '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(t) + '</span></div><h1 id="v6-resume">C’est enregistré</h1>'
+  var h = '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(t) + '</span></div><h1 id="v6-resume">' + (V.pasGarde ? 'Séance notée' : 'C’est enregistré') + '</h1>'
     + (V.pasGarde ? '' : '<p class="ok" id="l26e1-garde">Gardé sur ce téléphone.</p>' + (E.ry === 'h' ? '<p class="v6-sous">Elle partira avec votre semaine.</p>' : ''));
   h += l26e1EncMaison(nf, sem, lun);   /* 2.6, DES-309 et ERG-223 point 5 */
   if (n) h += '<button class="btn" data-act="envoi">' + (E.ry === 'h' ? 'Envoyer ma semaine · ' + pl(n, 'séance') : 'Envoyer à mon kiné') + '</button>' + (E.ry === 'h' ? '<p class="v6-pt">Ou plus tard : tout part ensemble.</p>' : '');
@@ -1758,7 +1787,7 @@ function calendrier(m0) { var o = joursTenus(), y = +m0.slice(0, 4), m = +m0.sli
   return h; }
 function ecranProgres() { var pg = E.pg || {}, t = auj(), mois = V.mois || t.slice(0, 7), jours = Object.keys(joursTenus()).sort(), rec = record(), neufs = V.prNeufs || [];
   var h = '<button class="btn lien fx-rev" data-act="progres-retour">‹ ' + (E.t === 'g' ? 'Vos séances' : 'Aujourd’hui') + '</button><h1>Ma progression</h1>';
-  if (V.revenu) h += '<p class="v6-revenu" id="v6-revenu" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5"/></svg>Vos ' + pl(V.revenu, 'séance') + ' ' + (V.revenu > 1 ? 'sont revenues' : 'est revenue') + '.</p>';
+  if (V.revenu) h += '<p class="v6-revenu" id="v6-revenu" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3.5h3.5"/></svg>' + (V.revenu > 1 ? 'Vos ' + pl(V.revenu, 'séance') + ' sont revenues' : 'Votre séance est revenue') + '.</p>';
   if (pg.so) h += '<p class="v6-sous" id="v6-pg-so">' + esc(pg.so) + '</p>';
   if (pg.dp && pg.dp.length) h += '<div class="carte v6-dep" id="v6-depuis">' + pg.dp.map(function (d) { return '<div class="v6-dl"><span>' + esc(d[0]) + '</span><b>' + esc(d[1]) + '</b><div class="br"><i data-w="' + d[2] + '"></i></div></div>'; }).join('') + '</div>';
   if (pg.et) { var pts = ''; for (var k = 0; k < pg.et[2]; k++) pts += '<i class="' + (k < pg.et[1] ? 'f' : '') + '">' + (k < pg.et[1] ? CK : '') + '</i>';
@@ -1881,7 +1910,7 @@ function chargeAvant3(i) { return s3().x[i].filter(function (s) { return s.f ===
 function prendre3() { var b = s3la(); if (!b) return; var v = b.v; if (v) ['r', 'k', 'rG', 'kG', 'rD', 'kD'].forEach(function (c) { var el = document.getElementById('s3-' + c); if (el) v[c] = el.value.trim().replace(',', '.').slice(0, 6); });
   var mm = {}; [['me', 'v'], ['meG', 'G'], ['meD', 'D']].forEach(function (c) { var el = document.getElementById('s3-' + c[0]); if (el) mm[c[1]] = el.value.trim().replace(',', '.').slice(0, 7); });
   if (Object.keys(mm).length) { b.me = Array.isArray(b.me) ? b.me : []; b.me[b.i] = mm; }
-  var m = document.getElementById('mot'); if (m) b.m = m.value.trim().slice(0, m.maxLength > 140 ? 280 : 140); }
+  var m = document.getElementById('mot'); if (m) b.m = m.value.trim().slice(0, m.maxLength > 0 ? m.maxLength : 140); }
 /* le minuteur C (un exercice au temps) : il suit l'heure (dep, dur) et tient si l'écran se verrouille ; « + 15 s », « Fini ». Le temps tenu s'écrit dans la
    série (gauche puis droite s'il le faut) ; ensuite seulement viennent la gêne, la coche et la croix, sans note d'effort. Sans durée prévue, il compte. */
 function tenu3(t) { return Math.max(0, Math.round((Date.now() - t.dep) / 1000)); }
@@ -1925,7 +1954,7 @@ function tel3Apercu() { var b = s3(), imp = impose3(), md = mode3(), T = Math.ma
   else if (!imp) h += '<h2>Comment la faire ?</h2><div class="v6-mode" id="s3-choix" role="group"><button data-act="s3-choix-ordre" data-v="e" aria-pressed="' + (md === 'e') + '">Exercice par exercice</button><button data-act="s3-choix-ordre" data-v="c" aria-pressed="' + (md === 'c') + '">En circuit · ' + pl(T, 'tour') + '</button></div>';
   h += '<ol class="v6-der" id="s3-deroule">' + E.ex.map(function (x, i) { return '<li>' + vignette(i) + '<b>' + esc(x.n) + (x.ck ? '<small>' + esc(x.ck) + '</small>' : '') + '</b><span>' + esc(x.d || '').replace(/(\d) (?=(?:m\/s|kg|km|cm|min|s|%)(?!\w))/g, '$1\u00a0') + '</span></li>'; }).join('') + '</ol>';
   if (!E.mo && !imp) h += '<p class="v6-pt">' + (md === 'c' ? 'Un tour : les ' + n + ' exercices à la suite, une série chacun, puis le repos.' : 'Toutes les séries d’un exercice, puis le suivant.') + '</p>';
-  return h + '<button class="btn" data-act="s3-commencer">Commencer</button>' + (E.se ? '<button class="btn lien" data-act="sem-retour">‹ Vos séances</button>' : ''); }
+  return h + (E.se ? '' : ligneGardees()) + '<button class="btn" data-act="s3-commencer">Commencer</button>' + (E.se ? '<button class="btn lien" data-act="sem-retour">‹ Vos séances</button>' : ''); }
 /* le rond ouvre toute la séance : où on en est, un toucher mène à l'exercice ; les exercices faits au cabinet sont grisés */
 function tel3Vue() { var b = s3(), N = 0, n = 0; b.x.forEach(function (l) { N += l.length; n += l.filter(function (s) { return s.f; }).length; });
   var h = teteSalle(b) + '<div class="v6-nav"><div class="ti" style="text-align:left"><small id="s3-tete">' + pl(n, 'série') + ' sur ' + N + '</small><b>Toute la séance</b></div>' + rond3(b) + '</div><div class="carte" id="s3-liste">';
@@ -2362,7 +2391,7 @@ var A = {
   's3-phrase': function (el) { prendre3(); var b = s3(), t = (PHRASES[(b.vi || 1) - 1] || [])[+el.dataset.v], l = b.ph = Array.isArray(b.ph) ? b.ph : [], k = l.indexOf(t); if (!t) return; if (k >= 0) l.splice(k, 1); else l.push(t); sauver(); V.garde = true; },
   /* « Enregistrer ma séance » : la séance est gardée avec sa date, puis vient le résumé ; l'envoi est le geste d'après (E13) */
   's3-finir': function () { prendre3(); var b = s3();   /* 3.4, lot T (AME-368, point 1) : la douleur n'est plus obligatoire ; sans elle, rien ne part (jamais 0) */
-    V.err = ''; b.fini = true; if (E.se) b.d = auj(); else { ETAT.fini = true; ETAT.finLe = auj(); } garderSeance(b, E.se ? V.k : 0); ETAT.rendu = 0; V.plusTard = false;
+    V.err = ''; b.fini = true; if (E.se) b.d = b.hi && b.hi < auj() ? b.hi : auj(); else { ETAT.fini = true; ETAT.finLe = auj(); } garderSeance(b, E.se ? V.k : 0); ETAT.rendu = 0; V.plusTard = false;
     var pr = chiffres3(b).pr; V.palier = pr || palierNeuf(); V.monte = true; sauver(); V.ecran = 'fin'; },
   /* les séances de l'athlète */
   'sem-ouvrir': function (el) { var k = +el.dataset.k; V.semOuv = V.semOuv === k ? -1 : k; V.garde = true; },
@@ -2393,7 +2422,7 @@ var A = {
   precedent: function () { if (item().t === 'texte' || SORTES_CHAMPS.indexOf(item().t) >= 0) prendreChamps(); if (item().t === 'nombre') prendreNombre(); sauver(); V.err = ''; V.touche = false; var t11dP = t11dPas(-1); if (t11dP) { V.i = t11dP.i; V.j = t11dP.j; } },
   fin: function () { V.ecran = 'fin'; },
   /* version 6 : la maison. La coche (1) : toucher la ligne coche l'exercice (V.vient : la coche se trace, le rond se remplit) ; la gêne Non · Oui dessous */
-  fait: function (el) { var b = brouillon(), i = +el.dataset.i; b.f[i] = b.f[i] === 1 ? 0 : 1; if (b.f[i] === 1) { V.vient = i; delete b.s[i]; tic(1); } else b.g[i] = 0; V.err = ''; sauver(); V.garde = true; },
+  fait: function (el) { var b = brouillon(), i = +el.dataset.i; b.f[i] = b.f[i] === 1 ? 0 : 1; b.h = Date.now(); if (b.f[i] === 1) { V.vient = i; delete b.s[i]; tic(1); } else b.g[i] = 0; V.err = ''; sauver(); V.garde = true; },
   gene: function (el) { var b = brouillon(); b.g[+el.dataset.i] = el.dataset.v ? 1 : 0; sauver(); V.garde = true; },
   /* 128 : « Jour de repos » ou « Trop douloureux aujourd'hui » écrit la ligne du jour (rp) ; le toucher encore la retire */
   repos: function (el) { var b = brouillon(), v = el.dataset.v === 'd' ? 'd' : 'r', l = ligneDu(b.d), deja = l && l[6] && l[6].rp === v; ETAT.journal = ETAT.journal.filter(function (x) { return x[0] !== b.d; });
@@ -2408,7 +2437,7 @@ var A = {
     var plus = {}, n = E.ex.length, bits = function (l) { var s = ''; for (var i = 0; i < n; i++) s += l && l[i] ? '1' : '0'; return s; }, rs = '';
     for (var i = 0; i < n; i++) rs += b.f[i] !== 1 && /^[dmta]$/.test(b.s[i] || '') ? b.s[i] : '-';
     if (bits(b.g).indexOf('1') >= 0) plus.g = bits(b.g.map(function (v, i) { return v && b.f[i] === 1; })); if (bits(ETAT.pc).indexOf('1') >= 0) plus.pc = bits(ETAT.pc); if (/[dmta]/.test(rs)) plus.s = rs;
-    if (b.vi) plus.vi = b.vi; if (b.ph.length) plus.ph = b.ph.slice(0, 5);
+    if (b.vi) plus.vi = b.vi; if (b.ph.length) plus.ph = b.ph.slice(0, 5); if (b.f.indexOf(1) < 0 && l362bqDit(b.d) === 'd') plus.rp = 'd';
     var ligne = [b.d, b.f.join(''), b.p, 0, b.m || '', Date.now()];   /* 2.1-test16 : la case de l'effort (1 à 3) reste à 0, la question n'est plus posée */ if (Object.keys(plus).length) ligne.push(plus);
     V.err = ''; ETAT.journal = ETAT.journal.filter(function (x) { return x[0] !== b.d; }).concat([ligne]).sort(triJournal); if (ETAT.rdu) delete ETAT.rdu[b.d];
     V.palier = palierNeuf(); V.monte = true; sauver(); V.ecran = 'resume'; },
@@ -2512,7 +2541,7 @@ function sp2EcranSemaine() { var t = auj(), d0 = dateDe(E.se[0].d), ouv = V.semO
   if (E.cgSem) h += '<div class="v6-consk" id="v6-cg"><small>De votre kiné, cette semaine</small>' + esc(E.cgSem) + '</div>';
   h += sp2CarteMatin(t);
   E.se.forEach(function (s, k) { (jours[s.d] = jours[s.d] || []).push({h: s.h || '', k: k}); }); ev.forEach(function (x, i) { (jours[x.d] = jours[x.d] || []).push({h: x.h || '', ev: i}); });
-  var dates = Object.keys(jours).sort(), dim = plusJours(E.se[0].d, (7 - dateDe(E.se[0].d).getDay()) % 7);
+  var dates = Object.keys(jours).sort(), dim = sp2Dim(), deux = sp2Deux(), dim2 = plusJours(dim, 7), der1 = dates.filter(function (x) { return x <= dim; }).pop();
   h += '<div class="v6-sl" id="v6-semaine">' + dates.map(function (dt) { var d = dateDe(dt);
     return '<h3 class="sp2-jour">' + maj1(JOURS[d.getDay()]) + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + '</h3>' + jours[dt].sort(function (a, b) { return (a.h || '99') < (b.h || '99') ? -1 : (a.h || '99') > (b.h || '99') ? 1 : 0; }).map(function (it) {
       if (it.ev != null) { var x = ev[it.ev], f = sp2Faite('j' + it.ev);
@@ -2525,9 +2554,8 @@ function sp2EcranSemaine() { var t = auj(), d0 = dateDe(E.se[0].d), ouv = V.semO
         + (s.so === 'c' || s.so === 'm' ? '' : '<p class="petit">' + (s.mo === 'c' ? 'En circuit : choisi par votre kiné' : s.mo === 'e' ? 'Exercice par exercice : choisi par votre kiné' : 'Exercice par exercice') + '</p>')
         + (e === 'garde' ? '<div class="v6-sem"><span>Faite, pas encore envoyée</span><button data-act="envoi">Envoyer maintenant</button><button class="v6-doux" data-act="sem-ouvrir" data-k="' + k + '">Avec ma semaine</button></div>' : fa ? '<p class="v6-pt">Envoyée à votre kiné</p>'
           : '<button class="btn" data-act="sem-commencer" data-k="' + k + '">' + (enCours ? 'Reprendre' : e === 'auj' ? 'Commencer' : 'Faire celle-ci maintenant') + '</button>') + '</div>';
-      return c + '</div>'; }).join(''); }).join('');
-  var sw = sp2Faite('sw'), dd = dateDe(dim);
-  h += (dates.indexOf(dim) >= 0 ? '' : '<h3 class="sp2-jour">' + maj1(JOURS[dd.getDay()]) + ' ' + dd.getDate() + '</h3>') + '<div class="v6-sj sp2-sw' + (sw ? ' fait' : '') + '"><button class="v6-sj-t" data-act="sp2-semaine" id="sp2-sw-b"><span class="jr"></span><span class="tt"><b>Votre semaine</b><small>Un visage, une phrase, un mot</small></span><span class="et">' + (sw ? (sw.env ? 'envoyée' : 'gardée') : t >= dim ? 'à remplir' : 'dimanche') + '</span></button></div></div>';
+      return c + '</div>'; }).join('') + (deux && dt === der1 ? sp2CarteSem('sw', dim, t, dt !== dim) : ''); }).join('');
+  h += (deux ? sp2CarteSem('sw2', dim2, t, dates.indexOf(dim2) < 0) : sp2CarteSem('sw', dim, t, dates.indexOf(dim) < 0)) + '</div>';
   return h + ligneGardees() + '<button class="v6-pil" data-act="journal">Ma progression ›</button>' + interrupteurSon(); }
 /* le cardio : durée et distance en − / +, une gêne ; puis la fin de séance (visages, douleur, phrases) du moteur */
 function sp2Tete(s, lib) { var d = dateDe(s.d); return '<div class="tete"><span>' + esc(maj1(JOURS[d.getDay()].slice(0, 3)) + '. ' + d.getDate() + ' ' + MOIS[d.getMonth()] + (s.h ? ' · ' + sp2Heure(s.h) : '') + ' · ' + lib) + '</span><span>' + dCourte(auj()) + '</span></div>'; }
@@ -2558,26 +2586,32 @@ setInterval(function () { var b = s3la(); if (!b || V.ecran !== 'sp2m' || !b.ten
   if (el && el.textContent !== String(r)) { el.textContent = r; var an = document.getElementById('s3-anneau'); if (an && t.dur) an.setAttribute('stroke-dashoffset', (TOUR5 * (1 - r / t.dur)).toFixed(1)); } }, 250);
 /* le match : un visage, une gêne, un petit mot ; sans minutes de jeu (écarté) */
 function sp2Visages(vi, act) { return '<div class="v6-vis" id="v6-vis">' + FACES.map(function (p, k) { return '<button data-act="' + act + '" data-v="' + (k + 1) + '" aria-pressed="' + (vi === k + 1) + '" style="--fc:var(--vis' + (k + 1) + ')" aria-label="Visage ' + (k + 1) + ' sur 5 : ' + FACES_MOTS[k] + '"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="17.5" cy="20" r="1.6" fill="currentColor"/><circle cx="30.5" cy="20" r="1.6" fill="currentColor"/><path d="' + p + '"/></svg></button>'; }).join('') + '</div>'; }
-function sp2Gene(g, act) { return '<div class="v6-gene" id="sp2-gene"><em>Une gêne ?</em><button data-act="' + act + '" data-v="" aria-pressed="' + !g + '">Non</button><button data-act="' + act + '" data-v="oui" aria-pressed="' + !!g + '">Oui</button></div>'; }
+function sp2Gene(g, act) { return '<div class="v6-gene" id="sp2-gene"><em>Une gêne ?</em><button data-act="' + act + '" data-v="" aria-pressed="' + !(g || (g === undefined && act === 'sp2s-gene')) + '">Non</button><button data-act="' + act + '" data-v="oui" aria-pressed="' + !!g + '">Oui</button></div>'; }
 function sp2EcranMatch() { var i = V.sp2j, x = (E.ev || [])[i] || {}, m = sp2E().j['i' + i] = sp2E().j['i' + i] || {}, d = dateDe(x.d || auj());
   var h = '<div class="tete"><span>' + esc(maj1(JOURS[d.getDay()].slice(0, 3)) + '. ' + d.getDate() + ' ' + MOIS[d.getMonth()] + (x.h ? ' · ' + sp2Heure(x.h) : '')) + '</span></div><h1 id="sp2-j-nom">' + esc(x.n || 'Le match') + '</h1><p class="v6-sous">' + (x.cg ? esc(x.cg) + '<br>' : '') + 'Comme une séance : votre effort, une gêne.</p>';
-  h += rpeBloc(m.rpe, 'sp2-j-rpe') + t9Minutes(m, x) + sp2Gene(m.g, 'sp2-j-gene') + '<textarea class="sp2-mot" id="sp2-mot" maxlength="140" placeholder="Un petit mot pour votre kiné (facultatif)">' + esc(m.m || '') + '</textarea>';
+  h += rpeBloc(m.rpe, 'sp2-j-rpe') + t9Minutes(m, x) + sp2Gene(m.g, 'sp2-j-gene') + '<textarea class="sp2-mot" id="sp2-mot" maxlength="' + motMax() + '" placeholder="Un petit mot pour votre kiné (facultatif)">' + esc(m.m || '') + '</textarea>';
   h += (V.err ? '<p class="err" role="alert">' + esc(V.err) + '</p>' : '') + '<button class="btn" data-act="sp2-j-env">Envoyer maintenant</button><button class="btn sec" data-act="sp2-j-garde">Avec ma semaine</button><button class="btn lien" data-act="sem-retour">‹ Vos séances</button>';
   return h; }
 /* « Votre semaine », le dimanche : un visage, ses cinq phrases sur la récupération, la douleur au pire de la semaine (la colonne grise, d'un toucher),
    une gêne, un mot ; elle part avec les séances gardées, dans le même mail */
-function sp2EcranSemaineFin() { var w = sp2E().sw, P0 = PHRASES, h;
+/* 3.6.2-test13 : un lien de deux semaines porte deux points, un par semaine. V.sp2w : 1 pour la seconde ; ses réponses vont dans ETAT.sp2.sw2, sa clé est « sw2 », son lundi part avec elle (wl) */
+function sp2Dim() { return plusJours(E.se[0].d, (7 - dateDe(E.se[0].d).getDay()) % 7); }
+function sp2Deux() { var dim = sp2Dim(); return E.se.concat(Array.isArray(E.ev) ? E.ev : []).some(function (x) { return x && x.d > dim; }); }
+function sp2Sw() { var o = sp2E(), k = V.sp2w ? 'sw2' : 'sw'; if (!o[k] || typeof o[k] !== 'object') o[k] = {}; return o[k]; }
+function sp2CarteSem(k, dim, t, seul) { var sw = sp2Faite(k), dd = dateDe(dim);
+  return (seul ? '<h3 class="sp2-jour">' + maj1(JOURS[dd.getDay()]) + ' ' + (dd.getDate() === 1 ? '1er' : dd.getDate()) + '</h3>' : '') + '<div class="v6-sj sp2-sw' + (sw ? ' fait' : '') + '"><button class="v6-sj-t" data-act="sp2-semaine"' + (k === 'sw2' ? ' data-w="1"' : '') + ' id="sp2-' + k + '-b"><span class="jr"></span><span class="tt"><b>Votre semaine</b><small>Un visage, une phrase, un mot</small></span><span class="et">' + (sw ? (sw.env ? 'envoyée' : 'gardée') : t >= dim ? 'à remplir' : 'dimanche') + '</span></button></div>'; }
+function sp2EcranSemaineFin() { var w = sp2Sw(), P0 = PHRASES, h;
   PHRASES = SP2_PH_SEM; try { h = finForm(w, 'sp2s-'); } finally { PHRASES = P0; }
   h = h.replace('<h2>Comment c’était ?</h2>', '<h2>Dans l’ensemble, comment vous sentez-vous ?</h2>').replace('id="v6-col" data-pre="sp2s-"', 'id="sp2-col"').replace('Douleur pendant la séance, de 0 à 10', 'Douleur au pire de la semaine, de 0 à 10').replace('Glissez le pouce', 'Touchez la colonne');
-  var d0 = E.se[0].d, d1 = plusJours(d0, (7 - dateDe(d0).getDay()) % 7);
+  var d0 = E.se[0].d, d1 = sp2Dim(); if (V.sp2w) { d0 = plusJours(d1, 1); d1 = plusJours(d1, 7); }
   return '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>Du ' + dCourte(d0) + ' au ' + dCourte(d1) + '</span></div><h1 id="sp2-s-titre">Votre semaine</h1>' + h + '<p class="v6-pt" style="text-align:left">À gauche : la douleur au pire de la semaine.</p>'
-    + sp2Gene(w.g, 'sp2s-gene').replace('Une gêne ?', 'Une gêne cette semaine ?') + '<textarea class="sp2-mot" id="sp2-mot" maxlength="140" placeholder="Un mot pour votre kiné (facultatif)">' + esc(w.m || '') + '</textarea>'
+    + sp2Gene(w.g, 'sp2s-gene').replace('Une gêne ?', 'Une gêne cette semaine ?') + '<textarea class="sp2-mot" id="sp2-mot" maxlength="' + motMax() + '" placeholder="Un mot pour votre kiné (facultatif)">' + esc(w.m || '') + '</textarea>'
     + (V.err ? '<p class="err" role="alert">' + esc(V.err) + '</p>' : '') + '<button class="btn" data-act="sp2s-env">Envoyer ma semaine</button><p class="v6-pt">Les séances gardées partent avec elle, dans le même mail.</p><button class="btn lien" data-act="sem-retour">‹ Vos séances</button>'; }
 function sp2Ecran() { return V.ecran === 'sp2c' ? sp2EcranCardio() : V.ecran === 'sp2m' ? sp2EcranMob() : V.ecran === 'sp2j' ? sp2EcranMatch() : sp2EcranSemaineFin(); }
 /* les retours neufs : le match (ei) et la semaine (sw), gardés avec les séances (faites) jusqu'au même envoi */
 function sp2Garder(k, o) { var l = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], n = -1; l.forEach(function (x, i) { if (x && x.k === k) n = i; }); var s = {d: o.d, k: k, o: o, env: 0}; if (n >= 0) l[n] = s; else l.push(s); if (l.length > 40) l.splice(0, l.length - 40); }
 function sp2Matins() { var mt = sp2E().mt, d0 = E.se[0].d; return Object.keys(mt).filter(function (d) { return dateOk(d) && d >= plusJours(d0, -7); }).sort().map(function (d) { var m = mt[d] || {}; return [d, typeof m.c === 'number' ? m.c : null, Object.keys(m.z || {}).filter(function (z) { return typeof m.z[z] === 'number'; }).map(function (z) { return [z, m.z[z]]; })]; }); }
-function sp2Mot() { var t = document.getElementById('sp2-mot'); return t ? t.value.trim().slice(0, 140) : null; }
+function sp2Mot() { var t = document.getElementById('sp2-mot'); return t ? t.value.trim().slice(0, motMax()) : null; }
 /* ce que le retour d'une séance de la semaine dit en plus : la version faite (vf), le plan B (pb), le matin du jour (mt), la douleur de fin (fd), le cardio (cd) */
 (function () { var o0 = objetSeance; objetSeance = function (b, k, partielle) { var o = o0.apply(this, arguments); if (!E.se || !E.se[k] || !(E.lv >= 6)) return o; var s = E.se[k], ch = sp2Ch(k), c = sp2Conseils(k);
   if (s.vc && (c.vc || ch.vf)) o.vf = ch.vf === 'c' ? 'c' : 'n';
@@ -2627,14 +2661,14 @@ function sp2GarderMatch() { var i = V.sp2j, x = (E.ev || [])[i], m = sp2E().j['i
   sp2Garder('j' + i, o); V.err = ''; ETAT.rendu = 0; sauver(); return true; }
 A['sp2-j-env'] = function () { if (!sp2GarderMatch()) return; preparerEnvoi(); return true; };
 A['sp2-j-garde'] = function () { if (!sp2GarderMatch()) return; V.plusTard = true; V.semOuv = -1; V.ecran = 'semaine'; };
-A['sp2-semaine'] = function () { V.err = ''; V.ecran = 'sp2s'; };
-A['sp2s-visage'] = function (el) { var w = sp2E().sw, n = +el.dataset.v, t = sp2Mot(); if (t != null) w.m = t; if (w.vi !== n) w.ph = []; w.vi = n; V.err = ''; sauver(); V.garde = true; };
-A['sp2s-phrase'] = function (el) { var w = sp2E().sw, t = (SP2_PH_SEM[(w.vi || 1) - 1] || [])[+el.dataset.v], l = w.ph = Array.isArray(w.ph) ? w.ph : [], k = l.indexOf(t), m = sp2Mot(); if (m != null) w.m = m; if (!t) return true; if (k >= 0) l.splice(k, 1); else l.push(t); sauver(); V.garde = true; };
-A['sp2s-douleur'] = function (el) { var w = sp2E().sw, m = sp2Mot(); if (m != null) w.m = m; w.p = +el.dataset.v; sauver(); V.garde = true; };
-A['sp2s-gene'] = function (el) { var w = sp2E().sw, m = sp2Mot(); if (m != null) w.m = m; w.g = el.dataset.v ? 1 : 0; sauver(); V.garde = true; };
-A['sp2s-env'] = function () { var w = sp2E().sw, m = sp2Mot(); if (m != null) w.m = m; if (!(w.vi >= 1 && w.vi <= 5)) { V.err = 'Touchez un visage, s’il vous plaît.'; sauver(); V.garde = true; return; }
-  var o = {e: E.e, t: 'g', lv: VERSION_LECTEUR, f: 3, d: auj(), h: Date.now(), sw: 1, vi: w.vi, m: w.m || ''}; if (Array.isArray(w.ph) && w.ph.length) o.ph = w.ph.slice(0, 5); if (typeof w.p === 'number' && (E.dol || w.g)) o.p = w.p; if (w.g) o.g = 1;
-  var mt = sp2Matins(); if (mt.length) o.mts = mt; sp2Garder('sw', o); V.err = ''; ETAT.rendu = 0; sauver(); preparerEnvoi(); return true; };
+A['sp2-semaine'] = function (el) { V.sp2w = el && el.dataset && el.dataset.w ? 1 : 0; V.err = ''; V.ecran = 'sp2s'; };
+A['sp2s-visage'] = function (el) { var w = sp2Sw(), n = +el.dataset.v, t = sp2Mot(); if (t != null) w.m = t; if (w.vi !== n) w.ph = []; w.vi = n; V.err = ''; sauver(); V.garde = true; };
+A['sp2s-phrase'] = function (el) { var w = sp2Sw(), t = (SP2_PH_SEM[(w.vi || 1) - 1] || [])[+el.dataset.v], l = w.ph = Array.isArray(w.ph) ? w.ph : [], k = l.indexOf(t), m = sp2Mot(); if (m != null) w.m = m; if (!t) return true; if (k >= 0) l.splice(k, 1); else l.push(t); sauver(); V.garde = true; };
+A['sp2s-douleur'] = function (el) { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; w.p = +el.dataset.v; sauver(); V.garde = true; };
+A['sp2s-gene'] = function (el) { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; w.g = el.dataset.v ? 1 : 0; sauver(); V.garde = true; };
+A['sp2s-env'] = function () { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; if (!(w.vi >= 1 && w.vi <= 5)) { V.err = 'Touchez un visage, s’il vous plaît.'; sauver(); V.garde = true; return; }
+  var o = {e: E.e, t: 'g', lv: VERSION_LECTEUR, f: 3, d: auj(), h: Date.now(), sw: 1, vi: w.vi, m: w.m || ''}; if (Array.isArray(w.ph) && w.ph.length) o.ph = w.ph.slice(0, 5); if (typeof w.p === 'number' && (E.dol || w.g)) o.p = w.p; if (w.g) o.g = 1; else if (w.g === 0) o.g = 0;
+  var mt = sp2Matins(); if (mt.length) o.mts = mt; if (V.sp2w) o.wl = t14Lundi(plusJours(sp2Dim(), 1)); sp2Garder(V.sp2w ? 'sw2' : 'sw', o); V.err = ''; ETAT.rendu = 0; sauver(); preparerEnvoi(); return true; };
 /* ===== fin du lot S2 de la commande v11 ===== */
 function garderMot() { var t = document.getElementById('mot'); if (t && ETAT && E.t === 's') brouillon().m = t.value.trim(); }
 function copieAncienne(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
@@ -2712,9 +2746,9 @@ function crsDitH(o) { var h = '<div class="crs-dit" id="crs-dit" role="status"><
   if (o.ch) h += '<p class="petit" id="crs-choix">Noté : ' + (o.ch === 'm' ? 'vous refaites la séance ' + o.sn : 'vous passez à la séance ' + o.saut) + '.</p>';
   else if (o.raison === 'vert') h += (o.saut ? '<button class="btn sec" data-act="crs-sauter">Passer à la séance ' + o.saut + '</button>' : '') + '<button class="btn lien" data-act="crs-refaire">Je préfère refaire la séance ' + o.sn + '</button>';
   return h + '</div>'; }
-function crsLendemainH(s) { var c = ETAT.crs, B = V.crsL = V.crsL && V.crsL.cle === crsCle(s) ? V.crsL : {cle: crsCle(s), os: 0, pp: []};
+function crsLendemainH(s) { var c = ETAT.crs, B = V.crsL = V.crsL && V.crsL.cle === crsCle(s) ? V.crsL : {cle: crsCle(s), os: null, pp: []};   /* G1-19 : la question de l'os attend sa réponse */
   var h = '<div class="crs-lend" id="crs-lend"><p><b>' + (s.date === plusJours(auj(), -1) ? 'Ce matin au réveil' : 'Depuis votre sortie du ' + dLongue(s.date)) + ' : douleur, raideur ou gonflement ?</b></p>';
-  if (c.os) h += '<p>Une douleur sur l’os au repos ou la nuit ?</p><div class="v6-duo2" id="crs-os"><button data-act="crs-os" data-v="0" aria-pressed="' + !B.os + '">Non</button><button data-act="crs-os" data-v="1" aria-pressed="' + !!B.os + '">Oui</button></div>';
+  if (c.os) h += '<p>Une douleur sur l’os au repos ou la nuit ?</p><div class="v6-duo2" id="crs-os"><button data-act="crs-os" data-v="0" aria-pressed="' + (B.os === 0) + '">Non</button><button data-act="crs-os" data-v="1" aria-pressed="' + (B.os === 1) + '">Oui</button></div>' + (B.dit && B.os == null ? '<p class="err" id="crs-os-dit" role="alert">Répondez d’abord à la question sur l’os, s’il vous plaît.</p>' : '');
   if (c.pp) h += '<p class="petit">Depuis la sortie, s’il y a lieu :</p><div class="crs-ch" id="crs-pp">' + CRS_PP.map(function (x) { return '<button data-act="crs-pp" data-v="' + x[0] + '" aria-pressed="' + (B.pp.indexOf(x[0]) >= 0) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   return h + '<div class="v6-duo2" id="crs-lend-r"><button data-act="crs-lend" data-v="h">Comme d’habitude</button><button data-act="crs-lend" data-v="p">Plus que d’habitude</button></div></div>'; }
 /* CG2 : la carte du jour, avant les exercices */
@@ -2798,7 +2832,8 @@ A['crs-garder'] = function () { crsLire(); var b = crsBrouillon(), sorti = b.f &
   s.feu = CourseRegle.feu(s, crsRegle(s)); ETAT.crsDit = crsDit(s, crsSuite(s)); if (r4) ETAT.crsDit.r4 = r4; ETAT.crsB = null; sauver(); V.ecran = 'seance'; };
 A['crs-os'] = function (el) { if (V.crsL) V.crsL.os = +el.dataset.v ? 1 : 0; V.garde = true; };
 A['crs-pp'] = function (el) { if (!V.crsL) return; var l = V.crsL.pp, k = l.indexOf(el.dataset.v); if (k >= 0) l.splice(k, 1); else l.push(el.dataset.v); V.garde = true; };
-A['crs-lend'] = function (el) { var s = crsAttente(); if (!s) return; var B = V.crsL && V.crsL.cle === crsCle(s) ? V.crsL : {os: 0, pp: []};
+A['crs-lend'] = function (el) { var s = crsAttente(); if (!s) return; var B = V.crsL && V.crsL.cle === crsCle(s) ? V.crsL : {cle: crsCle(s), os: null, pp: []};
+  if (ETAT.crs && ETAT.crs.os && B.os == null) { B.dit = 1; V.crsL = B; V.garde = true; return; }
   s.l = B.os ? 'o' : el.dataset.v === 'p' ? 'p' : 'h'; if (B.pp.length) s.pp = B.pp.slice(); s.feu = CourseRegle.feu(s, crsRegle(s)); s.h = Date.now(); ETAT.crsDit = crsDit(s, crsSuite(s)); V.crsL = null; sauver(); };
 A['crs-refaire'] = function () { var d = ETAT.crsDit, s = d && crsSortie(d.cle); if (!s) return; s.ch = 'm'; s.h = Date.now(); ETAT.crs.n = s.n; d.ch = 'm'; sauver(); V.garde = true; };
 A['crs-sauter'] = function () { var d = ETAT.crsDit, s = d && crsSortie(d.cle); if (!s || !d.saut) return; s.ch = 's'; s.h = Date.now(); ETAT.crs.n = d.saut; d.ch = 's'; sauver(); V.garde = true; };
@@ -2981,13 +3016,13 @@ app.addEventListener('change', function () { if (V.ecran === 'salle') { prendreS
 function t14Sorte() { return !E ? '' : E.t === 's' ? 's' : E.t === 'g' && E.se && E.lv >= 3 ? 'se' : ''; }
 function t14Hache(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) >>> 0 : (h * 16777619) >>> 0; } return h.toString(36); }
 function t14Lundi(d) { return dateOk(d) ? plusJours(d, -((dateDe(d).getDay() + 6) % 7)) : ''; }
-function t14Desc(B) { return {se: (B.se || []).map(function (s) { return {ci: s.ci || '', d: s.d, h: s.h || '', n: s.nom || '', so: s.so || '', g: t14Hache(JSON.stringify([s.so || '', (s.ex || []).map(function (x) { return [(x.t11e0 ? x.t11e0.n : x.n) || '', x.d || '', x.u || '', x.r || '']; })]))}; }),
+function t14Desc(B) { return {se: (B.se || []).map(function (s) { return {ci: s.ci || '', d: s.d, h: s.h || '', n: s.nom || '', so: s.so || '', g: t14Hache(JSON.stringify([s.so || '', (s.ex || []).map(function (x) { return [(x.t11e0 ? x.t11e0.n : x.n) || '', (x.t11e0 ? x.t11e0.d : x.d) || '', x.u || '', x.r || '']; })]))}; }),
   ev: (B.ev || []).map(function (x) { return {d: x.d, n: x.n || ''}; }), l0: B.se && B.se.length ? t14Lundi(B.se[0].d) : ''}; }
 function t14Pareil(a, b) { return !!a && !!b && (a.ci && b.ci ? a.ci === b.ci : a.d === b.d && a.n === b.n && (a.h === b.h || !a.h || !b.h)); }
 /* la place, dans le nouveau lien, de ce qui a été fait avec un autre : une séance (son rang), un match ('j' et son rang), « Votre semaine » ('sw') */
 function t14Place(x) { var D = V.t14d, r = -1; if (!D || !x.c) return -1;
   if (x.c.ev) { D.ev.forEach(function (y, i) { if (r < 0 && y.d === x.c.d && y.n === x.c.n) r = i; }); return r < 0 ? -1 : 'j' + r; }
-  if (x.c.sw) return x.c.l0 && x.c.l0 === D.l0 ? 'sw' : -1;
+  if (x.c.sw) return x.c.l0 && x.c.l0 === D.l0 ? 'sw' : x.c.l0 && D.l0 && x.c.l0 === plusJours(D.l0, 7) && sp2Deux() ? 'sw2' : -1;
   D.se.forEach(function (y, i) { if (r < 0 && t14Pareil(x.c, y)) r = i; }); return r; }
 function t14Tampon() { var so = t14Sorte(); if (!E || !ETAT || !so || !E.e) return; var t = {id: E.id, k: E.k || '', e: E.e, so: so}; if (so === 'se') t.d = V.t14d || t14Desc(E); else t.nx = (E.ex || []).length; ETAT.t14 = t; }
 (function () { var s0 = sauver; sauver = function () { t14Tampon(); return s0.apply(this, arguments); }; })();
@@ -3002,10 +3037,10 @@ function t14Ouvrir(der) { V.t14d = E && E.t === 'g' && E.se ? t14Desc(E) : null;
     var O = lire('lecteur:' + B.id); if (!etatOk(O)) return; var t = {id: B.id, k: B.k || '', e: B.e, so: so}; if (so === 'se') t.d = t14Desc(B); else t.nx = (B.ex || []).length;
     if (t14Reprendre(O, t)) { sauver(); V.garde = true; rendre(); } }).catch(function () {}); }
 function t14Reprendre(O, t) { return t.so === 'se' ? t14RepSem(O, t) : t14RepJour(O, t); }
-function t14Meme(y, x) { return !!y && ((!!y.i && y.i === x.i) || (!!y.c && !!x.c && y.d === x.d && !!y.c.ev === !!x.c.ev && !!y.c.sw === !!x.c.sw && (y.c.ev || y.c.sw ? y.c.d === x.c.d && y.c.n === x.c.n : t14Pareil(y.c, x.c)))); }
+function t14Meme(y, x) { return !!y && ((!!y.i && y.i === x.i) || (!!y.c && !!x.c && y.d === x.d && !!y.c.ev === !!x.c.ev && !!y.c.sw === !!x.c.sw && (y.c.ev || y.c.sw ? y.c.d === x.c.d && y.c.n === x.c.n && (y.c.l0 || '') === (x.c.l0 || '') : t14Pareil(y.c, x.c)))); }
 function t14RepSem(O, t) { var n = 0, f14 = ETAT.t14f = Array.isArray(ETAT.t14f) ? ETAT.t14f : [], fa = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], D = t.d || {se: [], ev: []};
   var l = (Array.isArray(O.faites) ? O.faites : []).filter(function (x) { return x && x.o && typeof x.o === 'object'; }).map(function (x) { var c = x.c || null, k = x.k;
-    if (!c && typeof k === 'number' && D.se[k]) c = D.se[k]; if (!c && /^j\d+$/.test(String(k)) && D.ev[+String(k).slice(1)]) { var v = D.ev[+String(k).slice(1)]; c = {ev: 1, d: v.d, n: v.n}; } if (!c && k === 'sw') c = {sw: 1, l0: D.l0 || ''};
+    if (!c && typeof k === 'number' && D.se[k]) c = D.se[k]; if (!c && /^j\d+$/.test(String(k)) && D.ev[+String(k).slice(1)]) { var v = D.ev[+String(k).slice(1)]; c = {ev: 1, d: v.d, n: v.n}; } if (!c && (k === 'sw' || k === 'sw2')) c = {sw: 1, l0: k === 'sw2' && D.l0 ? plusJours(D.l0, 7) : D.l0 || ''};
     return {i: x.i || t.id + '|' + k + '|' + x.d, c: c, d: x.d, k0: k, o: x.o, env: +x.env || 0, id: x.id0 || t.id, cl: x.id0 ? x.cl : t.k, nom: c && c.n ? c.n : ''}; });
   (Array.isArray(O.t14f) ? O.t14f : []).forEach(function (x) { if (x && x.o && x.id) l.push({i: x.i, c: x.c, d: x.d, k0: x.k0, o: x.o, env: +x.env || 0, id: x.id, cl: x.cl, nom: x.nom || ''}); });
   l.forEach(function (x) { var p = t14Place(x), env = function (y) { if (x.env && !y.env) { y.env = x.env; n++; } };
@@ -3073,7 +3108,7 @@ function t14Avant() { var l = (E && E.se && Array.isArray(ETAT.t14f) ? ETAT.t14f
    « x » : annulée après l’envoi), le (le jour où c’est dit)}. Jamais de nom.
    Mémoire de la page (lecteur:<id>), facultative : ETAT.t11c = [{k, d, le, r, h, env, an, c, o}] (c : l’étiquette de la séance, pour la retrouver d’un lien
    à l’autre comme T14 ; o : ce qui part ; env : l’heure du message préparé, 0 sinon ; an : annulée, à dire au kiné). */
-var T11C_RAISONS = [['t', 'Pas le temps'], ['f', 'Fatigué'], ['d', 'Douleur'], ['a', 'Autre']];
+var T11C_RAISONS = [['t', 'Pas le temps'], ['f', 'Fatigué'], ['d', 'Douleur'], ['m', 'Malade'], ['a', 'Autre']];
 function t11cListe() { return ETAT.t11c = Array.isArray(ETAT.t11c) ? ETAT.t11c : []; }
 function t11cDe(k) { return E && E.se && ETAT && Array.isArray(ETAT.t11c) ? ETAT.t11c.filter(function (x) { return x && x.k === k && !x.an; }).pop() || null : null; }
 function t11cRaison(r) { var x = T11C_RAISONS.filter(function (y) { return y[0] === r; })[0]; return x ? x[1] : ''; }
@@ -3131,10 +3166,12 @@ function t11eChoisi(b, i) { var id = b && Array.isArray(b.rm) ? b.rm[i] : '', l 
 function t11ePeut(i) { var b = s3la(), l = b && b.x ? b.x[i] : null; return !!(E && E.t === 'g' && E.lv >= 6 && l && t11eListe(i).length && !l.some(function (s) { return s.f === 1 || s.c; })); }
 function t11eCle(i) { return V.k + ':' + i; }
 /* l'exercice montré est le remplaçant choisi ; t11e0 garde l'exercice prévu (son nom, son dessin, sa fiche, ses consignes, « avant … ») pour y revenir */
+/* 3.6.2, lot AD : la dose sans sa charge, « 4 × 4 · 100 kg » devient « 4 × 4 » */
+function t11eSansCharge(d) { return String(d || '').split(' · ').map(function (t, k) { return /\d\s*kg(?![a-zà-ÿ])/i.test(t) ? (k ? '' : t.replace(/[\s,]*(?:à|avec)?\s*\d+(?:[.,]\d+)?\s*kg(?![a-zà-ÿ]).*$/i, '')) : t; }).filter(Boolean).join(' · '); }
 function t11eAppliquer(b) { if (!E || E.t !== 'g' || !Array.isArray(E.ex) || !b) return;
   E.ex.forEach(function (x, i) { if (!x || (!x.t11e0 && !Array.isArray(x.rm))) return; var r = t11eChoisi(b, i);
-    if (x.t11e0 && (!r || x.t11eP !== r.p)) { ['n', 'p', 'f', 'g', 'c', 'cs', 'av', 'kg'].forEach(function (k) { if (x.t11e0[k] === undefined) delete x[k]; else x[k] = x.t11e0[k]; }); delete x.t11e0; delete x.t11eP; }
-    if (r && !x.t11e0) { x.t11e0 = {n: x.n, p: x.p, f: x.f, g: x.g, c: x.c, cs: x.cs, av: x.av, kg: x.kg}; x.t11eP = r.p; x.n = r.n; x.p = r.p; if (r.f) x.f = r.f; else delete x.f; delete x.g; delete x.c; delete x.cs; delete x.av; delete x.kg; }   /* 2.3.2 : la charge prévue ne suit pas le remplaçant (choix 13, recommandation gardée) */ }); }
+    if (x.t11e0 && (!r || x.t11eP !== r.p)) { ['n', 'p', 'f', 'g', 'c', 'cs', 'av', 'kg', 'd', 'kc'].forEach(function (k) { if (x.t11e0[k] === undefined) delete x[k]; else x[k] = x.t11e0[k]; }); delete x.t11e0; delete x.t11eP; }
+    if (r && !x.t11e0) { var aK = avecKilos(x); x.t11e0 = {n: x.n, p: x.p, f: x.f, g: x.g, c: x.c, cs: x.cs, av: x.av, kg: x.kg, d: x.d, kc: x.kc}; x.d = t11eSansCharge(x.d); if (aK) x.kc = 1; x.t11eP = r.p; x.n = r.n; x.p = r.p; if (r.f) x.f = r.f; else delete x.f; delete x.g; delete x.c; delete x.cs; delete x.av; delete x.kg; }   /* 2.3.2 : la charge prévue ne suit pas le remplaçant (choix 13, recommandation gardée) */ }); }
 function t11eTouche() { var b = s3la(), i = b ? b.i : -1; if (i < 0 || !t11ePeut(i)) return '';
   return '<button class="t11e-b" id="t11e-b" data-act="t11e-ouvrir" aria-expanded="' + (V.t11e === t11eCle(i) && !V.saut) + '" aria-label="Remplacer cet exercice par un autre"><span>Remplacer</span></button>'; }
 function t11eVignette(r) { var P = window.PictosTel, p = P && P.connu(r.p) ? r.p : P && r.f && P.connu(r.f) ? r.f : ''; return p ? '<span class="v6-pc" aria-hidden="true">' + P.svg(p, 44) + '</span>' : ''; }
@@ -3325,7 +3362,7 @@ A['l27a-ail'] = function () { prendre3(); var v = brouillon3(); if (!v) return; 
 t11ePeut = function (i) { var b = s3la(), l = b && b.x ? b.x[i] : null; return !!(E && E.t === 'g' && E.lv >= 6 && l && t11eListe(i).length && l.some(function (s) { return !s.f; })); };
 (function () { var c0 = A['t11e-choisir']; A['t11e-choisir'] = function (el) { var b = s3(), i = b.i, l = b.x[i] || [], avant = t11eChoisi(b, i), n = curJ(l), r = c0(el), apres = t11eChoisi(b, i);
   b.l27aRj = Array.isArray(b.l27aRj) ? b.l27aRj : []; if (!apres) delete b.l27aRj[i]; else if (!avant) { if (n > 0) b.l27aRj[i] = n; else delete b.l27aRj[i]; }
-  if (n > 0 && (apres && apres.p) !== (avant && avant.p)) b.v = null; sauver(); return r; }; })();   /* en cours d'exercice : la charge de l'exercice prévu ne suit pas */
+  if ((apres && apres.p) !== (avant && avant.p)) { if (n > 0) b.v = null; else if (b.v) b.v.k = b.v.kG = b.v.kD = E.ex[i].kg != null ? String(E.ex[i].kg) : ''; } sauver(); return r; }; })();   /* en cours d'exercice : la charge de l'exercice prévu ne suit pas */
 (function () { var d0 = t11eDit; t11eDit = function (i) { var h = d0.apply(this, arguments), b = s3la(), n = b && Array.isArray(b.l27aRj) ? +b.l27aRj[i] || 0 : 0;
   return h && n > 0 ? h.replace('. Votre kiné le verra.', ', à partir de la série ' + (n + 1) + '. Votre kiné le verra.') : h; }; })();
 (function () { var c0 = chargeAvant3; chargeAvant3 = function (i) { var b = s3la(), n = b && Array.isArray(b.l27aRj) ? +b.l27aRj[i] || 0 : 0; if (!n) return c0.apply(this, arguments);
@@ -3384,6 +3421,10 @@ document.addEventListener('pointermove', function (ev) { var g = L27A_G; if (!g)
 document.addEventListener('pointerup', function () { var g = L27A_G; L27A_G = null; if (!g || !g.on) return; g.w.classList.remove('l27a-glisse'); g.f.style.transform = '';
   if (g.d <= -L27A_L / 2) g.w.classList.add('l27a-o-p'); else if (g.d >= L27A_L / 2) g.w.classList.add('l27a-o-m'); L27A_TAIRE = Date.now(); });
 document.addEventListener('pointercancel', function () { var g = L27A_G; L27A_G = null; if (g && g.on) { g.w.classList.remove('l27a-glisse'); g.f.style.transform = ''; } });
+/* 3.6.2, lot BN : deux appuis de suite au même endroit : le second ne prend pas le bouton qui vient d'apparaître après « Terminer la séance », et ne décoche pas l'exercice */
+var L362BN_AP = {t: 0, a: '', i: '', x: 0, y: 0};
+document.addEventListener('click', function (ev) { var el = ev.target && ev.target.closest && ev.target.closest('[data-act]'); if (!el || !ev.isTrusted) return; var P = L362BN_AP, a = el.dataset.act, i = el.dataset.i || '', n = Date.now(), vite = n - P.t < 450 && Math.abs(ev.clientX - P.x) < 24 && Math.abs(ev.clientY - P.y) < 24;
+  if (vite && (((P.a === 'finir' || P.a === 's3-terminer') && a !== P.a) || (a === 'fait' && P.a === 'fait' && i === P.i))) { ev.stopPropagation(); ev.preventDefault(); return; } L362BN_AP = {t: n, a: a, i: i, x: ev.clientX, y: ev.clientY}; }, true);
 document.addEventListener('click', function (ev) { if (Date.now() - L27A_TAIRE < 450 && ev.target && ev.target.closest && ev.target.closest('.l27a-gl-f')) { ev.stopPropagation(); ev.preventDefault(); } }, true);
 /* --- DES-319 : « Difficulté » de 0 à 10, une seconde colonne identique à la Douleur, en fin de séance de salle (pour tous : l'athlète retrouve les visages) --- */
 var L27A_DIF = ['Très facile', 'Très facile', 'Facile', 'Facile', 'Facile', 'Soutenue', 'Soutenue', 'Dure', 'Dure', 'À fond', 'À fond'];
@@ -3426,8 +3467,11 @@ ecranEnvoi = function () { if (!V.code) return '<p>Préparation…</p>';
   if (E.t === 'c') h += '<button class="btn l26e1-al effacer" id="effacer-notes" data-act="effacer">Effacer mes notes de ce téléphone</button>'; else h += lienEffacer();
   return h; };
 /* --- ERG-233 point 1 : le programme maison terminé sans rien cocher --- */
+/* 3.6.2, lot BQ : ce que le patient a déjà dit de ce jour : « d » trop douloureux, « r » jour de repos */
+function l362bqDit(d) { var l = ligneDu(d); return (l && l[6] && l[6].rp) || ''; }
 (function () { var f0 = ecranSeanceFin; ecranSeanceFin = function () { var b = brouillon(); if (!E.ex.length || b.f.some(function (v) { return v === 1; })) return f0.apply(this, arguments);
-  return '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(b.d) + '</span></div><h1 id="l27a-rien">Aucun exercice coché</h1><p>Rien n’est noté pour aujourd’hui. Que s’est-il passé&nbsp;?</p>'
+  var dit = l362bqDit(b.d); if (dit === 'd') return f0.apply(this, arguments).replace('<h1>Séance terminée</h1>', '<h1>Trop douloureux aujourd’hui</h1>');   /* 3.6.2, lot BQ */
+  return '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(b.d) + '</span></div><h1 id="l27a-rien">' + (dit === 'r' ? 'Jour de repos</h1><p>C’est noté : jour de repos. Votre suite de jours continue, à demain.</p>' : 'Aucun exercice coché</h1><p>Rien n’est noté pour aujourd’hui. Que s’est-il passé&nbsp;?</p>')
     + '<div class="l27a-rien" id="l27a-rien-b"><button class="btn" data-act="retour-seance" id="l27a-revenir">Revenir à mes exercices</button><button class="btn sec" data-act="l27a-repos" data-v="r">Jour de repos</button><button class="btn sec" data-act="l27a-repos" data-v="d">Trop douloureux aujourd’hui</button></div>'
     + '<button class="btn lien" data-act="retour-seance">‹ Aujourd’hui</button>'; }; })();
 A['l27a-repos'] = function (el) { var b = brouillon(), l = ligneDu(b.d), v = el.dataset.v === 'd' ? 'd' : 'r'; if (!(l && l[6] && l[6].rp === v)) A.repos(el); V.ecran = 'seance'; V.garde = false; };
@@ -3601,7 +3645,7 @@ function l27r3dLire(x) { if (!x || typeof x !== 'object' || Array.isArray(x) || 
     return {ti: it.ti == null ? '' : l27r3dTxt(it.ti, 120), q: l27r3dTxt(it.q, 1000), o: it.o.map(function (p, j) { if (!Array.isArray(p) || p.length !== 2 || String(p[0]) !== L27R3D_V[i][j]) l27r3dNon(); return [L27R3D_V[i][j], l27r3dTxt(p[1], 200)]; })}; })};
   if (!o.n.trim() || o.it.some(function (it) { return !it.q.trim() || it.o.some(function (p) { return !p[1].trim(); }); })) l27r3dNon(); return o; }
 (function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0(o); if (o && o.ost != null && b && b.t === 'g' && b.se) b.ost = l27r3dLire(o.ost); return b; }; })();
-function l27r3dRep() { var w = sp2E().sw, a = Array.isArray(w.ost) ? w.ost : []; return [0, 1, 2, 3].map(function (i) { var v = a[i]; return typeof v === 'string' && L27R3D_V[i].indexOf(v) >= 0 ? v : null; }); }
+function l27r3dRep() { var w = sp2Sw(), a = Array.isArray(w.ost) ? w.ost : []; return [0, 1, 2, 3].map(function (i) { var v = a[i]; return typeof v === 'string' && L27R3D_V[i].indexOf(v) >= 0 ? v : null; }); }
 function l27r3dFerme(r) { return r[0] === '0' || r[0] === '100'; }
 function l27r3dCarte() { var q = E && E.ost; if (!q) return ''; var r = l27r3dRep(), n = r[0] == null || l27r3dFerme(r) ? 1 : 4;
   var h = '<div class="sp2-matin l27r3d" id="l27r3d-ost" role="group" aria-label="Votre santé cette semaine, facultatif"><b>Votre santé cette semaine</b><span class="l27r3d-fac">facultatif</span>'
@@ -3613,10 +3657,10 @@ function l27r3dCarte() { var q = E && E.ost; if (!q) return ''; var r = l27r3dRe
   if (l27r3dFerme(r)) h += '<p class="l27r3d-aide" id="l27r3d-fin">Merci, c’est tout pour ces questions.</p>';
   return h + '</div>'; }
 (function () { var f0 = sp2EcranSemaineFin; sp2EcranSemaineFin = function () { var h = f0.apply(this, arguments); if (!E || !E.ost) return h; var i = h.indexOf('</textarea>'); return i < 0 ? h : h.slice(0, i + 11) + l27r3dCarte() + h.slice(i + 11); }; })();
-A['l27r3d-o'] = function (el) { var w = sp2E().sw, m = sp2Mot(), i = +el.dataset.i, v = el.dataset.v, r = l27r3dRep(); if (m != null) w.m = m; if (!E || !E.ost || !(i >= 0 && i <= 3) || L27R3D_V[i].indexOf(v) < 0) return true;
+A['l27r3d-o'] = function (el) { var w = sp2Sw(), m = sp2Mot(), i = +el.dataset.i, v = el.dataset.v, r = l27r3dRep(); if (m != null) w.m = m; if (!E || !E.ost || !(i >= 0 && i <= 3) || L27R3D_V[i].indexOf(v) < 0) return true;
   r[i] = r[i] === v ? null : v; if (i === 0 && (r[0] == null || l27r3dFerme(r))) r[1] = r[2] = r[3] = null; w.ost = r; sauver(); V.garde = true; };
 /* le retour de la semaine : les réponses données, rien sinon (une semaine sans réponse n'est pas un zéro) */
-(function () { var g0 = sp2Garder; sp2Garder = function (k, o) { if (k === 'sw' && o && E && E.ost) { var r = l27r3dRep(); if (r[0] != null) { var a = l27r3dFerme(r) ? [r[0]] : r.slice(); while (a.length > 1 && a[a.length - 1] == null) a.pop(); o.ost = a.map(function (v) { return v == null ? null : +v; }); } } return g0.apply(this, arguments); }; })();
+(function () { var g0 = sp2Garder; sp2Garder = function (k, o) { if ((k === 'sw' || k === 'sw2') && o && E && E.ost) { var r = l27r3dRep(); if (r[0] != null) { var a = l27r3dFerme(r) ? [r[0]] : r.slice(); while (a.length > 1 && a[a.length - 1] == null) a.pop(); o.ost = a.map(function (v) { return v == null ? null : +v; }); } } return g0.apply(this, arguments); }; })();
 /* ===== fin du lot R3D de la 2.7 ===== */
 /* ERG-213 point 3 : sur un appareil du cabinet (billet ca), la page s'efface d'elle-même après l'envoi du retour */
 function l26e1EffacerCa() { if (!E || E.ca !== 1) return; effacer(true); V.efface = 'ca'; rendre(); }
@@ -3645,7 +3689,7 @@ function l26e1EncSalle(b, c) { var N = 0, nf = 0, gene = false, saut = false, re
   if (ta) g.bars = ta.concat([g.n]);
   var l = [];
   if (rec) l.push({k: 'rec', t: 'Record', v: kgT(rec.k) + ' kg', l: rec.n + ', +' + kgT(Math.round(rec.d * 100) / 100) + ' kg'});
-  if (nf && !gene) l.push({k: 'sg', t: 'Sans gêne', v: pl(nf, 'série')});
+  if (nf && !gene && !(b.p > 0)) l.push({k: 'sg', t: 'Sans gêne', v: pl(nf, 'série')});
   if (N && nf === N && !saut) l.push({k: 'tf', t: 'Tout fait', v: pl(nf, 'série') + ' sur ' + N});
   if (E.da != null && b.p != null && b.p < E.da) l.push({k: 'db', t: 'Douleur en baisse', v: String(b.p), l: E.da + ' la dernière fois'});
   if (E.ns >= 3) l.push({k: 'rg', t: 'Régularité', v: E.ns + 'e séance'});
@@ -4355,8 +4399,8 @@ function l30tDwH() { var w = l30tDwOk(), h = '<div class="l30t-dw" id="l30t-dw">
 A['l30t-dw'] = function (el) { var n = +el.dataset.v; garderMot(); var w = l30tDwOk(); if (w && w.n === n && w.d === auj()) delete ETAT.l30tDw; else ETAT.l30tDw = {d: auj(), n: n}; sauver(); V.garde = true; };
 document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'l30t-qk' || !E || !ETAT) return; var v = t.value.slice(0, 280);
   if (E.t === 'g') { var b = s3la(); if (b) { if (v.trim()) b.qk = v; else delete b.qk; } } else if (v.trim()) ETAT.l30tQk = {d: auj(), t: v}; else delete ETAT.l30tQk; sauver(); }, true);
-(function () { var o0 = objetSeance; objetSeance = function (b) { var o = o0.apply(this, arguments); if (o && b && typeof b.qk === 'string' && b.qk.trim()) o.qk = b.qk.trim().slice(0, 280); return o; }; })();
-(function () { var o0 = objetRetour; objetRetour = function () { var o = o0.apply(this, arguments); if (o && E && E.t === 's') { var q = ETAT.l30tQk, w = l30tDwOk(); if (q && typeof q.t === 'string' && q.t.trim()) o.qk = q.t.trim().slice(0, 280); if (w) o.dw = {d: w.d, n: w.n}; } return o; }; })();
+(function () { var o0 = objetSeance; objetSeance = function (b) { var o = o0.apply(this, arguments); if (o && b && typeof b.qk === 'string' && b.qk.trim()) o.qk = b.qk.trim().slice(0, motQ()); return o; }; })();
+(function () { var o0 = objetRetour; objetRetour = function () { var o = o0.apply(this, arguments); if (o && E && E.t === 's') { var q = ETAT.l30tQk, w = l30tDwOk(); if (q && typeof q.t === 'string' && q.t.trim()) o.qk = q.t.trim().slice(0, motQ()); if (w) o.dw = {d: w.d, n: w.n}; } return o; }; })();
 /* --- P-2 : la fin de séance montre d'abord la récompense (les encarts) ; le bilan des séries ne reste que s'il manque quelque chose à corriger --- */
 (function () { var f0 = finSalle3; finSalle3 = function () { var h = f0.apply(this, arguments); try { var b = s3(), c = compte3(), bl = bilan3(); if (l26e1Sp2(b) || h.indexOf(bl) < 0) return h;
   var enc = '<div id="l30t-recomp">' + l26e1EncSalle(b, chiffres3(b)) + '</div>'; h = h.replace(bl, enc + (c.l.length ? bl : ''));
@@ -4503,7 +4547,7 @@ function l30tFini() { var h = app.querySelector('h1'); if (!h || h.textContent !
    les blancs réduits) et l'heure de la saisie (Date.now()), qui évite qu'un même retour envoyé deux fois range deux fois la question au Mac (contrat de la 3.1, § 5).
    La clé qk de la version 17 n'était lue par aucune appli : elle ne part plus (la page la garde pour elle, comme avant). La question se pose aussi à la fin d'un
    questionnaire, au-dessus de « Il reste à les donner à votre kiné ». Retour (facultatif, une appli d'avant l'ignore) : qp. Rien d'autre ne change. ===== */
-function l31tQp(t, h) { var s = typeof t === 'string' ? t.replace(/\s+/g, ' ').trim().slice(0, 280) : ''; if (!s) return null; var o = {t: s};
+function l31tQp(t, h) { var s = typeof t === 'string' ? t.replace(/\s+/g, ' ').trim().slice(0, motQ()) : ''; if (!s) return null; var o = {t: s};
   if (typeof h === 'number' && isFinite(h) && h > 0) o.h = Math.round(h); return o; }
 /* l'heure de la saisie, posée après l'écoute de la version 17 (qui range le texte) */
 document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'l30t-qk' || !E || !ETAT) return; var h = Date.now();
@@ -4606,20 +4650,29 @@ function t34Exo(x, y) { if (!x || !y || typeof x !== 'object' || typeof y !== 'o
   if (o && b) { ex(o.ex, b.ex); if (Array.isArray(o.se) && Array.isArray(b.se)) b.se.forEach(function (s, k) { ex((o.se[k] || {}).ex, s && s.ex); }); } return b; }; })();
 (function () { var c0 = l286tCorps; l286tCorps = function (o, b) { c0.apply(this, arguments); if (!o || !b || o.spd == null || !Array.isArray(b.spo)) return;
   if (Array.isArray(o.spd)) b.spd = o.spd.filter(function (n) { return typeof n === 'string'; }).map(function (n) { return n.replace(/\s+/g, ' ').trim(); }).filter(function (n, k, l) { return n && b.spo.indexOf(n) >= 0 && l.indexOf(n) === k; }).slice(0, 6); }; })();
+/* --- la place du mot (page du réveil du 24/12/2026) : mm, dans le lien, dit combien de signes le Mac garde ; sans lui, 140, et 280 pour une question. Le compte ne paraît qu'à la fin. --- */
+function motMax() { return E && E.mm >= 140 && E.mm <= 1000 ? E.mm : 140; } function motQ() { return Math.max(280, motMax()); }
+function motReste(t) { var n = t.maxLength - t.value.length, x = !(t.maxLength > 0) || n > 60 ? '' : n > 0 ? 'encore ' + n + (n > 1 ? ' caractères' : ' caractère') : 'c’est plein : pour le reste, appelez votre kiné';
+  var h = t.previousElementSibling, c = h && h.tagName === 'H2' ? h.querySelector('.petit') : null;   /* le compte prend la place de « (facultatif) », rien ne bouge ; sans titre, une ligne au-dessus du champ */
+  if (c) { if (!c.dataset.t) { c.dataset.t = c.textContent; c.setAttribute('aria-live', 'polite'); } c.textContent = x ? '(' + x + ')' : c.dataset.t; }
+  else { var p = document.getElementById('mot-reste'); if (!x) { if (p) p.remove(); } else { if (!p) { p = document.createElement('p'); p.id = 'mot-reste'; p.className = 'petit'; p.setAttribute('aria-live', 'polite'); t.parentNode.insertBefore(p, t); } p.textContent = x.charAt(0).toUpperCase() + x.slice(1); } }
+  if (t.scrollHeight > t.clientHeight + 2) t.style.height = Math.min(260, t.scrollHeight + 4) + 'px'; }   /* le champ grandit avec le texte */
+['input', 'focusin'].forEach(function (n) { document.addEventListener(n, function (ev) { var t = ev.target; if (t && (t.id === 'mot' || t.id === 'sp2-mot')) motReste(t); }); });
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0.apply(this, arguments); if (o && b && typeof o.mm === 'number' && o.mm >= 140 && o.mm <= 1000) b.mm = Math.round(o.mm); return b; }; })();
 /* --- point 9 : un seul champ pour écrire au kiné, et la case « C'est une question, j'attends une réponse » (cochée : qp ; sinon le mot) --- */
 function t34Champ(h, texte, coche) { h = h.replace(/<div><h2>Plutôt…<\/h2><div class="v6-phr" id="v6-phr"><div id="l30t-ph0"[^>]*>(?:<span class="l30t-ph0">[^<]*<\/span>)*<\/div><\/div><\/div>/, '');   /* point 21, ici : après les colonnes qui se placent devant « Plutôt… » */
   h = h.replace(/<div class="l30t-qk" id="l30t-qk-b">[\s\S]*?<\/textarea><\/div>/, '');
   var a = '<h2>Un mot pour votre kiné <span class="petit">(facultatif)</span></h2><textarea id="mot" rows="2" maxlength="140">', k = h.indexOf(a); if (k < 0) return h; var f = h.indexOf('</textarea>', k); if (f < 0) return h; f += 11;
-  return h.slice(0, k) + '<div class="t34-mot" id="t34-mot"><h2>Un mot pour votre kiné <span class="petit">(facultatif)</span></h2><textarea id="mot" rows="3" maxlength="' + (coche ? 280 : 140) + '" placeholder="Un mot sur la séance, ou une question">' + esc(texte || '') + '</textarea>'
+  return h.slice(0, k) + '<div class="t34-mot" id="t34-mot"><h2>Un mot pour votre kiné <span class="petit">(facultatif)</span></h2><textarea id="mot" rows="3" maxlength="' + (coche ? motQ() : motMax()) + '" placeholder="Un mot sur la séance, ou une question">' + esc(texte || '') + '</textarea>'
     + '<label class="t34-qp" for="t34-qp"><input type="checkbox" id="t34-qp"' + (coche ? ' checked' : '') + '><span>' + L34T_Q + '</span></label></div>' + h.slice(f); }
 (function () { var f0 = finSalle3; finSalle3 = function () { var h = f0.apply(this, arguments); try { var b = s3(), qk = typeof b.qk === 'string' ? b.qk : ''; h = t34Champ(h, b.m || qk, !!b.t34q || (!b.m && !!qk)); } catch (e) { /* l'écran d'avant */ } return h; }; })();
 (function () { var f0 = ecranSeanceFin; ecranSeanceFin = function () { var h = f0.apply(this, arguments); try { var b = brouillon(), q = ETAT.l30tQk, qt = q && q.d === auj() && typeof q.t === 'string' ? q.t : '';
   h = t34Champ(h, b.m || qt, !!b.t34q || (!b.m && !!qt)); } catch (e) { /* l'écran d'avant */ } return h; }; })();
 document.addEventListener('change', function (ev) { var t = ev.target; if (!t || t.id !== 't34-qp' || !E || !ETAT) return; var on = !!t.checked, m = document.getElementById('mot');
-  if (m) { m.maxLength = on ? 280 : 140; if (!on && m.value.length > 140) m.value = m.value.slice(0, 140); }
+  if (m) { m.maxLength = on ? motQ() : motMax(); if (m.value.length > m.maxLength) m.value = m.value.slice(0, m.maxLength); motReste(m); }
   var b = E.t === 'g' ? s3la() : E.t === 's' ? brouillon() : null; if (b) { if (on) b.t34q = 1; else delete b.t34q; sauver(); } }, true);
 /* au moment d'enregistrer : la case cochée range le texte en question (b.qk en salle, ETAT.l30tQk à la maison : la 3.1 l'envoie en qp), le mot reste vide */
-function t34Mot() { var m = document.getElementById('mot'), c = document.getElementById('t34-qp'); if (!m || !c || !E || !ETAT) return; var t = m.value.replace(/\s+/g, ' ').trim().slice(0, 280);
+function t34Mot() { var m = document.getElementById('mot'), c = document.getElementById('t34-qp'); if (!m || !c || !E || !ETAT) return; var t = m.value.replace(/\s+/g, ' ').trim().slice(0, motQ());
   if (E.t === 'g') { var b = s3la(); if (!b) return; if (c.checked && t) { if (b.qk !== t) { b.qk = t; b.qkH = Date.now(); } b.t34q = 1; m.value = ''; } else { delete b.qk; delete b.qkH; if (!c.checked) delete b.t34q; } }
   else if (E.t === 's') { var w = brouillon(), q = ETAT.l30tQk; if (c.checked && t) { if (!q || q.t !== t || q.d !== auj()) ETAT.l30tQk = {d: auj(), t: t, h: Date.now()}; w.t34q = 1; m.value = ''; }
     else { if (q && q.d === auj()) delete ETAT.l30tQk; if (!c.checked) delete w.t34q; } } }
@@ -4691,11 +4744,20 @@ function t34Ou(qa) { qa('.l4-ou, .l28t-ou').forEach(function (g) { var bs = [].s
 function t34Regle(k) { var d = L34T_GI.map(function (g) { return g[2]; }), r = E && typeof E.rg === 'string' ? E.rg : '', p = (r.match(/[^.]+\.(?:\s|$)/g) || []).map(function (s) { return s.trim(); });
   if (p.length === 3) d = p.map(function (s) { var t = s.replace(/^[^:]*:\s*/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }); return d[k] || ''; }
 A['t34-gi'] = function (el) { prendre3(); var v = brouillon3(); if (!v) return; v.t34gi = v.t34gi === el.dataset.v ? '' : el.dataset.v; sauver(); V.garde = true; };
-function t34Gene(q) { var gn = q('#s3-gene [data-act=s3-gene][data-v=oui][aria-pressed=true]'); if (!gn || q('#t34-gi')) return; var v = brouillon3(), gi = v && v.t34gi || '', k = -1;
+function t34Gene(q) { var gn = q('#s3-gene [data-act=s3-gene][data-v=oui][aria-pressed=true]'); if (!gn || q('#t34-gi')) return; if ((!E.rg && !E.se) || /habituelle/.test(E.rg || '')) return; var v = brouillon3(), gi = v && v.t34gi || '', k = -1;   /* sans règle reçue, la page n'en invente pas ; douleur persistante : la règle entière reste */
+
   var r = q('#l30t-regle'); if (r) r.parentNode.removeChild(r);
   var h = '<div class="v6-gene t34-gi" id="t34-gi" role="group" aria-label="La gêne, de 0 à 10"><em>Combien ?</em>' + L34T_GI.map(function (g, n) { if (gi === g[0]) k = n; return '<button data-act="t34-gi" data-v="' + g[0] + '" aria-pressed="' + (gi === g[0]) + '">' + g[1] + '</button>'; }).join('') + '</div>'
     + (k >= 0 ? '<p class="l30t-regle t34-regle" id="t34-regle">' + esc(t34Regle(k)) + '</p>' : '');
   var apres = q('#l27a-ail') || q('#l4-ou') || q('#s3-gene'); apres.insertAdjacentHTML('afterend', h); }
+/* --- la même question à la maison : trois touches et la consigne de la règle reçue ; l'intensité reste sur le téléphone, comme en salle --- */
+A['t34-mgi'] = function (el) { var g = l28tObj(brouillon(), 't34mg'), i = +el.dataset.i; g[i] = g[i] === el.dataset.v ? '' : el.dataset.v; sauver(); V.garde = true; };
+function t34GeneMaison(qa) { if (!E.rg) return; var b = brouillon(), M = l28tObj(b, 't34mg'), dit = function (s) { return esc(s.replace('la série suivante', 'la prochaine fois')); };
+  qa('.v6-gene[id^="v6-gene-"]').forEach(function (g) { var i = +g.id.slice(8), k = -1; if (b.f[i] !== 1 || !b.g[i] || document.getElementById('t34-mgi-' + i)) return;
+    var h = /habituelle/.test(E.rg) ? '<p class="l30t-regle" id="t34-mgi-' + i + '">' + dit(E.rg) + '</p>'
+      : '<div class="v6-gene t34-gi" id="t34-mgi-' + i + '" role="group" aria-label="La gêne, de 0 à 10"><em>Combien ?</em>' + L34T_GI.map(function (x, n) { if (M[i] === x[0]) k = n; return '<button data-act="t34-mgi" data-i="' + i + '" data-v="' + x[0] + '" aria-pressed="' + (M[i] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'
+        + (k >= 0 ? '<p class="l30t-regle t34-regle" id="t34-mregle-' + i + '">' + dit(t34Regle(k)) + '</p>' : '');
+    (document.getElementById('l28t-ail-' + i) || document.getElementById('l28t-ou-' + i) || g).insertAdjacentHTML('afterend', h); }); }
 /* --- point 5 : le calendrier reprend les jours du programme (jh) ; sans jours, lundi, mercredi, vendredi --- */
 function t34Jours() { var l = []; (E && Array.isArray(E.ex) ? E.ex : []).forEach(function (x) { var s = String(x && x.jh || ''); for (var k = 0; k < 7; k++) if (s.charAt(k) === '1' && l.indexOf(k) < 0) l.push(k); });
   return l.sort().map(function (k) { return L286T_JOURS[k][0]; }); }
@@ -4747,6 +4809,7 @@ function t34Habiller() { if (!app || !E || !ETAT) return; var q = function (s) {
   if (V.ecran === 't34-rev') { app.innerHTML = t34Revoir(); return; }
   if (E.t === 's') t34Ouvert();
   t34HoHaut(q); t34Ou(qa);
+  if (V.ecran === 'seance' && E.t === 's') t34GeneMaison(qa);
   if (V.ecran === 'salle3') { t34Gene(q);
     var li = q('#l30t-liens'); if (li && !q('#t34-arret')) { li.classList.add('t34-liens'); li.insertAdjacentHTML('beforeend', '<button class="l30t-l t34-arret" id="t34-arret" data-act="s3-terminer">Arrêter la séance</button>'); }   /* point 11 */
     if (V.saut) setTimeout(t34VoirPan, 30); }
@@ -5110,7 +5173,7 @@ tel3Vue = (function (f) { return function () { var h = f.apply(this, arguments);
   document.head.appendChild(st); })();
 /* ===== fin du lot PE de la 3.5.2 (téléphone du patient) ===== */
 /* ===== 3.5.2-test8, lot C (page du patient) : « Un mot pour votre kiné » s'écrit à chaque lettre (ligne 17 de donnees-perdues.md) ; il partait avec « ‹ Aujourd'hui » ou une page rechargée ===== */
-document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'mot' || !E || !ETAT) return; if (E.t === 's') garderMot(); else if (E.t === 'g') { var b = V.ecran === 'salle' ? salle() : s3la(); if (!b) return; b.m = t.value.trim().slice(0, t.maxLength > 140 ? 280 : 140); } else return; sauver(); });
+document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'mot' || !E || !ETAT) return; if (E.t === 's') garderMot(); else if (E.t === 'g') { var b = V.ecran === 'salle' ? salle() : s3la(); if (!b) return; b.m = t.value.trim().slice(0, t.maxLength > 0 ? t.maxLength : 140); } else return; sauver(); });
 /* ===== fin du lot C de la 3.5.2-test8 (page du patient) ===== */
 /* ===== 3.5.2-test9, lot 12 (version 30, la page du patient parcourue le 21/12, telephone-essai-2026-12-21) : « + Exercice » dans la liste d'Antoine seulement ;
    la fin de salle et l'envoi sans redites ; « Pourquoi ? » une fois pour tous, « Un par un › » pour détailler ; la fréquence dite une fois ; « C'est fait » ouvre la
@@ -5167,7 +5230,7 @@ function t9Habiller() { if (!app || !E || !ETAT) return; var q = function (s) { 
 l26e1Habiller = (function (f) { return function () { var r = f.apply(this, arguments); try { t9Habiller(); } catch (z) { /* l'écran d'avant */ } return r; }; })(l26e1Habiller);
 /* données perdues, ligne 17 : le mot du match et de la semaine, la distance et le cardio de la course */
 document.addEventListener('input', function (ev) { var t = ev.target; if (!t || !E || !ETAT) return;
-  if (t.id === 'sp2-mot') { var o = V.ecran === 'sp2j' ? sp2E().j['i' + V.sp2j] : sp2E().sw; if (!o) return; o.m = t.value.trim().slice(0, 140); sauver(); }
+  if (t.id === 'sp2-mot') { var o = V.ecran === 'sp2j' ? sp2E().j['i' + V.sp2j] : sp2Sw(); if (!o) return; o.m = t.value.trim().slice(0, motMax()); sauver(); }
   else if (t.id === 'crs-km' || t.id === 'crs-fcm') { crsLire(); sauver(); } });
 /* petits écarts 7 et 8 : plus de titre en capitales, le même signe pour déplier */
 bandeauT01 = (function (f) { return function () { return f.apply(this, arguments).replace(/<span aria-hidden="true">(?:⌄|›)<\/span><\/button>/, '<span class="t9-dp" aria-hidden="true">›</span></button>'); }; })(bandeauT01);
@@ -5180,10 +5243,10 @@ function t9Jeu(v) { var n = String(v == null ? '' : v).trim(); return /^\d{1,3}$
 function t9Minutes(m) { return '<label class="t9-jm" for="t9-jm"><b>Minutes jouées</b><input id="t9-jm" type="text" inputmode="numeric" maxlength="3" value="' + esc(m.jm == null ? '' : String(m.jm)) + '" placeholder="facultatif"></label>'; }
 document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 't9-jm' || !E || !ETAT) return; var m = sp2E().j['i' + V.sp2j]; if (!m) return; t.value = t.value.replace(/\D/g, ''); m.jm = t.value; sauver(); });
 /* le point de la semaine : sans « Douleur présente » au dossier (dol), la question d'abord ; Oui montre la jauge, Non ne note rien */
-sp2EcranSemaineFin = (function (f) { return function () { var h = f.apply(this, arguments); if (!E || E.dol) return h; var w = sp2E().sw, g = sp2Gene(w.g, 'sp2s-gene').replace('Une gêne ?', 'Une gêne cette semaine ?');
+sp2EcranSemaineFin = (function (f) { return function () { var h = f.apply(this, arguments); if (!E || E.dol) return h; var w = sp2Sw(), g = sp2Gene(w.g, 'sp2s-gene').replace('Une gêne ?', 'Une gêne cette semaine ?');
   h = h.replace(g, '').replace(/(<h1 id="sp2-s-titre">[^<]*<\/h1>)/, function (m) { return m + g; }); if (w.g) return h;
   return h.replace(/<div class="v6-duo"><div><h2>Douleur<\/h2>[\s\S]*?<span id="v6-dlm">[^<]*<\/span><\/div><\/div>/, '<div class="v6-duo t9-seul">').replace(/<p class="v6-pt"[^>]*>À gauche : la douleur au pire de la semaine\.<\/p>/, ''); }; })(sp2EcranSemaineFin);
-A['sp2s-gene'] = (function (f) { return function (el) { var r = f.apply(this, arguments); if (E && !E.dol && !el.dataset.v) { delete sp2E().sw.p; sauver(); } return r; }; })(A['sp2s-gene']);
+A['sp2s-gene'] = (function (f) { return function (el) { var r = f.apply(this, arguments); if (E && !E.dol && !el.dataset.v) { delete sp2Sw().p; sauver(); } return r; }; })(A['sp2s-gene']);
 /* « Ma progression » : ses tests (avec l'erreur de la mesure), ses charges du moment, sa prochaine batterie (pg.at, écrit par KINÉ) */
 function t9LireAt(v, l) { l.objet(v); var o = {}, paire = function (n) { return function (x) { if (!Array.isArray(x) || x.length < 2) l.non('progrès'); return x.slice(0, n).map(function (y) { return l.txt(y == null ? '' : y, 140); }); }; };
   if (v.te != null) o.te = l.liste(v.te, 12).map(paire(3)); if (v.ch != null) o.ch = l.liste(v.ch, 6).map(paire(3));
@@ -5440,6 +5503,7 @@ function l36gpPlus(v) { var n = function (x) { return L36GS_NIV.indexOf(x); }, z
 function tcTexte(x, ort) { var k = x.f || x.p || '', d = String(x.d || ''), c = consignesDe(x).join(' ');
   if (/^\s*pas (de|d['’]|avant)\b/i.test(d)) return ' ';
   if (k === 'glissements-tendineux-doigts') return /dans l['’]orth[èe]se/i.test(x.n) ? 'Gardez l’orthèse. Pliez le doigt, puis dépliez-le jusqu’à la butée de l’orthèse, sans forcer.' : ort && !c ? 'Gardez l’orthèse. Fermez le poing, puis ouvrez les doigts jusqu’à la butée de l’orthèse, sans forcer.' : '';
+  if (k === 'extension-triceps') return /tenue/i.test(d) && /90\s*°/.test(d) ? 'Élastique attaché en hauteur, les coudes pliés à 90° et collés au corps : poussez vers le bas et tenez, sans bouger.' : '';
   if (['montee-pointes', 'mollet-assis', 'mollet-unipodal'].indexOf(k) < 0) return '';
   var jamais = /jamais au bord d['’]une marche/i.test(c), sol = jamais || (/(^|[\s,(])au sol(?![a-zà-ÿ])/i.test(d) && k !== 'mollet-unipodal'), tenu = /isom[ée]tri|tenus? en haut/i.test(d), deuxUn = /mont[ée]e sur deux pieds/i.test(d);
   if (!sol && !tenu && !deuxUn) return '';
@@ -5450,6 +5514,54 @@ function tcTexte(x, ort) { var k = x.f || x.p || '', d = String(x.d || ''), c = 
 Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && (b.t === 's' || b.t === 'p') && Array.isArray(b.ex)) b.ex.forEach(function (x, i, l) { var t = tcTexte(x, l.some(function (y) { return /dans l['’]orth[èe]se/i.test(y.n); })), r; if (!t) return; delete x.f; delete x.p; delete x.g; if (t === ' ') return;
   r = String(x.c || '').replace(/^\s*Au sol, jamais au bord d['’]une marche\.\s*/i, '').trim(); x.c = t + (r ? ' ' + r : ''); }); return b; }; })(Billet.lire);
 /* ===== fin du lot TC de la 3.6.2 (page du patient) ===== */
+/* ===== hier (audit du 24/12, B-2) : un des trois jours passés se note ou se corrige depuis « Ma progression » ===== */
+var HI_J = 3, hiAuj = auj;
+auj = function () { return V && V.hiJ ? V.hiJ : hiAuj(); };
+function hiPeut(d) { var t = hiAuj(); return !!(E && E.t === 's' && E.ex && E.ex.length && dateOk(d) && d < t && d >= plusJours(t, -HI_J)); }
+function hiBits(s) { return E.ex.map(function (x, i) { return String(s || '').charAt(i) === '1' ? 1 : 0; }); }
+function hiOuvrir(d) { if (!hiPeut(d)) return; hiFermer(); var l = ligneDu(d), p = l && l[6] && typeof l[6] === 'object' ? l[6] : {}, s = {};
+  String(p.s || '').split('').forEach(function (c, i) { if (/[dmta]/.test(c)) s[i] = c; });
+  ETAT.hi = {b: ETAT.b || null, pc: ETAT.pc || null}; V.hiJ = d;
+  ETAT.b = {d: d, f: hiBits(l && l[1]), p: l ? l[2] : null, e: null, m: l ? l[4] || '' : '', g: hiBits(p.g), s: s, ph: Array.isArray(p.ph) ? p.ph.slice() : []};
+  if (p.vi) ETAT.b.vi = p.vi; if (typeof p.rpe === 'number') ETAT.b.rpe = p.rpe; if (Array.isArray(p.pj)) ETAT.b.c = p.pj.slice(); if (p.db) ETAT.b.db = p.db;
+  if (Array.isArray(p.o)) { ETAT.b.l28tO = {}; p.o.forEach(function (t, i) { if (t) ETAT.b.l28tO[i] = t; }); }
+  ETAT.pc = p.pc ? hiBits(p.pc) : []; V.err = ''; V.vient = null; V.ecran = 'seance'; }
+/* la journée en cours reprend sa place ; vrai aussi quand la page a été fermée pendant qu'un jour passé était ouvert */
+function hiFermer() { V.hiJ = null; if (ETAT && ETAT.hi) { ETAT.b = ETAT.hi.b; ETAT.pc = ETAT.hi.pc || []; if (!ETAT.b) delete ETAT.b; delete ETAT.hi; } }
+A['hi-jour'] = function (el) { hiOuvrir(el.dataset.d); };
+['journal', 'retour-seance', 'progres-retour', 'envoi'].forEach(function (k) { var f0 = A[k]; if (!f0) return; A[k] = function () { if (V.hiJ) { garderMot(); hiFermer(); } return f0.apply(this, arguments); }; });
+(function () { var r0 = rendre; rendre = function () { if (ETAT && ETAT.hi && !V.hiJ) hiFermer(); var r = r0.apply(this, arguments), b = document.querySelector('[data-act="hi-sem"]'), l = b && b.parentNode.querySelector('.t11c-lien'); if (l) b.parentNode.insertBefore(b, l); return r; }; })();
+calendrier = (function (f) { return function () { return f.apply(this, arguments).replace(/<div class="d([^"]*)" data-d="([^"]+)"/g, function (m, c, d) { return hiPeut(d) ? '<div class="d' + c + '" role="button" tabindex="0" data-act="hi-jour" aria-label="Ouvrir le ' + esc(dLongue(d)) + '" data-d="' + d + '"' : m; }); }; })(calendrier);
+ecranSeance = (function (f) { return function () { var h = f.apply(this, arguments); if (!V.hiJ) return h;
+  h = h.replace(/<div class="v6-duo2" id="v6-repos">[\s\S]*?<\/div>/, '').replace(/<button class="v6-pil" id="v6-vers-progres"[\s\S]*?<\/button>/, '').replace(/<button class="v6-sw" id="v6-son"[\s\S]*?<\/button>/, '').replace(/<div class="v6-sem" id="non-envoye">[\s\S]*?<\/div>/, '');
+  return '<button class="btn lien fx-rev" data-act="retour-seance">‹ Aujourd’hui</button>' + h; }; })(ecranSeance);
+/* l'athlète : une séance passée, faite ce jour-là et notée après */
+s3neuf = (function (f) { return function () { var b = f.apply(this, arguments); if (V.hiS) b.d = V.hiS; return b; }; })(s3neuf);
+A['hi-sem'] = function (el) { var k = +el.dataset.k || 0, s = E.se && E.se[k], b = ETAT.sem && ETAT.sem['k' + k]; if (!s || !(s.d < hiAuj())) return; V.hiS = s.d; try { return A['sem-commencer'](el); } finally { V.hiS = null; b = ETAT.sem && ETAT.sem['k' + k]; if (b && !b.fini) { b.hi = b.d = s.d; sauver(); } } };
+sp2EcranSemaine = (function (f) { return function () { return f.apply(this, arguments).replace(/<button class="btn" data-act="sem-commencer" data-k="(\d+)">Faire celle-ci maintenant<\/button>/g, function (m, k) { var s = E.se[+k]; return s && s.d < hiAuj() ? m + '<button class="btn sec" data-act="hi-sem" data-k="' + k + '">Je l’ai faite ' + JOURS[dateDe(s.d).getDay()] + '</button>' : m; }); }; })(sp2EcranSemaine);
+/* ===== fin de « hier » ===== */
+/* ===== ancien (audit du 24/12, B-3) : un programme plus récent du même problème, déjà ouvert ici, se dit sur l'ancien =====
+   ETAT.t14.j = la date du programme, ETAT.t14.l = son lien ; rien ne quitte ce téléphone. */
+t14Tampon = (function (f) { return function () { f.apply(this, arguments); var t = ETAT && ETAT.t14; if (!t || !E || t.id !== E.id || !V.lien) return; if (dateOk(E.d)) t.j = E.d; t.l = V.lien; }; })(t14Tampon);
+function ancFin() { return [].concat(E.se || [], E.ev || []).map(function (x) { return x && x.d; }).filter(dateOk).sort().pop() || ''; }
+function ancRecent() { var so = E && ETAT && E.e ? t14Sorte() : '', t0 = auj(), l = [], f = so === 'se' ? ancFin() : ''; if (!so || (so === 'se' && (!f || f >= t0))) return null;   /* une semaine d'athlète reste la bonne jusqu'à son dernier jour */
+  clesLecteur().forEach(function (k) { if (k === cleEtat() || CLES_PAGE.indexOf(k) >= 0) return; var o = lire(k), t = etatOk(o) ? o.t14 : null;
+    if (t && t.id !== E.id && t.e === E.e && t.so === so && t.l && dateOk(t.j) && !(dateOk(E.d) && t.j <= E.d)) l.push(t); });
+  l.sort(function (x, y) { return x.j < y.j ? -1 : x.j > y.j ? 1 : 0; }); return l.filter(function (t) { return t.j <= t0; }).pop() || l[0] || null; }
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { if (E && ETAT && E.e && V.lien && t14Sorte() && (ETAT.t14 || {}).l !== V.lien) sauver();   /* un programme déjà ouvert avant cette version : sa date et son lien se gardent dès sa prochaine ouverture */
+  if ((V.ecran !== 'seance' && V.ecran !== 'semaine') || document.getElementById('anc-recent')) return r;
+  var m = ancRecent(), s = m && app.querySelector('.v6-sous'); if (!s) return r; var b = document.createElement('button'); b.className = 'l26e1-salle'; b.id = 'anc-recent'; b.setAttribute('data-act', 'anc-recent');
+  b.innerHTML = '<span>' + 'Un programme plus récent est arrivé le ' + dCourte(m.j) + '<small>Celui-ci est l’ancien</small>' + '</span><span aria-hidden="true">›</span>'; s.after(b); } catch (e) { /* l'écran d'avant */ } return r; }; })(rendre);
+A['anc-recent'] = function () { var m = ancRecent(); if (!m) return; location.hash = '#' + m.l; return true; };
+/* ===== fin de « ancien » ===== */
+/* ===== « Je ne la ferai pas », toute la semaine (audit du 24/12, B-5) ===== */
+function seLundi(d) { return plusJours(d, -((dateDe(d).getDay() + 6) % 7)); }
+function seReste(k) { var l0 = seLundi(E.se[k].d); return E.se.map(function (x, i) { return i; }).filter(function (i) { return seLundi(E.se[i].d) === l0 && !t11cFaite(i) && !t11cDe(i); }); }
+t11cPanneau = (function (f) { return function (k) { var h = f.apply(this, arguments), n = seReste(k).length; return n < 2 ? h : h.replace('<button class="btn sec" data-act="t11c-note"', '<button class="t11c-tt" data-act="t11c-tout" aria-pressed="' + !!V.t11cT + '"><i aria-hidden="true">✓</i>Toute la semaine<small>' + n + ' séances</small></button><button class="btn sec" data-act="t11c-note"'); }; })(t11cPanneau);
+A['t11c-tout'] = function () { V.t11cT = !V.t11cT; V.garde = true; };
+['t11c-non', 't11c-fermer'].forEach(function (n) { var f0 = A[n]; A[n] = function () { V.t11cT = false; return f0.apply(this, arguments); }; });
+A['t11c-note'] = (function (f) { return function (el) { var k = +el.dataset.k, r = V.t11cR, l = V.t11cT && E.se && E.se[k] ? seReste(k) : [k]; V.t11cT = false; l.forEach(function (i) { V.t11cR = r; f({dataset: {k: String(i)}}); }); V.semOuv = k; }; })(A['t11c-note']);
+/* ===== fin de « toute la semaine » ===== */
 })();
 </script>
 </body>
