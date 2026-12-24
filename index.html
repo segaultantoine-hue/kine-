@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 45 (3.7-test2, lot 8, Antoine le 24/12 : le lien unique des nouveaux clients, « Qui êtes-vous ? », le questionnaire, puis l’envoi par mail ou WhatsApp, chiffré pour le cabinet). -->
+<!-- Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même téléphone ; un navigateur qui ne garde rien le dit). Version 45 (3.7-test2, lot 8, Antoine le 24/12 : le lien unique des nouveaux clients, « Qui êtes-vous ? », le questionnaire, puis l’envoi par mail ou WhatsApp, chiffré pour le cabinet). -->
 <!-- Version 44 (3.7-test1, le 24/12 : une réponse à signaler, urines ou malaise : son message reste à l’écran jusqu’à « Suivant »). -->
 <!-- Version 43 (3.7-test1, le 24/12, page du réveil et grande page : hier et avant-hier se notent, un programme plus récent se dit, « Malade » et « Toute la semaine », le mot de la semaine, la gêne sans réponse, le questionnaire de l’athlète). -->
 <!-- Version 42 (3.6.2, lot RU, le 24/12 : la gêne à la maison dit quoi faire, la règle de l’os et celle de la douleur persistante, le mot jusqu’à 400 signes, le questionnaire de l’athlète). -->
@@ -30,7 +30,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-j83UH6H+5uuuNRcNdt0imThmaPZLA5jAYcHbhT2JcBo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QYpeqty/l434WV57mA7lJPDcrLCg0vvDyxvUDQ5NQKQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2268,7 +2268,8 @@ function diagnostic() { var st = false; try { localStorage.setItem('lecteur:essa
     'Longueur du lien reçu : ' + V.lien.length + ' caractères',
     navigator.userAgent].join('\n'); }
 
-var motPasGarde = function () { return (E.t === 'c' ? 'Vos notes ne sont pas gardées' : E.t === 'q' ?'Vos réponses ne sont pas gardées' : E.t === 's' ? 'Vos séances notées ne sont pas gardées' : 'Vos séries ne sont pas gardées') + ' sur ce téléphone (sa mémoire est pleine) : envoyez-les maintenant.'; };
+var motPasGarde = function () { return (E.t === 'c' ? 'Vos notes ne sont pas gardées' : E.t === 'q' ?'Vos réponses ne sont pas gardées' : E.t === 's' ? 'Vos séances notées ne sont pas gardées' : 'Vos séries ne sont pas gardées') + (l37qrRefus() ? ' : ce navigateur ne garde rien. Envoyez-les maintenant.' : ' sur ce téléphone (sa mémoire est pleine) : envoyez-les maintenant.'); };
+function l37qrRefus() { try { localStorage.setItem('lecteur:essai', '1'); localStorage.removeItem('lecteur:essai'); return false; } catch (e) { try { return e.name !== 'QuotaExceededError' || !localStorage.length; } catch (z) { return true; } } }   /* la mémoire refusée (navigateur intégré, réglage) : rien n'y a jamais été écrit ; pleine : il y a quelque chose */
 function rendre() { var h = '';
   if (V.ecran === 'vide') h = '<h1>Mon kiné</h1><p>Cette page s’ouvre avec le QR code ou le lien donné par votre kiné.</p><p class="petit">Elle ne contient rien par elle-même et n’envoie rien.</p>';
   else if (V.ecran === 'ancien') h = '<h1>Téléphone trop ancien pour ce lien</h1><p>Demandez à votre kiné le « lien pour ancien téléphone ».</p>';
@@ -2276,7 +2277,7 @@ function rendre() { var h = '';
   else if (V.ecran === 'illisible') h = '<h1>Lien incomplet</h1><p>Le lien a été coupé en route. Demandez-le de nouveau à votre kiné, ou scannez le QR code au cabinet.</p>' + l27aRouvrir();
   else if (V.ecran === 'refuse') h = '<h1>Lien refusé</h1><p>Ce lien n’a pas la forme de ceux que prépare l’appli de votre kiné : rien n’en est montré. Demandez-le de nouveau à votre kiné, ou scannez le QR code au cabinet.</p>';   /* AME-157 */
   else if (V.ecran === 'effacer') h = ecranEffacer();
-  else if (V.ecran === 'efface') h = '<h1>C’est effacé</h1><p class="ok">' + (V.efface === 'ca' ? 'Le retour est parti, cet appareil ne garde plus rien : il est prêt pour le patient suivant.' : V.efface === 'tout' ? 'Cette page ne garde plus rien sur ce téléphone.' : 'Ce programme est effacé de ce téléphone.') + '</p><p>Le lien ou le QR code de votre kiné le rouvre si besoin. Rien n’a changé dans son dossier.</p>';
+  else if (V.ecran === 'efface') h = '<h1>C’est effacé</h1><p class="ok">' + (V.efface === 'ca' ? 'Le retour est parti, cet appareil ne garde plus rien : il est prêt pour le patient suivant.' : V.efface === 'tout' ? 'Cette page ne garde plus rien sur ce téléphone.' : V.efface === 'arr' ? 'Ce questionnaire est effacé de ce téléphone.' : 'Ce programme est effacé de ce téléphone.') + '</p><p>Le lien ou le QR code de votre kiné le rouvre si besoin. Rien n’a changé dans son dossier.</p>';
   else if (V.ecran === 'accueil') h = '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span></div><h1>' + esc(E.q.map(function (q) { return q.n; }).join(' et ')) + '</h1><div class="carte"><p>' + esc(E.q[0].c || 'Répondez à chaque question, puis montrez ou envoyez vos réponses à votre kiné.') + '</p></div><p class="petit">' + total() + ' questions, environ ' + Math.max(1, Math.round(total() / 5)) + ' min. Vos réponses restent sur ce téléphone, même après l’envoi, jusqu’à ce que vous les effaciez.</p><button class="btn" data-act="commencer">' + ((ETAT.rep[0] || []).length ? 'Reprendre où j’en étais' : 'Commencer') + '</button>';
   else if (V.ecran === 'question') h = ecranQuestion();
   else if (V.ecran === 'ath') h = L14.html();   /* 3.5.2-test9, lot 14 : une partie du questionnaire de l'athlète */
@@ -5583,7 +5584,20 @@ function l37qrId() { var abc = 'abcdefghjkmnpqrstuvwxyz23456789', id = ''; Codec
 var l37qrMoi = function () { var q = l37qrQui(); return [l37qrTx(q.p, 40), l37qrTx(q.n, 40), l37qrNais()].join('|').toLowerCase(); };
 function l37qrOuvrir(h, source) { Promise.resolve().then(function () { V.lien = h; V.source = source; var L = typeof Codec.lireLienArrivee === 'function' ? Codec.lireLienArrivee(h) : null; if (!L || !L14) { V.ecran = L ? 'maj' : 'illisible'; rendre(); return; }
   var a = l37qrA(); if (!a) { a = {id: l37qrId(), qui: {}, mot: L37QR_MOT}; }
-  a.h = h; V.arr = a; V.arrL = L; V.err = ''; l37qrGarder(); if (a.ok && !l37qrManque()) l37qrEntrer(); else V.ecran = 'l37qr-qui'; rendre(); }).catch(function () { E = null; ETAT = null; V.ecran = 'illisible'; rendre(); }); }
+  a.h = h; V.arr = a; V.arrL = L; V.err = ''; l37qrGarder(); if (l37qrDemander(a)) { E = null; ETAT = null; V.ecran = 'l37qr-choix'; rendre(); return; } l37qrIci(a.id); if (a.ok && !l37qrManque()) l37qrEntrer(); else V.ecran = 'l37qr-qui'; rendre(); }).catch(function () { E = null; ETAT = null; V.ecran = 'illisible'; rendre(); }); }
+/* plusieurs personnes sur le même téléphone (3.7-test3) : le lien rouvert dans un autre onglet demande d'abord qui répond, sans rien montrer d'autre que les prénoms. Les questionnaires des autres restent dans a.autres (cinq au plus), rien ne se perd. Un rechargement du même onglet ne demande rien */
+function l37qrIci(id) { try { sessionStorage.setItem('l37qr-ici', id); } catch (e) {} }
+function l37qrDit(a) { var q = (a && a.qui) || {}; return !!(l37qrTx(q.p, 40) || l37qrTx(q.n, 40)); }
+function l37qrAutres(a) { return (Array.isArray(a.autres) ? a.autres : []).filter(function (x) { return x && typeof x === 'object' && /^[A-Za-z0-9]{10}$/.test(x.id || '') && l37qrDit(x); }); }
+function l37qrDemander(a) { var ici = ''; try { ici = sessionStorage.getItem('l37qr-ici') || ''; } catch (e) {} return ici !== a.id && (l37qrDit(a) || !!l37qrAutres(a).length); }
+function l37qrPrendre(a, id) { var l = [a].concat(l37qrAutres(a)).filter(l37qrDit), x = l.filter(function (y) { return y.id === id; })[0] || {id: l37qrId(), qui: {}, mot: L37QR_MOT}, r = l.filter(function (y) { return y !== x; });
+  while (r.length > 5) { var j = r.length - 1; for (var k = j; k >= 0; k--) if (r[k].env) { j = k; break; } var vieux = r.splice(j, 1)[0]; try { localStorage.removeItem('lecteur:' + vieux.id); } catch (e) {} }
+  x = Object.assign({}, x); x.h = a.h; x.autres = r.map(function (y) { y = Object.assign({}, y); delete y.autres; delete y.h; return y; }); if (!x.autres.length) delete x.autres; return x; }
+function l37qrEcranChoix() { var l = [V.arr].concat(l37qrAutres(V.arr)).filter(l37qrDit); return '<div class="ath l37qr" id="l37qr-choix"><h1 class="q" tabindex="-1">Qui répond&nbsp;?</h1><p class="intro">' + (l.length > 1 ? 'Des questionnaires sont déjà gardés' : 'Un questionnaire est déjà gardé') + ' sur ce téléphone.</p></div>'
+  + l.map(function (a) { return '<button type="button" class="btn" data-act="l37qr-suite" data-id="' + a.id + '">Continuer' + (l37qrTx(a.qui.p, 40) ? '&nbsp;: ' + esc(l37qrTx(a.qui.p, 40)) : '') + '</button>'; }).join('') + '<button type="button" class="btn sec" data-act="l37qr-autre">Je suis quelqu’un d’autre</button>'; }
+function l37qrVers(id) { V.arr = l37qrPrendre(V.arr, id); V.code = null; V.l30tEnv = ''; V.l37qrQr = false; V.err = ''; l37qrGarder(); l37qrIci(V.arr.id); if (V.arr.ok && !l37qrManque()) l37qrEntrer(); else V.ecran = 'l37qr-qui'; }
+A['l37qr-suite'] = function (el) { l37qrVers(el.dataset.id); };
+A['l37qr-autre'] = function () { l37qrVers(''); };
 /* le billet que KINÉ aurait fait : ce que la page sait déjà lire. cq : le corps à toucher, quand la page le connaît */
 function l37qrEntrer() { var a = V.arr, L = V.arrL, q = l37qrQui(), n = l37qrAge(l37qrNais()), f = q.s === 'F', qa = {v: 3, g: q.s}; if (n < 18) qa.m = 1; if (f && n >= 18 && n < 50) qa.gr = 1; if (n >= 60) qa.so = 1;
   var o = {v: 1, id: a.id, t: 'q', lv: 12, cab: 'Votre projet sportif', mel: L.mel, qa: qa, cq: 1}; if (L.tel) o.tel = L.tel; E = Billet.lire(o); E.arr = L.pub; ETAT = lire(cleEtat()); if (!etatOk(ETAT)) ETAT = {rep: [], fini: false, journal: [], montre: ''};
@@ -5618,13 +5632,13 @@ ecranEnvoi = (function (f) { return function () { return E && E.arr ? l37qrEnvoi
 A['ath-retour'] = (function (f) { return function () { if (E && E.arr) { if (V.ecran === 'envoi') V.ecran = 'fin'; else if (V.ecran === 'ath' && L14.premiere()) { E = null; ETAT = null; V.ecran = 'l37qr-qui'; V.err = ''; return; } } return f.apply(this, arguments); }; })(A['ath-retour']);
 A.rendu = (function (f) { return function (el) { var r = f.apply(this, arguments); if (E && E.arr && el && (el.id === 'envoi-wa' || el.id === 'envoi-mail')) { V.l30tEnv = 'parti'; V.arr.env = l37qrMoi(); l37qrGarder(); } return r; }; })(A.rendu);
 l26e1Repere = (function (f) { return function () { return E && E.arr && V.ecran !== 'ath' ? '' : f.apply(this, arguments); }; })(l26e1Repere);
-effacer = (function (f) { return function () { var a = V.arr; f.apply(this, arguments); if (!a) return; ['lecteur:arrivee', 'lecteur:' + a.id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); V.arr = null; V.arrL = null; V.l30tEnv = ''; V.l37qrQr = false; }; })(effacer);
+effacer = (function (f) { return function () { var a = V.arr, tout = arguments[0]; f.apply(this, arguments); if (!a) return; ['lecteur:arrivee', 'lecteur:' + a.id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); if (!tout) { V.efface = 'arr'; var au = l37qrAutres(a); if (au.length) { var p = Object.assign({}, au[0]); p.h = a.h; if (au.length > 1) p.autres = au.slice(1); garder('lecteur:arrivee', p); } } V.arr = null; V.arrL = null; V.l30tEnv = ''; V.l37qrQr = false; }; })(effacer);
 ecranEffacer = (function (f) { return function () { var h = f.apply(this, arguments); if (!V.arr) return h; var c = '<div class="carte"><p><b>Ce questionnaire</b> : votre nom, vos réponses et votre message.</p><button class="btn l26e1-al" data-act="effacer-un">Effacer ce questionnaire</button></div>';
   return E ? h.replace(/<div class="carte"><p><b>Ce programme<\/b>[\s\S]*?<\/div>/, c) : h.replace('<div class="carte"><p><b>Tout</b>', c + '<div class="carte"><p><b>Tout</b>'); }; })(ecranEffacer);
 rendre = (function (f) { return function () {
   if (E && E.arr && V.ecran === 'fin') { if (L14.manque()) V.ecran = 'ath'; else { preparerEnvoi(); return; } }
-  if (V.ecran !== 'l37qr-qui') { var r = f.apply(this, arguments); if (V.arr && V.ecran === 'envoi') { var p = document.querySelector('#l30t-env p'); if (p) p.textContent = 'Votre message est parti ?'; } if (V.arr && !E && V.ecran === 'effacer') l37qrBandeau(); return r; }
-  var g = V.garde, y = g ? window.scrollY : 0; V.garde = false; l4Classe(); app.innerHTML = l37qrEcranQui(); l25jPoser(); l26e1Habiller(g); l37qrBandeau(); window.scrollTo(0, y); apresRendu(); }; })(rendre);
+  if (V.ecran !== 'l37qr-qui' && V.ecran !== 'l37qr-choix') { var r = f.apply(this, arguments); if (V.arr && V.ecran === 'envoi') { var p = document.querySelector('#l30t-env p'); if (p) p.textContent = 'Votre message est parti ?'; } if (V.arr && !E && V.ecran === 'effacer') l37qrBandeau(); return r; }
+  var g = V.garde, y = g ? window.scrollY : 0; V.garde = false; l4Classe(); app.innerHTML = V.ecran === 'l37qr-choix' ? l37qrEcranChoix() : l37qrEcranQui(); l25jPoser(); l26e1Habiller(g); l37qrBandeau(); window.scrollTo(0, y); apresRendu(); }; })(rendre);
 function l37qrBandeau() { var c = document.getElementById('l26e1-cab'), x = document.getElementById('l26e1-ctx'); if (c) c.textContent = 'Votre projet sportif'; if (x) x.textContent = ''; }
 (function () { var st = document.createElement('style'); st.textContent = '.l37qr-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.l37qr-3{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.l37qr-c{display:block;font-size:14px;color:var(--gris)}.l37qr-c>span{display:block;margin:0 0 4px}.l37qr-c .f.c{width:100%}.l37qr-s{margin-top:24px}.l37qr-s .o{min-height:48px}#l37qr-mot{resize:vertical}@media(max-width:350px){.l37qr-2{grid-template-columns:1fr}}'; document.head.appendChild(st); })();
 /* ===== fin du lot 8 de la 3.7 (page du patient) ===== */
