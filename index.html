@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 57 (3.7, lot LG : le questionnaire, troisième version : déjà eu au même endroit, ses maladies en cases, ce que son examen a montré ; après l’envoi, l’écran le dit). -->
 <!-- Version 56 (3.7, lot LG, Antoine le 24/12 : le questionnaire en petites cartes). -->
 <!-- Version 55 (3.7 : la spondyloarthrite, quatre raisons de prévenir sans attendre). -->
 <!-- Version 54 (3.7, AT-24 : pendant un exercice, une gêne « Très forte (8 à 10) » arrête et envoie vers le kiné). -->
@@ -40,7 +41,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IziFuC6vMgH4Dl33KosG1yLFYn8ilxceVk+5zFsfolE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YxRDMgJtVLjb2Z4qTn8z+mRQbad+XeQ95XIjAPmUy3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4822,10 +4823,10 @@ var t34Pile = [], t34Der = '', t34Id = '', L34T_SANS_RETOUR = ['vide', 'ancien',
 function t34Hist() { if (!E || !ETAT) { t34Pile = []; t34Der = ''; return; } if (E.id !== t34Id) { t34Pile = []; t34Der = ''; t34Id = E.id; try { history.replaceState({t34: 0}, ''); } catch (e) { /* sans historique */ } }   /* un autre lien : la pile repart de zéro */
   var k = V.ecran + (V.liste ? '|l' : '') + (V.ecran === 'ath' ? '|' + L14.partie() : '');
   if (V.t34Pop) { V.t34Pop = false; t34Der = k; return; } if (k === t34Der) return;
-  if (t34Der && L34T_SANS_RETOUR.indexOf(t34Der.split('|')[0]) < 0) { t34Pile.push(t34Der); if (t34Pile.length > 30) t34Pile.shift(); try { history.pushState({t34: t34Pile.length}, ''); } catch (e) { /* sans historique */ } }
+  if (t34Der && L34T_SANS_RETOUR.indexOf(t34Der.split('|')[0]) < 0) { t34Pile.push(t34Der); if (t34Pile.length > 99) t34Pile.shift(); try { history.pushState({t34: t34Pile.length}, ''); } catch (e) { /* sans historique */ } }
   t34Der = k; }
 (function () { var r0 = rendre; rendre = function () { var r = r0.apply(this, arguments); try { t34Hist(); } catch (e) { /* sans historique */ } return r; }; })();
-window.addEventListener('popstate', function (ev) { if (!E || !ETAT || !t34Pile.length || E.id !== t34Id || !ev.state || !ev.state.t34) return;   /* un changement de lien (#j…) n'est pas un retour */ var p = t34Pile.pop().split('|'); try { if (V.ecran === 'salle3' || V.ecran === 'salle3-fin') prendre3(); } catch (e) { /* rien à prendre */ }
+window.addEventListener('popstate', function (ev) { if (!E || !ETAT || !t34Pile.length || E.id !== t34Id || !ev.state || ev.state.t34 == null) return;   /* un changement de lien (#j…) n'est pas un retour */ var p = t34Pile.pop().split('|'); try { if (V.ecran === 'salle3' || V.ecran === 'salle3-fin') prendre3(); } catch (e) { /* rien à prendre */ }
   V.ecran = p[0]; V.liste = p[1] === 'l'; if (p[0] === 'ath' && p[1]) L14.aller(p[1]); V.saut = false; V.err = ''; V.t34Pop = true; sauver(); rendre(); window.scrollTo(0, 0); });
 /* --- point 14 : « Revoir mes réponses » : une ligne par question, un toucher pour corriger, puis retour à la liste --- */
 function t34RepTxt(it, v) { if (vide1(v)) return 'Sans réponse'; if (it.t === 'choix') { var o = (it.o || []).filter(function (x) { return String(x[0]) === String(v); })[0]; return o ? o[1] : String(v); }
@@ -5963,7 +5964,7 @@ if (L14 && L14.leger) {
   l37qrManque = function () { var q = l37qrQui(); return q.s !== 'F' && q.s !== 'H' ? 'Touchez « Femme » ou « Homme ».' : !l37qrNais() ? 'Vérifiez la date de naissance.' : ''; };
   /* commencé sans nom : le questionnaire se reprend quand même */
   l37qrDit = (function (f) { return function (a) { return !!(a && a.ok) || f.apply(this, arguments); }; })(l37qrDit);
-  l37qrEcranChoix = (function (f) { return function () { var l = [V.arr].concat(l37qrAutres(V.arr)).filter(l37qrDit).filter(function (a) { return !l37qrTx((a.qui || {}).p, 40); }), h = f.apply(this, arguments);
+  l37qrEcranChoix = (function (f) { return function () { var l = [V.arr].concat(l37qrAutres(V.arr)).filter(l37qrDit).filter(function (a) { return !l37qrTx((a.qui || {}).p, 40); }), h = f.apply(this, arguments).replace('ce téléphone', L14.ici());
     if (l.length > 1) l.forEach(function (a) { var q = a.qui || {}; h = h.replace('data-id="' + a.id + '">Continuer<', 'data-id="' + a.id + '">Continuer' + (/^\d{4}$/.test(q.a || '') ? '&nbsp;: ' + (q.s === 'F' ? 'née' : 'né') + ' en ' + q.a : '') + '<'); }); return h; }; })(l37qrEcranChoix);
   l37qrEcranQui = function () { var q = l37qrQui(), s = function (v, t) { return '<button type="button" class="o" data-act="l37qr-s" data-v="' + v + '" aria-pressed="' + (q.s === v) + '">' + t + '</button>'; };
     return '<div class="ath lg l37qr"><h1 class="q" tabindex="-1">Préparons votre bilan</h1>' + L14.accueil() + '<div class="g2 l37qr-s" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Date de naissance</p><div class="l37qr-3">'
@@ -5971,10 +5972,10 @@ if (L14 && L14.leger) {
       + (V.arr.ok ? 'Continuer' : 'Commencer') + '</button>' + (Object.keys(q).length ? lienEffacer() : ''); };
   /* déjà envoyé, puis une autre naissance : une autre personne sur le même téléphone, un questionnaire vide et sans nom */
   A['l37qr-go'] = function () { V.err = l37qrManque(); if (V.err) { V.garde = true; setTimeout(function () { var m = app.querySelector('.l37qr .manque'); if (m) m.scrollIntoView({block: 'center'}); }, 0); return; }
-    if (V.arr.env && V.arr.env !== l37qrMoi()) { try { localStorage.removeItem('lecteur:' + V.arr.id); } catch (e) {} var q = l37qrQui(); ['p', 'n', 'mail', 'sm'].forEach(function (k) { delete q[k]; }); V.arr.id = l37qrId(); V.arr.mot = L37QR_MOT; delete V.arr.env; l37qrIci(V.arr.id); }
+    if (V.arr.env && V.arr.env !== l37qrMoi()) { try { localStorage.removeItem('lecteur:' + V.arr.id); } catch (e) {} var q = l37qrQui(); ['p', 'n', 'mail', 'sm'].forEach(function (k) { delete q[k]; }); V.arr.id = l37qrId(); V.arr.mot = L37QR_MOT; delete V.arr.env; delete V.arr.part; delete V.arr.fait; l37qrIci(V.arr.id); }
     l37qrEntrer(); if (ETAT.fini) { ETAT.rendu = 0; sauver(); } V.ecran = 'ath'; L14.debut(); };
   /* trois mois après, le même lien : ses réponses envoyées sont gardées, un second tour s'ouvre (AT-21) ; avant quatre semaines, il retrouve son questionnaire tel qu'il l'a envoyé */
-  l37qrEntrer = (function (f) { return function () { f.apply(this, arguments); if (!ETAT || !ETAT.fini || !V.arr.env || !ETAT.qa || !ETAT.qa.S || !dateOk(ETAT.finLe) || new Date(auj()) - new Date(ETAT.finLe) < 28 * 864e5) return; ETAT.avant = {S: ETAT.qa.S, d: ETAT.finLe}; delete ETAT.qa; ETAT.fini = false; ETAT.rendu = 0; V.arr.mot = L37QR_MOT; l37qrGarder(); V.ecran = 'ath'; sauver(); }; })(l37qrEntrer);
+  l37qrEntrer = (function (f) { return function () { f.apply(this, arguments); if (!ETAT || !ETAT.fini || !V.arr.env || !ETAT.qa || !ETAT.qa.S || !dateOk(ETAT.finLe) || new Date(auj()) - new Date(ETAT.finLe) < 28 * 864e5) return; ETAT.avant = {S: ETAT.qa.S, d: ETAT.finLe}; delete ETAT.qa; ETAT.fini = false; ETAT.rendu = 0; V.arr.mot = L37QR_MOT; delete V.arr.part; delete V.arr.fait; l37qrGarder(); V.ecran = 'ath'; sauver(); }; })(l37qrEntrer);
   L14.qui({passe: function () { var a = E && E.arr && ETAT && ETAT.avant; return a && a.S ? {S: a.S, le: dLongue(a.d)} : null; },
     /* un lien fait depuis son dossier, après un premier questionnaire venu par le lien des nouveaux clients : même téléphone, même sexe */
     deja: function () { if (!E || E.arr || !E.qa) return null; var a = l37qrA(), m = null; if (!a) return null; [a].concat(l37qrAutres(a)).forEach(function (x) { var o = lire('lecteur:' + x.id), q = o && o.qa, u = x.qui || {}; if (!q || !q.S || !o.fini || !x.env || u.s !== E.qa.g || !dateOk(o.finLe) || (m && o.finLe <= m.d)) return; m = {S: q.S, d: o.finLe, p: l37qrTx(u.p, 40)}; }); return m ? {S: m.S, le: dLongue(m.d), p: m.p} : null; },
@@ -5986,6 +5987,17 @@ if (L14 && L14.leger) {
   var lgMot = function (v) { return v === 'sait' ? L37QR_MOT.replace('Pouvons-nous en parler ?', 'Pour la suite, je vais réfléchir.') : v === 'bilan' || v === 'suivi' ? L37QR_MOT.replace('Pouvons', (v === 'bilan' ? 'Une séance de bilan' : 'Un suivi') + ' m’intéresse. Pouvons') : L37QR_MOT; };
   l37qrMot = (function (f) { return function () { var m = f.apply(this, arguments); return m === L37QR_MOT ? lgMot(L14.veut()) : m; }; })(l37qrMot);
   l37qrEnvoi = (function (f) { return function () { var m = lgMot(L14.veut()); if (V.arr.mot !== m && ['', 'bilan', 'suivi', 'sait'].map(lgMot).indexOf(V.arr.mot) >= 0) { V.arr.mot = m; l37qrGarder(); } return f.apply(this, arguments); }; })(l37qrEnvoi);
+  /* « Votre message est parti ? Oui » : l'écran le dit, et le dit encore demain (V.arr.fait) ; les deux boutons se replient sous « Renvoyer ». Une réponse changée ensuite : l'écran d'envoi revient.
+     part : ce qui a été confié à la messagerie. L'iPhone recharge souvent la page au retour de WhatsApp : la question se pose alors encore, au lieu de « presque terminé » */
+  var lgSig = function () { var t = JSON.stringify(L14.objet().r), n = 5381, i; for (i = 0; i < t.length; i++) n = (n * 33 + t.charCodeAt(i)) % 4294967296; return n.toString(36); };
+  A.rendu = (function (f) { return function (el) { var r = f.apply(this, arguments); if (E && E.arr && el && /^envoi-(wa|mail)$/.test(el.id)) { V.arr.part = lgSig(); V.lgVu = 1; l37qrGarder(); } return r; }; })(A.rendu);
+  A['l30t-env'] = (function (f) { return function (el) { var r = f.apply(this, arguments); if (E && E.arr) { if (el.dataset.v === 'oui') { V.arr.fait = V.arr.part || lgSig(); V.l30tEnv = ''; V.lgRe = 0; } delete V.arr.part; V.lgVu = 1; l37qrGarder(); } return r; }; })(A['l30t-env']);
+  A['lg-renvoyer'] = function () { V.lgRe = 1; };
+  l37qrEnvoi = (function (f) { return function () { var h = f.apply(this, arguments), g; if (!V.code || !V.code.chiffre || !(V.arr.fait || V.arr.part)) return h; g = lgSig();
+    if (!V.lgVu && !V.l30tEnv && V.arr.part === g) { V.lgVu = 1; V.l30tEnv = 'question'; } if (V.arr.fait !== g) return h; h = h.replace(', c’est presque terminé</h1>', ', c’est envoyé</h1>'); if (V.lgRe || V.l30tEnv) return h;
+    return h.slice(0, h.indexOf('</h1>') + 5) + '<p class="intro">Vous pouvez fermer cette page.</p></div><button type="button" class="btn sec" data-act="lg-renvoyer">Renvoyer</button>' + h.slice(h.lastIndexOf('<button class="btn lien" data-act="ath-retour">')); }; })(l37qrEnvoi);
+  /* chez elle, sur son ordinateur, il n'y a pas de « patient suivant » */
+  l25jCarte = (function (f) { return function () { return E && E.arr && L14.ici() !== 'ce téléphone' ? '' : f.apply(this, arguments); }; })(l25jCarte);
   A['lg-sans-mail'] = function () { l37qrQui().sm = 1; l37qrGarder(); L14.suite(); return true; };   /* true : la page est déjà redessinée */
 }
 /* ===== fin du lot LG de la 3.7 (page du patient) ===== */
