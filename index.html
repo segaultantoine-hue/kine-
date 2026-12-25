@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- Version 56 (3.7, lot LG, Antoine le 24/12 : le questionnaire en petites cartes). -->
+<!-- Version 55 (3.7 : la spondyloarthrite, quatre raisons de prévenir sans attendre). -->
+<!-- Version 54 (3.7, AT-24 : pendant un exercice, une gêne « Très forte (8 à 10) » arrête et envoie vers le kiné). -->
 <!-- Version 53 (3.7 : ce que le lien unique rend se lit aussi dans un KINÉ d'avant). -->
 <!-- Version 52 (3.7, AT-22 et AT-23, 24/12 : « J'ai mal » à 8 sur 10 et plus arrête et envoie vers le kiné ; genou, cheville, pied : un choc récent ; « appelez le 15 » visible sur un petit écran). -->
 <!-- Version 51 (3.7, AT-19 et AT-20 : sous une mise en garde, « J'ai mal » ne montre plus d'échelle ; tous les endroits touchés comptent). -->
@@ -37,7 +40,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/ZbHOK2xV1wPlXYDAli3pB+iWK6Ihse3vRiHLI1fVoY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-IziFuC6vMgH4Dl33KosG1yLFYn8ilxceVk+5zFsfolE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1103,6 +1106,7 @@ html.l30t-sans-anim #s3-series li[data-l26e1=vient] svg path{animation:none;stro
 .t34-ho-b .l32d-carte{margin-top:8px}
 .l4-ou.t34-ou{flex-wrap:wrap;overflow-x:visible}
 .t34-gi{margin-top:6px}
+.l30t-regle.t34-x{color:var(--encre);background:var(--alertbg)}body:has(.t34-x) #l27a-tout{display:none}
 .l30t-liens.t34-liens{flex-wrap:wrap;gap:4px 20px}
 .t34-rev{display:flex;flex-direction:column;gap:0;padding:4px 0}
 .t34-rev-n{margin:10px 14px 2px;font-size:14px;color:var(--gris);font-weight:600}
@@ -1333,7 +1337,7 @@ html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))
 <script src="corpsq.js"></script>
 <script src="athlete.js"></script>
 <script>
-var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort, des vomissements ou une crise convulsive : urgences tout de suite, même plusieurs jours après le choc","une somnolence inhabituelle, de la confusion, du mal à parler ou à marcher droit : urgences tout de suite","une faiblesse ou des fourmis dans les bras ou les jambes, ou vous voyez double : urgences tout de suite"],"sciatique":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, ou un changement de la sexualité : urgences le jour même"],"spondylolyse":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir : urgences le jour même"],"ncb":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"cervicalgie":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"apophysite-genou":["une douleur brutale sur un saut, et le genou ne se tend plus tout seul : urgences"],"rhumatisme-inflammatoire":["un mal de tête nouveau, la mâchoire qui fait mal en mâchant, ou un trouble de la vue : voyez un médecin le jour même","de la fièvre, ou une seule articulation rouge, très chaude et très douloureuse : voyez un médecin le jour même","des mains plus maladroites, ou une marche moins sûre : voyez un médecin le jour même"],"mollet":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"ischios":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"quadriceps":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"coude-posterieur":["l’arrière du coude devient rouge et chaud, avec ou sans fièvre, ou il y a une plaie : voyez un médecin le jour même"],"aine":["une douleur de l’aine en marchant ou en sautant sur une jambe : arrêtez de courir et voyez un médecin sans attendre"],"prothese":["une douleur brutale de la hanche, la jambe plus courte ou tournée : urgences"]};
+var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort, des vomissements ou une crise convulsive : urgences tout de suite, même plusieurs jours après le choc","une somnolence inhabituelle, de la confusion, du mal à parler ou à marcher droit : urgences tout de suite","une faiblesse ou des fourmis dans les bras ou les jambes, ou vous voyez double : urgences tout de suite"],"sciatique":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, ou un changement de la sexualité : urgences le jour même"],"spondylolyse":["des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir : urgences le jour même"],"ncb":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"cervicalgie":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"apophysite-genou":["une douleur brutale sur un saut, et le genou ne se tend plus tout seul : urgences"],"rhumatisme-inflammatoire":["un mal de tête nouveau, la mâchoire qui fait mal en mâchant, ou un trouble de la vue : voyez un médecin le jour même","de la fièvre, ou une seule articulation rouge, très chaude et très douloureuse : voyez un médecin le jour même","des mains plus maladroites, ou une marche moins sûre : voyez un médecin le jour même"],"spondyloarthrite":["une douleur vive et nouvelle du dos ou du cou après un choc ou une chute, même légers : urgences","des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, une faiblesse d’un bras ou d’une jambe : urgences","un œil rouge et douloureux, gêné par la lumière : voyez un ophtalmologue le jour même","de la fièvre, si votre traitement baisse l’immunité : appelez votre médecin le jour même"],"mollet":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"ischios":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"quadriceps":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"coude-posterieur":["l’arrière du coude devient rouge et chaud, avec ou sans fièvre, ou il y a une plaie : voyez un médecin le jour même"],"aine":["une douleur de l’aine en marchant ou en sautant sur une jambe : arrêtez de courir et voyez un médecin sans attendre"],"prothese":["une douleur brutale de la hanche, la jambe plus courte ou tournée : urgences"]};
 (function () {
 'use strict';
 var VERSION_LECTEUR = 13;   /* 3.7, lot 9 : 13 (la feuille de route de l'athlète, billet « r ») ; 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
@@ -4687,7 +4691,7 @@ function l32dRetour(o) { if (!o || !ETAT) return o; try { var s0 = plusJours(l32
 var L34T_SORTES = ['amp', 'force', 'temps', 'saut', 'rsi', 'reps', 'autre'];
 var L34T_Q = 'C’est une question, j’attends une réponse';
 var L34T_HOO = {so: ['très, très bon', 'très, très mauvais'], st: ['très, très bas', 'très, très élevé'], fa: ['très, très basse', 'très, très forte'], co: ['très, très légères', 'très, très fortes']};
-var L34T_GI = [['l', 'Légère (0 à 2)', 'Continuez.'], ['m', 'Moyenne (3 à 5)', 'Gardez la même dose.'], ['f', 'Forte (6 et plus)', 'Allégez la série suivante et dites-le à votre kiné.']];
+var L34T_GI = [['l', 'Légère (0 à 2)', 'Continuez.'], ['m', 'Moyenne (3 à 5)', 'Gardez la même dose.'], ['f', 'Forte (6 à 7)', 'Allégez la série suivante et dites-le à votre kiné.'], ['x', 'Très forte (8 à 10)', 'Arrêtez l’activité et contactez votre kiné avant de reprendre. S’il ne répond pas aujourd’hui et que la douleur reste aussi forte, voyez un médecin.']];
 /* --- QST-49 : les ancres de l'indice de Hooper, mot pour mot (rien d'autre ne change : clés, notes, mention) --- */
 L32D_HOO.forEach(function (q) { var a = L34T_HOO[q[0]]; if (a) { q[2] = a[0]; q[3] = a[1]; } });
 /* --- point 2 : le jour où le programme s'est ouvert sur ce téléphone (un état d'avant : son premier jour noté, sinon aujourd'hui) --- */
@@ -4793,13 +4797,13 @@ function t34Ou(qa) { qa('.l4-ou, .l28t-ou').forEach(function (g) { var bs = [].s
   bs.forEach(function (b, k) { if (c[k] !== b.dataset.v) { b.textContent = c[k]; b.setAttribute('aria-label', b.dataset.v); } }); }); }
 /* --- point 4 : l'intensité d'une gêne en trois touches ; la consigne qui lui correspond s'affiche seule (rien ne part) --- */
 function t34Regle(k) { var d = L34T_GI.map(function (g) { return g[2]; }), r = E && typeof E.rg === 'string' ? E.rg : '', p = (r.match(/[^.]+\.(?:\s|$)/g) || []).map(function (s) { return s.trim(); });
-  if (p.length === 3) d = p.map(function (s) { var t = s.replace(/^[^:]*:\s*/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }); return d[k] || ''; }
+  if (p.length === 3) d = p.map(function (s) { var t = s.replace(/^[^:]*:\s*/, ''); return t.charAt(0).toUpperCase() + t.slice(1); }).concat(d.slice(3)); return d[k] || ''; }
 A['t34-gi'] = function (el) { prendre3(); var v = brouillon3(); if (!v) return; v.t34gi = v.t34gi === el.dataset.v ? '' : el.dataset.v; sauver(); V.garde = true; };
 function t34Gene(q) { var gn = q('#s3-gene [data-act=s3-gene][data-v=oui][aria-pressed=true]'); if (!gn || q('#t34-gi')) return; if ((!E.rg && !E.se) || /habituelle/.test(E.rg || '')) return; var v = brouillon3(), gi = v && v.t34gi || '', k = -1;   /* sans règle reçue, la page n'en invente pas ; douleur persistante : la règle entière reste */
 
   var r = q('#l30t-regle'); if (r) r.parentNode.removeChild(r);
   var h = '<div class="v6-gene t34-gi" id="t34-gi" role="group" aria-label="La gêne, de 0 à 10"><em>Combien ?</em>' + L34T_GI.map(function (g, n) { if (gi === g[0]) k = n; return '<button data-act="t34-gi" data-v="' + g[0] + '" aria-pressed="' + (gi === g[0]) + '">' + g[1] + '</button>'; }).join('') + '</div>'
-    + (k >= 0 ? '<p class="l30t-regle t34-regle" id="t34-regle">' + esc(t34Regle(k)) + '</p>' : '');
+    + (k >= 0 ? '<p class="l30t-regle t34-regle' + (k === 3 ? ' t34-x' : '') + '" id="t34-regle">' + esc(t34Regle(k)) + '</p>' : '');
   var apres = q('#l27a-ail') || q('#l4-ou') || q('#s3-gene'); apres.insertAdjacentHTML('afterend', h); }
 /* --- la même question à la maison : trois touches et la consigne de la règle reçue ; l'intensité reste sur le téléphone, comme en salle --- */
 A['t34-mgi'] = function (el) { var g = l28tObj(brouillon(), 't34mg'), i = +el.dataset.i; g[i] = g[i] === el.dataset.v ? '' : el.dataset.v; sauver(); V.garde = true; };
@@ -4807,7 +4811,7 @@ function t34GeneMaison(qa) { if (!E.rg) return; var b = brouillon(), M = l28tObj
   qa('.v6-gene[id^="v6-gene-"]').forEach(function (g) { var i = +g.id.slice(8), k = -1; if (b.f[i] !== 1 || !b.g[i] || document.getElementById('t34-mgi-' + i)) return;
     var h = /habituelle/.test(E.rg) ? '<p class="l30t-regle" id="t34-mgi-' + i + '">' + dit(E.rg) + '</p>'
       : '<div class="v6-gene t34-gi" id="t34-mgi-' + i + '" role="group" aria-label="La gêne, de 0 à 10"><em>Combien ?</em>' + L34T_GI.map(function (x, n) { if (M[i] === x[0]) k = n; return '<button data-act="t34-mgi" data-i="' + i + '" data-v="' + x[0] + '" aria-pressed="' + (M[i] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'
-        + (k >= 0 ? '<p class="l30t-regle t34-regle" id="t34-mregle-' + i + '">' + dit(t34Regle(k)) + '</p>' : '');
+        + (k >= 0 ? '<p class="l30t-regle t34-regle' + (k === 3 ? ' t34-x' : '') + '" id="t34-mregle-' + i + '">' + dit(t34Regle(k)) + '</p>' : '');
     (document.getElementById('l28t-ail-' + i) || document.getElementById('l28t-ou-' + i) || g).insertAdjacentHTML('afterend', h); }); }
 /* --- point 5 : le calendrier reprend les jours du programme (jh) ; sans jours, lundi, mercredi, vendredi --- */
 function t34Jours() { var l = []; (E && Array.isArray(E.ex) ? E.ex : []).forEach(function (x) { var s = String(x && x.jh || ''); for (var k = 0; k < 7; k++) if (s.charAt(k) === '1' && l.indexOf(k) < 0) l.push(k); });
@@ -5389,10 +5393,10 @@ function l368Seance() { if (V.ecran !== 'seance' || !E || E.t !== 's' || !E.ex.l
    + ou arrêt) ». Après une série faite avec une gêne, la suivante du même exercice montre « Moins forte · Même · Plus forte · Non » et « Arrêter
    l'exercice » ; « Même » est choisi, avec l'endroit et l'intensité d'avant. Dans l'état seulement : v.l36gs {b : l'intensité d'avant, c : le choix, d : 1 si
    le détail est ouvert} et s.gi (l'intensité de la série faite). Le retour ne change pas : g et o, comme si le patient les avait touchés. */
-var L36GS = [['-', 'Moins forte'], ['=', 'Même'], ['+', 'Plus forte'], ['0', 'Non']], L36GS_NIV = ['l', 'm', 'f'];
+var L36GS = [['-', 'Moins forte'], ['=', 'Même'], ['+', 'Plus forte'], ['0', 'Non']], L36GS_NIV = ['l', 'm', 'f', 'x'];
 /* la dernière série faite de l'exercice, si elle porte une gêne ; après un remplacement, les séries de l'exercice d'avant ne comptent pas */
 function l36gsAvant(i, j) { var b = s3la(), n = b && Array.isArray(b.l27aRj) ? +b.l27aRj[i] || 0 : 0, s = !b ? null : b.x[i].filter(function (y, k) { return k >= n && k < j && y.f === 1 && !y.c; }).pop(); return s && s.g ? s : null; }
-function l36gsNiveau(b, c) { var k = L36GS_NIV.indexOf(b); return k < 0 ? '' : L36GS_NIV[Math.max(0, Math.min(2, k + (c === '+' ? 1 : c === '-' ? -1 : 0)))]; }
+function l36gsNiveau(b, c) { var k = L36GS_NIV.indexOf(b); return k < 0 ? '' : L36GS_NIV[Math.max(0, Math.min(k === 3 ? 3 : 2, k + (c === '+' ? 1 : c === '-' ? -1 : 0)))]; }
 (function () { var f0 = brouillon3; brouillon3 = function () { var a = s3().v, v = f0.apply(this, arguments); if (!v || v === a) return v; var s = l36gsAvant(v.i, v.j); if (!s) return v;
   v.g = 'oui'; if (s.o) v.o = s.o; v.t34gi = s.gi || ''; v.l36gs = {b: s.gi || '', c: '='}; return v; }; })();
 A['l36gs'] = function (el) { prendre3(); var v = brouillon3(), z = v && v.l36gs, c = el.dataset.v; if (!z || !L36GS.some(function (x) { return x[0] === c; })) return; z.c = c; v.g = c === '0' ? '' : 'oui'; v.t34gi = c === '0' ? '' : l36gsNiveau(z.b, c); sauver(); V.garde = true; };
@@ -5407,11 +5411,11 @@ A['l36gs-detail'] = function () { prendre3(); var v = brouillon3(); if (v && v.l
 function l36gsMot(v, court) { var g = L34T_GI.filter(function (x) { return x[0] === v.t34gi; })[0]; return [v.o ? (court && !/^Ailleurs/.test(v.o) ? t34Court(v.o) : String(v.o).replace(/^Ailleurs : /, '')) : '', g ? g[1].replace(/ \(.*$/, '').toLowerCase() : ''].filter(Boolean).join(' · '); }
 function l36gsHabiller() { if (V.ecran !== 'salle3' || V.liste || !E || E.t !== 'g') return; var b = s3la(), v = b && b.v, z = v && v.l36gs, S = document.getElementById('s3-serie'); if (!z || z.d || !S || b.ten) return;
   ['s3-gene', 'l4-ou', 'l27a-ail', 't34-gi', 't34-regle', 'l30t-regle'].forEach(function (k) { var x = document.getElementById(k); if (x && k !== 's3-gene') x.parentNode.removeChild(x); });
-  var g = document.getElementById('s3-gene'), d = document.createElement('div'), mot = l36gsMot(v), k = v.g && (z.c === '+' || v.t34gi === 'f') ? L36GS_NIV.indexOf(v.t34gi) : -1; d.id = 'l36gs'; d.className = 'l36gs';
+  var g = document.getElementById('s3-gene'), d = document.createElement('div'), mot = l36gsMot(v), k = v.g && (z.c === '+' || v.t34gi === 'f' || v.t34gi === 'x') ? L36GS_NIV.indexOf(v.t34gi) : -1; d.id = 'l36gs'; d.className = 'l36gs';
   d.innerHTML = '<p class="l36gs-t">' + (v.g ? '<button data-act="l36gs-detail" id="l36gs-detail" aria-label="' + esc('Gêne' + (mot ? ', ' + mot : '') + ' : la préciser') + '">' + esc('Gêne : ' + (l36gsMot(v, true) || 'préciser')) + ' ›</button>' : '<em>Une gêne ?</em>')
     + (document.getElementById('s3-mal') || !v.g ? '' : '<button class="l36gs-stop" id="l36gs-stop" data-act="s3-sauter-tout">Arrêter l’exercice</button>') + '</p>'
     + '<div class="v6-gene" id="l36gs-ch" role="group" aria-label="La gêne, par rapport à la série d’avant">' + L36GS.map(function (x) { return '<button data-act="l36gs" data-v="' + x[0] + '" aria-pressed="' + (z.c === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>'
-    + (k >= 0 ? '<p class="l30t-regle" id="l36gs-regle">' + esc(t34Regle(k)) + '</p>' : '');
+    + (k >= 0 ? '<p class="l30t-regle' + (k === 3 ? ' t34-x' : '') + '" id="l36gs-regle">' + esc(t34Regle(k)) + '</p>' : '');
   if (g) g.parentNode.replaceChild(d, g); else { var m = document.getElementById('s3-chrono'); if (m) m.parentNode.insertBefore(d, m); } }   /* une tenue : avant « Valider sans chrono », qui valide aussitôt */
 (function () { var h0 = l26e1Habiller; l26e1Habiller = function () { var r = h0.apply(this, arguments); try { l36gsHabiller(); } catch (e) { /* l'écran d'avant */ } return r; };
   var s = document.createElement('style'); s.textContent = '.l36gs{margin:8px 0 2px}.l36gs-t{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;min-height:44px}.l36gs-t em{font-style:normal;font-size:14px;color:var(--gris)}'
@@ -5538,7 +5542,7 @@ A['pm-envoi'] = function (el) { if (brouillon().f.some(function (x) { return x =
    de g et o. L'intensité (gi) reste sur le téléphone. Un Mac d'avant ignore gp et montre la gêne comme avant. */
 function l36gpPlus(v) { var n = function (x) { return L36GS_NIV.indexOf(x); }, z = v && v.g ? v.l36gs : null; if (!v || !v.g) return false;
   if (!z) { var s = l36gsAvant(v.i, v.j), a = s ? n(s.gi) : -1, c = n(v.t34gi); if (!s) return false;   /* une série corrigée : l'intensité dit si elle est plus forte que la série d'avant ; sans elle, ce qui était dit reste */
-    return a >= 0 && c >= 0 ? c > a || (c === a && c === 2 && v.l36gp === 1) : v.l36gp === 1; }
+    return a >= 0 && c >= 0 ? c > a || (c === a && c >= 2 && v.l36gp === 1) : v.l36gp === 1; }
   return z.d && n(z.b) >= 0 && n(v.t34gi) >= 0 && v.t34gi !== l36gsNiveau(z.b, z.c) ? n(v.t34gi) > n(z.b) : z.c === '+'; }   /* le détail rouvert et l'intensité changée : c'est elle qui compte */
 (function () { var f0 = A['s3-faite']; A['s3-faite'] = function () { prendre3(); var b = s3(), i = b.i, v = brouillon3(), j = v ? v.j : -1, p = l36gpPlus(v), r = f0.apply(this, arguments), s = j >= 0 && b.x[i] ? b.x[i][j] : null;
   if (p && s && s.f === 1 && s.g) { s.gp = 1; sauver(); } return r; }; })();
@@ -5566,6 +5570,8 @@ function tcTexte(x, ort) { var k = x.f || x.p || '', d = String(x.d || ''), c = 
     : k === 'mollet-unipodal' ? 'Montez sur la pointe d’un seul pied, puis redescendez lentement jusqu’à poser le talon.' : 'Montez sur la pointe des pieds, puis redescendez lentement jusqu’à poser les talons.'); }
 Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && (b.t === 's' || b.t === 'p') && Array.isArray(b.ex)) b.ex.forEach(function (x, i, l) { var t = tcTexte(x, l.some(function (y) { return /dans l['’]orth[èe]se/i.test(y.n); })), r; if (!t) return; delete x.f; delete x.p; delete x.g; if (t === ' ') return;
   r = String(x.c || '').replace(/^\s*Au sol, jamais au bord d['’]une marche\.\s*/i, '').trim(); x.c = t + (r ? ' ' + r : ''); }); return b; }; })(Billet.lire);
+/* 3.7-test9, édition 3D-2.6 : l'image des CARs de la hanche est debout ; un lien d'avant, « à quatre pattes », garde l'image et la consigne de son nom */
+Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && Array.isArray(b.ex)) b.ex.forEach(function (x) { if (x && /^CARs de la hanche à quatre pattes/i.test(x.n || '')) ['p', 'f'].forEach(function (k) { if (x[k] === 'cars-hanche') x[k] = 'cars-hanche-quatre-pattes'; }); }); return b; }; })(Billet.lire);
 /* ===== fin du lot TC de la 3.6.2 (page du patient) ===== */
 /* ===== hier (audit du 24/12, B-2) : un des trois jours passés se note ou se corrige depuis « Ma progression » ===== */
 var HI_J = 3, hiAuj = auj;
@@ -5951,6 +5957,38 @@ A['l37qr-go'] = (function (f) { return function () { var q = l37qrQui(); if (l37
   V.err = L37MT_MAIL; V.garde = true; setTimeout(function () { var m = app.querySelector('.l37qr .manque'); if (m) m.scrollIntoView({block: 'center'}); }, 0); }; })(A['l37qr-go']);
 A['l37mt-sans'] = function (el) { l37qrQui().sm = 1; V.err = ''; l37qrGarder(); return A['l37qr-go'](el); };
 /* ===== fin du lot MT de la 3.7 (page du patient) ===== */
+/* ===== 3.7, lot LG (page du patient) : le questionnaire de l'athlète amené autrement (athlete.js, LG). Un nouveau client donne d'abord son sexe et sa naissance, qui choisissent ses
+   questions ; son nom et son mail se demandent à la fin, à côté de l'accord. LG à false : rien de ce bloc ne joue, « Qui êtes-vous ? » reste en tête. ===== */
+if (L14 && L14.leger) {
+  l37qrManque = function () { var q = l37qrQui(); return q.s !== 'F' && q.s !== 'H' ? 'Touchez « Femme » ou « Homme ».' : !l37qrNais() ? 'Vérifiez la date de naissance.' : ''; };
+  /* commencé sans nom : le questionnaire se reprend quand même */
+  l37qrDit = (function (f) { return function (a) { return !!(a && a.ok) || f.apply(this, arguments); }; })(l37qrDit);
+  l37qrEcranChoix = (function (f) { return function () { var l = [V.arr].concat(l37qrAutres(V.arr)).filter(l37qrDit).filter(function (a) { return !l37qrTx((a.qui || {}).p, 40); }), h = f.apply(this, arguments);
+    if (l.length > 1) l.forEach(function (a) { var q = a.qui || {}; h = h.replace('data-id="' + a.id + '">Continuer<', 'data-id="' + a.id + '">Continuer' + (/^\d{4}$/.test(q.a || '') ? '&nbsp;: ' + (q.s === 'F' ? 'née' : 'né') + ' en ' + q.a : '') + '<'); }); return h; }; })(l37qrEcranChoix);
+  l37qrEcranQui = function () { var q = l37qrQui(), s = function (v, t) { return '<button type="button" class="o" data-act="l37qr-s" data-v="' + v + '" aria-pressed="' + (q.s === v) + '">' + t + '</button>'; };
+    return '<div class="ath lg l37qr"><h1 class="q" tabindex="-1">Préparons votre bilan</h1>' + L14.accueil() + '<div class="g2 l37qr-s" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Date de naissance</p><div class="l37qr-3">'
+      + l37qrChamp('j', 'Jour', 2, 'bday-day', 'num') + l37qrChamp('m', 'Mois', 2, 'bday-month', 'num') + l37qrChamp('a', 'Année', 4, 'bday-year', 'num') + '</div>' + (V.err ? '<p class="manque" role="alert">' + esc(V.err) + '</p>' : '') + '</div><button type="button" class="btn" data-act="l37qr-go">'
+      + (V.arr.ok ? 'Continuer' : 'Commencer') + '</button>' + (Object.keys(q).length ? lienEffacer() : ''); };
+  /* déjà envoyé, puis une autre naissance : une autre personne sur le même téléphone, un questionnaire vide et sans nom */
+  A['l37qr-go'] = function () { V.err = l37qrManque(); if (V.err) { V.garde = true; setTimeout(function () { var m = app.querySelector('.l37qr .manque'); if (m) m.scrollIntoView({block: 'center'}); }, 0); return; }
+    if (V.arr.env && V.arr.env !== l37qrMoi()) { try { localStorage.removeItem('lecteur:' + V.arr.id); } catch (e) {} var q = l37qrQui(); ['p', 'n', 'mail', 'sm'].forEach(function (k) { delete q[k]; }); V.arr.id = l37qrId(); V.arr.mot = L37QR_MOT; delete V.arr.env; l37qrIci(V.arr.id); }
+    l37qrEntrer(); if (ETAT.fini) { ETAT.rendu = 0; sauver(); } V.ecran = 'ath'; L14.debut(); };
+  /* trois mois après, le même lien : ses réponses envoyées sont gardées, un second tour s'ouvre (AT-21) ; avant quatre semaines, il retrouve son questionnaire tel qu'il l'a envoyé */
+  l37qrEntrer = (function (f) { return function () { f.apply(this, arguments); if (!ETAT || !ETAT.fini || !V.arr.env || !ETAT.qa || !ETAT.qa.S || !dateOk(ETAT.finLe) || new Date(auj()) - new Date(ETAT.finLe) < 28 * 864e5) return; ETAT.avant = {S: ETAT.qa.S, d: ETAT.finLe}; delete ETAT.qa; ETAT.fini = false; ETAT.rendu = 0; V.arr.mot = L37QR_MOT; l37qrGarder(); V.ecran = 'ath'; sauver(); }; })(l37qrEntrer);
+  L14.qui({passe: function () { var a = E && E.arr && ETAT && ETAT.avant; return a && a.S ? {S: a.S, le: dLongue(a.d)} : null; },
+    /* un lien fait depuis son dossier, après un premier questionnaire venu par le lien des nouveaux clients : même téléphone, même sexe */
+    deja: function () { if (!E || E.arr || !E.qa) return null; var a = l37qrA(), m = null; if (!a) return null; [a].concat(l37qrAutres(a)).forEach(function (x) { var o = lire('lecteur:' + x.id), q = o && o.qa, u = x.qui || {}; if (!q || !q.S || !o.fini || !x.env || u.s !== E.qa.g || !dateOk(o.finLe) || (m && o.finLe <= m.d)) return; m = {S: q.S, d: o.finLe, p: l37qrTx(u.p, 40)}; }); return m ? {S: m.S, le: dLongue(m.d), p: m.p} : null; },
+    champs: function () { return '<div class="l37qr-2">' + l37qrChamp('p', 'Prénom', 40, 'given-name') + l37qrChamp('n', 'Nom', 40, 'family-name') + '</div><p class="l">Votre mail&ensp;<small>pour recevoir votre programme</small></p>'
+      + l37qrChamp('mail', 'Votre mail', 80, 'email', 'mail').replace('<span>Votre mail</span>', '').replace('<input', '<input aria-label="Votre mail"'); },
+    manque: function () { var q = l37qrQui(); return !l37qrTx(q.p, 40) || !l37qrTx(q.n, 40) ? 'Écrivez votre prénom et votre nom.' : String(q.mail || '').trim() ? (l37qrMail() ? '' : 'Vérifiez votre mail.') : q.sm ? '' : L37MT_MAIL; },
+    sans: function (m) { return m === L37MT_MAIL ? '<p class="lg-li"><button type="button" class="lk" data-act="lg-sans-mail">Continuer sans mail</button></p>' : ''; }});
+  /* ce qu'il a touché sous « On peut vous proposer » se lit aussi dans le message qui part, à relire avant d'y répondre. Un message qu'il a écrit lui-même ne bouge jamais */
+  var lgMot = function (v) { return v === 'sait' ? L37QR_MOT.replace('Pouvons-nous en parler ?', 'Pour la suite, je vais réfléchir.') : v === 'bilan' || v === 'suivi' ? L37QR_MOT.replace('Pouvons', (v === 'bilan' ? 'Une séance de bilan' : 'Un suivi') + ' m’intéresse. Pouvons') : L37QR_MOT; };
+  l37qrMot = (function (f) { return function () { var m = f.apply(this, arguments); return m === L37QR_MOT ? lgMot(L14.veut()) : m; }; })(l37qrMot);
+  l37qrEnvoi = (function (f) { return function () { var m = lgMot(L14.veut()); if (V.arr.mot !== m && ['', 'bilan', 'suivi', 'sait'].map(lgMot).indexOf(V.arr.mot) >= 0) { V.arr.mot = m; l37qrGarder(); } return f.apply(this, arguments); }; })(l37qrEnvoi);
+  A['lg-sans-mail'] = function () { l37qrQui().sm = 1; l37qrGarder(); L14.suite(); return true; };   /* true : la page est déjà redessinée */
+}
+/* ===== fin du lot LG de la 3.7 (page du patient) ===== */
 })();
 </script>
 </body>
