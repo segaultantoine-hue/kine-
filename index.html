@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 59 (3.7, lot VD : 38 exercices ont leur vidéo ; finie, elle rend l’image ; ▶ se montre quand elle ne joue pas). -->
 <!-- Version 58 (3.7, lot LG : le questionnaire, quatrième version : plusieurs courses chronométrées, leurs temps sur une carte ; « Améliorer mes performances » en une case). -->
 <!-- Version 57 (3.7, lot LG : le questionnaire, troisième version : déjà eu au même endroit, ses maladies en cases, ce que son examen a montré ; après l’envoi, l’écran le dit). -->
 <!-- Version 56 (3.7, lot LG, Antoine le 24/12 : le questionnaire en petites cartes). -->
@@ -42,7 +43,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YxRDMgJtVLjb2Z4qTn8z+mRQbad+XeQ95XIjAPmUy3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ck69rzkfzn2oZFX+JO1KGAEI+pViD/x8gDZw2vEQ/Z4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1130,10 +1131,11 @@ html.v3d .v6-pc:has(svg.p3d:not(.p3d-ko)){background:#FFFFFF}html.v3d #fx-dessin
 html.v3d .v6-pc svg.p3d{border-radius:inherit}
 html.v3d #fx-dessin video.v3d{display:block;width:100%;max-width:264px;height:auto;aspect-ratio:1;object-fit:contain;background:#FFFFFF;border-radius:10px}
 html.v3d #fx-dessin.v3d-v svg{display:none}
+html.v3d #fx-dessin.v3d-v{position:relative}html.v3d #fx-dessin.v3d-v.v3d-pause::after{content:'▶';position:absolute;right:max(8px,calc(50% - 124px));bottom:8px;width:40px;height:40px;border-radius:50%;background:rgba(26,29,34,.72);color:#FFFFFF;font-size:16px;line-height:40px;text-align:center;padding-left:3px;box-sizing:border-box;pointer-events:none}
 html.v3d #s3-dessin{position:relative}
 html.v3d:not(.forme-gym) .v6-hd.l30t-hd #s3-dessin{width:189px;max-width:100%;height:auto;aspect-ratio:1}
 html.v3d .v6-pc:has(svg.p3d-ko) .v3d-b,html.v3d #s3-dessin:has(svg.p3d-ko) .v3d-rej{display:none}
-html.v3d #s3-dessin video.v3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FFFFFF;border-radius:inherit;z-index:1}
+html.v3d #s3-dessin video.v3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FFFFFF;border-radius:inherit;z-index:1;opacity:0;transition:opacity .25s}html.v3d #s3-dessin.v3d-joue video.v3d{opacity:1}
 html.v3d .v3d-b{position:absolute;right:4px;bottom:4px;width:22px;height:22px;border-radius:50%;background:rgba(26,29,34,.72);color:#FFFFFF;font-size:12px;line-height:22px;text-align:center;padding-left:2px;box-sizing:border-box;pointer-events:none}
 html.v3d .v3d-rej{position:absolute;right:6px;bottom:6px;width:40px;height:40px;border-radius:50%;background:rgba(26,29,34,.72);color:#FFFFFF;font-size:16px;line-height:40px;text-align:center;padding-left:3px;box-sizing:border-box;z-index:2;cursor:pointer}
 html.v3d #s3-dessin.v3d-joue .v3d-rej{display:none}
@@ -4908,10 +4910,13 @@ function v3dIds() { var l = []; if (!E) return l; var pr = function (x) { var p 
 /* la vidéo, posée à la place de l'image (fiche) ou par-dessus (séance) ; une vidéo qui manque s'efface, l'image (ou le 2D) reste */
 function v3dVid(id, boucle) { var v = document.createElement('video'); v.className = 'v3d'; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.playsInline = true;
   v.setAttribute('aria-hidden', 'true'); v.preload = 'auto'; v.poster = P3dTel.img(id); if (boucle) { v.loop = true; v.setAttribute('loop', ''); } v.src = P3dTel.mp4(id); return v; }
-function v3dJouer(v) { try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+/* 3.7, lot VD : une lecture refusée (l'iPhone en économie d'énergie) montre ▶, et l'image dessous ; un toucher la joue */
+function v3dJouer(v) { var non = function () { var d = v.parentNode; if (!d || !v.paused) return; d.classList.remove('v3d-joue'); if (d.id === 'fx-dessin') d.classList.add('v3d-pause'); };
+  try { var p = v.play(); if (p && p.catch) p.catch(non); } catch (e) { non(); } }
 function v3dFiche(fd) { var id = fd.dataset.p; if (!v3dVideo(id) || fd.querySelector('video.v3d')) return; var v = v3dVid(id, true);
-  v.addEventListener('error', function () { if (v.parentNode) v.parentNode.removeChild(v); fd.classList.remove('v3d-v'); });
-  fd.classList.add('v3d-v'); fd.insertBefore(v, fd.firstChild); if (!REDUIT) { v.autoplay = true; v.setAttribute('autoplay', ''); v3dJouer(v); } else fd.classList.add('v3d-pause'); }
+  v.addEventListener('error', function () { if (v.parentNode) v.parentNode.removeChild(v); fd.classList.remove('v3d-v', 'v3d-pause'); });
+  v.addEventListener('pause', function () { fd.classList.add('v3d-pause'); }); v.addEventListener('play', function () { fd.classList.remove('v3d-pause'); });
+  fd.classList.add('v3d-v'); fd.insertBefore(v, fd.firstChild); if (REDUIT) fd.classList.add('v3d-pause'); else v3dJouer(v); }
 function v3dSeance(d, joue) { var id = d.dataset.p; if (!v3dVideo(id)) return; var b = d.querySelector('.v3d-rej');
   if (!b) { d.insertAdjacentHTML('beforeend', '<span class="v3d-rej" id="v3d-rej" data-act="v3d-rejouer" role="button" aria-label="Revoir le mouvement">▶</span>'); }
   if (!joue) return; var v = d.querySelector('video.v3d'); if (!v) { v = v3dVid(id, false); v.addEventListener('error', function () { if (v.parentNode) v.parentNode.removeChild(v); d.classList.remove('v3d-joue'); });
@@ -4926,7 +4931,7 @@ A['v3d-rejouer'] = function () { var d = document.getElementById('s3-dessin'); i
     if (V.ecran === 'exo-fiche') { var fd = q('#fx-dessin[data-p]'); if (fd) v3dFiche(fd); }
     [].forEach.call(document.querySelectorAll('#v6-exl .v6-pc[data-p]'), function (p) { if (v3dVideo(p.dataset.p) && !p.querySelector('.v3d-b')) p.insertAdjacentHTML('beforeend', '<span class="v3d-b" aria-hidden="true">▶</span>'); });
     var b = s3la(), d = q('#s3-dessin[data-p]');
-    if (V.ecran === 'salle3' && b && b.ech && !V.liste && d) { var k = V.k + ':' + b.i, ar = V.v3dJoue !== k; V.v3dJoue = k; v3dSeance(d, ar); }
+    if (V.ecran === 'salle3' && b && b.ech && !V.liste && d) { var k = V.k + ':' + b.i, ar = V.v3dJoue !== k; V.v3dJoue = k; v3dSeance(d, ar && !REDUIT); }
   } catch (e) { /* l'image reste */ } return r; }; })();
 /* --- point 11 : « Votre sport, la semaine passée » en une ligne, comme « Votre forme ce matin » ; la saisie s'ouvre d'un toucher --- */
 function v3dChLigne() { var sem = l32dSemPassee(), l = (E.spo || []).map(function (nom) { return !!l32dChDe(sem, nom); }), f = l.length > 0 && l.every(Boolean), x = l.some(Boolean);
