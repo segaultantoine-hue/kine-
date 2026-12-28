@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 64 (3.8 : « Suitcase carry » a son image, une seule charge ; un lien déjà envoyé la prend aussi). -->
 <!-- Version 63 (3.8 : un bloc ou tout un programme dans un seul lien, la semaine en cours ouverte, les suivantes repliées ; un point par semaine, ou aucun). -->
 <!-- Version 62 (3.8 : « RE d’épaule » et « RI d’épaule » en toutes lettres à l’écran du patient). -->
 <!-- Version 61 (3.8 : sciatique et spondylolyse disent aussi la jambe qui faiblit). -->
@@ -47,7 +48,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CYrSkydcEjCHWHU/e2Y31o7Fw1KSr1HvnbNRBqbdg24='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-c74Au9sPi03Xs0TCbSc8toNgkOe+Wj8SFW3pHUfDQD4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5627,6 +5628,8 @@ Billet.lire = (function (f) { return function () { var b = f.apply(this, argumen
   r = String(x.c || '').replace(/^\s*Au sol, jamais au bord d['’]une marche\.\s*/i, '').trim(); x.c = t + (r ? ' ' + r : ''); }); return b; }; })(Billet.lire);
 /* 3.7-test9, édition 3D-2.6 : l'image des CARs de la hanche est debout ; un lien d'avant, « à quatre pattes », garde l'image et la consigne de son nom */
 Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && Array.isArray(b.ex)) b.ex.forEach(function (x) { if (x && /^CARs de la hanche à quatre pattes/i.test(x.n || '')) ['p', 'f'].forEach(function (k) { if (x[k] === 'cars-hanche') x[k] = 'cars-hanche-quatre-pattes'; }); }); return b; }; })(Billet.lire);
+/* 3.8 : « Suitcase carry » a son image, une seule charge ; un lien d'avant, à ce nom, la prend aussi */
+Billet.lire = (function (f) { return function () { var b = f.apply(this, arguments); if (b && Array.isArray(b.ex)) b.ex.forEach(function (x) { if (x && /^(Suitcase carry|Porté en valise)/i.test(x.n || '')) ['p', 'f'].forEach(function (k) { if (x[k] === 'farmer-carry') x[k] = 'suitcase-carry'; }); }); return b; }; })(Billet.lire);
 /* ===== fin du lot TC de la 3.6.2 (page du patient) ===== */
 /* ===== hier (audit du 24/12, B-2) : un des trois jours passés se note ou se corrige depuis « Ma progression » ===== */
 var HI_J = 3, hiAuj = auj;
