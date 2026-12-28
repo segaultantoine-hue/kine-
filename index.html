@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 63 (3.8 : un bloc ou tout un programme dans un seul lien, la semaine en cours ouverte, les suivantes repliées ; un point par semaine, ou aucun). -->
 <!-- Version 62 (3.8 : « RE d’épaule » et « RI d’épaule » en toutes lettres à l’écran du patient). -->
 <!-- Version 61 (3.8 : sciatique et spondylolyse disent aussi la jambe qui faiblit). -->
 <!-- Version 60 (3.7, lot LG : le questionnaire, sixième version : la coupure se lit plus vite, une douleur dite à l’effort mène au corps, « À tester » suit ce qui lâche en premier). -->
@@ -46,7 +47,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HkWW5m23dxY0O9LJpq35ZI0tDjMd8zyW5ucBSy9EsCg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CYrSkydcEjCHWHU/e2Y31o7Fw1KSr1HvnbNRBqbdg24='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -566,6 +567,7 @@ html.forme-gym.l25j-por .l4-main .v6-hd .v6-pc{width:200px;height:200px}
 .l25j-fin~.effacer{display:none}
 /* 2.1, lot S2 de la commande v11 : la semaine du sportif (les jours, la sorte, le club, le contrôle du matin, le cardio, la mobilité). Jetons de la page seuls ;
    la douleur en gris, jamais en rouge ; l'ocre pâle (watchbg) pour un conseil du matin. */
+.l38-t{margin:22px 0 8px}.l38-w .v6-sj-t{min-height:56px}.l38-ch{flex:none;color:var(--gris);font-size:22px;line-height:1}.l38-in{margin:0 0 8px;padding-left:10px;border-left:2px solid var(--filet)}
 .sp2-jour{font-size:14px;font-weight:600;color:var(--gris);margin:14px 0 2px}
 .sp2-so{display:inline-block;font-size:12px;font-weight:600;color:var(--gris);border:1px solid var(--filet);border-radius:999px;padding:0 8px;margin-bottom:2px}
 .v6-sj.sp2-club{border-style:dashed;background:transparent}
@@ -1347,7 +1349,7 @@ html.l14-clav main.l26e1-avec-bas{padding-bottom:calc(84px + var(--l14-bas,0px))
 var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort, des vomissements ou une crise convulsive : urgences tout de suite, même plusieurs jours après le choc","une somnolence inhabituelle, de la confusion, du mal à parler ou à marcher droit : urgences tout de suite","une faiblesse ou des fourmis dans les bras ou les jambes, ou vous voyez double : urgences tout de suite"],"sciatique":["une jambe qui faiblit, ou un pied qui accroche : voyez un médecin le jour même","des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, ou un changement de la sexualité : urgences le jour même"],"spondylolyse":["une jambe qui faiblit, ou un pied qui accroche : voyez un médecin le jour même","des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir : urgences le jour même"],"ncb":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"cervicalgie":["un mal de tête brutal et inhabituel, des vertiges, un trouble de la vue ou de la parole : urgences le jour même"],"apophysite-genou":["une douleur brutale sur un saut, et le genou ne se tend plus tout seul : urgences"],"rhumatisme-inflammatoire":["un mal de tête nouveau, la mâchoire qui fait mal en mâchant, ou un trouble de la vue : voyez un médecin le jour même","de la fièvre, ou une seule articulation rouge, très chaude et très douloureuse : voyez un médecin le jour même","des mains plus maladroites, ou une marche moins sûre : voyez un médecin le jour même"],"spondyloarthrite":["une douleur vive et nouvelle du dos ou du cou après un choc ou une chute, même légers : urgences","des fourmis ou une peau endormie entre les jambes, du mal à uriner ou à vous retenir, une faiblesse d’un bras ou d’une jambe : urgences","un œil rouge et douloureux, gêné par la lumière : voyez un ophtalmologue le jour même","de la fièvre, si votre traitement baisse l’immunité : appelez votre médecin le jour même"],"mollet":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"ischios":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"quadriceps":["le mollet devient chaud, gonflé et douloureux, sans coup : voyez un médecin le jour même"],"coude-posterieur":["l’arrière du coude devient rouge et chaud, avec ou sans fièvre, ou il y a une plaie : voyez un médecin le jour même"],"aine":["une douleur de l’aine en marchant ou en sautant sur une jambe : arrêtez de courir et voyez un médecin sans attendre"],"prothese":["une douleur brutale de la hanche, la jambe plus courte ou tournée : urgences"]};
 (function () {
 'use strict';
-var VERSION_LECTEUR = 13;   /* 3.7, lot 9 : 13 (la feuille de route de l'athlète, billet « r ») ; 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
+var VERSION_LECTEUR = 14;   /* 3.8-test6 : 14 (plus de deux semaines dans un lien) ; 3.7, lot 9 : 13 (la feuille de route de l'athlète, billet « r ») ; 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
 var app = document.getElementById('app');
 /* 3.8, EP-32 (« RE d'épaule : le patient lit des initiales », oui d'Antoine du 28/12) : les deux noms courts de la bibliothèque s'écrivent en toutes lettres, à l'affichage seulement */
 function epNom(s) { return String(s == null ? '' : s).replace(/\bR([EI]) d['’]épaule/g, function (m, x) { return 'Rotation ' + (x === 'E' ? 'externe' : 'interne') + ' de l’épaule'; }); }
@@ -1531,8 +1533,10 @@ var Billet = (function () {
     else if (o.t === 'q') { b.q = liste(o.q, 12).map(quest); if (!b.q.length) non('vide'); }
     else if (o.t === 'r') b.at = 1;   /* 3.7, lot 9 : la feuille de route seule (fr, lue plus bas) */
     else if (o.t === 'c') b.jo = nb(o.jo, 1, 7, true) || 3;   /* 1.30-test12, GA-15 : le calendrier mictionnel, jo jours */
-    else { if (o.t === 'g' && o.se != null) { b.se = liste(o.se, 28).map(seanceSem); if (!b.se.length) non('vide'); }   /* version 6 : la semaine d'un athlète, une séance par date */
-      if (o.t === 'g' && b.se && o.ev != null) b.ev = liste(o.ev, 42).map(sp2Ev);   /* 2.1, lot S2 : le club et le match de la semaine */
+    else { if (o.t === 'g' && o.se != null) { b.se = liste(o.se, 400).map(seanceSem); if (!b.se.length) non('vide'); }   /* version 6 : la semaine d'un athlète, une séance par date */
+      if (o.t === 'g' && b.se && o.cgs != null) b.cgs = liste(o.cgs, 120).map(function (x) { if (!Array.isArray(x)) non('consigne'); return [jour(x[0]), txt(x[1], 600)]; });   /* 3.8-test6 : la consigne de chaque semaine */
+      if (b.se && o.pw === 0) b.pw = 0;   /* 3.8-test6 : pas de point de la semaine */
+      if (o.t === 'g' && b.se && o.ev != null) b.ev = liste(o.ev, 400).map(sp2Ev);   /* 2.1, lot S2 : le club et le match de la semaine */
       b.ex = liste(o.ex, 60).map(exo);   /* 2.2-test6 : sans exercice, la course guidée seule suffit (le refus « vide » est plus bas) */
       if (o.mo != null) b.mo = ordre(o.mo); if (o.to != null) b.to = nb(o.to, 1, 12, true);
       if (o.d != null) b.d = jour(o.d); if (o.cg != null) b.cg = txt(o.cg, 600); if (o.du != null) b.du = txt(o.du, 20);
@@ -1576,14 +1580,17 @@ function gardeDonnees() { if (V.persiste) return; V.persiste = true; try { if (n
 
 /* version 6, R6 : à l'ouverture, les séances de salle restées plus de sept jours sans usage s'en vont (l'iPad du cabinet en ouvre huit par jour) ; une
    séance finie, pas encore envoyée, attend trente-cinq jours. Le programme de la maison, les réponses et le calendrier ne sont jamais purgés. */
+var L38_GARDE = 900;   /* 3.8-test6 : 40 séances gardées ne suffisaient plus à un programme entier */
 var CLES_PAGE = ['lecteur:dernier', 'lecteur:reglages', 'lecteur:essai'];
+function l38Fin(o) { var d = o && o.t14 && o.t14.d; return d ? [].concat(d.se || [], d.ev || []).map(function (x) { return x && x.d; }).filter(dateOk).sort().pop() || '' : ''; }
 function purger() { var t0 = auj();
   clesLecteur().forEach(function (k) { if (CLES_PAGE.indexOf(k) >= 0) return; var o = lire(k); if (!etatOk(o)) return;
     if (!(o.t === 'g' || (!o.t && (o.s3 || o.sal)))) return;
     var le = dateOk(o.le) ? o.le : o.s3 && dateOk(o.s3.d) ? o.s3.d : o.sal && dateOk(o.sal.d) ? o.sal.d : ''; if (!le) return;
+    var der = l38Fin(o); if (der > le) le = der;   /* 3.8-test6 : un programme se garde jusqu'à sa dernière séance */
     var attend = (Array.isArray(o.faites) && o.faites.some(function (x) { return x && !x.env; })) || (Array.isArray(o.t14f) && o.t14f.some(function (x) { return x && !x.env; }));   /* 2.3, T14 : les séances d’un lien d’avant attendent aussi */
     if (ecartJours(le, t0) > (attend ? 35 : 7)) { try { localStorage.removeItem(k); } catch (e) {} } });
-  var der = lire('lecteur:dernier'); if (der && der.t === 'g' && dateOk(der.le) && ecartJours(der.le, t0) > 7) { try { localStorage.removeItem('lecteur:dernier'); } catch (e) {} } }
+  var der = lire('lecteur:dernier'); if (der && der.t === 'g' && dateOk(der.le) && ecartJours(dateOk(der.fin) && der.fin > der.le ? der.fin : der.le, t0) > 7) { try { localStorage.removeItem('lecteur:dernier'); } catch (e) {} } }
 
 function ouvrir() {
   var h = location.hash.replace(/^#/, ''), source = 'lien';
@@ -1599,7 +1606,7 @@ function ouvrir() {
     E = Billet.lire(o); var der = lire('lecteur:dernier') || {};
     V.ficheSeule = E.t === 'f' && !!der.h && der.h !== h;   /* 1.30-test12, GA-11 : une fiche ne prend pas la place du programme gardé ; elle se rouvre par son lien */
     var salleSeule = E.t === 'g' && !!der.h && der.h !== h && der.t !== 'g' && der.t !== 'r' || E.t === 'r' && der.t === 's' && der.h !== h;   /* 3.7, lot 9 : la feuille de route ne prend pas la place du programme de la maison ; version 6, R6 : un billet de salle non plus ; il ne cède sa place qu'à un autre billet de salle */
-    if (!V.ficheSeule && !salleSeule) garder('lecteur:dernier', {h: h, le: auj(), t: E.t});
+    if (!V.ficheSeule && !salleSeule) garder('lecteur:dernier', E.t === 'g' && E.se ? {h: h, le: auj(), t: E.t, fin: ancFin()} : {h: h, le: auj(), t: E.t});
     ETAT = lire(cleEtat()); if (!etatOk(ETAT)) ETAT = {rep: [], fini: false, journal: [], montre: ''};
     l26e1Ouvrir(h);   /* 2.6, lot E1 */
     t14Ouvrir(der);   /* 2.3, T14 : les séances faites et le journal des liens d’avant, du même dossier */
@@ -2245,7 +2252,7 @@ function objetSeance(b, k, partielle) { var v6 = E.lv >= 6, o = {e: E.e, t: 'g',
 /* une séance finie est gardée avec les autres (faites) jusqu'à son envoi : d sa date, k son rang dans la semaine, o ce qui part, env l'heure du message
    préparé (0 : pas encore) ; la refaire ou la corriger la remet à envoyer */
 function garderSeance(b, k, partielle) { var o = objetSeance(b, k, partielle), l = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], n = -1;
-  l.forEach(function (x, i) { if (x && x.k === k && x.d === o.d) n = i; }); var s = {d: o.d, k: k, o: o, env: 0}; if (n >= 0) l[n] = s; else l.push(s); if (l.length > 40) l.splice(0, l.length - 40); }
+  l.forEach(function (x, i) { if (x && x.k === k && x.d === o.d) n = i; }); var s = {d: o.d, k: k, o: o, env: 0}; if (n >= 0) l[n] = s; else l.push(s); if (l.length > L38_GARDE) l.splice(0, l.length - L38_GARDE); }
 function objetRetour() { if (E.t === 'c') return objetCal();   /* GA-15 */
   if (E.t === 'q') return {e: E.e, t: 'q', lv: VERSION_LECTEUR, d: ETAT.finLe || auj(), r: E.q.map(function (q, i) { var r = ETAT.rep[i] || []; return q.it.map(function (_, j) { return t11dRendu(i, j, r[j]); }); })};
   if (E.t === 'g') { var b = salle(); return {e: E.e, t: 'g', lv: VERSION_LECTEUR, d: b.d, x: b.x, p: b.p, r: b.e || 0, m: b.m || ''}; }   /* le billet de la version 2 */
@@ -2598,15 +2605,41 @@ function sp2Rappel(k) { var s = (E.se || [])[k], ch = s ? sp2Ch(k) : {}, h = '';
   if (ch.vf === 'c' && s.vc) h += '<div class="sp2-prop" id="sp2-rappel-vc"><b>Version courte</b>' + (s.vc.t ? ' : ' + esc(s.vc.t) : '') + '</div>';
   (s.dl || []).forEach(function (d, i) { if ((ch.pb || {})[i] === 'b' && d.b) h += '<div class="sp2-prop" id="sp2-rappel-pb-' + i + '"><b>Plan B</b> : ' + esc(d.b) + (d.x ? ', à la place de ' + esc(d.x) : '') + '</div>'; });
   return h; }
+/* ===== 3.8-test6 : plus de deux semaines dans un lien (un bloc, tout un programme) =====
+   La semaine en cours s'ouvre comme aujourd'hui ; les suivantes sont repliées sous « La suite de votre programme », celles d'avant sous « Vos semaines passées ». */
+function l38Dates() { return E.se.concat(Array.isArray(E.ev) ? E.ev : []).map(function (x) { return x.d; }).filter(dateOk).sort(); }
+function l38Long() { var f = plusJours(sp2Dim(), 7); return !!E && !!E.se && l38Dates().pop() > f; }
+function l38Lundis() { var o = {}; l38Dates().forEach(function (d) { o[t14Lundi(d)] = 1; }); return Object.keys(o).sort(); }
+/* la semaine à montrer : celle d'aujourd'hui, sinon la prochaine, sinon la dernière */
+function l38Ici() { var w = t14Lundi(auj()), l = l38Lundis(); return l.filter(function (x) { return x >= w; })[0] || l[l.length - 1]; }
+/* le rang d'une semaine dans le lien, depuis la première séance : 0 (sw), 1 (sw2), 2 (sw3)… */
+function l38Rang(w) { return Math.round(ecartJours(t14Lundi(E.se[0].d), w) / 7); }
+function l38Cle(i) { return i > 0 ? 'sw' + (i + 1) : 'sw'; }
+function l38Cg(w, id) { var c = w === t14Lundi(dateOk(E.d) ? E.d : E.se[0].d) ? E.cgSem : ((E.cgs || []).filter(function (x) { return x[0] === w; })[0] || [])[1];
+  return c ? '<div class="v6-consk"' + (id ? ' id="' + id + '"' : '') + '><small>De votre kiné, ' + (w === t14Lundi(auj()) ? 'cette semaine' : 'pour cette semaine') + '</small>' + esc(c) + '</div>' : ''; }
+function l38Plage(w) { var a = dateDe(w), b = dateDe(plusJours(w, 6)), n = function (d) { return d.getDate() === 1 ? '1er' : d.getDate(); }; return 'Du ' + n(a) + (a.getMonth() === b.getMonth() ? '' : ' ' + MOIS[a.getMonth()]) + ' au ' + n(b) + ' ' + MOIS[b.getMonth()]; }
+function l38Ecran(h, dates, unJour, ouv) { var t = auj(), ici = l38Ici(), L = l38Lundis(), O = V.l38o = V.l38o || {}, W = ouv >= 0 && E.se[ouv] ? t14Lundi(E.se[ouv].d) : '';
+  var corps = function (w) { var l = dates.filter(function (d) { return t14Lundi(d) === w; }), dim = plusJours(w, 6), i = l38Rang(w); return l.map(unJour).join('') + (i >= 0 ? sp2CarteSem(l38Cle(i), dim, t, l.indexOf(dim) < 0) : ''); };
+  var ligne = function (w) { var se = [], o = O[w] == null ? w === W : O[w], i = l38Rang(w), avant = w < ici; E.se.forEach(function (s, k) { if (t14Lundi(s.d) === w) se.push(k); });
+    var f = se.filter(function (k) { var e = etatSem(k); return e === 'env' || e === 'garde'; }).length, dit = !se.length ? 'club ou match' : avant ? pl(f, 'séance') + (f > 1 ? ' faites' : ' faite') + ' sur ' + se.length : pl(se.length, 'séance');
+    if (avant && E.pw !== 0 && i >= 0 && w === plusJours(t14Lundi(t), -7) && !sp2Faite(l38Cle(i))) dit += ' · point à remplir';
+    return '<div class="v6-sj l38-w" data-w="' + w + '"><button class="v6-sj-t" data-act="l38-sem" data-w="' + w + '" aria-expanded="' + !!o + '"><span class="tt"><b>' + l38Plage(w) + '</b><small>' + dit + '</small></span><span class="l38-ch" aria-hidden="true">' + (o ? '⌄' : '›') + '</span></button></div>' + (o ? '<div class="v6-sl l38-in">' + l38Cg(w) + corps(w) + '</div>' : ''); };
+  var ap = L.filter(function (w) { return w > ici; }), av = L.filter(function (w) { return w < ici; }).reverse();
+  h += '<div class="v6-sl" id="v6-semaine">' + corps(ici) + '</div>';
+  if (ap.length) h += '<h2 class="l38-t">La suite de votre programme</h2><div class="v6-sl" id="l38-suite">' + ap.map(ligne).join('') + '</div>';
+  if (av.length) h += '<h2 class="l38-t">Vos semaines passées</h2><div class="v6-sl" id="l38-avant">' + av.slice(0, O.tout ? av.length : 1).map(ligne).join('') + (av.length > 1 ? '<button class="btn lien" data-act="l38-sem" data-w="tout" aria-expanded="' + !!O.tout + '">' + (O.tout ? 'Replier' : pl(av.length - 1, 'semaine') + ' avant ›') + '</button>' : '') + '</div>';
+  return h + ligneGardees() + '<button class="v6-pil" data-act="journal">Ma progression ›</button>' + interrupteurSon(); }
+A['l38-sem'] = function (el) { var w = el.dataset.w, o = V.l38o = V.l38o || {}; o[w] = el.getAttribute('aria-expanded') !== 'true'; V.garde = true; };
 /* « Vos séances » : un titre par jour, les séances à l'heure, le club et le match ; « Votre semaine » le dimanche */
 function sp2EcranSemaine() { var t = auj(), d0 = dateDe(E.se[0].d), ouv = V.semOuv, ev = E.ev || [], jours = {};
   var h = '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>' + dCourte(t) + '</span></div><h1>Vos séances</h1><p class="v6-sous">Semaine du ' + (d0.getDate() === 1 ? '1er' : d0.getDate()) + ' ' + MOIS[d0.getMonth()] + '</p>';
   if (ouv == null) { ouv = -1; E.se.forEach(function (s, k) { if (ouv < 0 && etatSem(k) === 'auj') ouv = k; }); }
-  if (E.cgSem) h += '<div class="v6-consk" id="v6-cg"><small>De votre kiné, cette semaine</small>' + esc(E.cgSem) + '</div>';
+  if (l38Long()) { var w0 = l38Ici(); d0 = dateDe(w0); h = h.replace(/(<p class="v6-sous">)[^<]*/, '$1Semaine du ' + (d0.getDate() === 1 ? '1er' : d0.getDate()) + ' ' + MOIS[d0.getMonth()]) + l38Cg(w0, 'v6-cg'); }
+  else if (E.cgSem) h += '<div class="v6-consk" id="v6-cg"><small>De votre kiné, cette semaine</small>' + esc(E.cgSem) + '</div>';
   h += sp2CarteMatin(t);
   E.se.forEach(function (s, k) { (jours[s.d] = jours[s.d] || []).push({h: s.h || '', k: k}); }); ev.forEach(function (x, i) { (jours[x.d] = jours[x.d] || []).push({h: x.h || '', ev: i}); });
   var dates = Object.keys(jours).sort(), dim = sp2Dim(), deux = sp2Deux(), dim2 = plusJours(dim, 7), der1 = dates.filter(function (x) { return x <= dim; }).pop();
-  h += '<div class="v6-sl" id="v6-semaine">' + dates.map(function (dt) { var d = dateDe(dt);
+  var unJour = function (dt) { var d = dateDe(dt);
     return '<h3 class="sp2-jour">' + maj1(JOURS[d.getDay()]) + ' ' + (d.getDate() === 1 ? '1er' : d.getDate()) + '</h3>' + jours[dt].sort(function (a, b) { return (a.h || '99') < (b.h || '99') ? -1 : (a.h || '99') > (b.h || '99') ? 1 : 0; }).map(function (it) {
       if (it.ev != null) { var x = ev[it.ev], f = sp2Faite('j' + it.ev);
         if (x.so !== 'j') return '<div class="v6-sj sp2-club" data-ev="' + it.ev + '"><div class="v6-sj-t"><span class="jr sp2-h">' + (x.h ? '<b>' + esc(sp2Heure(x.h)) + '</b>' : '') + '</span><span class="tt"><b>' + esc(x.n) + '</b><small>' + (x.du ? esc(x.du) + ' · ' : '') + 'Compte dans votre semaine</small></span></div></div>';
@@ -2618,7 +2651,9 @@ function sp2EcranSemaine() { var t = auj(), d0 = dateDe(E.se[0].d), ouv = V.semO
         + (s.so === 'c' || s.so === 'm' ? '' : '<p class="petit">' + (s.mo === 'c' ? 'En circuit : choisi par votre kiné' : s.mo === 'e' ? 'Exercice par exercice : choisi par votre kiné' : 'Exercice par exercice') + '</p>')
         + (e === 'garde' ? '<div class="v6-sem"><span>Faite, pas encore envoyée</span><button data-act="envoi">Envoyer maintenant</button><button class="v6-doux" data-act="sem-ouvrir" data-k="' + k + '">Avec ma semaine</button></div>' : fa ? '<p class="v6-pt">Envoyée à votre kiné</p>'
           : '<button class="btn" data-act="sem-commencer" data-k="' + k + '">' + (enCours ? 'Reprendre' : e === 'auj' ? 'Commencer' : 'Faire celle-ci maintenant') + '</button>') + '</div>';
-      return c + '</div>'; }).join('') + (deux && dt === der1 ? sp2CarteSem('sw', dim, t, dt !== dim) : ''); }).join('');
+      return c + '</div>'; }).join(''); };
+  if (l38Long()) return l38Ecran(h, dates, unJour, ouv);
+  h += '<div class="v6-sl" id="v6-semaine">' + dates.map(function (dt) { return unJour(dt) + (deux && dt === der1 ? sp2CarteSem('sw', dim, t, dt !== dim) : ''); }).join('');
   h += (deux ? sp2CarteSem('sw2', dim2, t, dates.indexOf(dim2) < 0) : sp2CarteSem('sw', dim, t, dates.indexOf(dim) < 0)) + '</div>';
   return h + ligneGardees() + '<button class="v6-pil" data-act="journal">Ma progression ›</button>' + interrupteurSon(); }
 /* le cardio : durée et distance en − / +, une gêne ; puis la fin de séance (visages, douleur, phrases) du moteur */
@@ -2661,20 +2696,20 @@ function sp2EcranMatch() { var i = V.sp2j, x = (E.ev || [])[i] || {}, m = sp2E()
 /* 3.6.2-test13 : un lien de deux semaines porte deux points, un par semaine. V.sp2w : 1 pour la seconde ; ses réponses vont dans ETAT.sp2.sw2, sa clé est « sw2 », son lundi part avec elle (wl) */
 function sp2Dim() { return plusJours(E.se[0].d, (7 - dateDe(E.se[0].d).getDay()) % 7); }
 function sp2Deux() { var dim = sp2Dim(); return E.se.concat(Array.isArray(E.ev) ? E.ev : []).some(function (x) { return x && x.d > dim; }); }
-function sp2Sw() { var o = sp2E(), k = V.sp2w ? 'sw2' : 'sw'; if (!o[k] || typeof o[k] !== 'object') o[k] = {}; return o[k]; }
-function sp2CarteSem(k, dim, t, seul) { var sw = sp2Faite(k), dd = dateDe(dim);
-  return (seul ? '<h3 class="sp2-jour">' + maj1(JOURS[dd.getDay()]) + ' ' + (dd.getDate() === 1 ? '1er' : dd.getDate()) + '</h3>' : '') + '<div class="v6-sj sp2-sw' + (sw ? ' fait' : '') + '"><button class="v6-sj-t" data-act="sp2-semaine"' + (k === 'sw2' ? ' data-w="1"' : '') + ' id="sp2-' + k + '-b"><span class="jr"></span><span class="tt"><b>Votre semaine</b><small>Un visage, une phrase, un mot</small></span><span class="et">' + (sw ? (sw.env ? 'envoyée' : 'gardée') : t >= dim ? 'à remplir' : 'dimanche') + '</span></button></div>'; }
+function sp2Sw() { var o = sp2E(), k = l38Cle(V.sp2w || 0); if (!o[k] || typeof o[k] !== 'object') o[k] = {}; return o[k]; }
+function sp2CarteSem(k, dim, t, seul) { if (E.pw === 0) return ''; var sw = sp2Faite(k), dd = dateDe(dim), nw = (+k.slice(2) || 1) - 1;
+  return (seul ? '<h3 class="sp2-jour">' + maj1(JOURS[dd.getDay()]) + ' ' + (dd.getDate() === 1 ? '1er' : dd.getDate()) + '</h3>' : '') + '<div class="v6-sj sp2-sw' + (sw ? ' fait' : '') + '"><button class="v6-sj-t" data-act="sp2-semaine"' + (nw ? ' data-w="' + nw + '"' : '') + ' id="sp2-' + k + '-b"><span class="jr"></span><span class="tt"><b>Votre semaine</b><small>Un visage, une phrase, un mot</small></span><span class="et">' + (sw ? (sw.env ? 'envoyée' : 'gardée') : t >= dim ? 'à remplir' : 'dimanche') + '</span></button></div>'; }
 function sp2EcranSemaineFin() { var w = sp2Sw(), P0 = PHRASES, h;
   PHRASES = SP2_PH_SEM; try { h = finForm(w, 'sp2s-'); } finally { PHRASES = P0; }
   h = h.replace('<h2>Comment c’était ?</h2>', '<h2>Dans l’ensemble, comment vous sentez-vous ?</h2>').replace('id="v6-col" data-pre="sp2s-"', 'id="sp2-col"').replace('Douleur pendant la séance, de 0 à 10', 'Douleur au pire de la semaine, de 0 à 10').replace('Glissez le pouce', 'Touchez la colonne');
-  var d0 = E.se[0].d, d1 = sp2Dim(); if (V.sp2w) { d0 = plusJours(d1, 1); d1 = plusJours(d1, 7); }
+  var d0 = E.se[0].d, d1 = sp2Dim(); if (V.sp2w) { d1 = plusJours(d1, 7 * V.sp2w); d0 = plusJours(d1, -6); }
   return '<div class="tete"><span>' + esc(E.cab || 'Votre kiné') + '</span><span>Du ' + dCourte(d0) + ' au ' + dCourte(d1) + '</span></div><h1 id="sp2-s-titre">Votre semaine</h1>' + h + '<p class="v6-pt" style="text-align:left">À gauche : la douleur au pire de la semaine.</p>'
     + sp2Gene(w.g, 'sp2s-gene').replace('Une gêne ?', 'Une gêne cette semaine ?') + '<textarea class="sp2-mot" id="sp2-mot" maxlength="' + motMax() + '" placeholder="Un mot pour votre kiné (facultatif)">' + esc(w.m || '') + '</textarea>'
     + (V.err ? '<p class="err" role="alert">' + esc(V.err) + '</p>' : '') + '<button class="btn" data-act="sp2s-env">Envoyer ma semaine</button><p class="v6-pt">Les séances gardées partent avec elle, dans le même mail.</p><button class="btn lien" data-act="sem-retour">‹ Vos séances</button>'; }
 function sp2Ecran() { return V.ecran === 'sp2c' ? sp2EcranCardio() : V.ecran === 'sp2m' ? sp2EcranMob() : V.ecran === 'sp2j' ? sp2EcranMatch() : sp2EcranSemaineFin(); }
 /* les retours neufs : le match (ei) et la semaine (sw), gardés avec les séances (faites) jusqu'au même envoi */
-function sp2Garder(k, o) { var l = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], n = -1; l.forEach(function (x, i) { if (x && x.k === k) n = i; }); var s = {d: o.d, k: k, o: o, env: 0}; if (n >= 0) l[n] = s; else l.push(s); if (l.length > 40) l.splice(0, l.length - 40); }
-function sp2Matins() { var mt = sp2E().mt, d0 = E.se[0].d; return Object.keys(mt).filter(function (d) { return dateOk(d) && d >= plusJours(d0, -7); }).sort().map(function (d) { var m = mt[d] || {}; return [d, typeof m.c === 'number' ? m.c : null, Object.keys(m.z || {}).filter(function (z) { return typeof m.z[z] === 'number'; }).map(function (z) { return [z, m.z[z]]; })]; }); }
+function sp2Garder(k, o) { var l = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], n = -1; l.forEach(function (x, i) { if (x && x.k === k) n = i; }); var s = {d: o.d, k: k, o: o, env: 0}; if (n >= 0) l[n] = s; else l.push(s); if (l.length > L38_GARDE) l.splice(0, l.length - L38_GARDE); }
+function sp2Matins() { var mt = sp2E().mt, d0 = E.se[0].d, lg = l38Long(); if (lg && V.sp2w) d0 = plusJours(t14Lundi(d0), 7 * V.sp2w); return Object.keys(mt).filter(function (d) { return dateOk(d) && d >= plusJours(d0, -7); }).sort().map(function (d) { var m = mt[d] || {}; return [d, typeof m.c === 'number' ? m.c : null, Object.keys(m.z || {}).filter(function (z) { return typeof m.z[z] === 'number'; }).map(function (z) { return [z, m.z[z]]; })]; }).slice(lg ? -14 : 0); }
 function sp2Mot() { var t = document.getElementById('sp2-mot'); return t ? t.value.trim().slice(0, motMax()) : null; }
 /* ce que le retour d'une séance de la semaine dit en plus : la version faite (vf), le plan B (pb), le matin du jour (mt), la douleur de fin (fd), le cardio (cd) */
 (function () { var o0 = objetSeance; objetSeance = function (b, k, partielle) { var o = o0.apply(this, arguments); if (!E.se || !E.se[k] || !(E.lv >= 6)) return o; var s = E.se[k], ch = sp2Ch(k), c = sp2Conseils(k);
@@ -2725,14 +2760,14 @@ function sp2GarderMatch() { var i = V.sp2j, x = (E.ev || [])[i], m = sp2E().j['i
   sp2Garder('j' + i, o); V.err = ''; ETAT.rendu = 0; sauver(); return true; }
 A['sp2-j-env'] = function () { if (!sp2GarderMatch()) return; preparerEnvoi(); return true; };
 A['sp2-j-garde'] = function () { if (!sp2GarderMatch()) return; V.plusTard = true; V.semOuv = -1; V.ecran = 'semaine'; };
-A['sp2-semaine'] = function (el) { V.sp2w = el && el.dataset && el.dataset.w ? 1 : 0; V.err = ''; V.ecran = 'sp2s'; };
+A['sp2-semaine'] = function (el) { V.sp2w = el && el.dataset ? +el.dataset.w || 0 : 0; V.err = ''; V.ecran = 'sp2s'; };
 A['sp2s-visage'] = function (el) { var w = sp2Sw(), n = +el.dataset.v, t = sp2Mot(); if (t != null) w.m = t; if (w.vi !== n) w.ph = []; w.vi = n; V.err = ''; sauver(); V.garde = true; };
 A['sp2s-phrase'] = function (el) { var w = sp2Sw(), t = (SP2_PH_SEM[(w.vi || 1) - 1] || [])[+el.dataset.v], l = w.ph = Array.isArray(w.ph) ? w.ph : [], k = l.indexOf(t), m = sp2Mot(); if (m != null) w.m = m; if (!t) return true; if (k >= 0) l.splice(k, 1); else l.push(t); sauver(); V.garde = true; };
 A['sp2s-douleur'] = function (el) { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; w.p = +el.dataset.v; sauver(); V.garde = true; };
 A['sp2s-gene'] = function (el) { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; w.g = el.dataset.v ? 1 : 0; sauver(); V.garde = true; };
 A['sp2s-env'] = function () { var w = sp2Sw(), m = sp2Mot(); if (m != null) w.m = m; if (!(w.vi >= 1 && w.vi <= 5)) { V.err = 'Touchez un visage, s’il vous plaît.'; sauver(); V.garde = true; return; }
   var o = {e: E.e, t: 'g', lv: VERSION_LECTEUR, f: 3, d: auj(), h: Date.now(), sw: 1, vi: w.vi, m: w.m || ''}; if (Array.isArray(w.ph) && w.ph.length) o.ph = w.ph.slice(0, 5); if (typeof w.p === 'number' && (E.dol || w.g)) o.p = w.p; if (w.g) o.g = 1; else if (w.g === 0) o.g = 0;
-  var mt = sp2Matins(); if (mt.length) o.mts = mt; if (V.sp2w) o.wl = t14Lundi(plusJours(sp2Dim(), 1)); sp2Garder(V.sp2w ? 'sw2' : 'sw', o); V.err = ''; ETAT.rendu = 0; sauver(); preparerEnvoi(); return true; };
+  var mt = sp2Matins(); if (mt.length) o.mts = mt; if (V.sp2w || l38Long()) o.wl = plusJours(t14Lundi(E.se[0].d), 7 * (V.sp2w || 0)); sp2Garder(l38Cle(V.sp2w || 0), o); V.err = ''; ETAT.rendu = 0; sauver(); preparerEnvoi(); return true; };
 /* ===== fin du lot S2 de la commande v11 ===== */
 function garderMot() { var t = document.getElementById('mot'); if (t && ETAT && E.t === 's') brouillon().m = t.value.trim(); }
 function copieAncienne(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
@@ -3086,7 +3121,7 @@ function t14Pareil(a, b) { return !!a && !!b && (a.ci && b.ci ? a.ci === b.ci : 
 /* la place, dans le nouveau lien, de ce qui a été fait avec un autre : une séance (son rang), un match ('j' et son rang), « Votre semaine » ('sw') */
 function t14Place(x) { var D = V.t14d, r = -1; if (!D || !x.c) return -1;
   if (x.c.ev) { D.ev.forEach(function (y, i) { if (r < 0 && y.d === x.c.d && y.n === x.c.n) r = i; }); return r < 0 ? -1 : 'j' + r; }
-  if (x.c.sw) return x.c.l0 && x.c.l0 === D.l0 ? 'sw' : x.c.l0 && D.l0 && x.c.l0 === plusJours(D.l0, 7) && sp2Deux() ? 'sw2' : -1;
+  if (x.c.sw) { if (!x.c.l0 || !D.l0) return -1; if (x.c.l0 === D.l0) return 'sw'; var i = l38Rang(x.c.l0); return i > 0 && x.c.l0 <= l38Dates().pop() ? l38Cle(i) : -1; }
   D.se.forEach(function (y, i) { if (r < 0 && t14Pareil(x.c, y)) r = i; }); return r; }
 function t14Tampon() { var so = t14Sorte(); if (!E || !ETAT || !so || !E.e) return; var t = {id: E.id, k: E.k || '', e: E.e, so: so}; if (so === 'se') t.d = V.t14d || t14Desc(E); else t.nx = (E.ex || []).length; ETAT.t14 = t; }
 (function () { var s0 = sauver; sauver = function () { t14Tampon(); return s0.apply(this, arguments); }; })();
@@ -3104,7 +3139,7 @@ function t14Reprendre(O, t) { return t.so === 'se' ? t14RepSem(O, t) : t14RepJou
 function t14Meme(y, x) { return !!y && ((!!y.i && y.i === x.i) || (!!y.c && !!x.c && y.d === x.d && !!y.c.ev === !!x.c.ev && !!y.c.sw === !!x.c.sw && (y.c.ev || y.c.sw ? y.c.d === x.c.d && y.c.n === x.c.n && (y.c.l0 || '') === (x.c.l0 || '') : t14Pareil(y.c, x.c)))); }
 function t14RepSem(O, t) { var n = 0, f14 = ETAT.t14f = Array.isArray(ETAT.t14f) ? ETAT.t14f : [], fa = ETAT.faites = Array.isArray(ETAT.faites) ? ETAT.faites : [], D = t.d || {se: [], ev: []};
   var l = (Array.isArray(O.faites) ? O.faites : []).filter(function (x) { return x && x.o && typeof x.o === 'object'; }).map(function (x) { var c = x.c || null, k = x.k;
-    if (!c && typeof k === 'number' && D.se[k]) c = D.se[k]; if (!c && /^j\d+$/.test(String(k)) && D.ev[+String(k).slice(1)]) { var v = D.ev[+String(k).slice(1)]; c = {ev: 1, d: v.d, n: v.n}; } if (!c && (k === 'sw' || k === 'sw2')) c = {sw: 1, l0: k === 'sw2' && D.l0 ? plusJours(D.l0, 7) : D.l0 || ''};
+    if (!c && typeof k === 'number' && D.se[k]) c = D.se[k]; if (!c && /^j\d+$/.test(String(k)) && D.ev[+String(k).slice(1)]) { var v = D.ev[+String(k).slice(1)]; c = {ev: 1, d: v.d, n: v.n}; } if (!c && /^sw\d*$/.test(String(k))) c = {sw: 1, l0: D.l0 ? plusJours(D.l0, 7 * ((+String(k).slice(2) || 1) - 1)) : ''};
     return {i: x.i || t.id + '|' + k + '|' + x.d, c: c, d: x.d, k0: k, o: x.o, env: +x.env || 0, id: x.id0 || t.id, cl: x.id0 ? x.cl : t.k, nom: c && c.n ? c.n : ''}; });
   (Array.isArray(O.t14f) ? O.t14f : []).forEach(function (x) { if (x && x.o && x.id) l.push({i: x.i, c: x.c, d: x.d, k0: x.k0, o: x.o, env: +x.env || 0, id: x.id, cl: x.cl, nom: x.nom || ''}); });
   l.forEach(function (x) { var p = t14Place(x), env = function (y) { if (x.env && !y.env) { y.env = x.env; n++; } };
@@ -3195,7 +3230,7 @@ A['t11c-non'] = function (el) { V.t11cK = +el.dataset.k; V.t11cR = ''; V.semOuv 
 A['t11c-fermer'] = function () { V.t11cK = null; V.t11cR = ''; V.garde = true; };
 A['t11c-raison'] = function (el) { V.t11cR = V.t11cR === el.dataset.v ? '' : el.dataset.v; V.garde = true; };
 A['t11c-note'] = function (el) { var k = +el.dataset.k, s = E.se && E.se[k]; if (!s || t11cFaite(k)) return; var r = t11cRaison(V.t11cR) ? V.t11cR : '', l = t11cListe().filter(function (x) { return x && x.k !== k; });
-  l.push({k: k, d: s.d, le: auj(), r: r, h: Date.now(), env: 0, c: (V.t14d && V.t14d.se[k]) || null, o: t11cObjet(k, r || '-', auj())}); if (l.length > 40) l.splice(0, l.length - 40);
+  l.push({k: k, d: s.d, le: auj(), r: r, h: Date.now(), env: 0, c: (V.t14d && V.t14d.se[k]) || null, o: t11cObjet(k, r || '-', auj())}); if (l.length > L38_GARDE) l.splice(0, l.length - L38_GARDE);
   ETAT.t11c = l; ETAT.rendu = 0; V.t11cK = null; V.t11cR = ''; V.semOuv = k; sauver(); V.garde = true; };
 /* « Finalement je la fais » : rien n’était parti, la ligne s’efface ; déjà dit au kiné, l’annulation part avec le retour suivant */
 A['t11c-annuler'] = function (el) { var k = +el.dataset.k, l = t11cListe(), x = t11cDe(k); if (!x) return; var i = l.indexOf(x);
@@ -3628,7 +3663,7 @@ var L26E1_CLE = '';
 function l26e1Ici() { return l25jTab() ? 'cet iPad' : 'ce téléphone'; }
 /* le repère à droite du bandeau : la date, « n sur N », « du 25/11 au 29/11 », « Fiche conseil » */
 function l26e1Repere(b2) { if (!E) return ''; if (V.ecran === 'question') return (rang() + 1) + ' sur ' + total(); if (V.ecran === 'fiche') return 'Fiche conseil';
-  if (E.se && E.se.length && (V.ecran === 'semaine' || V.ecran === 'sp2s')) { var d0 = E.se[0].d, d1 = E.se[E.se.length - 1].d, w1 = plusJours(d1, (7 - dateDe(d1).getDay()) % 7); d1 = V.ecran === 'semaine' || V.ecran === 'sp2s' ? w1 : d1; return 'du ' + dCourte(d0) + ' au ' + dCourte(d1 < d0 ? d0 : d1); }
+  if (E.se && E.se.length && (V.ecran === 'semaine' || V.ecran === 'sp2s')) { var d0 = E.se[0].d, d1 = E.se[E.se.length - 1].d, w1 = plusJours(d1, (7 - dateDe(d1).getDay()) % 7); d1 = V.ecran === 'semaine' || V.ecran === 'sp2s' ? w1 : d1; if (V.ecran === 'sp2s' && l38Long()) { d1 = plusJours(sp2Dim(), 7 * (V.sp2w || 0)); d0 = plusJours(d1, -6); } return 'du ' + dCourte(d0) + ' au ' + dCourte(d1 < d0 ? d0 : d1); }
   if (b2 && /^\d\d\/\d\d$/.test(b2)) return b2; var s = s3la(); return dCourte(s && dateOk(s.d) ? s.d : auj()); }
 function l26e1Habiller(garde) { if (!app) return; var cab = E ? (E.cab || 'Votre kiné') : 'Votre kiné', q = function (s) { return app.querySelector(s); }, qa = function (s) { return [].slice.call(app.querySelectorAll(s)); };
   /* l'ancienne ligne « cabinet · date » : son contenu passe dans le bandeau ; ce qu'elle disait de plus (« Commencée au cabinet », le questionnaire) en surtitre */
@@ -3724,7 +3759,7 @@ function l27r3dCarte() { var q = E && E.ost; if (!q) return ''; var r = l27r3dRe
 A['l27r3d-o'] = function (el) { var w = sp2Sw(), m = sp2Mot(), i = +el.dataset.i, v = el.dataset.v, r = l27r3dRep(); if (m != null) w.m = m; if (!E || !E.ost || !(i >= 0 && i <= 3) || L27R3D_V[i].indexOf(v) < 0) return true;
   r[i] = r[i] === v ? null : v; if (i === 0 && (r[0] == null || l27r3dFerme(r))) r[1] = r[2] = r[3] = null; w.ost = r; sauver(); V.garde = true; };
 /* le retour de la semaine : les réponses données, rien sinon (une semaine sans réponse n'est pas un zéro) */
-(function () { var g0 = sp2Garder; sp2Garder = function (k, o) { if ((k === 'sw' || k === 'sw2') && o && E && E.ost) { var r = l27r3dRep(); if (r[0] != null) { var a = l27r3dFerme(r) ? [r[0]] : r.slice(); while (a.length > 1 && a[a.length - 1] == null) a.pop(); o.ost = a.map(function (v) { return v == null ? null : +v; }); } } return g0.apply(this, arguments); }; })();
+(function () { var g0 = sp2Garder; sp2Garder = function (k, o) { if (/^sw\d*$/.test(k) && o && E && E.ost) { var r = l27r3dRep(); if (r[0] != null) { var a = l27r3dFerme(r) ? [r[0]] : r.slice(); while (a.length > 1 && a[a.length - 1] == null) a.pop(); o.ost = a.map(function (v) { return v == null ? null : +v; }); } } return g0.apply(this, arguments); }; })();
 /* ===== fin du lot R3D de la 2.7 ===== */
 /* ERG-213 point 3 : sur un appareil du cabinet (billet ca), la page s'efface d'elle-même après l'envoi du retour */
 function l26e1EffacerCa() { if (!E || E.ca !== 1) return; effacer(true); V.efface = 'ca'; rendre(); }
@@ -5623,9 +5658,9 @@ sp2EcranSemaine = (function (f) { return function () { return f.apply(this, argu
    ETAT.t14.j = la date du programme, ETAT.t14.l = son lien ; rien ne quitte ce téléphone. */
 t14Tampon = (function (f) { return function () { f.apply(this, arguments); var t = ETAT && ETAT.t14; if (!t || !E || t.id !== E.id || !V.lien) return; if (dateOk(E.d)) t.j = E.d; t.l = V.lien; }; })(t14Tampon);
 function ancFin() { return [].concat(E.se || [], E.ev || []).map(function (x) { return x && x.d; }).filter(dateOk).sort().pop() || ''; }
-function ancRecent() { var so = E && ETAT && E.e ? t14Sorte() : '', t0 = auj(), l = [], f = so === 'se' ? ancFin() : ''; if (!so || (so === 'se' && (!f || f >= t0))) return null;   /* une semaine d'athlète reste la bonne jusqu'à son dernier jour */
+function ancRecent() { var so = E && ETAT && E.e ? t14Sorte() : '', t0 = auj(), l = [], f = so === 'se' ? ancFin() : ''; if (!so || (so === 'se' && (!f || (f >= t0 && !l38Long())))) return null;   /* une semaine d'athlète reste la bonne jusqu'à son dernier jour */
   clesLecteur().forEach(function (k) { if (k === cleEtat() || CLES_PAGE.indexOf(k) >= 0) return; var o = lire(k), t = etatOk(o) ? o.t14 : null;
-    if (t && t.id !== E.id && t.e === E.e && t.so === so && t.l && dateOk(t.j) && !(dateOk(E.d) && t.j <= E.d)) l.push(t); });
+    if (t && t.id !== E.id && t.e === E.e && t.so === so && t.l && dateOk(t.j) && !(dateOk(E.d) && t.j <= E.d) && !(f >= t0 && t.j > t0)) l.push(t); });
   l.sort(function (x, y) { return x.j < y.j ? -1 : x.j > y.j ? 1 : 0; }); return l.filter(function (t) { return t.j <= t0; }).pop() || l[0] || null; }
 rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { if (E && ETAT && E.e && V.lien && t14Sorte() && (ETAT.t14 || {}).l !== V.lien) sauver();   /* un programme déjà ouvert avant cette version : sa date et son lien se gardent dès sa prochaine ouverture */
   if ((V.ecran !== 'seance' && V.ecran !== 'semaine') || document.getElementById('anc-recent')) return r;
