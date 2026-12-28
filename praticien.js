@@ -3120,6 +3120,8 @@ l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, argum
    Continuer, Changer, Arrêter ; un second toucher annule. L'entrée du jour porte es [[l'exercice, son nom court]…], seulement quand un essai court ; gardé sur ce téléphone dans
    s.es {l'exercice : 'c' | 'x' | 'a'} ; le retour porte es [[l'exercice, la décision]…], et la décision rejoint la note du jour au Mac. ===== */
 var L362PM_V = [['c', 'Continuer'], ['x', 'Changer'], ['a', 'Arrêter']];
+/* 3.8-test13 : dit, ce que le patient a coché depuis la dernière séance, en texte court */
+l35tlLire = (function (f) { return function (b, o) { var r = f.apply(this, arguments); if (r && r.tl && Array.isArray(b.dit)) { var l = b.dit.slice(0, 5).map(function (t) { return typeof t === 'string' ? t.slice(0, 60) : ''; }).filter(Boolean); if (l.length) r.dit = l; } return r; }; })(l35tlLire);
 var l362pmNote = function (e) { var d = (e.s || {}).es || {}; return (e.o.es || []).filter(function (y) { return d[y[0]]; }).length; };
 l35tlLire = (function (f) { return function (b, o) { var r = f.apply(this, arguments); if (r && r.tl && Array.isArray(b.es)) { var l = b.es.slice(0, 3).filter(Array.isArray).map(function (y) { return [typeof y[0] === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(y[0]) ? y[0] : '', txt(y[1], 60)]; }).filter(function (y) { return y[0] && y[1]; }); if (l.length) r.es = l; } return r; }; })(l35tlLire);
 l35tlCompte = (function (f) { return function (e) { var c = f.apply(this, arguments), n = l362pmNote(e); if (e.o.es) { c.N += e.o.es.length; c.n += n; if (n) c.note = true; } return c; }; })(l35tlCompte);
@@ -3276,6 +3278,7 @@ function l38t9Fiche(id) { if (!L38T9) return; var $ = function (i) { return docu
   if (np && np.textContent.charAt(0) === '+') { var npr = np.closest('.l35ft-r'); np.className = ''; rang.appendChild(np); if (npr && !npr.querySelector('button,textarea,input')) l38t9Oter(npr); }
   if (o.tl) l38t9Oter(ld);
   if (rang.children.length && c) { if ($('l35tl-ev')) $('l35tl-ev').appendChild(rang); else { var r9 = document.createElement('div'); r9.className = 'l35ft-r l38t9-pr'; r9.appendChild(rang); c.insertBefore(r9, mots && mots.parentNode === c ? mots : null); } }
+  if (c && Array.isArray(o.dit)) { var dt = document.createElement('p'); dt.id = 'l38z-dit'; dt.className = 'l38z-dit'; dt.innerHTML = 'Selon le patient : ' + o.dit.map(function (t, i) { return '<span>' + esc(t) + (i < o.dit.length - 1 ? ',' : '') + '</span>'; }).join(' '); if ($('l35tl-ev')) $('l35tl-ev').appendChild(dt); else c.insertBefore(dt, mots && mots.parentNode === c ? mots : null); }   /* 3.8-test13 */
   if (mots) { l38t9Oter(mots.querySelector('.l35tl-q')); l38t9Ph(mots.querySelector('[data-ph],[placeholder],.l352z'), 'Ses mots, sans nom'); }
   /* pendant */
   var pen = $('l35ft-pen'), gt = pen && pen.querySelector('.l35ft-gt'); if (gt && (q = gt.querySelector('span'))) q.textContent = 'Pendant';

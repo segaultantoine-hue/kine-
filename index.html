@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 67 (3.8 : à la fin de la séance, plus de phrases à cocher, dans une liste qui défile, selon le problème). -->
 <!-- Version 66 (3.8 : une séance se valide d'un geste, comme prévu ; la réserve se note à gauche et à droite ; « Où ? » montre le corps quand le bilan n'a pas d'endroit). -->
 <!-- Version 65 (3.8 : « Qui viendra au bilan ? » en tête du questionnaire d'un nouveau client, et son accord en entier). -->
 <!-- Version 64 (3.8 : « Suitcase carry » a son image, une seule charge ; un lien déjà envoyé la prend aussi). -->
@@ -50,7 +51,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QBgduyLoZovX0mQyTCqUK7mTpBnyx6DuC1ZS4sxwr8M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zRsI22k1oNwVguNymuHCzkRzG/jgRIzdWt2A771TaBk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1491,7 +1492,7 @@ var Billet = (function () {
   function plusLigne(v) { objet(v); var o = {}, bits = function (c) { var s = txt(c, 60); if (!/^[01]*$/.test(s)) non('journal'); return s; };
     if (v.g != null) o.g = bits(v.g); if (v.pc != null) o.pc = bits(v.pc);
     if (v.s != null) { o.s = txt(v.s, 60); if (!/^[-dmta]*$/.test(o.s)) non('journal'); }
-    if (v.vi != null) o.vi = nb(v.vi, 1, 5, true); if (v.ph != null) o.ph = textes(v.ph, 5, 60);
+    if (v.vi != null) o.vi = nb(v.vi, 1, 5, true); if (v.ph != null) o.ph = textes(v.ph, 20, 60);
     if (v.rp != null) { if (v.rp !== 'r' && v.rp !== 'd') non('journal'); o.rp = v.rp; }
     if (v.o != null) o.o = textes(v.o, 60, 60); if (v.rpe != null) o.rpe = nb(v.rpe, 0, 10, true);   /* 2.8, lot T (RET-859, RET-860) : l'endroit de la gêne, la Difficulté */
     return o; }
@@ -1769,7 +1770,7 @@ function jourCoche(b) { if (!b || !dateOk(b.d) || !Array.isArray(b.f) || b.f.len
   var g = Array.isArray(b.g) ? b.g : [], O = b.l28tO && typeof b.l28tO === 'object' ? b.l28tO : {}, p = {}, dg = b.f.map(function (v, i) { return v === 1 && !!g[i]; });
   if (dg.some(Boolean)) p.g = dg.map(function (v) { return v ? '1' : '0'; }).join('');
   if (dg.some(function (v, i) { return v && O[i]; })) p.o = dg.map(function (v, i) { return v && O[i] ? String(O[i]).slice(0, 60) : ''; });
-  if (b.vi) p.vi = b.vi; if (Array.isArray(b.ph) && b.ph.length) p.ph = b.ph.slice(0, 5); if (typeof b.rpe === 'number') p.rpe = b.rpe;
+  if (b.vi) p.vi = b.vi; if (Array.isArray(b.ph) && b.ph.length) p.ph = b.ph.slice(0, 20); if (typeof b.rpe === 'number') p.rpe = b.rpe;
   l = [b.d, bits, typeof b.p === 'number' ? b.p : null, 0, b.m || '', h]; if (Object.keys(p).length) l.push(p);
   ETAT.journal = ETAT.journal.concat([l]).sort(triJournal); sauver(); }
 function brouillon() { if (!ETAT.b || ETAT.b.d !== auj()) { jourCoche(ETAT.b); if (ETAT.b && ligneDu(ETAT.b.d)) ETAT.pc = [];   /* « pas compris » est parti avec la ligne de ce jour-là */
@@ -2247,7 +2248,7 @@ function objetSeance(b, k, partielle) { var v6 = E.lv >= 6, o = {e: E.e, t: 'g',
   if (me.some(Boolean)) o.me = me;   /* 1.30-test7 (point 45) : les valeurs mesurées, une par exercice (null sinon) */
   if (!v6) return o;
   o.h = Date.now(); if (E.d && E.d !== b.d) o.bd = E.d; if (E.se) o.si = k; if (!impose3() && b.mo) o.mo = b.mo; if (b.cab) o.cab = 1;
-  if (b.vi) o.vi = b.vi; if (b.ph && b.ph.length) o.ph = b.ph.slice(0, 5); if (rpeAth() && b.rpe >= 0 && b.rpe <= 10) o.rpe = b.rpe;   /* 2.2-test6, AME-189 */
+  if (b.vi) o.vi = b.vi; if (b.ph && b.ph.length) o.ph = b.ph.slice(0, 20); if (rpeAth() && b.rpe >= 0 && b.rpe <= 10) o.rpe = b.rpe;   /* 2.2-test6, AME-189 */
   if (Array.isArray(b.pc) && b.pc.some(Boolean)) o.pc = E.ex.map(function (x, i) { return b.pc[i] ? 1 : 0; });
   if (b.dc === 'a' || b.dc === 'm' || b.dc === 'p') o.dc = b.dc;   /* réservé à la forme gymnase (lot 4) : Alléger, Maintenir, Progresser */
   t11eRetour(o, b);   /* 2.3.2, lot E */
@@ -2511,7 +2512,7 @@ var A = {
     var plus = {}, n = E.ex.length, bits = function (l) { var s = ''; for (var i = 0; i < n; i++) s += l && l[i] ? '1' : '0'; return s; }, rs = '';
     for (var i = 0; i < n; i++) rs += b.f[i] !== 1 && /^[dmta]$/.test(b.s[i] || '') ? b.s[i] : '-';
     if (bits(b.g).indexOf('1') >= 0) plus.g = bits(b.g.map(function (v, i) { return v && b.f[i] === 1; })); if (bits(ETAT.pc).indexOf('1') >= 0) plus.pc = bits(ETAT.pc); if (/[dmta]/.test(rs)) plus.s = rs;
-    if (b.vi) plus.vi = b.vi; if (b.ph.length) plus.ph = b.ph.slice(0, 5); if (b.f.indexOf(1) < 0 && l362bqDit(b.d) === 'd') plus.rp = 'd';
+    if (b.vi) plus.vi = b.vi; if (b.ph.length) plus.ph = b.ph.slice(0, 20); if (b.f.indexOf(1) < 0 && l362bqDit(b.d) === 'd') plus.rp = 'd';
     var ligne = [b.d, b.f.join(''), b.p, 0, b.m || '', Date.now()];   /* 2.1-test16 : la case de l'effort (1 à 3) reste à 0, la question n'est plus posée */ if (Object.keys(plus).length) ligne.push(plus);
     V.err = ''; ETAT.journal = ETAT.journal.filter(function (x) { return x[0] !== b.d; }).concat([ligne]).sort(triJournal); if (ETAT.rdu) delete ETAT.rdu[b.d];
     V.palier = palierNeuf(); V.monte = true; sauver(); V.ecran = 'resume'; },
@@ -2567,9 +2568,9 @@ A['l4-dc'] = function (el) { prendre3(); var b = s3(); b.dc = b.dc === el.datase
    Mémoire de la page (lecteur:<id>), facultative : ETAT.sp2 = {mt : {date : {c, z : {zone : n}}}, ch : {kN : {vf, pb : {i : 'b'|'a'}}}, sw : {vi, ph, p, g, m},
    j : {iN : {vi, g, m}}} ; dans l'état d'une séance : cd {mi, km} (cardio), gc (sa gêne), sp2f {i : n} (la douleur notée en fin de séance). Jamais de nom. */
 var SP2_SORTE = {r: 'Salle', c: 'Cardio', m: 'Mobilité'};
-var SP2_PH_SEM = [['Très fatigué', 'Malade ou blessé', 'Mal dormi', 'Trop de travail à côté', 'Jambes lourdes'], ['Fatigué', 'Jambes lourdes', 'Mal dormi', 'Semaine chargée', 'Courbatures'],
-  ['Un peu fatigué', 'Semaine chargée', 'Sommeil moyen', 'Courbatures', 'Rien de spécial'], ['Bien récupéré', 'Bien dormi', 'Bonne semaine', 'Courbatures', 'Rien de spécial'],
-  ['Bien récupéré', 'Plein d’énergie', 'Bien dormi', 'Prêt à en faire plus', 'Rien de spécial']];
+var SP2_PH_SEM = [['Grosse fatigue', 'Maladie ou blessure', 'Mal dormi', 'Trop de travail à côté', 'Jambes lourdes'], ['Fatigue', 'Jambes lourdes', 'Mal dormi', 'Semaine chargée', 'Courbatures'],
+  ['Un peu de fatigue', 'Semaine chargée', 'Sommeil moyen', 'Courbatures', 'Rien de spécial'], ['Bonne récupération', 'Bien dormi', 'Bonne semaine', 'Courbatures', 'Rien de spécial'],
+  ['Bonne récupération', 'Plein d’énergie', 'Bien dormi', 'Envie d’en faire plus', 'Rien de spécial']];
 function sp2E() { var o = ETAT.sp2 = ETAT.sp2 && typeof ETAT.sp2 === 'object' && !Array.isArray(ETAT.sp2) ? ETAT.sp2 : {}; ['mt', 'ch', 'sw', 'j'].forEach(function (k) { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; }); return o; }
 function sp2Ch(k) { var c = sp2E().ch; return c['k' + k] = c['k' + k] && typeof c['k' + k] === 'object' ? c['k' + k] : {}; }
 function sp2Heure(h) { return h ? String(h).replace(/^0(\d)/, '$1').replace(':', ' h ').replace(/ h 00$/, ' h') : ''; }
@@ -6117,6 +6118,49 @@ pastille3 = (function (f) { return function (s) { var t = f.apply(this, argument
 l233aChip = (function (f) { return function (x, s) { var t = f.apply(this, arguments); return s && s.pv === 1 ? t.replace(/<\/small>/, ' · comme prévu</small>') : t; }; })(l233aChip);
 (function () { var s = document.createElement('style'); s.textContent = '.l38y-r{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.l38y-r>span{flex:0 0 58px;color:var(--gris);font-size:14px}.l38y-r>.v6-rr{flex:1;min-width:0;margin:0}.btn.lien.l38y-l{display:inline;width:auto;min-height:0;margin:0;padding:0;font-size:inherit}.v6-sj-d .v6-der li{flex-wrap:wrap;row-gap:2px}.v6-sj-d .v6-der li>b{flex:1 1 calc(100% - 30px)}.v6-sj-d .v6-der li>span{white-space:normal;overflow-wrap:anywhere;max-width:100%;margin-left:22px}'; document.head.appendChild(s); })();
 /* ===== fin du lot de la 3.8-test12 (page du patient) ===== */
+/* ===== 3.8-test13 (l38z), page du patient : les phrases de fin de séance dans une liste qui défile (Antoine, 28/12). Sans texte d'aide : la dernière touche visible est coupée, un
+   fondu dit qu'il y en a d'autres. phb, dans le lien : la famille du problème, ses phrases en tête ; un lien plus ancien n'en porte pas. ===== */
+/* une liste par visage, la plus utile d'abord. m: à la maison seulement ; s: en salle seulement */
+var L38Z_PH = [
+  ['Une douleur nouvelle', 'Mal surtout à la fin', 'Trop dur pour moi', 'Je n’ose pas forcer', 'Pas compris un exercice', 'Mal dormi', 'Mal le lendemain', 'Grosse journée', 's:Sport la veille', 'Trop long', 'Courbatures', 'm:Pas pratique chez moi', 'Je n’avance pas'],
+  ['Mal surtout à la fin', 'Un doute sur un geste', 'Je n’ose pas forcer', 'Mal dormi', 'Fatigue', 'Un peu trop dur', 'Une douleur nouvelle', 'Mal le lendemain', 'Grosse journée', 's:Sport la veille', 'Trop long', 'm:Pas pratique chez moi', 'Pas très envie', 'Courbatures', 'Je n’avance pas'],
+  ['Mal au début seulement', 'Mal surtout à la fin', 'Un doute sur un geste', 'Pas senti le bon muscle', 'Un peu de fatigue', 'Juste ce qu’il faut', 'Comme d’habitude', 'Une douleur nouvelle', 'Mal le lendemain', 'Trop long', 'Ennuyeux', 'Un exercice à changer', 'm:Pas pratique chez moi', 'Courbatures', 'Je n’avance pas'],
+  ['Moins mal qu’avant', 'Ça m’a fait du bien', 'Plus en confiance', 'Mieux au quotidien', 'Mal au début seulement', 'Plus à l’aise', 'J’avais un peu de marge', 'Un doute sur un geste', 'Un exercice à changer', 'm:Facile à caser', 'Courbatures'],
+  ['Ça m’a fait du bien', 'Je gagne en force', 'Moins mal qu’avant', 'Mieux au quotidien', 'Envie d’en faire plus', 'Plus en confiance', 'J’avais de la marge', 'm:Facile à caser', 'Envie de reprendre le sport', 'Courbatures']];
+/* selon le problème : [phrase, visages] */
+var L38Z_PB = {genou: [['Genou qui lâche', [1, 2, 3, 4]], ['Genou gonflé', [1, 2, 3, 4]]],
+  cheville: [['Cheville qui lâche', [1, 2, 3, 4]], ['Cheville gonflée', [1, 2, 3, 4]]],
+  dos: [['Ça descend dans la jambe', [1, 2, 3]], ['Ça remonte vers le dos', [3, 4, 5]]],
+  cou: [['Ça descend dans le bras', [1, 2, 3]], ['Ça remonte vers le cou', [3, 4, 5]]],
+  epaule: [['Mal la nuit', [1, 2, 3]], ['Je dors mieux', [3, 4, 5]]],
+  instable: [['Épaule qui accroche', [1, 2, 3, 4]]],
+  tendon: [['Mal au début seulement', [2, 3, 4]]],
+  raideur: [['Encore raide', [1, 2, 3]], ['Plus souple', [3, 4, 5]]],
+  matin: [['Raide le matin', [1, 2, 3]], ['Plus souple', [3, 4, 5]]],
+  equilibre: [['J’ai failli tomber', [1, 2, 3, 4]]],
+  perinee: [['Des fuites', [1, 2, 3, 4]], ['Une lourdeur', [1, 2, 3, 4]], ['Du mal à sentir', [1, 2, 3, 4]]]};
+Billet.lire = (function (f) { return function (o) { var b = f.apply(this, arguments), l = o && b && Array.isArray(o.phb) ? o.phb.filter(function (k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(L38Z_PB, k); }).slice(0, 3) : []; if (l.length) b.phb = l; return b; }; })(Billet.lire);
+function l38zListe(vi, pre) { var ici = pre === '' ? 'm:' : 's:', q = [];
+  (Array.isArray(E.phb) ? E.phb : []).forEach(function (k) { (L38Z_PB[k] || []).forEach(function (x) { if (x[1].indexOf(vi) >= 0 && q.indexOf(x[0]) < 0 && q.length < 3) q.push(x[0]); }); });
+  return q.concat((L38Z_PH[vi - 1] || []).filter(function (t) { return !/^[ms]:/.test(t) || t.slice(0, 2) === ici; }).map(function (t) { return t.replace(/^[ms]:/, ''); }).filter(function (t) { return q.indexOf(t) < 0; })); }
+/* le composant, à resservir ailleurs : une liste de touches à cocher qui défile ; act, l'action ; on, ce qui est coché */
+function l38zTouches(l, on, act, nom) { return '<div class="v6-phr l38z-l" id="v6-phr" role="group" aria-label="' + esc(nom) + '">' + l.map(function (t, k) { return '<button data-act="' + act + '" data-v="' + k + '" aria-pressed="' + (on.indexOf(t) >= 0) + '">' + esc(t) + '</button>'; }).join('') + '</div>'; }
+finForm = (function (f) { return function (b, pre) { var h = f.apply(this, arguments); return pre === 'sp2s-' || !b.vi ? h : h.replace(/<div class="v6-phr" id="v6-phr">[\s\S]*?<\/div>/, function () { return l38zTouches(l38zListe(b.vi, pre), b.ph || [], pre + 'phrase', 'Phrases à cocher'); }); }; })(finForm);
+function l38zCocher(b, pre, el) { var t = l38zListe(b.vi || 1, pre)[+el.dataset.v], l = b.ph = Array.isArray(b.ph) ? b.ph : [], k = l.indexOf(t); if (!t) return; if (k >= 0) l.splice(k, 1); else l.push(t); sauver(); V.garde = true; }
+A.phrase = function (el) { garderMot(); l38zCocher(brouillon(), '', el); };
+A['s3-phrase'] = function (el) { prendre3(); l38zCocher(s3(), 's3-', el); };
+/* un autre visage : ce qui est coché et se retrouve dans sa liste reste coché ; la liste repart du haut */
+[['visage', ''], ['s3-visage', 's3-']].forEach(function (z) { A[z[0]] = (function (f) { return function () { var b = z[1] ? s3() : brouillon(), av = (b.ph || []).slice(), vi = b.vi, r = f.apply(this, arguments), l; b = z[1] ? s3() : brouillon();
+  if (b.vi !== vi) { l = l38zListe(b.vi, z[1]); b.ph = av.filter(function (t) { return l.indexOf(t) >= 0; }); V.l38zY = 0; sauver(); } return r; }; })(A[z[0]]); });
+/* la hauteur : celle des jauges d'à côté et de leur chiffre ; la place dans la liste se garde d'un toucher à l'autre */
+function l38zPoser() { var l = document.querySelector('.l38z-l'); if (!l) { V.l38zY = 0; return; } var bs = l.querySelectorAll('button'), col = document.querySelector('.v6-duo .v6-col'), H = (col ? col.offsetHeight : 230) + 66, d = bs[bs.length - 1], y0 = bs[0].offsetTop, c = 0, i, t, h;
+  if (d.offsetTop + d.offsetHeight - y0 > H + 8) for (i = 1; i < bs.length && !c; i++) { t = bs[i].offsetTop - y0; h = bs[i].offsetHeight; if (t + h > H) { c = t + Math.round(h / 2); if (c > H + 14) c = bs[i - 1].offsetTop - y0 + Math.round(bs[i - 1].offsetHeight / 2); } }
+  l.style.maxHeight = c ? c + 'px' : ''; l.scrollTop = V.l38zY || 0;
+  var voir = function () { if (!l.isConnected) return; V.l38zY = l.scrollTop; l.classList.toggle('haut', l.scrollTop > 2); l.classList.toggle('bas', l.scrollTop + l.clientHeight < l.scrollHeight - 2); }; l.addEventListener('scroll', voir, {passive: true}); voir(); }
+apresRendu = (function (f) { return function () { var r = f.apply(this, arguments); l38zPoser(); return r; }; })(apresRendu);
+(function () { var s = document.createElement('style'), m = function (g) { return '{-webkit-mask-image:linear-gradient(to bottom,' + g + ');mask-image:linear-gradient(to bottom,' + g + ')}'; }, n = 'rgba(0,0,0,.25)', p = '#000 26px', q = '#000 calc(100% - 26px)';
+  s.textContent = '.v6-phr.l38z-l{position:relative;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}.v6-phr.l38z-l::-webkit-scrollbar{display:none}.v6-phr.l38z-l button{flex:none}.l38z-l.bas' + m(q + ',' + n) + '.l38z-l.haut' + m(n + ',' + p) + '.l38z-l.haut.bas' + m(n + ',' + p + ',' + q + ',' + n); document.head.appendChild(s); })();
+/* ===== fin du lot de la 3.8-test13 (page du patient) ===== */
 })();
 </script>
 </body>
