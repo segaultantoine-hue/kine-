@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 66 (3.8 : une séance se valide d'un geste, comme prévu ; la réserve se note à gauche et à droite ; « Où ? » montre le corps quand le bilan n'a pas d'endroit). -->
 <!-- Version 65 (3.8 : « Qui viendra au bilan ? » en tête du questionnaire d'un nouveau client, et son accord en entier). -->
 <!-- Version 64 (3.8 : « Suitcase carry » a son image, une seule charge ; un lien déjà envoyé la prend aussi). -->
 <!-- Version 63 (3.8 : un bloc ou tout un programme dans un seul lien, la semaine en cours ouverte, les suivantes repliées ; un point par semaine, ou aucun). -->
@@ -49,7 +50,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vbr4jEj6gxM1PfbR3AHDZC6897MAHIpbudYkszxqFiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QBgduyLoZovX0mQyTCqUK7mTpBnyx6DuC1ZS4sxwr8M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3374,10 +3375,11 @@ A['l233a-ok'] = function () { l233aPrendre(); var k = V.l233aK, e = V.l233aE; V.
   (x.co === 1 ? ['rG', 'kG', 'rD', 'kD'] : ['r', 'k']).forEach(function (c) { var nv = e[c] == null ? '' : String(e[c]), av = s[c] == null ? '' : String(s[c]); if (nv !== '' && !/^\d{1,4}(\.\d{1,2})?$/.test(nv)) return;
     if (nv === '' ? c.charAt(0) === 'r' || av === '' : av !== '' && num3(av) === num3(nv)) return; ch.push([c, nv]); });
   if (l233aRir(x) && ['', '0', '1', '2', '3', '4'].indexOf(e.ir) >= 0 && e.ir !== (s.i != null ? String(s.i) : '')) ch.push(['i', e.ir]);
+  if (l38yDeux(x)) ['G', 'D'].forEach(function (c) { var nv = e['ir' + c] || ''; if (nv !== (s['i' + c] != null ? String(s['i' + c]) : '')) ch.push(['i' + c, nv]); });   /* 3.8-test12 */
   if (!ch.length) return;
   var m = ETAT.l233a = ETAT.l233a && typeof ETAT.l233a === 'object' && !Array.isArray(ETAT.l233a) ? ETAT.l233a : {};
   if (!l233aAvant(k)) m['k' + k] = {d: b.d, x: JSON.parse(JSON.stringify(b.x)), f: JSON.parse(JSON.stringify(f)), cr: b.l233aCr || ''};
-  ch.forEach(function (c) { if (c[1] === '') delete s[c[0]]; else s[c[0]] = c[1]; }); s.z = 1; if (f.env || (f.o && f.o.cr)) b.l233aCr = auj();
+  ch.forEach(function (c) { if (c[1] === '') delete s[c[0]]; else s[c[0]] = c[1]; }); delete s.pv; s.z = 1; if (f.env || (f.o && f.o.cr)) b.l233aCr = auj();
   garderSeance(b, k); var g = l233aFaite(k); if (g) g.cz = 1; ETAT.rendu = 0; sauver(); };
 A['l233a-defaire'] = function () { var k = V.l233aK, m = k != null ? l233aAvant(k) : null; V.l233aE = null; V.garde = true; if (!m || !l233aPeut(k)) return; var b = l233aB(k), l = ETAT.faites, n = -1;
   b.x = JSON.parse(JSON.stringify(m.x)); if (m.cr) b.l233aCr = m.cr; else delete b.l233aCr; l.forEach(function (y, i) { if (y && y.k === k) n = i; }); if (n >= 0 && m.f) l[n] = m.f; delete ETAT.l233a['k' + k]; sauver(); };
@@ -3790,7 +3792,7 @@ function l26e1EncSalle(b, c) { var N = 0, nf = 0, gene = false, saut = false, re
   if (ta) g.bars = ta.concat([g.n]);
   var l = [];
   if (rec) l.push({k: 'rec', t: 'Record', v: kgT(rec.k) + ' kg', l: rec.n + ', +' + kgT(Math.round(rec.d * 100) / 100) + ' kg'});
-  if (nf && !gene && !(b.p > 0)) l.push({k: 'sg', t: 'Sans gêne', v: pl(nf, 'série')});
+  if (nf && !gene && !(b.p > 0) && !l38yPv(b)) l.push({k: 'sg', t: 'Sans gêne', v: pl(nf, 'série')});
   if (N && nf === N && !saut) l.push({k: 'tf', t: 'Tout fait', v: pl(nf, 'série') + ' sur ' + N});
   if (E.da != null && b.p != null && b.p < E.da) l.push({k: 'db', t: 'Douleur en baisse', v: String(b.p), l: E.da + ' la dernière fois'});
   if (E.ns >= 3) l.push({k: 'rg', t: 'Régularité', v: E.ns + 'e séance'});
@@ -4226,7 +4228,7 @@ function l28tBrancherDif() { var col = document.getElementById('l28t-col'); if (
 (function () { var a0 = apresRendu; apresRendu = function () { var r = a0.apply(this, arguments); try { l28tBrancherDif(); } catch (e) {} return r; }; })();
 /* la ligne du journal : o (l'endroit de la gêne des exercices faits) et rpe (la Difficulté), dans la case 6 */
 (function () { var n0 = A.noter; A.noter = function () { var b = brouillon(), r = n0.apply(this, arguments), l = V.ecran === 'resume' ? ligneDu(b.d) : null; if (!l) return r;
-  var O = l28tObj(b, 'l28tO'), o = E.ex.map(function (x, i) { return b.f[i] === 1 && b.g[i] && O[i] ? String(O[i]).slice(0, 60) : ''; }), plus = l[6] && typeof l[6] === 'object' ? l[6] : {}, n = 0;
+  var O = l28tObj(b, 'l28tO'), o = E.ex.map(function (x, i) { return b.f[i] === 1 && b.g[i] && O[i] ? l38yOu(O[i]).slice(0, 60) : ''; }), plus = l[6] && typeof l[6] === 'object' ? l[6] : {}, n = 0;
   if (o.some(Boolean)) { plus.o = o; n++; } if (typeof b.rpe === 'number' && b.rpe >= 0 && b.rpe <= 10) { plus.rpe = b.rpe; n++; }
   if (n) { while (l.length < 6) l.push(''); l[6] = plus; sauver(); } return r; }; })();
 /* ===== fin du lot T de la 2.8 (téléphone du patient) ===== */
@@ -6059,6 +6061,62 @@ if (L14 && L14.leger) {
   A['lg-sans-mail'] = function () { l37qrQui().sm = 1; l37qrGarder(); L14.suite(); return true; };   /* true : la page est déjà redessinée */
 }
 /* ===== fin du lot LG de la 3.7 (page du patient) ===== */
+/* ===== 3.8-test12 (page du patient) : une réserve par côté, « Où ? » sans « Ailleurs » tout seul, la séance validée d'un geste =====
+   Antoine, 28/12 : « Ailleur veut rien dire et il faut pouvoir mettre un rir différent et une charge différente sur du g d ». La charge avait déjà ses touches par côté.
+   La série garde iG et iD (« Encore combien en réserve ? » à gauche, à droite) à côté de i, qui reste la plus petite des deux : un Mac d'avant lit i, comme avant.
+   Sans endroit noté au bilan, « Ailleurs » n'a rien à quoi s'opposer : la touche dit « Montrer sur le corps », et l'endroit part sans « Ailleurs : ». */
+function l38yDeux(x) { return !!x && x.co === 1 && l233aRir(x); }
+function l38yMin(g, d) { var l = [g, d].filter(function (v) { return v != null && v !== ''; }).map(Number); return l.length ? String(Math.min.apply(null, l)) : ''; }
+function l38yMot(s) { var m = function (v) { return String(v) === '4' ? '4+' : String(v); }; return s && s.iG != null && s.iG !== '' && s.iD != null && s.iD !== '' && String(s.iG) !== String(s.iD) ? 'RIR G ' + m(s.iG) + ', D ' + m(s.iD) : ''; }
+function l38yTouches(act, c, v) { return ['0', '1', '2', '3', '4'].map(function (r) { return '<button data-act="' + act + '" data-c="' + c + '" data-v="' + r + '" aria-pressed="' + (String(v == null ? '' : v) === r) + '">' + (r === '4' ? '4+' : r) + '</button>'; }).join(''); }
+function l38ySans() { return !(Array.isArray(E.go) && E.go.length); }
+function l38yOu(o) { o = String(o || ''); return !l38ySans() ? o : o === L27A_AIL ? '' : o.replace(/^Ailleurs : /, ''); }
+tel3Seance = (function (f) { return function () { var h = f.apply(this, arguments), b = s3(), x = E.ex[b.i], v = b.v; if (typeof h !== 'string' || !l38yDeux(x) || !v) return h;
+  h = h.replace(/<div class="v6-rr" id="s3-rir">[\s\S]*?<\/div>/, function () { return [['G', 'Gauche'], ['D', 'Droite']].map(function (c) { return '<div class="l38y-r"><span class="cote">' + c[1] + '</span><div class="v6-rr" id="s3-rir' + c[0] + '" role="group" aria-label="En réserve, ' + c[1].toLowerCase() + '">' + l38yTouches('s3-rir', c[0], v['ir' + c[0]]) + '</div></div>'; }).join(''); });
+  return h; }; })(tel3Seance);
+A['s3-rir'] = (function (f) { return function (el) { var c = el.dataset.c; if (c !== 'G' && c !== 'D') return f.apply(this, arguments); prendre3(); var v = brouillon3(), k = 'ir' + c; if (v) { v[k] = v[k] === el.dataset.v ? '' : el.dataset.v; v.ir = l38yMin(v.irG, v.irD); } sauver(); V.garde = true; }; })(A['s3-rir']);
+A['s3-faite'] = (function (f) { return function () { prendre3(); var b = s3(), i = b.i, v = brouillon3(), j = v ? v.j : -1, g = v && v.irG, d = v && v.irD, deux = l38yDeux(E.ex[i]), r = f.apply(this, arguments), s = j >= 0 && b.x[i] ? b.x[i][j] : null;
+  if (deux && s && s.f === 1 && s.i != null) { if (g) s.iG = g; if (d) s.iD = d; sauver(); } return r; }; })(A['s3-faite']);
+/* les touches G et D (un exercice que la séance ne sépare pas) : la réserve déjà donnée suit le côté qui reste, ou le côté où elle a été donnée */
+if (A['l27a-cq']) A['l27a-cq'] = (function (f) { return function () { var b = s3(), i = b.i, a = E.ex[i].co, r = f.apply(this, arguments), n = E.ex[i].co, v = b.v; if (!v || a === n) return r;
+  if (a === 1 && (n === 'G' || n === 'D')) v.ir = v['ir' + n] || ''; else if (n === 1) { v.irG = v.irD = ''; if (a === 'G' || a === 'D') v['ir' + a] = v.ir || ''; v.ir = l38yMin(v.irG, v.irD); } sauver(); return r; }; })(A['l27a-cq']);
+A['l27a-corr'] = (function (f) { return function (el) { var b = s3(), i = b.i, l = b.x[i], s = l ? l[+el.dataset.j] : null, o = s ? [s.iG, s.iD, s.i] : null, r = f.apply(this, arguments), v = b.v;
+  if (o && v && l38yDeux(E.ex[i])) { var u = o[0] == null && o[1] == null; v.irG = String((u ? o[2] : o[0]) == null ? '' : u ? o[2] : o[0]); v.irD = String((u ? o[2] : o[1]) == null ? '' : u ? o[2] : o[1]); sauver(); } return r; }; })(A['l27a-corr']);
+propre3 = (function (f) { return function (s) { var o = f.apply(this, arguments); if (s && o.i != null) ['iG', 'iD'].forEach(function (k) { if (s[k] != null && s[k] !== '') o[k] = s[k]; });
+  if (typeof o.o === 'string') { var t = l38yOu(o.o); if (t) o.o = t; else delete o.o; } return o; }; })(propre3);
+/* un seul côté changé : la série faite dit les deux */
+pastille3 = (function (f) { return function (s) { var t = f.apply(this, arguments), m = l38yMot(s), b = s3la(), x = b && E.ex[b.i]; if (m) t = t.replace(/RIR \d\+?/, m);
+  return x && x.co === 1 && s && s.rG != null && s.rD != null ? t.replace(/^(S\d+ · )([GD] .*?)(?= ·|$)/, function (z, a, d) { return / G | D /.test(d) ? z : a + 'G ' + doseSerie(x, s.rG, s.kG) + ', D ' + doseSerie(x, s.rD, s.kD); }) : t; }; })(pastille3);
+/* la séance déjà faite, corrigée depuis « Ma semaine » : une réserve par côté aussi */
+l233aChip = (function (f) { return function (x, s) { var t = f.apply(this, arguments), m = l38yMot(s); return m ? t.replace(/RIR \d\+?/, m) : t; }; })(l233aChip);
+l233aEdi = (function (f) { return function (x, s, e) { var h = f.apply(this, arguments); return !l38yDeux(x) ? h : h.replace(/<div class="l233a-eg"><span>RIR<\/span>[\s\S]*?<\/span><\/div>/, function () { return ['G', 'D'].map(function (c) { return '<div class="l233a-eg"><span>RIR ' + c + '</span><span class="l233a-rr" id="l233a-rir' + c + '" role="group" aria-label="En réserve, ' + (c === 'G' ? 'gauche' : 'droite') + '">' + l38yTouches('l233a-rir', c, e['ir' + c]) + '</span></div>'; }).join(''); }); }; })(l233aEdi);
+A['l233a-serie'] = (function (f) { return function (el) { var r = f.apply(this, arguments), e = V.l233aE, s = e && V.l233aK != null ? (l233aB(V.l233aK).x[e.i] || [])[e.j] : null; if (s && l38yDeux(E.ex[e.i])) { var u = s.iG == null && s.iD == null; ['G', 'D'].forEach(function (c) { var n = u ? s.i : s['i' + c]; e['ir' + c] = n == null ? '' : String(n); }); } return r; }; })(A['l233a-serie']);
+A['l233a-rir'] = (function (f) { return function (el) { var c = el.dataset.c, e = V.l233aE; if (c !== 'G' && c !== 'D') return f.apply(this, arguments); l233aPrendre(); V.garde = true; if (e) { e['ir' + c] = e['ir' + c] === el.dataset.v ? '' : el.dataset.v; e.ir = l38yMin(e.irG, e.irD); } }; })(A['l233a-rir']);
+/* « Où ? » sans endroit noté au bilan : une seule touche, qui dit ce qu'elle fait ; ouverte, elle laisse la place au corps */
+function l38yNom(h) { return !h || !l38ySans() ? h : h.replace(/<button data-act="(?:l27a-ail|l28t-mail)"[^>]*aria-pressed="(true|false)"[^>]*>Ailleurs<\/button>/, function (b, on) { return on === 'true' ? '' : b.replace('>Ailleurs<', '>' + (cqPeut() ? 'Montrer sur le corps' : 'Écrire l’endroit') + '<'); }); }
+l4Ou = (function (f) { return function () { return l38yNom(f.apply(this, arguments)); }; })(l4Ou);
+l28tOu = (function (f) { return function () { return l38yNom(f.apply(this, arguments)); }; })(l28tOu);
+/* --- la séance d'un geste (Antoine, 28/12 : « Pouvoir valider une séance rapidement sans valider chaque série ») : depuis la carte de la semaine ou le déroulé, les séries pas
+   encore notées prennent la dose prévue et portent pv ; la fin de séance s'ouvre (visage, douleur, difficulté, mot). Le retour dit pv : 1, le Mac l'écrit « comme prévu »,
+   comme son propre geste (auPrevu) ; ni réserve ni gêne ne sont inventées. « Noter série par série » les rend à noter --- */
+function l38yRemplir(b) { E.ex.forEach(function (x, i) { (b.x[i] || []).forEach(function (s, j) { if (s.f) return; var r = j === 0 && x.r1 != null ? String(x.r1) : x.r != null ? String(x.r) : '', k = x.kg != null ? String(x.kg) : '', z = {f: 1, pv: 1};
+  (x.co === 1 ? ['G', 'D'] : ['']).forEach(function (c) { if (r !== '') z['r' + c] = r; if (k !== '') z['k' + c] = k; }); l27aUnCote(x, z); b.x[i][j] = z; }); }); b.v = null; b.ten = null; }
+function l38yPv(b) { return b && Array.isArray(b.x) ? b.x.reduce(function (n, l) { return n + l.filter(function (s) { return s.pv === 1; }).length; }, 0) : 0; }
+function l38yFinir() { var b = s3(); if (b.fini) return; prendre3(); l38yRemplir(b); b.ech = true; V.liste = false; V.saut = false; V.err = ''; V.ecran = 'salle3-fin'; tic(1); sauver(); window.scrollTo(0, 0); }
+A['l38y-sem'] = function (el) { var s = E.se && E.se[+el.dataset.k || 0]; if (!s) return; A[s.d < auj() && A['hi-sem'] && !((ETAT.sem || {})['k' + el.dataset.k]) ? 'hi-sem' : 'sem-commencer'](el); l38yFinir(); };
+A['l38y-tout'] = function () { l38yFinir(); };
+A['l38y-defaire'] = function () { prendre3(); var b = s3(); b.x.forEach(function (l) { l.forEach(function (s, j) { if (s.pv === 1) l[j] = {}; }); }); b.i = Math.max(0, b.x.findIndex(function (l) { return l.some(function (s) { return !s.f; }); })); b.v = null; V.ecran = 'salle3'; sauver(); };
+ecranSemaine = (function (f) { return function () { var h = f.apply(this, arguments); if (typeof h !== 'string' || !E || !E.se) return h;
+  return h.replace(/<button class="btn" data-act="sem-commencer" data-k="(\d+)">[^<]*<\/button>/g, function (m, k) { var s = E.se[+k], b = (ETAT.sem || {})['k' + k]; if (!s || s.so === 'c' || s.so === 'm' || s.d > auj() || (b && b.fini) || !s.ex.length) return m;
+    var en = b && b.x && b.x.some(function (l) { return l.some(function (y) { return y.f; }); });
+    return m + '<button class="btn sec" data-act="l38y-sem" data-k="' + k + '">' + (en ? 'Le reste est fait, comme prévu' : (s.d < auj() ? 'Faite ' + JOURS[dateDe(s.d).getDay()] : 'Déjà faite') + ', comme prévu') + '</button>'; }).replace(/<button class="btn sec" data-act="hi-sem"[^>]*>[^<]*<\/button>/g, ''); }; })(ecranSemaine);   /* « Je l’ai faite samedi » laisse sa place : « Noter série par série » y mène, à la même date */
+tel3Apercu = (function (f) { return function () { var h = f.apply(this, arguments), b = s3(); return b.fini || b.cab || typeof h !== 'string' ? h : h.replace(/<button class="btn" data-act="s3-commencer"[^>]*>[^<]*<\/button>/, function (m) { return m + '<button class="btn sec" data-act="l38y-tout">Déjà faite, comme prévu</button>'; }); }; })(tel3Apercu);
+finSalle3 = (function (f) { return function () { var h = f.apply(this, arguments), n = l38yPv(s3()); return n ? h.replace('</h1>', '</h1><p class="petit" id="l38y-pv">' + (n === s3().x.reduce(function (t, l) { return t + l.length; }, 0) ? 'Notée comme prévu.' : pl(n, 'série') + ' notée' + (n > 1 ? 's' : '') + ' comme prévu.') + ' <button class="btn lien l38y-l" data-act="l38y-defaire">Noter série par série</button></p>') : h; }; })(finSalle3);
+propre3 = (function (f) { return function (s) { var o = f.apply(this, arguments); if (s && s.pv === 1 && s.f === 1) o.pv = 1; return o; }; })(propre3);
+pastille3 = (function (f) { return function (s) { var t = f.apply(this, arguments); return s && s.pv === 1 ? t + ' · comme prévu' : t; }; })(pastille3);
+l233aChip = (function (f) { return function (x, s) { var t = f.apply(this, arguments); return s && s.pv === 1 ? t.replace(/<\/small>/, ' · comme prévu</small>') : t; }; })(l233aChip);
+(function () { var s = document.createElement('style'); s.textContent = '.l38y-r{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.l38y-r>span{flex:0 0 58px;color:var(--gris);font-size:14px}.l38y-r>.v6-rr{flex:1;min-width:0;margin:0}.btn.lien.l38y-l{display:inline;width:auto;min-height:0;margin:0;padding:0;font-size:inherit}.v6-sj-d .v6-der li{flex-wrap:wrap;row-gap:2px}.v6-sj-d .v6-der li>b{flex:1 1 calc(100% - 30px)}.v6-sj-d .v6-der li>span{white-space:normal;overflow-wrap:anywhere;max-width:100%;margin-left:22px}'; document.head.appendChild(s); })();
+/* ===== fin du lot de la 3.8-test12 (page du patient) ===== */
 })();
 </script>
 </body>
