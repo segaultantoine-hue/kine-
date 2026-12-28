@@ -542,7 +542,7 @@ var L28T_ABC = 'abcdefghjkmnpqrstuvwxyz23456789', L28T_MAX = 40;
 function l28tLireS(o, b) { b.m = 's'; b.C = []; b.X0 = []; b.g = null;
   (Array.isArray(o.C) ? o.C : []).slice(0, L28T_MAX).forEach(function (x) { if (!x || typeof x !== 'object' || !txt(x.n, 300)) { b.C.push(null); return; } var y = {n: txt(x.n, 300), s: Math.max(1, Math.min(12, Math.round(Number(x.s)) || 3))};
     var r = Number(x.r), kg = Number(x.kg); if (Number.isFinite(r) && r >= 0 && r <= 9999) y.r = r; if (Number.isFinite(kg) && kg > 0 && kg <= 999) y.kg = kg; if (x.u === 's') y.u = 's';
-    ['p', 'f'].forEach(function (k) { if (typeof x[k] === 'string' && /^[a-z0-9-]{1,80}$/.test(x[k])) y[k] = x[k]; }); if (txt(x.c, 300)) y.c = txt(x.c, 300);
+    ['p', 'f'].forEach(function (k) { if (typeof x[k] === 'string' && /^[a-z0-9-]{1,120}$/.test(x[k])) y[k] = x[k]; }); if (txt(x.c, 300)) y.c = txt(x.c, 300);
     if (x.co === 1 || x.co === 'G' || x.co === 'D') y.co = x.co; else if (x.cq === 1) y.cq = 1;
     if (x.incr === 1) y.incr = 1; if (Number.isInteger(x.inc) && Math.abs(x.inc) <= 90) y.inc = x.inc; b.C.push(y); });
   (Array.isArray(o.X0) ? o.X0 : []).forEach(function (i) { if (Number.isInteger(i) && b.C[i] && b.X0.indexOf(i) < 0) b.X0.push(i); });

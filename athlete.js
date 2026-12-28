@@ -864,8 +864,10 @@ function precisL() { var s = S(), A = aussiS(), K = [], G = [], y = function (k,
 /* ---------- Envoi ---------- */
 /* Antoine, 24/12 : « Juste retravailler et le proposer à la fin en mode on peut vous proposer 1 une séance de bilan 2 un suivis 3 je ne sais pas encore je vais réfléchir ». Une proposition :
    elle vient quand il a vu ce que ses réponses préparent, elle se passe, et rien d'autre n'en dépend. Un signe qui demande un médecin aujourd'hui passe avant */
-function cVeut(x) { var q = 'On peut vous proposer'; if (arr()) x('veut', 'envoi', 'fin', q, {s: urgent() ? 'après l’avis d’un médecin' : '', f: function () { return b('veut', un('veut', N.veut, 'li lg-h', q)); }, c: dit('veut'), auto: dit('veut')}); }
+function cVeut(x) { var q = 'On peut vous proposer'; if (arr()) x('veut', 'envoi', 'fin', q, {s: avisMed() ? 'après l’avis d’un médecin' : '', f: function () { return b('veut', un('veut', N.veut, 'li lg-h', q)); }, c: dit('veut'), auto: dit('veut')}); }
 /* ce que ses réponses préparent : cinq lignes, calculées sur le téléphone, rien de promis ; un avis à demander passe avant tout */
+/* un avis médical est demandé, aujourd'hui, avant l'effort intense ou avant tout contact : la proposition le rappelle (3.8-test14) */
+function avisMed() { var s = S(); return urgent() || s.coeur1 === 'oui' || s.coeur2 === 'oui' || mauxAvis(['coeur', 'diabete']) || (aDeja('comm') && s.commRecente === 'oui'); }
 function lgOrdre() { var s = S(), G = geneL(), L = []; if (urgent()) L.push('un médecin aujourd’hui'); if (s.coeur1 === 'oui' || s.coeur2 === 'oui' || mauxAvis(['coeur', 'diabete'])) L.push('l’avis de votre médecin avant un effort intense'); if (aDeja('comm') && s.commRecente === 'oui') L.push('l’accord d’un médecin avant tout contact'); if (opARevoir()) L.push('les consignes de votre chirurgien'); if (s.gross === 'enceinte') L.push('l’accord de votre médecin ou de votre sage-femme');
   G.slice(0, 2).forEach(function (x) { L.push(lgPartie(x)); }); return L.slice(0, 2); }
 function lgPartie(x) { var t = titreZ(x) || (nomZ(x) + (x.cote && !sansG(x) ? (x.cote === '2' ? ', des deux côtés' : ', ' + mot(T.gd, x.cote).toLowerCase()) : '')); return t.charAt(0).toLowerCase() + t.slice(1); }

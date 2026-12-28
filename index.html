@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 68 (3.8 : un exercice au nom très long ne fait plus refuser le lien). -->
 <!-- Version 67 (3.8 : à la fin de la séance, plus de phrases à cocher, dans une liste qui défile, selon le problème). -->
 <!-- Version 66 (3.8 : une séance se valide d'un geste, comme prévu ; la réserve se note à gauche et à droite ; « Où ? » montre le corps quand le bilan n'a pas d'endroit). -->
 <!-- Version 65 (3.8 : « Qui viendra au bilan ? » en tête du questionnaire d'un nouveau client, et son accord en entier). -->
@@ -51,7 +52,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zRsI22k1oNwVguNymuHCzkRzG/jgRIzdWt2A771TaBk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CM0XFtRkTzB8AP1aG7xyF+lPcMrW2XUooKWLniLYlRg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1427,8 +1428,8 @@ var Billet = (function () {
     if (g.fl != null) o.fl = liste(g.fl, 20).map(function (f) { if (!Array.isArray(f) || f.length < 3) non('dessin'); return f.slice(0, 3).map(function (p) { return pt(p, 2); }); }); return o; }
   function exo(x) { objet(x); var o = {n: txt(x.n, 300)}, r, kg, s, rp; if (!o.n.trim()) non('exercice');
     if (x.d != null) o.d = txt(x.d, 300); if (x.c != null) o.c = txt(x.c, 2000); if (x.cs != null) o.cs = textes(x.cs, 20, 600);
-    if (x.p != null) { o.p = txt(x.p, 80); if (!/^[a-z0-9-]+$/.test(o.p)) non('dessin'); }
-    if (x.f != null) { o.f = txt(x.f, 80); if (!/^[a-z0-9-]+$/.test(o.f)) non('fiche'); }   /* lot 11, GA-10 : l'id de la fiche (fiches.js), quand ce n'est pas celui du dessin */
+    if (x.p != null) { o.p = txt(x.p, 120); if (!/^[a-z0-9-]+$/.test(o.p)) non('dessin'); }
+    if (x.f != null) { o.f = txt(x.f, 120); if (!/^[a-z0-9-]+$/.test(o.f)) non('fiche'); }   /* lot 11, GA-10 : l'id de la fiche (fiches.js), quand ce n'est pas celui du dessin */
     if (x.g != null) o.g = dessin(x.g);
     if ((s = nb(x.s, 1, 12, true)) != null) o.s = s; if ((r = nb(x.r, 0, 9999)) != null) o.r = r; if ((kg = nb(x.kg, 0, 999)) != null) o.kg = kg;
     if (x.u != null) { if (x.u !== 's') non('unité'); o.u = 's'; }
@@ -1446,8 +1447,8 @@ var Billet = (function () {
        se lit comme lui au lieu de refuser le billet (rm reste la liste des remplaçants) */
     if (typeof x.rm === 'string') { if (x.rmt == null) x.rmt = x.rm; x.rm = null; } if (x.rmt != null && txt(x.rmt, 160).trim()) o.rmt = txt(x.rmt, 160).trim();
     /* 2.3.2, lot E (RET-546) : un ou deux remplaçants (rm : p l'id du dessin, n le nom, f la fiche quand ce n'est pas celle du dessin) */
-    if (x.rm != null) { o.rm = liste(x.rm, 4).slice(0, 2).map(function (r) { objet(r); var z = {p: txt(r.p, 80), n: txt(r.n, 300)}; if (!/^[a-z0-9-]+$/.test(z.p) || !z.n.trim()) non('remplaçant');
-      if (r.f != null) { z.f = txt(r.f, 80); if (!/^[a-z0-9-]+$/.test(z.f)) non('fiche'); } return z; }); if (!o.rm.length) delete o.rm; }
+    if (x.rm != null) { o.rm = liste(x.rm, 4).slice(0, 2).map(function (r) { objet(r); var z = {p: txt(r.p, 120), n: txt(r.n, 300)}; if (!/^[a-z0-9-]+$/.test(z.p) || !z.n.trim()) non('remplaçant');
+      if (r.f != null) { z.f = txt(r.f, 120); if (!/^[a-z0-9-]+$/.test(z.f)) non('fiche'); } return z; }); if (!o.rm.length) delete o.rm; }
     return o; }
   /* version 6 (FORMAT-TELEPHONE-V6.md) : la date du billet (d), l'ordre (mo : « c » en circuit, « e » exercice par exercice, absent : au choix du patient),
      les séries déjà faites au cabinet (fa : une chaîne par exercice, 1 faite, 2 sautée, 0 à faire ; fh : l'heure du début au cabinet), la consigne de la
