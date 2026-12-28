@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 62 (3.8 : « RE d’épaule » et « RI d’épaule » en toutes lettres à l’écran du patient). -->
 <!-- Version 61 (3.8 : sciatique et spondylolyse disent aussi la jambe qui faiblit). -->
 <!-- Version 60 (3.7, lot LG : le questionnaire, sixième version : la coupure se lit plus vite, une douleur dite à l’effort mène au corps, « À tester » suit ce qui lâche en premier). -->
 <!-- Version 59 (3.7, lot VD : 38 exercices ont leur vidéo ; finie, elle rend l’image ; ▶ se montre quand elle ne joue pas). -->
@@ -45,7 +46,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3RIFvHfGpSh9j1nXdPi6fLzQbKErrTZmPJnOwySrqIQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HkWW5m23dxY0O9LJpq35ZI0tDjMd8zyW5ucBSy9EsCg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1348,7 +1349,9 @@ var URG_TEL = {"commotion":["un mal de tête qui augmente ou devient très fort,
 'use strict';
 var VERSION_LECTEUR = 13;   /* 3.7, lot 9 : 13 (la feuille de route de l'athlète, billet « r ») ; 3.6.2-test4, lot Q3 : 12 (le questionnaire de l'athlète en version 3) ; 3.5.2-test9, lot 14 : 11 (le questionnaire de l'athlète, qa) ; 2.86, lot T : 10 (le sommaire « m » et les questionnaires par renvoi, qu'une page d'avant ne sait pas lire) ; 2.6, lot E1 : reste 9 (les champs ef, ca, ta, tu, da, ns du billet sont facultatifs : une page d'avant les ignore) ; 2.3, T14 : 9, un nouveau lien garde les séances faites et le journal des liens d’avant (le billet ne change pas : ci, l’étiquette d’une séance, facultative) ; avant, 2.2-test8, lot 4 de la 2.2 : 8, deux semaines dans un lien (AME-193 : 28 séances, 42 rendez-vous du club au plus) ; avant, 2.2-test6, lot 3 B : 7, la course guidée (ac.g) et l’effort de 0 à 10 (rpe) ; avant,  2.1, lot 1 de la commande v11 : 6, la page version 6 et ses billets (lv 6 : la date, sans consignes, les séries faites au cabinet, la semaine, le journal rendu) ; elle lit toujours les billets 2 à 4 ; le retour la renvoie (lv) : l'appli sait quelle page est en ligne, sans appel réseau */
 var app = document.getElementById('app');
-var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+/* 3.8, EP-32 (« RE d'épaule : le patient lit des initiales », oui d'Antoine du 28/12) : les deux noms courts de la bibliothèque s'écrivent en toutes lettres, à l'affichage seulement */
+function epNom(s) { return String(s == null ? '' : s).replace(/\bR([EI]) d['’]épaule/g, function (m, x) { return 'Rotation ' + (x === 'E' ? 'externe' : 'interne') + ' de l’épaule'; }); }
+var esc = function (s) { return epNom(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
 var auj = function () { var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); };
 var dCourte = function (d) { return d.slice(8, 10) + '/' + d.slice(5, 7); };
 var lire = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -1985,7 +1988,7 @@ function tic(n) { if (!sonAllume()) return; try { if (navigator.vibrate) navigat
   try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); for (var k = 0; k < n; k++) { var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + k * 0.16; o.frequency.value = 1320; g.gain.value = 0.12; o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.05); } } catch (e) {} }
 function eveil() { try { if (navigator.wakeLock && !V.wl) navigator.wakeLock.request('screen').then(function (w) { V.wl = w; w.addEventListener('release', function () { V.wl = null; }); }).catch(function () {}); } catch (e) {} }
 /* l'ordre d'un superset, en une phrase calculée depuis les groupes (Codex, pistes 7 et 9 ; P130-11) ; le circuit a sa file et son tour dans l'en-tête */
-function nomBas(k) { var s = String(E.ex[k].n || '').trim(); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
+function nomBas(k) { var s = epNom(E.ex[k].n).trim(); return /^[A-ZÀ-Ý][a-zà-ÿ]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
 function enMots(l) { return l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l[l.length - 1] : l[0] || ''; }
 function ordre3(i) { var b = s3(), tours = function (g) { return Math.max.apply(null, g.map(function (k) { return b.x[k].length; })); };
   if (mode3() === 'c') { var tous = E.ex.map(function (y, k) { return k; }); return 'Enchaînez ' + enMots(tous.map(nomBas)) + ', ' + pl(tours(tous), 'tour') + ', repos après le tour'; }
@@ -5121,7 +5124,7 @@ function peCherche(q, corr0) { var ts = peMots(q).filter(function (t) { return P
   if (!G.length && !corr0) { var voc = peVoc(), t2 = ts.map(function (t) { if (t.length < 5) return t; var m = null; voc.some(function (w) { if (peLev1(t, w.slice(0, t.length)) || peLev1(t, w.slice(0, t.length + 1)) || peLev1(t, w.slice(0, t.length - 1))) { m = w; return true; } return false; }); return m || t; });
     if (t2.join(' ') !== ts.join(' ')) { var r = peCherche(t2.join(' '), 1); if (r.L.length) return {L: r.L, corr: t2.join(' ')}; } }
   return {L: G, corr: ''}; }
-function peHi(nom, q) { var ts = peMots(q); if (!ts.length) return esc(nom);
+function peHi(nom, q) { nom = epNom(nom); var ts = peMots(q); if (!ts.length) return esc(nom);
   return nom.split(/(\s+)/).map(function (w) { var p = pePl(w), t = ts.filter(function (t) { return p && p.indexOf(t) === 0; }).sort(function (a, b) { return b.length - a.length; })[0]; if (!t) return esc(w);
     var k = 0, c = 0; while (k < w.length && c < t.length) { c += pePl(w[k]).length || (/[’'\-]/.test(w[k]) ? 0 : 1); k++; } return '<mark>' + esc(w.slice(0, k)) + '</mark>' + esc(w.slice(k)); }).join(''); }
 /* une référence : un numéro de la table, ou un nom écrit tel quel */
