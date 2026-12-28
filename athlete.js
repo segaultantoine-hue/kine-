@@ -305,8 +305,11 @@ function pFin() { var s = S(), M = matos();
     + (M.length ? b('mat', l('Chez vous ou tout près, vous avez…', 'plusieurs possibles') + des('mat', M.map(function (c) { return [c, mot(T.materiel, c)]; }), {nom: 'Matériel', fin: '<button type="button" class="o" data-ath="autre-mat" aria-pressed="' + !!s.matAjout + '">Autre…</button>'}) + (s.matAjout ? '<div class="aj">' + texte('matAutre', 'Autre matériel', 'Lequel ?') + '</div>' : '')) : '')
     + b('autre', l('Autre chose que je devrais savoir ?', 'facultatif') + long('autre', 'Autre chose', 'vacances, déplacements, ce que vous n’aimez pas faire'))
     + b('question', l('Une question à me poser ?', 'facultatif') + long('question', 'Votre question', 'j’y réponds à notre rendez-vous')); }   /* 3.7, lot 9 */
-function pAccord() { var m = mineur(), q = arr() ? 'que le cabinet garde mon nom, mes réponses' : 'que mon kiné garde mes réponses'; return (m ? '<p class="intro">À lire avec un de vos parents.</p>' : '')
-  + b('accord', '<p style="margin:14px 0 14px">' + (m ? 'Mon parent et moi acceptons ' + q + ' et mes séances pour préparer et suivre mon programme.' : 'J’accepte ' + q + ' et mes séances pour préparer et suivre mon programme.') + '</p>' + un('accord', [['oui', m ? 'Nous acceptons' : 'J’accepte']], 'li', 'Accord')); }
+/* 3.8-test11 : l'accord d'un nouveau client dit à quoi servent ses réponses, la santé comprise, qu'il peut changer d'avis, et où lire « Vos données » (un autre onglet : ses réponses restent ici). Une version envoyée depuis un dossier garde ses mots */
+function accTx(m) { if (!arr()) return (m ? 'Mon parent et moi acceptons ' : 'J’accepte ') + 'que mon kiné garde mes réponses et mes séances pour préparer et suivre mon programme.';
+  return (m ? 'Mon parent et moi acceptons ' : 'J’accepte ') + 'que le cabinet utilise mon nom, mes réponses, y compris sur ma santé, et mes séances pour préparer et suivre mon programme. ' + (m ? 'Nous pouvons' : 'Je peux') + ' changer d’avis à tout moment. Vos données&nbsp;: <a href="https://segaultantoine-hue.github.io/preparation-physique/#vos-donnees" target="_blank" rel="noopener noreferrer" style="color:inherit" style="overflow-wrap:anywhere">segaultantoine-hue.github.io/preparation-physique/#vos-donnees</a>'; }
+function pAccord() { var m = mineur(); return (m ? '<p class="intro">À lire avec un de vos parents.</p>' : '')
+  + b('accord', '<p style="margin:14px 0 14px">' + accTx(m) + '</p>' + un('accord', [['oui', m ? 'Nous acceptons' : 'J’accepte']], 'li', 'Accord')); }
 function fautBless() { var s = S(); if (!s.bless) return 'Répondez à la première question.'; if (s.bless === 'oui' && s.blesses.some(function (x) { return x.zone && !x.gene; })) return 'Dites si ça vous gêne encore.';
   if (s.bless === 'oui' && !s.blesses.some(function (x) { return x.zone; })) return 'Touchez où vous avez eu mal.'; if (!s.deja.length) return 'Dernière question : touchez une case, ou « Rien de tout ça ».';
   if (T.operable.some(function (k) { return aDeja(k) && !s.opere[k]; })) return 'Dites si vous avez été ' + acc('opéré', 'opérée') + '.';
@@ -882,8 +885,8 @@ function fResume() { var n = passees().length, m = minSem(), P = princ(), maj1 =
   return '<dl class="lg-re">' + L.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' + (n > 2 ? '<p class="lg-li">' + lien('lg-complete', '', 'Compléter les ' + n + ' questions passées') + '</p>' : ''); }
 /* le nom et le mail d'un nouveau client : ses champs vivent dans la page (index.html), qui les garde */
 function quiM() { return arr() && C.qui ? C.qui.manque() : ''; }
-function fAccord() { var m = mineur(), a0 = arr(), q = a0 ? 'que le cabinet garde mon nom, mes réponses' : 'que mon kiné garde mes réponses'; return (a0 && C.qui ? C.qui.champs() : '')
-  + b('accord', '<p class="lg-ac">' + (m ? 'À lire avec un de vos parents. Mon parent et moi acceptons ' + q + ' et mes séances pour préparer et suivre mon programme.' : 'J’accepte ' + q + ' et mes séances pour préparer et suivre mon programme.') + '</p>'); }
+function fAccord() { var m = mineur(), a0 = arr(); return (a0 && C.qui ? C.qui.champs() : '')
+  + b('accord', '<p class="lg-ac">' + (m ? 'À lire avec un de vos parents. ' : '') + accTx(m) + '</p>'); }
 
 /* ---------- le second tour, trois mois après (AT-17) : ses réponses d'avant sont gardées ; on ne lui demande que son objectif, ce qui a changé, ses douleurs, sa santé ---------- */
 reprise = (function (f) { return function (q) { var r = f.apply(this, arguments), s, p; if (!LG || !q.av) return r; s = lgVide(q.S); p = C.passe().S;

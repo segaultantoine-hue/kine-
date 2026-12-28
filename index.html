@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 65 (3.8 : « Qui viendra au bilan ? » en tête du questionnaire d'un nouveau client, et son accord en entier). -->
 <!-- Version 64 (3.8 : « Suitcase carry » a son image, une seule charge ; un lien déjà envoyé la prend aussi). -->
 <!-- Version 63 (3.8 : un bloc ou tout un programme dans un seul lien, la semaine en cours ouverte, les suivantes repliées ; un point par semaine, ou aucun). -->
 <!-- Version 62 (3.8 : « RE d’épaule » et « RI d’épaule » en toutes lettres à l’écran du patient). -->
@@ -48,7 +49,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-c74Au9sPi03Xs0TCbSc8toNgkOe+Wj8SFW3pHUfDQD4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Vbr4jEj6gxM1PfbR3AHDZC6897MAHIpbudYkszxqFiI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5719,7 +5720,7 @@ var l37qrChamp = function (k, nom, n, auto, x) { return '<label class="l37qr-c">
 function l37qrEcranQui() { var q = l37qrQui(), s = function (v, t) { return '<button type="button" class="o" data-act="l37qr-s" data-v="' + v + '" aria-pressed="' + (q.s === v) + '">' + t + '</button>'; };
   return '<div class="ath l37qr"><h1 class="q" tabindex="-1">Qui êtes-vous&nbsp;?</h1><p class="intro">Environ 10 min. Vous pouvez vous arrêter et finir plus tard, sur ce téléphone.</p>'
     + '<div class="l37qr-2">' + l37qrChamp('p', 'Prénom', 40, 'given-name') + l37qrChamp('n', 'Nom', 40, 'family-name') + '</div><p class="l">Date de naissance</p><div class="l37qr-3">' + l37qrChamp('j', 'Jour', 2, 'bday-day', 'num') + l37qrChamp('m', 'Mois', 2, 'bday-month', 'num') + l37qrChamp('a', 'Année', 4, 'bday-year', 'num') + '</div>'
-    + '<div class="g2 l37qr-s" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Votre mail&ensp;<small>facultatif, pour recevoir votre programme</small></p>' + l37qrChamp('mail', 'Votre mail', 80, 'email', 'mail').replace('<span>Votre mail</span>', '').replace('<input', '<input aria-label="Votre mail"')
+    + '<p class="l">Qui viendra au bilan&nbsp;?</p><div class="g2 l37qr-s" style="margin-top:8px" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Votre mail&ensp;<small>facultatif, pour recevoir votre programme</small></p>' + l37qrChamp('mail', 'Votre mail', 80, 'email', 'mail').replace('<span>Votre mail</span>', '').replace('<input', '<input aria-label="Votre mail"')
     + (V.err ? '<p class="manque" role="alert">' + esc(V.err) + '</p>' : '') + '</div><button type="button" class="btn" data-act="l37qr-go">' + (V.arr.ok ? 'Continuer' : 'Commencer') + '</button>' + (Object.keys(q).length ? lienEffacer() : ''); }
 A['l37qr-s'] = function (el) { l37qrQui().s = el.dataset.v; V.err = ''; l37qrGarder(); V.garde = true; };
 A['l37qr-go'] = function () { V.err = l37qrManque(); if (V.err) { V.garde = true; setTimeout(function () { var m = app.querySelector('.l37qr .manque'); if (m) m.scrollIntoView({block: 'center'}); }, 0); return; }
@@ -6024,7 +6025,7 @@ if (L14 && L14.leger) {
   l37qrEcranChoix = (function (f) { return function () { var l = [V.arr].concat(l37qrAutres(V.arr)).filter(l37qrDit).filter(function (a) { return !l37qrTx((a.qui || {}).p, 40); }), h = f.apply(this, arguments).replace('ce téléphone', L14.ici());
     if (l.length > 1) l.forEach(function (a) { var q = a.qui || {}; h = h.replace('data-id="' + a.id + '">Continuer<', 'data-id="' + a.id + '">Continuer' + (/^\d{4}$/.test(q.a || '') ? '&nbsp;: ' + (q.s === 'F' ? 'née' : 'né') + ' en ' + q.a : '') + '<'); }); return h; }; })(l37qrEcranChoix);
   l37qrEcranQui = function () { var q = l37qrQui(), s = function (v, t) { return '<button type="button" class="o" data-act="l37qr-s" data-v="' + v + '" aria-pressed="' + (q.s === v) + '">' + t + '</button>'; };
-    return '<div class="ath lg l37qr"><h1 class="q" tabindex="-1">Préparons votre bilan</h1>' + L14.accueil() + '<div class="g2 l37qr-s" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Date de naissance</p><div class="l37qr-3">'
+    return '<div class="ath lg l37qr"><h1 class="q" tabindex="-1">Préparons votre bilan</h1>' + L14.accueil() + '<p class="l">Qui viendra au bilan&nbsp;?</p><div class="g2 l37qr-s" style="margin-top:8px" role="group" aria-label="Femme ou homme">' + s('F', 'Femme') + s('H', 'Homme') + '</div><p class="l">Date de naissance</p><div class="l37qr-3">'
       + l37qrChamp('j', 'Jour', 2, 'bday-day', 'num') + l37qrChamp('m', 'Mois', 2, 'bday-month', 'num') + l37qrChamp('a', 'Année', 4, 'bday-year', 'num') + '</div>' + (V.err ? '<p class="manque" role="alert">' + esc(V.err) + '</p>' : '') + '</div><button type="button" class="btn" data-act="l37qr-go">'
       + (V.arr.ok ? 'Continuer' : 'Commencer') + '</button>' + (Object.keys(q).length ? lienEffacer() : ''); };
   /* déjà envoyé, puis une autre naissance : une autre personne sur le même téléphone, un questionnaire vide et sans nom */
