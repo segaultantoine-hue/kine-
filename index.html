@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
 <!-- Version 74 (3.8 : défilé, une main blanche et froide qui ne se réchauffe pas : urgences, le 15). -->
 <!-- Version 73 (3.8 : la consigne d’un exercice et les lignes de consigne, dans les séances de l’athlète). -->
@@ -59,7 +60,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-g+292XiZASsdbU0to9LxTNPkEpgiZiACjbwmJCKiQIM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Pq7eWdppYNPMz43H0lRMvnHKeyA3WFTEFNw4KUXXkxw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6226,6 +6227,18 @@ function l40Lignes() { if (!app || !E || !ETAT) return; l40Poser(app.querySelect
   if (E.se) [].forEach.call(app.querySelectorAll('.v6-sj[data-k]'), function (c) { var s = E.se[+c.dataset.k]; if (s) l40Poser(c.querySelector('.v6-sj-d .v6-der'), s.ex, 'li'); });
   if (V.ecran === 'sp2m') { var m = app.querySelector('.v6-ex'); if (m) l40Poser(m.parentNode, E.ex, 'div'); } }
 rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { l40Lignes(); } catch (z) { /* la liste sans les lignes */ } return r; }; })(rendre);
+/* ===== 3.8-test27 (l41rt), page du patient : le tempo ne s'écrit plus deux fois ; un exercice qui se compte en minutes ou en kilomètres ne demande plus de répétitions ;
+   à la maison, le tempo et le repos se lisent sous la dose. Clés tp et rp, déjà lues depuis la 2.7. ===== */
+function l41SansTempo(x) { return String(x.d || '').split(' · ').filter(function (s) { return s.trim().toLowerCase() !== 'tempo ' + String(x.tp || '').trim().toLowerCase(); }).join(' · '); }
+function l41Duree(x) { var m = x && x.u == null && x.r == null && !(x.s > 1) && !x.me ? /^\s*(?:1\s*[×x]\s*)?(\d+(?:[.,]\d+)?(?:\s*à\s*\d+(?:[.,]\d+)?)?\s*(?:min|km))(?![a-zà-ÿ])/i.exec(String(x.d || '')) : null; return m ? m[1] : ''; }
+tel3Seance = (function (f) { return function () { var h = f.apply(this, arguments);
+  try { var x = E.ex[s3().i]; if (x && x.tp) h = h.replace('<span class="petit dose">' + esc(x.d || ''), function () { return '<span class="petit dose">' + esc(l41SansTempo(x)); });
+    var d = l41Duree(x); if (d) h = h.replace(/(<div class="v6-serie" id="s3-serie"[^>]*>)<p class="v6-ligne">[\s\S]*?<\/p>/, function (t, a) { return a + '<p class="v6-ligne"><span id="s3-duree">' + esc(d) + '</span></p>'; }); } catch (z) { /* l'écran d'avant */ }
+  return h; }; })(tel3Seance);
+function l41Maison() { if (!E || V.ecran !== 'seance') return; [].forEach.call(document.querySelectorAll('#v6-exl .v6-exw'), function (w, i) { var a = w.querySelector('[data-act=fait],[data-act=l27r1-fait]'), s = w.querySelector('.v6-tx>span'); if (a) i = +a.getAttribute('data-i'); var x = E.ex[i], t = x ? [x.tp ? 'tempo ' + x.tp : '', x.rpa ? reposT(x.rp) : ''].filter(Boolean).join(' · ') : '';
+  if (!t || !s || w.querySelector('.l41-rt')) return; var n = document.createElement('small'); n.className = 'l41-rt'; n.textContent = t.charAt(0).toUpperCase() + t.slice(1); var m = s.querySelector('small'); if (m) m.after(n); else s.appendChild(n); }); }
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { l41Maison(); } catch (z) { /* la liste d'avant */ } return r; }; })(rendre);
+/* ===== fin du lot l41rt ===== */
 (function () { var s = document.createElement('style'); s.textContent = '.v6-der li.l40-l,#s3-deroule>li.l40-l{display:block;counter-increment:none;font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.v6-der li.l40-l::before{content:none}#s3-deroule>li.l40-l{padding:10px 12px}div.l40-l{font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.l40-tx{flex-wrap:wrap}.l40-tx>.l40-m{display:block;flex:1 0 100%;font-size:14px;color:var(--prep);overflow-wrap:anywhere}'; document.head.appendChild(s); })();
 /* ===== fin du lot l40ck (page du patient) ===== */
 })();
