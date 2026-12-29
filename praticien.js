@@ -824,7 +824,7 @@ app.addEventListener('input', function (ev) { var t = ev.target; if (!t || !t.da
    autres attendent sous « kine-praticien:<envoi> » et reviennent à l'ouverture de leur patient. Le lien de la journée (format 2, du Mac) :
    {v:2, pv:5, j, X:{région:[lignes à ajouter]}, P:[billets]} ; un billet de réévaluation qui porte xr reçoit les lignes X de sa région à la suite des
    siennes (les indices du retour suivent cet ordre). Rien ne passe par un serveur ; pas de mail (tranché le 08/12). --- */
-var L33T_JOUR = 'kine-praticien-jour', L33T_MAXJ = 40;
+var L33T_JOUR = 'kine-praticien-jour', L33T_MAXJ = 150;
 function l33tLire() { try { var o = JSON.parse(localStorage.getItem(L33T_JOUR) || 'null'); if (o && Array.isArray(o.L)) return {L: o.L.filter(function (e) { return e && typeof e.id === 'string' && /^[A-Za-z0-9]{4,12}$/.test(e.id) && e.o && typeof e.o === 'object'; })}; } catch (z) { /* rien de gardé */ } return {L: []}; }
 function l33tEcrire(J) { try { if (J.L.length) localStorage.setItem(L33T_JOUR, JSON.stringify({L: J.L.slice(0, L33T_MAXJ)})); else localStorage.removeItem(L33T_JOUR); } catch (z) { /* stockage refusé */ } }
 function l33tListe() { return l33tLire().L; }
@@ -838,7 +838,7 @@ function l33tOter(id) { var J = l33tLire(); J.L = J.L.filter(function (e) { retu
 function l33tAjouter(o, j) { if (!o || typeof o.id !== 'string') return; var J = l33tLire(), e = J.L.filter(function (x) { return x.id === o.id; })[0];
   if (e) { e.o = o; if (j && j > (e.j || '')) e.j = j; } else J.L.push({id: o.id, o: o, j: j || auj(), r: 0}); l33tEcrire(J); }
 /* J3, J6 : le lien de la journée ; recoller fusionne par envoi, ce qui est noté reste */
-function l33tFusion(o) { var j = l33tDate(o.j) || auj(), X = o.X && typeof o.X === 'object' ? o.X : {}, n = 0;
+function l33tFusion(o) { try { l33tLendemain(); } catch (z) { /* la veille reste */ } var j = l33tDate(o.j) || auj(), X = o.X && typeof o.X === 'object' ? o.X : {}, n = 0;
   o.P.slice(0, L33T_MAXJ).forEach(function (b) { if (!b || typeof b !== 'object' || b.t !== 'x' || typeof b.id !== 'string') return; var c = JSON.parse(JSON.stringify(b));
     if (typeof c.xr === 'string' && Array.isArray(X[c.xr])) c.X = (Array.isArray(c.X) ? c.X : []).concat(X[c.xr]); delete c.xr; l33tAjouter(c, j); n++; });
   return n; }
@@ -1971,7 +1971,7 @@ try { localStorage.removeItem(L35PP_CLE); } catch (z) { /* rien */ }
 function l35ppCle() { try { return l33tListe().some(l35gEstJ) ? 1 : 0; } catch (z) { return 0; } }   /* « + Patient » possible : une journée de la 3.5 est là */
 function l35ppNom(v) { return txt(String(v == null ? '' : v).replace(/\s+/g, ' '), 40); }
 function l35ppAjouter(nom) { nom = l35ppNom(nom); if (!l35ppCle() || !nom) return ''; var id = 'h', u = Codec.alea(8); for (var i = 0; i < 8; i++) id += L28T_ABC[u[i] % L28T_ABC.length];
-  l33tAjouter({t: 'j', id: id, n: nom, k: '', e: 'hj', rg: 'Hors de la journée', tl: 1, x: 'f', p: [['', '', 1, 0]], w: -1, hj: 1, xe: [-1], xs: L35TS_SIG}   /* 3.5.2-test9, lot 12 : noté comme les autres, exercices et effort compris */
+  l33tAjouter({t: 'j', id: id, n: nom, k: '', e: 'hj', rg: 'Hors de la journée', tl: 1, x: 'f', p: [['', '', 1, 0]], np: (l33tListe().filter(function (e) { return e.o.np; })[0] || {o: {np: L36NT_DEF}}).o.np, hj: 1, xe: [-1], xs: L35TS_SIG}   /* 3.5.2-test9, lot 12 : noté comme les autres, exercices et effort compris */
   , auj()); return id; }
 function l35ppBloc() { if (!l35ppCle()) return '';
   return V.l35ppForm ? '<div class="carte l35pp-form" id="l35pp-form"><label for="l35pp-nom">Un patient hors de la journée</label><input id="l35pp-nom" type="text" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Prénom Nom">'
@@ -3305,5 +3305,9 @@ app.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.tar
 /* JT-A : « Fait », « ‹ Ma journée », un patient touché dans la liste, un lien : le micro s'arrête d'abord */
 l33tRendreListe = (function (f) { return function () { dicQuitter(); return f.apply(this, arguments); }; })(l33tRendreListe);
 l33tOuvrirId = (function (f) { return function () { dicQuitter(); return f.apply(this, arguments); }; })(l33tOuvrirId);
+/* JT-C : revenue à l'écran un autre jour, la page refait « Ma journée » ; un examen, un bilan ou un formulaire ouvert n'est pas touché */
+var JT_JOUR = auj();
+function jtJour() { if (document.visibilityState === 'hidden' || auj() === JT_JOUR || B || V.b5 || V.tb || V.l35ppForm || !l33tListe().length) return; JT_JOUR = auj(); dicQuitter(); l33tLendemain(); if (l33tListe().length) l33tRendreListe(); else ouvrir(); window.scrollTo(0, 0); }
+document.addEventListener('visibilitychange', jtJour); window.addEventListener('pageshow', jtJour);
 ouvrir();
 })();
