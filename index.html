@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 73 (3.8 : la consigne d’un exercice et les lignes de consigne, dans les séances de l’athlète). -->
 <!-- Version 72 (3.8 : le mail des séances à la maison dit « pour mon kiné », relevé comme les autres). -->
 <!-- Version 71 (3.8 : une séance de la semaine se glisse, à droite « Faite », à gauche « Pas faite » ; l’heure devant la sorte). -->
 <!-- Version 70 (3.8 : la fracture de jambe, une raison de prévenir sans attendre). -->
@@ -56,7 +57,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+xAdookwYNdCrrzpnkpsWY4b+pGy/lThRUZlJZFuYok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-cDkSMqDj5Z2d5m5Ef3Oh5/J3yNg7iv22h/hp4KGnQDA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1443,7 +1444,7 @@ var Billet = (function () {
     if ((rp = nb(x.rp, 0, 600, true)) != null) o.rp = rp; if (x.ss) o.ss = 1; if (x.kc) o.kc = 1;
     if (x.r1 != null) { var r1 = nb(x.r1, 0, 9999); if (r1 != null) o.r1 = r1; } if (x.bf) o.bf = 1;   /* lot 11, T9-04 : l'objectif de la première série (le 30 du BFR) et le bloc du BFR */
     if (x.me != null) { objet(x.me); o.me = {u: txt(x.me.u, 12), l: txt(x.me.l, 40)}; if (!o.me.u.trim()) non('mesure'); }   /* 1.30-test7 (point 45) : un exercice qui se mesure, son unité et son mot */
-    if (x.ck != null) o.ck = txt(x.ck, 300);   /* version 6 : la consigne de programmation de l'exercice (« De votre kiné : … ») */
+    if (x.ck != null) o.ck = txt(x.ck, 300); ['lb', 'la'].forEach(function (k) { if (x[k] != null) { var l = textes(x[k], 12, 300).filter(function (t) { return t.trim(); }); if (l.length) o[k] = l; } });   /* version 6 : la consigne de programmation de l'exercice (« De votre kiné : … ») */
     if (x.ri != null && x.ri !== '') o.ri = nb(x.ri, 0, 5, true);   /* 2.1, lot S2 : le RIR visé */
     if (x.tp != null) o.tp = txt(x.tp, 12); if (x.rpa === 1) o.rpa = 1;   /* 2.7, lot F : le tempo ; le chrono de repos lancé seul à la fin de la série (rp dit sa durée) */
     if (x.av != null) o.av = txt(x.av, 24);    /* version 6 : la valeur de la dernière fois (« avant 37,5 ») */
@@ -2069,7 +2070,9 @@ function tel3Seance() { var b = s3(), i = b.i, x = E.ex[i], l = b.x[i], n = E.ex
     if (tenue) h += '<p class="v6-ligne"><span id="s3-tenu">' + lab + (v.tf ? (x.co === 1 ? 'G ' + v.rG + ' s · D ' + v.rD + ' s' : v.r + ' s') + ' tenues' : (x.r ? esc(x.r) + ' s' : 'au temps')) + '</span>' + av + '</p>';
     else if (x.co === 1) h += (lab ? '<p class="v6-ligne"><span>' + lab.replace(' · ', '') + '</span>' + av + '</p>' : '') + [['G', 'Gauche'], ['D', 'Droite']].map(function (c) { return '<p class="v6-ligne"><span class="cote">' + c[1] + '</span>' + nb3('r' + c[0], v['r' + c[0]], c[1] + ', ' + un) + (kg ? '<span>×</span>' + stp3('k' + c[0], v['k' + c[0]], c[1] + ', charge en kilos') : '<span>' + un + '</span>') + '</p>'; }).join('');
     else h += '<p class="v6-ligne"><span>' + lab + '</span>' + nb3('r', v.r, un === 'm' ? 'Distance' : 'Répétitions') + (kg ? (un === 'm' ? '<span>m ×</span>' : '<span>×</span>') + stp3('k', v.k, 'Charge en kilos') : '<span>' + un + '</span>') + av + '</p>';
+    if (x.lb && !faites.length) h += '<p class="v6-ckk l40-av">' + x.lb.map(esc).join('<br>') + '</p>';
     if (x.ck) h += '<p class="v6-ckk" id="s3-ck">De votre kiné : ' + esc(x.ck) + '</p>';
+    if (x.la) h += '<p class="v6-ckk l40-ap">' + x.la.map(esc).join('<br>') + '</p>';
     if (tenue && !v.tf) h += minuteur3(x, v) + actes3(false);
     else { if (!tenue && (x.q === 'r' || x.q === 'e') && l26e1Mode() === 'j') h += l26e1Jauge(v, false); else if (!tenue && (x.q === 'r' || x.q === 'e')) h += '<div class="v6-rir"><em>Encore combien en réserve ?</em><div class="v6-rr" id="s3-rir">' + ['0', '1', '2', '3', '4'].map(function (r) { return '<button data-act="s3-rir" data-v="' + r + '" aria-pressed="' + (v.ir === r) + '">' + (r === '4' ? '4+' : r) + '</button>'; }).join('') + '</div></div>';
       h += '<div class="v6-gene" id="s3-gene"><em>Une gêne ?</em><button data-act="s3-gene" data-v="" aria-pressed="' + !v.g + '">Non</button><button data-act="s3-gene" data-v="oui" aria-pressed="' + !!v.g + '">Oui</button></div>' + l4Ou(v) + (tenue ? l26e1Jauge(v, true) : '') + actes3(true); }
@@ -2685,7 +2688,7 @@ function sp2EcranMob() { var s = E.se[V.k], b = s3(), t = b.ten;
     if (t && b.i === i) { var prevu = Math.max(0, Math.round(+x.r || 0)), r = resteT(t), d = t.dur || prevu;
       return '<div class="v6-ex" style="flex-direction:column;align-items:stretch"><b>' + esc(x.n) + '</b><div class="v6-grand" id="s3-chrono"><button class="v6-anneau" data-act="sp2-m-fin" aria-pressed="true" aria-label="Arrêter le minuteur"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="fd" cx="70" cy="70" r="62"/><circle class="pl" id="s3-anneau" cx="70" cy="70" r="62" stroke-dasharray="' + TOUR5.toFixed(1) + '" stroke-dashoffset="' + (d > 0 ? TOUR5 * (1 - r / d) : 0).toFixed(1) + '"/></svg><b id="s3-tenue-n">' + r + '</b><small>secondes</small></button>'
         + '<div class="v6-b5">' + (t.dur ? '<button data-act="s3-plus15">+ 15 s</button>' : '') + '<button data-act="sp2-m-fin" id="s3-fini-t">Fini</button></div></div></div>'; }
-    return '<div class="v6-ex' + (f ? ' f' : '') + '" data-i="' + i + '"><button class="v6-ck" role="checkbox" aria-checked="' + f + '" data-act="sp2-m-ck" data-i="' + i + '" aria-label="' + esc(x.n) + ' fait">' + CK + '</button><div class="v6-tx" style="flex:1;min-width:0"><b>' + esc(x.n) + '</b><small style="display:block;color:var(--gris)">' + esc(x.d || '') + '</small></div>'
+    return '<div class="v6-ex' + (f ? ' f' : '') + '" data-i="' + i + '"><button class="v6-ck" role="checkbox" aria-checked="' + f + '" data-act="sp2-m-ck" data-i="' + i + '" aria-label="' + esc(x.n) + ' fait">' + CK + '</button><div class="v6-tx' + (x.ck ? ' l40-tx' : '') + '" style="flex:1;min-width:0"><b>' + esc(x.n) + '</b><small style="display:block;color:var(--gris)">' + esc(x.d || '') + '</small>' + (x.ck ? '<small class="l40-m">' + esc(x.ck) + '</small>' : '') + '</div>'
       + (x.u === 's' && !f && +x.r > 0 ? '<button class="sp2-go" data-act="sp2-m-go" data-i="' + i + '">▶ ' + (+x.r >= 60 && +x.r % 60 === 0 ? (+x.r / 60) + ' min' : Math.round(+x.r) + ' s') + '</button>' : '') + '</div>'; }).join('');
   return h + '</div><button class="btn" data-act="sp2-terminer" id="sp2-m-fin-b">Terminer</button><button class="btn lien" data-act="sem-retour">‹ Vos séances</button>'; }
 function sp2CocherMob(b, i, r) { b.x[i] = b.x[i].map(function () { var o = {f: 1}; if (r != null) o.r = String(r); return o; }); }
@@ -6212,6 +6215,17 @@ document.addEventListener('click', function (ev) { if (Date.now() - L39GL_T < 35
   + '.l39gl-f{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;padding:0 16px;font-size:16px;font-weight:600;background:var(--wash)}.l39gl-g{justify-content:flex-end;color:var(--gris)}.l39gl-d{background:var(--okbg);color:var(--ok)}'
   + '.l39gl-ok .l39gl-g{background:var(--gris);color:var(--carte)}.l39gl-ok .l39gl-d{background:var(--ok);color:var(--carte)}@media (prefers-reduced-motion:reduce){.l39gl-rend>.v6-sj-t{transition:none}}'; document.head.appendChild(s); })();
 /* ===== fin du lot l39gl (page du patient) ===== */
+/* ===== 3.8-test20 (l40ck), page du patient : les lignes de consigne d'une séance (x.lb avant l'exercice, x.la après), une rangée sans numéro ni série, à leur place dans la liste.
+   Posées après chaque rendu, une fois les rangées d'exercice habillées : elles ne comptent nulle part. ===== */
+function l40Ligne(b, t) { var n = document.createElement(b); n.className = 'l40-l'; n.textContent = t; return n; }
+function l40Poser(l, ex, b) { if (!l || !Array.isArray(ex)) return; [].forEach.call(l.querySelectorAll(':scope > .l40-l'), function (y) { y.remove(); });
+  var r = [].slice.call(l.children).filter(function (y) { return b === 'li' || y.classList.contains('v6-ex'); }); if (r.length < ex.length) return; ex.forEach(function (x, i) { (x.lb || []).forEach(function (t) { l.insertBefore(l40Ligne(b, t), r[i]); }); var s = r[i].nextSibling; (x.la || []).forEach(function (t) { l.insertBefore(l40Ligne(b, t), s); }); }); }
+function l40Lignes() { if (!app || !E || !ETAT) return; l40Poser(app.querySelector('#s3-deroule'), E.ex, 'li');
+  if (E.se) [].forEach.call(app.querySelectorAll('.v6-sj[data-k]'), function (c) { var s = E.se[+c.dataset.k]; if (s) l40Poser(c.querySelector('.v6-sj-d .v6-der'), s.ex, 'li'); });
+  if (V.ecran === 'sp2m') { var m = app.querySelector('.v6-ex'); if (m) l40Poser(m.parentNode, E.ex, 'div'); } }
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { l40Lignes(); } catch (z) { /* la liste sans les lignes */ } return r; }; })(rendre);
+(function () { var s = document.createElement('style'); s.textContent = '.v6-der li.l40-l,#s3-deroule>li.l40-l{display:block;counter-increment:none;font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.v6-der li.l40-l::before{content:none}#s3-deroule>li.l40-l{padding:10px 12px}div.l40-l{font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.l40-tx{flex-wrap:wrap}.l40-tx>.l40-m{display:block;flex:1 0 100%;font-size:14px;color:var(--prep);overflow-wrap:anywhere}'; document.head.appendChild(s); })();
+/* ===== fin du lot l40ck (page du patient) ===== */
 })();
 </script>
 </body>

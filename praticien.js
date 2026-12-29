@@ -1468,6 +1468,8 @@ app.addEventListener('change', function (ev) { var t = ev.target; if (!t || !t.d
 /* 3.6.2, lot BL : une valeur tapée se redessine après le clic en cours : sinon le bouton touché juste après disparaît avant son clic, et l'appui est perdu */
 function l362blApres(t, f) { var fait = 0, go = function () { if (fait) return; fait = 1; document.removeEventListener('click', go); var a = document.activeElement; if (t.isConnected && !(a && a !== t && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName)))) f(); }; document.addEventListener('click', go); setTimeout(go, 400); }
 /* point 7 : ses mots, dictés (la dictée de la note de réévaluation, « sans nom ») */
+/* JT-A : quitter un patient arrête le micro ; ce qui est déjà écrit reste chez lui */
+function dicQuitter() { ['l35tlDic', 'b5Dic', 'tbDic', 'dic'].forEach(function (k) { var d = V[k]; if (!d) return; V[k] = null; try { d.rec.abort(); } catch (z) { /* déjà arrêtée */ } }); }
 function l35tlDicter(id) { var t = document.getElementById('l35tl-mo'), SR = l27bSR(); if (!t) return;
   if (V.l35tlDic) { try { V.l35tlDic.rec.stop(); } catch (z) { /* déjà arrêtée */ } return; }
   if (!SR) { l27bClavier('l35tl-mo'); return; }
@@ -1475,7 +1477,7 @@ function l35tlDicter(id) { var t = document.getElementById('l35tl-mo'), SR = l27
   var d = V.l35tlDic = {rec: rec, base: String(t.value || '').replace(/\s+$/, ''), fin: ''}; rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
   var maj = function () { var b = app.querySelector('[data-l35tl=dicter]'); if (b) { b.setAttribute('aria-pressed', String(V.l35tlDic === d)); b.classList.toggle('l27b-ecoute', V.l35tlDic === d); } };
   rec.onresult = function (ev) { if (V.l35tlDic !== d || !ev || !ev.results) return; var prov = ''; for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var r = ev.results[i], x = r && r[0] ? String(r[0].transcript || '') : ''; if (r && r.isFinal) d.fin += x; else prov += x; }
-    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), v = brPlein('l35tl-mo', d.base && neuf ? d.base + ' ' + neuf : d.base || neuf, 2000, d.rec), z = document.getElementById('l35tl-mo'); if (z) z.value = v; l35tlEcrireIn(id, 'mo', '', v); };
+    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), v = brPlein('l35tl-mo', d.base && neuf ? d.base + ' ' + neuf : d.base || neuf, 2000, d.rec), z = document.getElementById('l35tl-mo'); if (z && V.l35gFiche === id) z.value = v; l35tlEcrireIn(id, 'mo', '', v); };
   rec.onend = function () { if (V.l35tlDic === d) V.l35tlDic = null; maj(); };
   rec.onerror = function () { if (V.l35tlDic === d) V.l35tlDic = null; maj(); };
   try { rec.start(); } catch (z) { V.l35tlDic = null; l27bClavier('l35tl-mo'); return; } maj(); }
@@ -1950,7 +1952,7 @@ function l35ftSuivre() { var nav = document.getElementById('l35ft-nav'); if (!na
 window.addEventListener('scroll', function () { if (V.l35gFiche && !B) l35ftSuivre(); }, {passive: true});
 app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.target.closest('[data-l35ft]') : null; if (!el || B || !V.l35gFiche) return; var a = el.getAttribute('data-l35ft');
   if (a === 'm') { var g = document.getElementById(el.getAttribute('data-m')); V.l35ftVise = el.getAttribute('data-m'); if (g && g.scrollIntoView) g.scrollIntoView({block: 'start'}); l35ftSuivre(); }
-  else if (a === 'voir') { var id = el.getAttribute('data-id'); if (V.l35tlDic) { try { V.l35tlDic.rec.abort(); } catch (z) { /* déjà arrêtée */ } V.l35tlDic = null; } V.l35ftVise = null; l35gRendreFiche(id); } });
+  else if (a === 'voir') { var id = el.getAttribute('data-id'); dicQuitter(); V.l35ftVise = null; l35gRendreFiche(id); } });
 l35gRendreFiche = (function (f) { return function (id) { var y = V.l35tsY != null ? V.l35tsY : V.l35tlY; f.apply(this, arguments); try { var L = l33tListe(), e = L.filter(function (x) { return x.id === id && l35gEstJ(x); })[0]; if (!e || V.l35gFiche !== id) return;
   l35ftRanger(e, L); if (y != null) window.scrollTo(0, y); l35ftSuivre(); } catch (z) { /* la fiche d'avant, en cartes */ } }; })(l35gRendreFiche);
 /* ===== fin du lot FT de la 3.5 (praticien) ===== */
@@ -2985,7 +2987,7 @@ function l36ntDicter(id) { var t = document.getElementById('l36nt-no'), SR = l27
   try { rec = SR ? new SR() : null; } catch (z) { V.l27bSans = 1; } if (!rec) { l27bClavier('l36nt-no'); return; }
   var d = V.l35tlDic = {rec: rec, no: 1, base: String(t.value || '').replace(/\s+$/, ''), fin: ''}, fini = function () { if (V.l35tlDic === d) V.l35tlDic = null; l36ntMic(); }; rec.lang = 'fr-FR'; rec.continuous = true; rec.interimResults = true;
   rec.onresult = function (ev) { if (V.l35tlDic !== d || !ev || !ev.results) return; var prov = ''; for (var i = ev.resultIndex || 0; i < ev.results.length; i++) { var r = ev.results[i], x = r && r[0] ? String(r[0].transcript || '') : ''; if (r && r.isFinal) d.fin += x; else prov += x; }
-    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), v = brPlein('l36nt-no', d.base && neuf ? d.base + ' ' + neuf : d.base || neuf, 2000, d.rec), z = document.getElementById('l36nt-no'); if (z) z.value = v; l36ntPoser(id, v); };
+    var neuf = (d.fin + prov).replace(/\s+/g, ' ').trim(), v = brPlein('l36nt-no', d.base && neuf ? d.base + ' ' + neuf : d.base || neuf, 2000, d.rec), z = document.getElementById('l36nt-no'); if (z && V.l35gFiche === id) z.value = v; l36ntPoser(id, v); };
   rec.onend = fini; rec.onerror = fini; try { rec.start(); } catch (z) { V.l35tlDic = null; l27bClavier('l36nt-no'); } l36ntMic(); }
 /* --- 2. « Comme le JJ/MM » : l'état d'avant et celui d'après se gardent, le bouton reste allumé tant que la fiche est encore « comme » --- */
 var L36NT_CK = ['vo', 'vt', 'ex', 'rpe', 'exT', 'oc'];
@@ -3300,5 +3302,8 @@ if (L38T9) document.documentElement.classList.add('l38t9-j');
 app.addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('[data-l38t9="reev"]') : null; if (!b) return; var p = b.nextElementSibling; if (p && p.className === 'l38t9-aide') { l38t9Oter(p); b.setAttribute('aria-expanded', 'false'); return; }
   b.setAttribute('aria-expanded', 'true'); b.insertAdjacentHTML('afterend', '<p class="l38t9-aide">Au Mac : « Sur mon téléphone », puis « Copier la journée complète ».</p>'); });
 /* ===== fin du lot DS de la 3.8-test9 (praticien) ===== */
+/* JT-A : « Fait », « ‹ Ma journée », un patient touché dans la liste, un lien : le micro s'arrête d'abord */
+l33tRendreListe = (function (f) { return function () { dicQuitter(); return f.apply(this, arguments); }; })(l33tRendreListe);
+l33tOuvrirId = (function (f) { return function () { dicQuitter(); return f.apply(this, arguments); }; })(l33tOuvrirId);
 ouvrir();
 })();
