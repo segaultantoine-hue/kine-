@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 77 (3.8 : l’athlète enceinte, les signes qui pressent : la maternité tout de suite, ou le 15). -->
 <!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
 <!-- Version 74 (3.8 : défilé, une main blanche et froide qui ne se réchauffe pas : urgences, le 15). -->
@@ -60,7 +61,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Pq7eWdppYNPMz43H0lRMvnHKeyA3WFTEFNw4KUXXkxw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DRILMAwfZUAjKbPX+B8C92KEVPA5O8rlaCWSffsuN7w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5781,7 +5782,7 @@ var L37FR_TX = {coeur: 'Douleur dans la poitrine, malaise, essoufflement inhabit
   cou: 'Mal de cou avec un bras ou une jambe qui faiblit, ou une marche maladroite : urgences, le jour même.',
   tete: ['Maux de tête, vertiges, vision trouble pendant l’effort : arrêtez, et parlez-en à votre médecin.', 'Mal de tête qui s’aggrave, vomissements, somnolence, confusion : urgences.'],
   acc: 'Des fuites ou une sensation de pesanteur : dites-le à la personne qui suit votre périnée.',
-  gross: ['Vous pouvez parler pendant l’effort : c’est la bonne intensité.', 'Saignement, perte de liquide, contractions douloureuses et régulières, essoufflement qui ne passe pas au repos, douleur dans la poitrine, malaise qui persiste : arrêtez et consultez sans attendre.'],
+  gross: ['Vous pouvez parler pendant l’effort : c’est la bonne intensité.', 'Saignement, perte de liquide, contractions régulières, fort mal de ventre, fièvre, chute ou choc sur le ventre, gros mal de tête, vue trouble, bébé qui bouge moins : arrêtez et appelez votre maternité tout de suite.', 'Essoufflement qui ne passe pas au repos, douleur dans la poitrine, malaise qui persiste : arrêtez et appelez le 15.'],
   os2: 'Une douleur sur l’os au repos ou la nuit : parlez-en à votre médecin, sans attendre.'};
 (function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0.apply(this, arguments), x = o && o.fr; if (x == null || (o.t !== 'r' && o.t !== 'g')) { if (o && o.t === 'r') l37frNon(); return b; }
   if (typeof x !== 'object' || Array.isArray(x)) l37frNon();
@@ -5873,7 +5874,7 @@ function l37frMal() { if (typeof cqDemander === 'function') cqDemander(); var f 
   if (!O.pret) return h + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; var W = (O.ds ? u(X.dos) : '') + (O.cu ? u(X.cou) : '');
   if (O.co || O.ai) return h + (O.co ? u(X.coeur) : '') + (O.ai ? u(L37FR_AINE) : '') + (md === 't' ? u(X.tete[1]) : '') + W + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; if (O.ch) { h += l37frCarte('', q('c', 'Le mollet est-il devenu chaud ou gonflé, sans coup ?', ['Oui', 'Non'])); if (a.c === 0) return h + '<p class="l37fr-v g r" id="l37fr-verdict" role="status">' + l37frT(l37frVerdict(md, a, O)[1]) + '</p><button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
   if (O.tr && md !== 't' && md !== 'g') { h += l37frCarte('', q('t', L37FR_CHOCQ, ['Oui', 'Non'])); if (a.t === 0) return h + W + '<p class="l37fr-v g r" id="l37fr-verdict" role="status">' + l37frT(L37FR_CHOC) + '</p><button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }
-  if (md === 't' || md === 'g') { var T = md === 't' ? X.tete : X.gross; h += u(T[1]) + W + l37frCarte('', '<p>' + l37frT(T[0]) + '</p>'); }
+  if (md === 't' || md === 'g') { var T = md === 't' ? X.tete : X.gross; h += u(T[1]) + (T[2] ? u(T[2]) : '') + W + l37frCarte('', '<p>' + l37frT(T[0]) + '</p>'); }
   else { h += W + (f.ac ? l37frCarte('', '<p>' + l37frT(X.acc) + '</p>') : ''); var e = ''; for (var n = 0; n <= 10; n++) e += '<button data-act="fr-x" data-k="mal.n" data-v="' + n + '" aria-pressed="' + (a.n === n) + '">' + n + '</button>';
     h += l37frCarte('', '<p class="l37fr-q">Au pire, pendant l’effort</p><div class="ech">' + e + '</div><p class="l37fr-01"><span>rien</span><span>insupportable</span></p>' + q('m', 'Partie, ou comme d’habitude, le lendemain matin ?', L37FR_MATIN) + (md === 'o' ? q('r', 'Mal au repos ou la nuit ?', ['Oui', 'Non']) : O.ds || O.cu ? q('b', 'Elle descend plus loin qu’avant, dans la jambe ou le bras ?', ['Oui', 'Non']) : '')); var v = l37frVerdict(md, a, O); if (v) h += '<p class="l37fr-v g ' + v[0] + '" id="l37fr-verdict" role="status">' + l37frT(v[1]) + '</p>'; }
   return h + '<button class="btn" data-act="fr-dire" data-k="mal">M’écrire</button><button class="btn lien" data-act="fr-retour">Revenir</button>'; }

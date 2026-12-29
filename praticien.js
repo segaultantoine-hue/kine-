@@ -3309,5 +3309,23 @@ l33tOuvrirId = (function (f) { return function () { dicQuitter(); return f.apply
 var JT_JOUR = auj();
 function jtJour() { if (document.visibilityState === 'hidden' || auj() === JT_JOUR || B || V.b5 || V.tb || V.l35ppForm || !l33tListe().length) return; JT_JOUR = auj(); dicQuitter(); l33tLendemain(); if (l33tListe().length) l33tRendreListe(); else ouvrir(); window.scrollTo(0, 0); }
 document.addEventListener('visibilitychange', jtJour); window.addEventListener('pageshow', jtJour);
+/* ===== 3.8-test28 (l43po), praticien version 56 : la question sous le pouce, glisser pour revenir, reprendre la fiche (Antoine, 29/12, 21 h 18) ===== */
+/* JT-G : tant que « Depuis le … » n'a pas de réponse, ses cinq touches sont juste au-dessus de « Fait », sous le pouce ; répondue, elles reprennent leur place */
+var JTG = document.createElement('style'); JTG.textContent = '#jt-q{position:fixed;left:0;right:0;z-index:5;background:var(--carte);border-top:1px solid var(--filet);padding:8px max(12px, calc((100% - 536px) / 2)) 10px}#jt-q .l35tl-q{margin:0 0 6px}#jt-q .l35tl-cur{margin:0}'; document.head.appendChild(JTG);
+l35gRendreFiche = (function (f) { return function (id) { var r = f.apply(this, arguments), a = document.getElementById('jt-q'); if (a) a.remove(); app.style.paddingBottom = ''; try {
+  if (V.l35gFiche !== id || V.b5Ouvert || V.tb || B) return r; var g = [].filter.call(app.querySelectorAll('.l35tl-cur'), function (x) { return x.querySelector('[data-l35tl=ev]') && !x.querySelector('[aria-pressed=true]'); })[0], fa = document.getElementById('l35g-fait'), bas = fa && fa.closest('nav,.l35ft-bas,div');
+  while (bas && bas !== app && getComputedStyle(bas).position !== 'fixed') bas = bas.parentElement; if (!g || !bas || bas === app) return r;
+  var q = document.createElement('div'), t = g.previousElementSibling; q.id = 'jt-q'; if (t && t.classList.contains('l35tl-q')) q.appendChild(t.cloneNode(true)); q.appendChild(g.cloneNode(true)); q.style.bottom = Math.round(window.innerHeight - bas.getBoundingClientRect().top) + 'px'; g.style.display = 'none'; if (t && t.classList.contains('l35tl-q')) t.style.display = 'none'; var pa = g.parentNode; if (pa && pa !== app && ![].some.call(pa.children, function (x) { return x.offsetHeight > 0; })) pa.style.display = 'none'; app.appendChild(q); app.style.paddingBottom = (bas.offsetHeight + q.offsetHeight + 12) + 'px'; } catch (z) { /* la fiche d'avant */ } return r; }; })(l35gRendreFiche);
+/* JT-H : glisser depuis le bord gauche (le retour du navigateur) ramène à « Ma journée » ; dans un examen ou un bilan ouvert, il ne fait rien */
+function jtEtat() { try { return !!(history.state && history.state.jt); } catch (z) { return false; } }
+l35gRendreFiche = (function (f) { return function (id) { var r = f.apply(this, arguments); try { if (V.l35gFiche === id && !jtEtat()) history.pushState({jt: 1}, ''); } catch (z) { /* sans le geste */ } return r; }; })(l35gRendreFiche);
+l33tVersListe = (function (f) { return function () { var h = jtEtat() && !location.hash; if (h) { V.jtRetour = 1; history.back(); } if (!h) return f.apply(this, arguments); if (V.dic) dicQuitter(); window.removeEventListener('deviceorientation', surOrientation); V.l33tO = null; l33tRendreListe(); }; })(l33tVersListe);
+window.addEventListener('popstate', function () { if (V.jtRetour) { V.jtRetour = 0; return; } if (B || V.b5Ouvert || V.tb) { history.pushState({jt: 1}, ''); return; } if (V.l35gFiche && !jtEtat()) l33tRendreListe(); });
+/* JT-I : l'appli fermée par le téléphone sur la fiche d'un patient se rouvre sur cette fiche, pendant trente minutes */
+var JTI = 'kine-praticien-ici';
+l35gRendreFiche = (function (f) { return function (id) { var r = f.apply(this, arguments); try { if (V.l35gFiche === id) localStorage.setItem(JTI, JSON.stringify({id: id, t: Date.now()})); } catch (z) { /* rien */ } return r; }; })(l35gRendreFiche);
+l33tRendreListe = (function (f) { return function () { if (V.jtPret) try { localStorage.removeItem(JTI); } catch (z) { /* rien */ } return f.apply(this, arguments); }; })(l33tRendreListe);
+setTimeout(function () { V.jtPret = 1; try { var x = JSON.parse(localStorage.getItem(JTI) || 'null'); if (!x || B || V.l35gFiche || (location.hash && location.hash !== '#') || !(Date.now() - x.t < 1800000) || Date.now() < x.t) return; if (l33tListe().some(function (e) { return e.id === x.id; })) l33tOuvrirId(x.id); } catch (z) { /* la liste */ } }, 0);
+/* ===== fin du lot l43po (praticien) ===== */
 ouvrir();
 })();
