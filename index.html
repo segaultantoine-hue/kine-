@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 77 (3.8 : l’athlète enceinte, les signes qui pressent : la maternité tout de suite, ou le 15). -->
+<!-- Version 78 (3.8 : la séance d’un athlète, une seule liste, « Commencer » en bas). -->
 <!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
 <!-- Version 74 (3.8 : défilé, une main blanche et froide qui ne se réchauffe pas : urgences, le 15). -->
@@ -61,7 +61,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DRILMAwfZUAjKbPX+B8C92KEVPA5O8rlaCWSffsuN7w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Yumeh0CPhMdFwzuVmofSV/27Dyrg3iRikFR21guDrIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2034,9 +2034,9 @@ function tel3Apercu() { var b = s3(), imp = impose3(), md = mode3(), T = Math.ma
   if (E.cg) h += '<div class="v6-consk" id="s3-cg"><small>Consigne de votre kiné</small>' + esc(E.cg) + '</div>';
   if (Array.isArray(E.ec) && E.ec.length) h += '<h2>Échauffement</h2><div class="carte"><ul class="s3-liste" id="s3-ech">' + E.ec.map(function (x, k) { return '<li><button data-act="s3-ech" data-i="' + k + '" aria-pressed="' + (b.ef[k] === 1) + '"><span>' + (b.ef[k] === 1 ? '✓ ' : '') + esc(x.n) + '</span><span class="petit">' + esc(x.d || '') + '</span></button></li>'; }).join('') + '</ul></div>';
   if (E.ect) h += '<h2>Échauffement</h2><div class="carte"><p id="s3-ect" style="white-space:pre-line">' + esc(E.ect) + '</p></div>';
-  if (E.mo) h += '<p class="v6-impose" id="s3-impose">' + (imp === 'c' ? 'En circuit, ' + pl(T, 'tour') : 'Exercice par exercice') + (E.lv >= 6 ? ' : choisi par votre kiné' : '') + '</p>';
+  if (E.mo && !(E.se && E.mo === 'e')) h += '<p class="v6-impose" id="s3-impose">' + (imp === 'c' ? 'En circuit, ' + pl(T, 'tour') : 'Exercice par exercice') + (E.lv >= 6 ? ' : choisi par votre kiné' : '') + '</p>';
   else if (!imp) h += '<h2>Comment la faire ?</h2><div class="v6-mode" id="s3-choix" role="group"><button data-act="s3-choix-ordre" data-v="e" aria-pressed="' + (md === 'e') + '">Exercice par exercice</button><button data-act="s3-choix-ordre" data-v="c" aria-pressed="' + (md === 'c') + '">En circuit · ' + pl(T, 'tour') + '</button></div>';
-  h += '<ol class="v6-der" id="s3-deroule">' + E.ex.map(function (x, i) { return '<li>' + vignette(i) + '<b>' + esc(x.n) + (x.ck ? '<small>' + esc(x.ck) + '</small>' : '') + '</b><span>' + esc(x.d || '').replace(/(\d) (?=(?:m\/s|kg|km|cm|min|s|%)(?!\w))/g, '$1\u00a0') + '</span></li>'; }).join('') + '</ol>';
+  h += '<ol class="v6-der" id="s3-deroule">' + (E.se ? l42Rangees() : E.ex.map(function (x, i) { return '<li>' + vignette(i) + '<b>' + esc(x.n) + (x.ck ? '<small>' + esc(x.ck) + '</small>' : '') + '</b><span>' + esc(x.d || '').replace(/(\d) (?=(?:m\/s|kg|km|cm|min|s|%)(?!\w))/g, '$1\u00a0') + '</span></li>'; }).join('')) + '</ol>';
   if (!E.mo && !imp) h += '<p class="v6-pt">' + (md === 'c' ? 'Un tour : les ' + n + ' exercices à la suite, une série chacun, puis le repos.' : 'Toutes les séries d’un exercice, puis le suivant.') + '</p>';
   return h + (E.se ? '' : ligneGardees()) + '<button class="btn" data-act="s3-commencer">Commencer</button>' + (E.se ? '<button class="btn lien" data-act="sem-retour">‹ Vos séances</button>' : ''); }
 /* le rond ouvre toute la séance : où on en est, un toucher mène à l'exercice ; les exercices faits au cabinet sont grisés */
@@ -6242,6 +6242,30 @@ rendre = (function (f) { return function () { var r = f.apply(this, arguments); 
 /* ===== fin du lot l41rt ===== */
 (function () { var s = document.createElement('style'); s.textContent = '.v6-der li.l40-l,#s3-deroule>li.l40-l{display:block;counter-increment:none;font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.v6-der li.l40-l::before{content:none}#s3-deroule>li.l40-l{padding:10px 12px}div.l40-l{font-size:14px;font-weight:600;color:var(--prep);overflow-wrap:anywhere;padding:8px 2px}.l40-tx{flex-wrap:wrap}.l40-tx>.l40-m{display:block;flex:1 0 100%;font-size:14px;color:var(--prep);overflow-wrap:anywhere}'; document.head.appendChild(s); })();
 /* ===== fin du lot l40ck (page du patient) ===== */
+/* ===== 3.8-test29 (l42li), page du patient : la séance d'un athlète, une seule liste (Oui d'Antoine du 29/12, 23 h 05 ; quatrième tour, choix 2).
+   La carte dépliée de « Vos séances » prend la liste du patient (images, charges, toucher ouvre la fiche, glisser ajoute ou retire une série) ; « Commencer » passe en bas et ouvre
+   le premier exercice ; la page d'avant ne reste que s'il y a un échauffement à cocher ou à lire, ou quand un lien mène droit à la séance. « Exercice par exercice » ne se dit plus,
+   « en circuit » s'écrit en haut. Une carte seulement dépliée ne crée aucun état : sans cela, une séance d'hier porterait la date du jour où on l'a regardée. Le tempo reste écrit. ===== */
+function l42Dose(x) { var p = String(x.d || '').split(' · '), t = (p.shift() || '').split(/, /), v = '', kg = x.kg != null && x.kg !== '' && !/ kg/.test(x.d || '') ? kgT(x.kg) + ' kg' : ''; p = t.slice(1).concat(p); t = t[0];
+  p = p.filter(function (y) { if (!kg && !v && (/m\/s/.test(y) || / kg$/.test(y))) { v = y; return false; } return !/^repos /.test(y); }); return {t: t, c: kg || v, s: p.join(' · ')}; }
+function l42Ins(s) { return esc(s).replace(/ (?=(?:m\/s|kg|km|cm|min|s|%)(?!\w))/g, '\u00a0'); }
+function l42Rangees() { return E.ex.map(function (x, i) { var o = l42Dose(x); return '<li>' + vignette(i) + '<b>' + esc(x.n) + (o.s ? '<small class="l42-s">' + l42Ins(o.s) + '</small>' : '') + (x.ck ? '<small>' + esc(x.ck) + '</small>' : '') + '</b><span>' + l42Ins(o.t) + (o.c ? (/m\/s/.test(o.c) ? '<br>' : ' · ') + l42Ins(o.c) : '') + '</span></li>'; }).join(''); }
+function l42Carte(c) { var k = +c.dataset.k, s = E.se[k], l = c.querySelector('.v6-sj-d > .v6-der'); if (!s || !l || s.so === 'c' || s.so === 'm' || !s.ex.length || t11cFaite(k)) return;
+  choisirSeance(k); var av = !!(ETAT.sem && ETAT.sem['k' + k]), h = '<ol class="v6-der" id="s3-deroule">' + l42Rangees() + '</ol>', d = document.createElement('div');
+  if (av || s.d >= auj()) h = l27aGl(h, '#s3-deroule > li', false); if (!av && ETAT.sem) delete ETAT.sem['k' + k];
+  d.innerHTML = h; l.parentNode.replaceChild(d.firstChild, l); c.classList.add('l42-j');
+  [].forEach.call(c.querySelectorAll('.v6-sj-d > p.petit'), function (y) { if (/^(Exercice par exercice|En circuit)/.test(y.textContent)) y.remove(); });
+  if (s.mo === 'c') { var m = c.querySelector('.v6-sj-t .tt'), w = m && document.createTreeWalker(m, NodeFilter.SHOW_TEXT, null), n; while (w && (n = w.nextNode())) if (/^\d+ exercices?(?= ·|$)/.test(n.nodeValue)) { n.nodeValue = n.nodeValue.replace(/exercices?/, '$& en circuit'); break; } } }
+ecranSemaine = (function (f) { return function () { var h = f.apply(this, arguments); if (typeof h !== 'string' || !E || !E.se || !/class="v6-sj-d"/.test(h)) return h;
+  try { var t = document.createElement('template'), d = document.createElement('div'); t.innerHTML = h; [].forEach.call(t.content.querySelectorAll('.v6-sj[data-k]'), l42Carte); d.appendChild(t.content); return d.innerHTML; } catch (z) { return h; } }; })(ecranSemaine);
+A['sem-commencer'] = (function (f) { return function (el) { var k = el && el.dataset ? +el.dataset.k || 0 : 0, b0 = E.se && ETAT.sem && ETAT.sem['k' + k]; if (b0 && !b0.ech && !b0.fini && !b0.hi && !V.hiS && E.se[k] && E.se[k].d >= auj()) b0.d = auj();
+  var r = f.apply(this, arguments), s = E.se && E.se[V.k]; if (s && s.so !== 'c' && s.so !== 'm' && V.ecran === 'salle3' && el && el.nodeType === 1 && !(Array.isArray(E.ec) && E.ec.length) && !E.ect) { s3().ech = true; sauver(); } return r; }; })(A['sem-commencer']);
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { if (!E || !app) return r;
+  if (V.ecran === 'semaine' && E.se) { var b = app.querySelector('.v6-sj.auj .btn[data-act="sem-commencer"]'); if (b && !app.querySelector('#l26e1-bas')) { var z = document.createElement('div'); z.className = 'l26e1-bas'; z.id = 'l26e1-bas'; z.innerHTML = '<div class="l26e1-bas-i"></div>'; z.firstChild.appendChild(b); app.appendChild(z); app.classList.add('l26e1-avec-bas'); }
+    [].forEach.call(app.querySelectorAll('.l42-j #s3-deroule li'), function (li) { var v = li.querySelector('.v6-pc[data-act=exo-fiche]'); if (v && v.dataset.i != null) { li.setAttribute('data-act', 'exo-fiche'); li.setAttribute('data-i', v.dataset.i); li.classList.add('l30t-li'); li.style.cursor = 'pointer'; } }); }
+  if (V.ecran === 'salle3') { var e2 = app.querySelector('#s3-ensuite'), b2 = s3la(), y2 = b2 && E.ex[b2.i + 1]; if (e2 && y2 && mode3() !== 'c') { var o2 = l42Dose(y2); e2.textContent = 'Ensuite : ' + [epNom(y2.n), o2.t, o2.c].filter(Boolean).join(' · '); } } } catch (q) { /* l'écran d'avant */ } return r; }; })(rendre);
+(function () { var s = document.createElement('style'); s.textContent = '.l42-j{padding-bottom:4px}.l42-j .v6-sj-d{padding:0 8px 8px}.l42-j #s3-deroule{margin:4px 0 0}.l42-j #s3-deroule li{flex-wrap:nowrap}.l42-j #s3-deroule li>b{flex:1}.l42-j #s3-deroule li>span{margin-left:0;max-width:42%}#s3-deroule small.l42-s{display:block;font-weight:400;font-size:14px;color:var(--gris)}'; document.head.appendChild(s); })();
+/* ===== fin du lot l42li ===== */
 })();
 </script>
 </body>
