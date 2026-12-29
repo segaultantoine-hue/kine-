@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 72 (3.8 : le mail des séances à la maison dit « pour mon kiné », relevé comme les autres). -->
 <!-- Version 71 (3.8 : une séance de la semaine se glisse, à droite « Faite », à gauche « Pas faite » ; l’heure devant la sorte). -->
 <!-- Version 70 (3.8 : la fracture de jambe, une raison de prévenir sans attendre). -->
 <!-- Version 69 (3.8 : la paroi abdominale, cinq raisons de prévenir sans attendre). -->
@@ -55,7 +56,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lUu8EHLvxmalioTN0rnbF2U7pmzZuBmeVMKQa9TvpRg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+xAdookwYNdCrrzpnkpsWY4b+pGy/lThRUZlJZFuYok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2291,7 +2292,7 @@ var texteMessage = function () { return (V.code.n > 1 ? 'Mes séances pour mon k
 /* R8 : un objet par séance, avec sa date et la référence de l'envoi (jamais de nom) : huit retours le même jour ne se rangent plus en une seule conversation */
 function objetMail() { if (E.t === 'c') return 'Mon calendrier pour ma kiné'; if (E.t === 'q') return 'Mes réponses pour mon kiné';
   var ds = V.code.dates || [], d1 = E.t === 's' ? (ETAT.journal.length ? ETAT.journal[ETAT.journal.length - 1][0] : auj()) : ds[ds.length - 1] || auj();
-  return (E.t === 's' ? 'Mes séances à la maison, jusqu’au ' + dCourte(d1) : (ds.length > 1 ? 'Mes séances du ' + dCourte(ds[0]) + ' au ' + dCourte(d1) : 'Ma séance du ' + dCourte(d1)) + ' pour mon kiné') + ' · réf. ' + E.id; }
+  return (E.t === 's' ? 'Mes séances à la maison pour mon kiné, jusqu’au ' + dCourte(d1) : (ds.length > 1 ? 'Mes séances du ' + dCourte(ds[0]) + ' au ' + dCourte(d1) : 'Ma séance du ' + dCourte(d1)) + ' pour mon kiné') + ' · réf. ' + E.id; }
 function ecranEnvoi() { if (!V.code) return '<p>Préparation…</p>';
   var q = V.code.un ? qrDe(V.code.un) : null, t = encodeURIComponent(texteMessage()), tel = String(E.tel || '').replace(/[^\d+]/g, ''), ios = /iPhone|iPad|iPod/.test(navigator.userAgent), plus = V.code.n > 1;
   var h = E.t === 'c' ? '<h1>Envoyer à ma kiné</h1>' : '<h1>Envoyer à mon kiné</h1>';   /* GA-15 : le calendrier, pour Lara */
