@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 81 (3.8 : « un jour sur deux » compte depuis la dernière séance). -->
 <!-- Version 80 (3.8 : un mot après une sortie ; D+ et cardio moyen après la course d’un athlète). -->
 <!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
@@ -61,7 +62,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Zs1wdbs6Icahae6gvhdTuuc7OQBw4X+HK3HNA4Av8nk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SE9JCnwfP3KcUhS1olxfdbpnYKHb+V5azOH/JIQLvOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4614,7 +4615,7 @@ function l30tHabiller() { if (!app) return; var q = function (s) { return app.qu
     var t = auj(), jx = (dateDe(t).getDay() + 6) % 7;
     qa('#v6-exl .v6-exw').forEach(function (w, i) { var x = E.ex[i]; if (!x) return; var ex = w.querySelector('.v6-ex');
       if (ex && !ex.querySelector('.v6-pc')) ex.insertAdjacentHTML('afterbegin', '<span class="l30t-ico" aria-hidden="true">' + L30T_ICO + '</span>');   /* P-30 */
-      if (x.jh) { var sm = w.querySelector('.v6-tx small'); if (sm && sm.firstChild && sm.firstChild.nodeType === 3) sm.firstChild.nodeValue = sm.firstChild.nodeValue.replace(/\s*[,·]\s*(\d+|une|deux|trois|quatre|cinq|six)\s*fois\s*par\s*semaine\s*$/i, '').replace(/\s*[,·]\s*tous les jours\s*$/i, '');   /* P-7 */
+      if (x.jh && !unj2Fq(x)) { var sm = w.querySelector('.v6-tx small'); if (sm && sm.firstChild && sm.firstChild.nodeType === 3) sm.firstChild.nodeValue = sm.firstChild.nodeValue.replace(/\s*[,·]\s*(\d+|une|deux|trois|quatre|cinq|six)\s*fois\s*par\s*semaine\s*$/i, '').replace(/\s*[,·]\s*tous les jours\s*$/i, '');   /* P-7 */
         var sp2 = w.querySelector('.v6-tx > span'); if (sp2) sp2.insertAdjacentHTML('beforeend', '<span class="l30t-jours" role="img" aria-label="Jours prévus : ' + L30T_JOURS.map(function (j, k) { return x.jh.charAt(k) === '1' ? L30T_JNOMS[k] : ''; }).filter(Boolean).join(', ') + '">' + L30T_JOURS.map(function (j, k) { return '<i class="' + (x.jh.charAt(k) === '1' ? 'on' : '') + (k === jx ? ' auj' : '') + '">' + j + '</i>'; }).join('') + '</span>'); } });
     /* F-25 : la version courte, proposée */
     var ct = ETAT.l30tCourt, ronds = q('#v6-ronds');
@@ -5443,6 +5444,25 @@ suite = function () { var o = joursTenus(), d = auj(), n = 0, s = 0; if (!o[d]) 
 record = function () { var o = joursTenus(), m = 0; Object.keys(o).forEach(function (d) { if (o[plusJours(d, -1)]) return; var n = 0, c = d; while (o[c] || l368Vide(o, c)) { n++; c = plusJours(c, 1); } if (n > m) m = n; }); return m; };
 /* le palier : la suite peut sauter un cap avec les jours sans rien */
 palierNeuf = (function (f) { return function () { var t = f.apply(this, arguments); if (t || !E || E.t !== 's' || !E.ex.some(function (x) { return x.jh; })) return t; var s = suite(), c = CAPS.filter(function (k) { return k <= s; }).pop(); if (c && c > (+ETAT.rec || 0)) { ETAT.rec = c; return s + ' jours de suite.'; } return ''; }; })(palierNeuf);
+/* ===== 3.8, version 81 (Antoine, 30/12) : « un jour sur deux » compte depuis la dernière séance =====
+   ex[].fq, facultatif, posé par le Mac quand les jours n'ont pas été cochés à la main : 'j2' (un jour sur deux) ou 1, 2, 3 (fois par semaine).
+   Absent (jours cochés à la main, tous les jours, 4 fois et plus, « les autres jours », ancien lien) : les jours du lien (jh), comme avant. ex[].jh part toujours : une page
+   d'avant et le calendrier s'en servent.
+   'j2' : à faire, sauf s'il a été fait la veille. n fois par semaine : à faire tant que n n'est pas atteint depuis lundi, avec deux jours entre deux séances à 3 fois,
+   trois jours à 2 fois, cinq à 1 fois. */
+var UNJ2_ECART = {1: 5, 2: 3, 3: 2};
+(function () { var l0 = Billet.lire; Billet.lire = function (o) { var b = l0.apply(this, arguments); if (o && b && Array.isArray(o.ex) && Array.isArray(b.ex)) b.ex.forEach(function (y, i) { var q = (o.ex[i] || {}).fq; if (q === 'j2' || q === 1 || q === 2 || q === 3) y.fq = q; }); return b; }; })();
+function unj2Fq(x) { return !!x && (x.fq === 'j2' || x.fq === 1 || x.fq === 2 || x.fq === 3); }
+function unj2Fait(i, d) { var l = ligneDu(d); return !!l && String(l[1]).charAt(i) === '1'; }
+function unj2Sem(i, d) { var n = 0, j = (dateDe(d).getDay() + 6) % 7, q; for (q = 1; q <= j; q++) if (unj2Fait(i, plusJours(d, -q))) n++; return n; }   /* faites depuis lundi, avant ce jour */
+function unj2Du(x, i, d) { if (x.fq === 'j2') return !unj2Fait(i, plusJours(d, -1)); if (unj2Sem(i, d) >= x.fq) return false; for (var q = 1; q < UNJ2_ECART[x.fq]; q++) if (unj2Fait(i, plusJours(d, -q))) return false; return true; }
+prevusLe = (function (f) { return function (d) { var g = f.apply(this, arguments); if (!E || !Array.isArray(E.ex) || !E.ex.some(unj2Fq)) return g; return E.ex.map(function (x, i) { return i; }).filter(function (i) { return unj2Fq(E.ex[i]) ? unj2Du(E.ex[i], i, d) : g.indexOf(i) >= 0; }); }; })(prevusLe);
+/* sa suite tient tant qu'il peut encore faire ses séances de la semaine (trois pour « un jour sur deux », comme le compte du Mac), ou après un seul jour de repos en plus */
+l368Vide = (function (f) { return function (o, d) { if (f.apply(this, arguments)) return true; if (o[d] || !E || E.t !== 's' || E.ac || E.gd || d >= auj() || d < t34Ouvert()) return false; var l = prevusLe(d), r = 6 - (dateDe(d).getDay() + 6) % 7;
+  return l.length > 0 && l.every(function (i) { var x = E.ex[i]; return unj2Fq(x) && (unj2Fait(i, plusJours(d, -2)) || unj2Sem(i, d) + Math.ceil(r / 2) >= (x.fq === 'j2' ? 3 : x.fq)); }); }; })(l368Vide);
+/* la prochaine séance, dite un jour sans rien de prévu */
+function unj2Prochaine() { var d = auj(); if (!E || !Array.isArray(E.ex) || !E.ex.some(unj2Fq)) return ''; for (var k = 1; k <= 7; k++) { var q = plusJours(d, k); if (prevusLe(q).length) return k === 1 ? 'Prochaine séance demain' : 'Prochaine séance ' + L30T_JNOMS[(dateDe(q).getDay() + 6) % 7]; } return ''; }
+/* ===== fin de la version 81 ===== */
 /* la fin : « Pas fait : pourquoi ? » pour les prévus seulement */
 ecranSeanceFin = (function (f) { return function () { var h = f.apply(this, arguments); if (!E || E.t !== 's' || h.indexOf('id="v6-pourquoi"') < 0) return h; var p = prevusLe(brouillon().d); if (p.length === E.ex.length) return h;
   var t = document.createElement('template'); t.innerHTML = h; var z = t.content.querySelector('#v6-pourquoi'); if (!z || z.querySelector('#t9-pq')) return h;
@@ -5466,10 +5486,11 @@ function l368Seance() { if (V.ecran !== 'seance' || !E || E.t !== 's' || !E.ex.l
     if (k >= 3 && court) { var s = w.querySelector('.v6-tx > span'); if (s) s.insertAdjacentHTML('beforeend', '<span class="l30t-facm">facultatif aujourd’hui</span>'); } L.insertBefore(w, ap); });
   var ro = document.getElementById('v6-ronds'); if (ro && c.n) { ro.className = 'v6-ronds l351ps-an' + (c.nf >= c.n ? ' plein' : ''); ro.setAttribute('aria-label', c.nf + ' sur ' + c.n); ro.innerHTML = l351psAnneau(c.n, c.nf); }
   if (p.length) return; var ote = function (x) { if (x) x.parentNode.removeChild(x); }, lj = ligneDu(t); if (!l368Rien(t)) { if (!c.n) ote(ro); return; }
-  if (ro && !c.n) { ro.className = 'l368-rien'; ro.removeAttribute('role'); ro.removeAttribute('aria-label'); ro.textContent = 'Rien de prévu aujourd’hui'; }
+  if (ro && !c.n) { ro.className = 'l368-rien'; ro.removeAttribute('role'); ro.removeAttribute('aria-label'); ro.textContent = 'Rien de prévu aujourd’hui';
+    var pq = unj2Prochaine(); if (pq) { var pz = document.createElement('p'); pz.className = 'unj2-pr'; pz.textContent = pq; ro.parentNode.insertBefore(pz, ro.nextSibling); } }
   if (!(lj && lj[6] && lj[6].rp)) ['v6-repos', 'v6-repos-dit'].forEach(function (k) { ote(document.getElementById(k)); });
   var fi = app.querySelector('[data-act=finir]'); if (fi && !c.n) { ote(fi.closest('#l26e1-bas') || fi); app.classList.remove('l26e1-avec-bas'); } }
-(function () { var h0 = l26e1Habiller; l26e1Habiller = function () { var r = h0.apply(this, arguments); try { l368Seance(); } catch (e) { /* la page d'avant */ } return r; }; var s = document.createElement('style'); s.textContent = '.l368-rien{margin:8px 0 12px;font-size:20px;line-height:28px;font-weight:700}.v6-exw:not(.l368-hj)+.v6-exw.l368-hj{margin-top:14px}'; document.head.appendChild(s); })();
+(function () { var h0 = l26e1Habiller; l26e1Habiller = function () { var r = h0.apply(this, arguments); try { l368Seance(); } catch (e) { /* la page d'avant */ } return r; }; var s = document.createElement('style'); s.textContent = '.l368-rien{margin:8px 0 12px;font-size:20px;line-height:28px;font-weight:700}.unj2-pr{margin:-6px 0 12px;font-size:17px;line-height:24px}.v6-exw:not(.l368-hj)+.v6-exw.l368-hj{margin-top:14px}'; document.head.appendChild(s); })();
 /* ===== fin du lot 8 de la 3.6 (page du patient) ===== */
 /* ===== lot GS de la 3.6.2 (page du patient) : la gêne d'une série se reprend à la suivante =====
    Antoine, 23/12 : « quand le patient enregistre une gêne sur un exo, la préremplir pour les séries suivantes (et éventuellement raccourcir avec même gêne,
