@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 78 (3.8 : la séance d’un athlète, une seule liste, « Commencer » en bas). -->
+<!-- Version 79 (3.8 : le rythme d’un exercice, la phrase du tempo qui se remplit). -->
 <!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
 <!-- Version 74 (3.8 : défilé, une main blanche et froide qui ne se réchauffe pas : urgences, le 15). -->
@@ -61,7 +61,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Yumeh0CPhMdFwzuVmofSV/27Dyrg3iRikFR21guDrIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-A2kKOt54DDRK6XxUTCa9N1O5+vkQJOWBt5qdrEvAmek='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -6266,6 +6266,32 @@ rendre = (function (f) { return function () { var r = f.apply(this, arguments); 
   if (V.ecran === 'salle3') { var e2 = app.querySelector('#s3-ensuite'), b2 = s3la(), y2 = b2 && E.ex[b2.i + 1]; if (e2 && y2 && mode3() !== 'c') { var o2 = l42Dose(y2); e2.textContent = 'Ensuite : ' + [epNom(y2.n), o2.t, o2.c].filter(Boolean).join(' · '); } } } catch (q) { /* l'écran d'avant */ } return r; }; })(rendre);
 (function () { var s = document.createElement('style'); s.textContent = '.l42-j{padding-bottom:4px}.l42-j .v6-sj-d{padding:0 8px 8px}.l42-j #s3-deroule{margin:4px 0 0}.l42-j #s3-deroule li{flex-wrap:nowrap}.l42-j #s3-deroule li>b{flex:1}.l42-j #s3-deroule li>span{margin-left:0;max-width:42%}#s3-deroule small.l42-s{display:block;font-weight:400;font-size:14px;color:var(--gris)}'; document.head.appendChild(s); })();
 /* ===== fin du lot l42li ===== */
+/* ===== 3.8-test31 (l44ry), page du patient : le rythme que l'on voit (réponse d'Antoine du 30/12, 9 h 07, dessin A ; seance-athlete, § 8, choix 3).
+   La phrase du tempo se remplit au bon rythme, une case par temps, large comme sa durée, à la place de « Tempo 3-0-1 » : dans la séance et sur la fiche d'un exercice
+   (salle, maison, athlète). Rien ne compte à voix haute, rien à lancer. Arrêtée pendant le repos ; sans remplissage si le téléphone réduit les animations.
+   Un tempo que l'on ne sait pas lire reste écrit. Le tempo quitte alors la liste de la séance et la ligne de dose. Clé tp, lue depuis la 2.7. ===== */
+/* freiner, pause, effort (et pause), en secondes ; X, seulement au premier et au troisième temps : le plus vite possible */
+function l44Lu(t) { var m = /^\s*(\d{1,2}|x)\s*-\s*(\d{1,2})\s*-\s*(\d{1,2}|x)(?:\s*-\s*(\d{1,2}))?\s*$/i.exec(String(t || '')); if (!m) return null;
+  var a = [m[1], m[2], m[3], m[4] || '0'].map(function (y) { return /x/i.test(y) ? 0.5 : +y; }); a.x = [/x/i.test(m[1]), false, /x/i.test(m[3]), false]; return a[0] + a[2] > 0 ? a : null; }
+/* les mots des deux mouvements : le corps ou la charge descend quand on freine ; « i », un tirage vertical, la barre remonte ; « h », ni haut ni bas : on revient, on fait l'effort */
+function l44Sens(x) { var n = String((x && x.n) || '').toLowerCase(); if (/squat|fente|nordic|good morning|pompe|soulevé de terre|step|hip thrust|rowing (?:inversé|buste|poitrine|à un bras à)/.test(n)) return '';
+  return /tirage vertical|pulldown|tirage bras tendus/.test(n) ? 'i' : /élastique|poulie|machine|tirage horizontal|rowing assis|leg curl|rotation|face pull|pallof|adduct|abduct|écarté|oiseau/.test(n) ? 'h' : ''; }
+function l44Mots(a, sens) { var W = sens === 'i' ? ['Remontée', 'Traction'] : sens === 'h' ? ['Retour', 'Effort'] : ['Descente', 'Montée'], n = a.filter(function (y) { return y; }).length, court = n > 3 || n > 2 && (a.x[0] || a.x[2]);
+  var u = function (w, k) { return a.x[k] ? w + '\u00a0' + (sens === 'h' ? 'explosif' : 'explosive') : w + '\u00a0' + a[k] + '\u00a0s'; }, p = function (k) { return (court ? '' : 'Pause\u00a0') + a[k] + '\u00a0s'; };
+  return [a[0] ? u(W[0], 0) : '', a[1] ? p(1) : '', a[2] ? u(W[1], 2) : '', a[3] ? p(3) : '']; }
+function l44Barre(x) { var a = x && l44Lu(x.tp); if (!a) return null; var T = a[0] + a[1] + a[2] + a[3], t0 = 0, css = '', cle = 'l44b' + a.join('_').replace(/\./g, 'd'), g = document.createElement('div'), dit = [];
+  l44Mots(a, l44Sens(x)).forEach(function (m, k) { if (!m) return; var p0 = 100 * t0 / T, p1 = 100 * (t0 + a[k]) / T, n = cle + 'k' + k, F = 'clip-path:inset(0 100% 0 0)'; t0 += a[k]; dit.push(k % 2 && !/^Pause/.test(m) ? 'Pause ' + m : m);
+    css += '@keyframes ' + n + '{0%,' + p0.toFixed(2) + '%{' + F + '}' + p1.toFixed(2) + '%{clip-path:inset(0 0% 0 0)}' + (p1 < 99.9 ? (p1 + 0.01).toFixed(2) + '%,100%{' + F + '}' : '') + '}';
+    var s = document.createElement('span'), e = document.createElement('i'); s.style.flexGrow = a[k]; s.textContent = e.textContent = m; e.setAttribute('aria-hidden', 'true'); e.style.animation = n + ' ' + T + 's linear infinite'; s.appendChild(e); g.appendChild(s); });
+  g.id = 'l44-ry'; g.className = 'l44-ry'; g.setAttribute('role', 'img'); g.setAttribute('aria-label', 'Rythme : ' + dit.join(', '));
+  if (!document.getElementById(cle)) { var st = document.createElement('style'); st.id = cle; st.textContent = css; document.head.appendChild(st); } return g; }
+function l44Poser() { if (!E || !app) return; if (V.ecran === 'exo-fiche') { var x = E.ex && E.ex[V.fx], ds = app.querySelector('.carte .dose'), g = ds && l44Barre(x); if (g) { if (ds.textContent === String(x.d || '')) ds.textContent = l41SansTempo(x); ds.after(g); } return; }
+  if (V.ecran !== 'salle3') return; var b = s3la(), tp = document.getElementById('l27f-tp'), h = b && tp && l44Barre(E.ex[b.i]); if (h) tp.parentNode.replaceChild(h, tp); }
+rendre = (function (f) { return function () { var r = f.apply(this, arguments); try { l44Poser(); } catch (z) { /* « Tempo 3-0-1 » reste écrit */ } return r; }; })(rendre);
+l42Dose = (function (f) { return function (x) { return f.call(this, x && l44Lu(x.tp) ? Object.assign({}, x, {d: l41SansTempo(x)}) : x); }; })(l42Dose);
+(function () { var s = document.createElement('style'); s.textContent = '.l44-ry{display:flex;gap:6px;margin:10px 0 6px}.l44-ry span{position:relative;overflow:hidden;flex:1 1 0;min-width:max-content;box-sizing:border-box;padding:0 6px;height:38px;border-radius:10px;background:var(--wash);font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;justify-content:center}'
+  + '.l44-ry i{position:absolute;inset:0;font-style:normal;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--carte,#fff);clip-path:inset(0 100% 0 0)}.l27f-rpo:not(.fini)~.carte .l44-ry{opacity:.5}.l27f-rpo:not(.fini)~.carte .l44-ry i{animation:none!important}@media (max-width:360px){.l44-ry span{font-size:14px;padding:0 4px}}@media (prefers-reduced-motion:reduce){.l44-ry i{animation:none!important}}'; document.head.appendChild(s); })();
+/* ===== fin du lot l44ry ===== */
 })();
 </script>
 </body>
