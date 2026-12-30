@@ -194,7 +194,7 @@ const min=l=>l.reduce((a,i)=>a+dur(i),0),mn=x=>Math.round(x+.01)+' min',mots=(n,
 const liste=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' et '+l[l.length-1];
 
 /* ---- quels tests ---- */
-const mis=i=>j().per.avis&&j().per.avis.genre!=='vu'&&!j().t.avisFait&&(saut(i)||fond(i));                     // mis de côté : avis médical, opération récente
+const mis=i=>j().per.avis&&j().per.avis.genre!=='vu'&&!j().t.avisFait&&(saut(i)||fond(i)||i==='m6'&&/signe à l’effort/.test(j().per.avis.court||''));                     // mis de côté : avis médical, opération récente
 function base(v){const p=j().per;if(v==='rando')return C.randonnee_reprise.ordre.slice();if(v==='40')return C.ordre40.slice();if(v==='60')return C.ordre60.slice();if(v==='fin'){ // les dix, ce que le plan mesure, et la force de l'articulation soignée ; dans l'Ankle-GO, ses quatre tests ne se comptent qu'une fois
   const l=C.ordre40.slice(),R=p.reeduc||{},met=i=>{if(!l.includes(i))l.splice(l.length-1,0,i)},soigne=k=>(p.anteMot||{})[k]==='',ago=(R.plus||{}).ago||p.ante[0]==='Entorse de cheville';
   Object.keys(R.cibles||{}).forEach(i=>{if(!(ago&&AGO.includes(i)))met(i)});if(p.ante.includes('LCA'))met('isch');if(p.region==='Épaule')(p.lanceur?['re2','ri90','re','ri']:['re','ri']).forEach(met);if(soigne('Tendon d’Achille, mollet'))met('sol');if(soigne('Aine'))met('sq2');if(soigne('Dos'))met('gain');if(ago)met('ago');return l}if(v==='region')return Object.values(C.regions[p.region].preselection).flat();return []}
