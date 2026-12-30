@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version 82 (3.8 : la feuille de route d’un athlète porte ses conseils, un titre, une dose, comment faire). -->
+<!-- Version 83 (3.8 : « J’ai mal » d’un athlète suit la règle de l’os du patient : à 1 ou 2 sur 10, si c’est l’os, arrêter). -->
 <!-- Version 80 (3.8 : un mot après une sortie ; D+ et cardio moyen après la course d’un athlète). -->
 <!-- Version 76 (3.8 : le tempo écrit une fois ; une course en minutes ne demande plus de répétitions ; à la maison, le tempo et le repos sous la dose). -->
 <!-- Version 75 (3.8 : le mollet chaud ou nettement plus gonflé, et le 15 avec le souffle court ; jambe cassée ou cheville opérée, la douleur que rien ne calme : urgences). -->
@@ -62,7 +62,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PSOhtMBiMEOu0+WUmqcvs2Hb6cQN6R0qz3V4jqqXiX0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-RAf1Bbs6glecVfml55dHaTsvJsxFKuIFemMDzEVbYAs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5876,15 +5876,15 @@ var L37FR_FORT = 8, L37FR_FORTE = 'Arrêtez l’activité et contactez votre kin
 function l37frChoc(z) { return /genou|cheville|pied/.test(z || ''); }
 function l37frVerdict(md, a, O) { var v = l37frVerdict0(md, a, O); if (v && O && O.tr && a.t == null && !O.co && !O.ai && !(O.ch && a.c === 0) && !(a.n >= L37FR_FORT) && v[1] !== L37FR_TX.os2) return null; return v && v[0] !== 'r' && O && (O.ch && a.c == null || (O.ds || O.cu) && md !== 'o' && a.b == null) ? null : v; }
 function l37frVerdict0(md, a, O) { if (O && O.co) return ['r', L37FR_TX.coeur]; if (O && O.ai) return ['r', L37FR_AINE]; if (O && O.ch && a.c === 0) return ['r', 'Voyez un médecin aujourd’hui, et prévenez votre kiné. Ne massez pas ce mollet.']; if (O && O.tr && a.t === 0) return ['r', L37FR_CHOC]; if (a.n >= L37FR_FORT) return ['r', md === 'o' && a.r === 0 ? L37FR_FORTE_OS : L37FR_FORTE]; var n = a.n, m = a.m, x = 'Pour l’instant, ça va. Regardez demain matin.';
-  if (md === 'o') { if (a.r === 0) return ['r', L37FR_TX.os2]; if (n == null) return null; if (n > 2 || m === 1) return ['r', 'Arrêtez la séance. Reprenez au palier d’avant une fois la douleur partie, et dites-le-nous.']; if (a.r == null || m == null) return null; return ['v', m === 2 ? x : 'Continuez à cette dose.']; }
+  if (md === 'o') { if (a.r === 0) return ['r', L37FR_TX.os2]; if (n == null) return null; if (n > 2 || m === 1) return ['r', 'Arrêtez la séance. Reprenez au palier d’avant une fois la douleur partie, et dites-le-nous.']; if (a.r == null || m == null) return null; if (n > 0 && !(O && O.dos)) return ['o', 'Si c’est l’os, ou si vous ne savez pas, arrêtez la séance et dites-le-nous ; un muscle qui tire un peu, plus loin, est normal.']; return ['v', m === 2 ? x : 'Continuez à cette dose.']; }
   if (a.b === 0) return ['r', 'Réduisez la prochaine séance, sans tout arrêter, et dites-le-moi.']; if (n == null) return null; if (n > 5 || m === 1) return ['r', 'Réduisez la prochaine séance, sans tout arrêter. Si ça recommence deux séances de suite, écrivez-moi.']; if (m == null) return null;
   if (n <= 2) return ['v', m === 2 ? x : 'Continuez.']; return ['o', 'Gardez la même dose, sans augmenter.' + (m === 2 ? ' Regardez demain matin.' : '')]; }
 var L37FR_MATIN = ['Oui', 'Non', 'Pas encore su'];
 /* où : la douleur connue du dossier (f.ou), sinon l'endroit touché sur le corps (lot CQ) ; la règle suit l'endroit. rq : c, coureur ; f, déjà une fracture de fatigue ; j, 18 ans ou moins.
    Sans le dessin, la règle du dossier, comme avant */
-function l37frOu(f, a) { var dessin = typeof cqPeut === 'function' && cqPeut(), o = {md: f.md, ds: f.ds, cu: f.cu, pret: true}; if (f.md === 't' || f.md === 'g' || !dessin) return o; if (f.ou && a.l !== 1) { o.pret = a.l === 0; if (/jambe|mollet/.test(f.ou)) o.ch = 1; if (/poitrine/.test(f.ou)) o.co = 1; if (l37frChoc(f.ou)) o.tr = 1; if (/aine/.test(f.ou) && f.md === 'o' && /c/.test(f.rq || '')) o.ai = 1; return o; }
+function l37frOu(f, a) { var dessin = typeof cqPeut === 'function' && cqPeut(), o = {md: f.md, ds: f.ds, cu: f.cu, pret: true}; if (f.md === 't' || f.md === 'g' || !dessin) return o; if (f.ou && a.l !== 1) { o.pret = a.l === 0; if (/jambe|mollet/.test(f.ou)) o.ch = 1; if (/poitrine/.test(f.ou)) o.co = 1; if (/bas du dos/.test(f.ou)) o.dos = 1; if (l37frChoc(f.ou)) o.tr = 1; if (/aine/.test(f.ou) && f.md === 'o' && /c/.test(f.rq || '')) o.ai = 1; return o; }
   o = {md: 'f', corps: true, pret: false}; var L = a.p || [], a1 = function (c) { return (f.rq || '').indexOf(c) >= 0; }; if (!L.length) return o; o.pret = true; L.forEach(function (k) { var z = CorpsQ.region(k), t = o.md === 't'; if (l37frChoc(z)) o.tr = 1;
-  if (z === 'tete') o.md = 't'; else if (z === 'basdos' && a1('j')) { o.md = 'o'; o.ds = 1; } else if (z === 'cou') o.cu = 1; else if (z === 'hautdos' || z === 'basdos') o.ds = 1; else if (z === 'thorax') o.co = 1;
+  if (z === 'tete') o.md = 't'; else if (z === 'basdos' && a1('j')) { o.md = 'o'; o.ds = 1; o.dos = L.length === 1 ? 1 : 0; } else if (z === 'cou') o.cu = 1; else if (z === 'hautdos' || z === 'basdos') o.ds = 1; else if (z === 'thorax') o.co = 1;
   else if (/^dos:jambe_/.test(k)) { o.ch = 1; if (a1('f')) o.md = 'o'; }
   else if ((a1('f') && ['hanche', 'cuisse', 'jambe', 'cheville', 'pied'].indexOf(z) >= 0) || (a1('c') && /^face:(hanche|jambe_int|jambe_ext|pied)_[gd]$/.test(k))) { o.md = 'o'; if (a1('c') && /^face:hanche_[gd]$/.test(k)) o.ai = 1; } if (t) o.md = 't'; });
   return o; }
