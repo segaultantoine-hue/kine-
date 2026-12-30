@@ -1726,7 +1726,7 @@ function l35tsBiPt(e, x) { var o = e.o, id = e.id, r = l35tsBiS(e), np = r.np ||
   else if (x.t === 'p') { q = 'Porte « Autre » : ' + (x.q || ''); sd = x.sd || ''; c = touches([['e', 'Écarté'], ['x', 'À explorer']], r[x.k] || '', x.k); }
   var npOn = !!(npk && np[npk]);
   return '<section class="l35ts-bpt' + (x.t === 'd' && r[x.k] === 'p' ? ' l35ts-bpt-al' : '') + '" data-k="' + esc(x.k) + '"><h3 class="l35ts-bq">' + esc(q) + '</h3>' + (sd ? '<p class="l35ts-bs">' + esc(sd) + '</p>' : '') + (npOn ? '' : c)
-    + (npk && (x.t !== 'n' && x.t !== 'f') ? '<button type="button" class="l35ts-np" data-l35ts-b="np" data-id="' + esc(id) + '" data-k="' + npk + '" data-v="" aria-pressed="' + npOn + '"><i class="l35ts-cc" aria-hidden="true">' + (npOn ? COCHE : '') + '</i><span>Non pertinent pour ce patient</span></button>' : '') + '</section>'; }
+    + (npk && (x.t !== 'n' && x.t !== 'f') ? '<button type="button" class="l35ts-np" data-l35ts-b="np" data-id="' + esc(id) + '" data-k="' + npk + '" data-v="" aria-pressed="' + npOn + '"><i class="l35ts-cc" aria-hidden="true">' + (npOn ? COCHE : '') + '</i><span>Non pertinent pour ' + (l33tListe().some(function (y) { return y.id === id && y.o && y.o.rg === 'athlète'; }) ? 'cet athlète' : 'ce patient') + '</span></button>' : '') + '</section>'; }
 function l35tsBiHtml(e) { var o = e.o, id = e.id, c = l35tsBiCompte(e), ouv = V.l35tsBi === id, L = o.bi, drs = L.filter(function (x) { return x.t === 'd'; }), r = l35tsBiS(e);
   var resume = c.reste ? pl(c.reste, 'point') + (c.dr ? ', dont ' + pl(c.dr, 'drapeau rouge').replace('drapeau rouges', 'drapeaux rouges') : '') : 'tout est noté';
   var h = '<section class="carte l35ts-bi" id="l35ts-bi"><button type="button" class="l35ts-bi-t" data-l35ts-b="ouvrir" data-id="' + esc(id) + '" data-k="" data-v="" aria-expanded="' + ouv + '"><span><span class="l35ts-bi-titre">À compléter dans le bilan</span><small id="l35ts-bi-n">' + esc(resume) + '</small></span><em class="t9-dp" aria-hidden="true">›</em></button>';
@@ -2188,6 +2188,8 @@ app.addEventListener('click', function (ev) { var el = ev.target.closest ? ev.ta
    4. « Ma journée » : plus le mot « renvoyé » sur une rangée renvoyée ; les deux verts (fait, renvoyé) restent. ===== */
 var L35PD_LIM = {q: 80, h: 90, s: 3, w: 3, n: 160, l: 10, f: 80, o: 100, v: 130, a: 130};
 var L35PD_NEUF = 'qhswlfov';
+/* l43at (KINÉ 92) : une alerte à voir avant de charger prend la place de « Ne pas faire », sans son signe */
+function l43atSigne(t, lu) { return /^À voir avant/.test(t) ? '' : (lu ? '<span class="l35pd-sr">Ne pas faire : </span>' : '') + '<span aria-hidden="true">⊘ </span>'; }
 l35rsLire = function (b, o) { if (!Array.isArray(b.rs)) return o; var r = [];
   b.rs.slice(0, 16).forEach(function (y) { if (!Array.isArray(y) || typeof y[0] !== 'string') return; var k = y[0], v;
     if (L35PD_LIM[k]) { v = txt(y[1], L35PD_LIM[k]); if (!v || (k === 'l' && !/^\d{4}-\d\d-\d\d$/.test(v)) || ((k === 's' || k === 'w') && !/^\d{1,3}$/.test(v))) return;
@@ -2204,7 +2206,7 @@ l35rsEncart = function (e, ouv) { var rs = e.o.rs || [], R = {};
   var v = function (k) { return R[k] ? R[k][1] : ''; }, h = '';
   if (v('q') || v('h')) h += '<div class="l35pd-qui" data-k="q">' + (v('q') ? '<p class="l35pd-q">' + esc(v('q')) + '</p>' : '') + (v('h') ? '<p class="l35pd-h">' + esc(v('h')) + '</p>' : '') + '</div>';
   if (v('s') || v('w')) h += '<p class="l35pd-chif" data-k="s">' + (v('s') ? '<span class="l35pd-c">Séance ' + esc(v('s')) + '</span>' : '') + (v('w') ? '<span class="l35pd-c">Semaine ' + esc(v('w')) + '</span>' : '') + '</p>';
-  if (v('n')) h += '<p class="l35pd-np" data-k="n"><span class="l35pd-sr">Ne pas faire : </span><span aria-hidden="true">⊘ </span>' + esc(v('n')) + l36ttPlus(e, R.n[2]) + '</p>';
+  if (v('n')) h += '<p class="l35pd-np" data-k="n">' + l43atSigne(v('n'), 1) + esc(v('n')) + l36ttPlus(e, R.n[2]) + '</p>';
   var bloc = function (k, titre, sous, corps) { return '<div class="l35pd-b" data-k="' + k + '"><p class="l35pd-k">' + esc(titre) + (sous ? '<span> · ' + esc(sous) + '</span>' : '') + '</p>' + corps + '</div>'; };
   if (v('l') || v('f') || v('o')) h += bloc('l', 'La dernière fois', [v('l') ? l35pdIlYa(v('l')) : '', R.l ? R.l[2] : ''].filter(Boolean).join(' · '),
     (v('f') ? '<p class="l35pd-v l35pd-f">' + esc(v('f')) + '</p>' : '') + (v('o') ? '<p class="l35pd-v">' + esc(v('o')) + '</p>' : ''));
@@ -2938,7 +2940,7 @@ l35tlCompte = (function (f) { return function (e) { if (!l36vtChoix(e.o, e.s)) r
   if (ca) { c.N++; if (t) c.n++; } if (t) c.note = true; return c; }; })(l35tlCompte);
 l35tsCrans = (function (f) { return function (L, e) { var c = f.apply(this, arguments); try { if (l36vtChoix(e.o, e.s) && l36vtCache(e) && l36vtTouche(e.s)) c.forEach(function (x) { if (x.k === 'ex') x.on = true; }); } catch (z) { /* les crans d'avant */ } return c; }; })(l35tsCrans);
 l35tlRetourJ = (function (f) { return function (e) { var r = f.apply(this, arguments); try { var d = l36vtDefaut(e.o), s = e.s || {}; if (!r || !d) return r;
-  if (!l36vtTouche(s) && !Object.keys(r).some(function (k) { return ['e', 't', 'pv', 'm', 'd', 'h'].indexOf(k) < 0; })) return r;
+  if (!l36vtTouche(s) && !Object.keys(r).some(function (k) { return ['e', 't', 'pv', 'm', 'd', 'h', 'tg', 'np'].indexOf(k) < 0; })) return r;   /* l43at */
   var c = l36vtChoix(e.o, s), T = [], R = []; ['manuelle', 'autre'].forEach(function (t) { if (c.indexOf(t) < 0) return; l36vtListe(e, t).forEach(function (x) { var av = (e.o.vc || []).indexOf(x[0]) >= 0, on = l36vtOn(e, x[0]); if (on && !av) T.push(x[0]); else if (!on && av) R.push(x[0]); }); });
   r.vd = d; if (Array.isArray(s.vo) || s.vp) r.vo = c; if (T.length) r.vt = T; if (R.length) r.vr = R; } catch (z) { /* le retour sans le type */ } return r; }; })(l35tlRetourJ);
 (function () { var st = document.createElement('style'); st.textContent = '.l36vt-ex{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-top:8px;padding:4px 0;border:0;background:none;color:var(--encre);font:inherit;font-size:16px;text-align:left}.l36vt-ex b{flex:none;font-weight:600}'; document.head.appendChild(st); })();
@@ -3198,7 +3200,7 @@ app.addEventListener('input', function (ev) { var z = ev.target, n = z && z.data
   s.h = Date.now(); e.r = 0; l33tEcrire(J); });
 /* B. « Ne pas faire » : « + 4 » ouvre toute la liste, dessous ; un toucher sur l'encadré la referme. Un lien d'avant, sans nn, garde le compte seul. */
 function l36ttPlus(e, n) { var l = e.o.nn || []; if (!(n > 0)) return ''; if (!l.length) return '<span class="l35pd-plus"> + ' + n + '</span>';
-  return ' <button type="button" class="l35pd-plus l36tt-plus" aria-expanded="false" aria-label="' + esc(n + ' de plus : ' + l.join(' ; ')) + '">+ ' + n + '</button><span class="l36tt-np" hidden>' + l.map(function (y) { return '<span><span aria-hidden="true">⊘ </span>' + esc(y) + '</span>'; }).join('') + (n > l.length ? '<span>et ' + (n - l.length) + ' de plus, au Mac</span>' : '') + '</span>'; }
+  return ' <button type="button" class="l35pd-plus l36tt-plus" aria-expanded="false" aria-label="' + esc(n + ' de plus : ' + l.join(' ; ')) + '">+ ' + n + '</button><span class="l36tt-np" hidden>' + l.map(function (y) { return '<span>' + l43atSigne(y) + esc(y) + '</span>'; }).join('') + (n > l.length ? '<span>et ' + (n - l.length) + ' de plus, au Mac</span>' : '') + '</span>'; }
 app.addEventListener('click', function (ev) { var p = ev.target.closest ? ev.target.closest('.l35pd-np') : null, b = p && p.querySelector('.l36tt-plus'), l = p && p.querySelector('.l36tt-np'); if (!b || !l) return; l.hidden = !l.hidden; b.hidden = !l.hidden; b.setAttribute('aria-expanded', String(!l.hidden)); });
 (function () { var st = document.createElement('style'); st.textContent = '.l36tt-l{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}.l36tt-l .l35ts-avant{margin:0 0 0 40px}'
   + '.l36tt-b{flex:none;min-height:44px;padding:0 2px;border:0;background:none;color:var(--gris);font:inherit;font-size:16px;text-align:right}.l36tt-b[aria-expanded=true]{color:var(--encre);font-weight:600}'
