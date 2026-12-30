@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 85 (3.8 : le niveau d’une gêne part au cabinet avec la gêne : légère, moyenne, forte ou très forte). -->
 <!-- Version 84 (3.8 : un avis attendu passe avant la semaine d’un athlète). -->
 <!-- Version 83 (3.8 : « J’ai mal » d’un athlète suit la règle de l’os du patient : à 1 ou 2 sur 10, si c’est l’os, arrêter). -->
 <!-- Version 80 (3.8 : un mot après une sortie ; D+ et cardio moyen après la course d’un athlète). -->
@@ -63,7 +64,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-R9V/QM9BEhyUq5DL2b87N+KcCk8IZADC3k06XgIjSLg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-j0F4XhUvOGotFyt0+nU5b/j0xmqbFkdn6G7/wrqaApA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4766,7 +4767,7 @@ function l32dRetour(o) { if (!o || !ETAT) return o; try { var s0 = plusJours(l32
    en cm, à lire), spd (les sports de spo dont le D+ de la semaine est demandé). Le retour (facultatif, une appli d'avant l'ignore) : xe[i].ms
    ({id de la mesure : [une case par série]}), chd ([[lundi, sport, mètres, heure]]) ; la douleur d'une séance part absente quand elle n'est pas notée ;
    la case « C'est une question » envoie le texte en qp (3.1), sinon il part en mot. Gardé sur le téléphone : ETAT.t34Ouv (le jour où le programme s'est
-   ouvert ici), ETAT.t34Dp (le D+), b.t34q (la case cochée), b.t34Ms (les mesures par série), v.t34gi (l'intensité d'une gêne, montrée, jamais envoyée).
+   ouvert ici), ETAT.t34Dp (le D+), b.t34q (la case cochée), b.t34Ms (les mesures par série), v.t34gi (l'intensité d'une gêne, envoyée en gi).
    Aucun appel réseau. ===== */
 var L34T_SORTES = ['amp', 'force', 'temps', 'saut', 'rsi', 'reps', 'autre'];
 var L34T_Q = 'C’est une question, j’attends une réponse';
@@ -5506,7 +5507,7 @@ function l36gsNiveau(b, c) { var k = L36GS_NIV.indexOf(b); return k < 0 ? '' : L
   v.g = 'oui'; if (s.o) v.o = s.o; v.t34gi = s.gi || ''; v.l36gs = {b: s.gi || '', c: '='}; return v; }; })();
 A['l36gs'] = function (el) { prendre3(); var v = brouillon3(), z = v && v.l36gs, c = el.dataset.v; if (!z || !L36GS.some(function (x) { return x[0] === c; })) return; z.c = c; v.g = c === '0' ? '' : 'oui'; v.t34gi = c === '0' ? '' : l36gsNiveau(z.b, c); sauver(); V.garde = true; };
 A['l36gs-detail'] = function () { prendre3(); var v = brouillon3(); if (v && v.l36gs) v.l36gs.d = 1; sauver(); V.garde = true; };
-/* l'intensité reste avec la série faite (jamais envoyée : propre3 ne la prend pas) ; une série corrigée la retrouve */
+/* l'intensité reste avec la série faite (envoyée en gi) ; une série corrigée la retrouve */
 (function () { var f0 = A['s3-faite']; A['s3-faite'] = function () { var b = s3(), i = b.i, v = brouillon3(), j = v ? v.j : -1, gi = v && v.g ? v.t34gi : '', r = f0.apply(this, arguments), s = j >= 0 && b.x[i] ? b.x[i][j] : null;
   if (gi && s && s.f === 1 && s.g) { s.gi = gi; sauver(); } return r; }; })();
 (function () { var f0 = A['l27a-corr']; A['l27a-corr'] = function (el) { var b = s3(), l = b.x[b.i], s = l ? l[+el.dataset.j] : null, gi = s && s.gi, r = f0.apply(this, arguments); if (gi && b.v && b.v.g) { b.v.t34gi = gi; sauver(); } return r; }; })();
@@ -5653,6 +5654,8 @@ function l36gpPlus(v) { var n = function (x) { return L36GS_NIV.indexOf(x); }, z
   if (p && s && s.f === 1 && s.g) { s.gp = 1; sauver(); } return r; }; })();
 (function () { var f0 = A['l27a-corr']; A['l27a-corr'] = function (el) { var b = s3(), l = b.x[b.i], s = l ? l[+el.dataset.j] : null, p = s && s.gp === 1, r = f0.apply(this, arguments); if (p && b.v && b.v.g) { b.v.l36gp = 1; sauver(); } return r; }; })();
 (function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && s.gp === 1 && s.f === 1 && o.g === 1) o.gp = 1; return o; }; })();
+/* le niveau touché à « Combien ? » part avec la gêne (gi : l, m, f, x), point 4 du 10/12 : « tu sais enfin si c'était vert, orange ou rouge ». Un Mac d'avant l'ignore. */
+(function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && o.g === 1 && s.f === 1 && L36GS_NIV.indexOf(s.gi) >= 0) o.gi = s.gi; return o; }; })();
 /* ===== fin du lot GP de la 3.6.2 (page du patient) ===== */
 /* ===== lot WA de la 3.6.2 (page du patient) : WhatsApp met en italique ce qui est entre deux tirets bas, et une copie peut les perdre. Un code chiffré où un tiret
    bas ouvre un mot (après un signe qui n'est ni lettre ni chiffre) se refait, avec un autre tirage ; au-delà de 60 essais (un très long journal), il part tel quel ===== */
