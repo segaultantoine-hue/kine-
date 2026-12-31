@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version 86 (3.8 : la semaine d’un athlète, rouverte plus tard, garde ses séances faites). -->
 <!-- Version 85 (3.8 : le niveau d’une gêne part au cabinet avec la gêne : légère, moyenne, forte ou très forte). -->
 <!-- Version 84 (3.8 : un avis attendu passe avant la semaine d’un athlète). -->
 <!-- Version 83 (3.8 : « J’ai mal » d’un athlète suit la règle de l’os du patient : à 1 ou 2 sur 10, si c’est l’os, arrêter). -->
@@ -64,7 +65,7 @@ Version 46 (3.7-test3 : le lien des nouveaux clients à plusieurs sur le même t
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-j0F4XhUvOGotFyt0+nU5b/j0xmqbFkdn6G7/wrqaApA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2u6Pe9+8Bq3GWSf5apva2U18Us2Zwu9u+V6guM5U+oo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1606,7 +1607,8 @@ function purger() { var t0 = auj();
     var le = dateOk(o.le) ? o.le : o.s3 && dateOk(o.s3.d) ? o.s3.d : o.sal && dateOk(o.sal.d) ? o.sal.d : ''; if (!le) return;
     var der = l38Fin(o); if (der > le) le = der;   /* 3.8-test6 : un programme se garde jusqu'à sa dernière séance */
     var attend = (Array.isArray(o.faites) && o.faites.some(function (x) { return x && !x.env; })) || (Array.isArray(o.t14f) && o.t14f.some(function (x) { return x && !x.env; }));   /* 2.3, T14 : les séances d’un lien d’avant attendent aussi */
-    if (ecartJours(le, t0) > (attend ? 35 : 7)) { try { localStorage.removeItem(k); } catch (e) {} } });
+    var semaine = !!(o.t14 && o.t14.so === 'se') && [o.faites, o.t14f, o.t11c].some(function (l) { return Array.isArray(l) && l.length; });   /* 3.8, B28 : le lien d’une semaine rouvert plus tard relit ses séances faites, il ne dit plus « pas faite » */
+    if (ecartJours(le, t0) > (semaine ? 180 : attend ? 35 : 7)) { try { localStorage.removeItem(k); } catch (e) {} } });
   var der = lire('lecteur:dernier'); if (der && der.t === 'g' && dateOk(der.le) && ecartJours(dateOk(der.fin) && der.fin > der.le ? der.fin : der.le, t0) > 7) { try { localStorage.removeItem('lecteur:dernier'); } catch (e) {} } }
 
 function ouvrir() {
@@ -5656,6 +5658,11 @@ function l36gpPlus(v) { var n = function (x) { return L36GS_NIV.indexOf(x); }, z
 (function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && s.gp === 1 && s.f === 1 && o.g === 1) o.gp = 1; return o; }; })();
 /* le niveau touché à « Combien ? » part avec la gêne (gi : l, m, f, x), point 4 du 10/12 : « tu sais enfin si c'était vert, orange ou rouge ». Un Mac d'avant l'ignore. */
 (function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && o.g === 1 && s.f === 1 && L36GS_NIV.indexOf(s.gi) >= 0) o.gi = s.gi; return o; }; })();
+/* 3.8 : le niveau touché avant « Ça fait mal » part aussi avec la série arrêtée (gi, et l'endroit o). Un Mac d'avant l'ignore : une gêne, sans niveau */
+(function () { var f0 = A['s3-raison']; A['s3-raison'] = function (el) { prendre3(); var b = s3(), i = b.i, v = brouillon3(), gi = v && v.g ? v.t34gi : '', ou = v && v.g ? v.o : '', av = (b.x[i] || []).map(function (s) { return !!s.f; }), r = f0.apply(this, arguments), k = -1;
+  if (el.dataset.v === 'd') (b.x[i] || []).forEach(function (s, n) { if (k < 0 && !av[n] && s.f === 2 && s.s === 'd') k = n; });
+  if (k >= 0 && (gi || ou)) { if (gi) b.x[i][k].gi = gi; if (ou) b.x[i][k].o = ou; sauver(); } return r; }; })();
+(function () { var p0 = propre3; propre3 = function (s) { var o = p0.apply(this, arguments); if (s && s.f === 2 && s.s === 'd') { if (L36GS_NIV.indexOf(s.gi) >= 0) o.gi = s.gi; if (typeof s.o === 'string' && s.o && o.o == null) o.o = s.o.slice(0, 60); } return o; }; })();
 /* ===== fin du lot GP de la 3.6.2 (page du patient) ===== */
 /* ===== lot WA de la 3.6.2 (page du patient) : WhatsApp met en italique ce qui est entre deux tirets bas, et une copie peut les perdre. Un code chiffré où un tiret
    bas ouvre un mot (après un signe qui n'est ni lettre ni chiffre) se refait, avec un autre tirage ; au-delà de 60 essais (un très long journal), il part tel quel ===== */
